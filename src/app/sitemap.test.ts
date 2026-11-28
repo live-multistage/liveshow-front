@@ -45,6 +45,12 @@ describe('sitemap', () => {
     expect(entries.some((e) => e.url.endsWith('/be-advertiser'))).toBe(false);
   });
 
+  it('lists the /contact page', async () => {
+    mockedFetchFlags.mockResolvedValue({ ...DEFAULT_FEATURE_FLAGS });
+    const entries = await sitemap();
+    expect(entries.some((e) => e.url.endsWith('/contact'))).toBe(true);
+  });
+
   it('drops pages the admin marked noindex', async () => {
     mockedFetchFlags.mockResolvedValue({ ...DEFAULT_FEATURE_FLAGS });
     const entries = await sitemap();
