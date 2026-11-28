@@ -6164,5 +6164,20 @@
     "warnNoEndTimeFilled": "Sem horário de fim na programação — usamos o início do próximo item.",
     "warnNoEndTimeEmpty": "Sem horário de fim na programação e sem próximo item — informe o fim.",
     "descriptionLabel": "Descrição do capítulo"
+  },
+  "contactPage": {
+    "metaTitle": "Fale conosco",
+    "eyebrow": "FALE CONOSCO",
+    "title": "Fale com a gente",
+    "subtitle": "Dúvida sobre ingressos, transmissões ou eventos? Escreva e nosso time responde.",
+    "emailTitle": "E-mail",
+    "emailText": "Para suporte, parcerias e qualquer assunto sobre a showon.io.",
+    "emailAction": "Enviar e-mail",
+    "helpTitle": "Central de ajuda",
+    "helpText": "Respostas rápidas sobre ingressos, transmissões ao vivo, replays e sua conta.",
+    "helpAction": "Ver perguntas frequentes",
+    "organizerTitle": "Organize eventos",
+    "organizerText": "Quer transmitir seus eventos na showon.io? Conheça o programa de parceiros.",
+    "organizerAction": "Seja um parceiro"
   }
 }

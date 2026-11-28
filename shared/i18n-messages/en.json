@@ -6164,5 +6164,20 @@
     "warnNoEndTimeFilled": "No end time in the schedule — we used the start of the next item.",
     "warnNoEndTimeEmpty": "No end time in the schedule and no next item — enter the end.",
     "descriptionLabel": "Chapter description"
+  },
+  "contactPage": {
+    "metaTitle": "Contact us",
+    "eyebrow": "CONTACT US",
+    "title": "Get in touch",
+    "subtitle": "Questions about tickets, streams or events? Write to us and our team will reply.",
+    "emailTitle": "Email",
+    "emailText": "For support, partnerships and anything else about showon.io.",
+    "emailAction": "Send an email",
+    "helpTitle": "Help center",
+    "helpText": "Quick answers about tickets, live streams, replays and your account.",
+    "helpAction": "Browse the FAQ",
+    "organizerTitle": "Run your events",
+    "organizerText": "Want to stream your events on showon.io? Learn about the partner program.",
+    "organizerAction": "Become a partner"
   }
 }
