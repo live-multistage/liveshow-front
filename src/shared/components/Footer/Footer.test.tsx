@@ -59,10 +59,9 @@ describe('Footer', () => {
     expect(screen.queryByRole('link', { name: 'advertisers' })).not.toBeInTheDocument();
   });
 
-  it('renders the contact address as a plain anchor, not a router link', async () => {
+  it('links contact to the indexable /contact page', async () => {
     renderFooter();
-    const contact = screen.getByRole('link', { name: 'contact' });
-    expect(contact.getAttribute('href')).toMatch(/^mailto:/);
+    expect(screen.getByRole('link', { name: 'contact' })).toHaveAttribute('href', '/contact');
   });
 
   it('shows the current year in the copyright', async () => {
