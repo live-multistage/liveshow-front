@@ -42,10 +42,10 @@ export function OrganizerAcquisitionHero({ applicationsOpen = true }: { applicat
           </h2>
           <p className={styles.subtitle}>{t('subtitle')}</p>
           <div className={styles.cta}>
-            {cta}
             <Link href="/be-partner" className={styles.secondary}>
               {t('secondary')}
             </Link>
+            {cta}
             {applicationsOpen ? <p className={styles.hint}>{t('ctaHint')}</p> : null}
           </div>
         </div>
