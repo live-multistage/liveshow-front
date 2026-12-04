@@ -32,6 +32,9 @@
 }
 
 .switchField {
+  // Radix Switch renders an absolute hidden <input> next to the button inside a form;
+  // without a positioned parent it lands below the dashboard shell and scrolls the window.
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
