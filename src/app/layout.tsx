@@ -7,6 +7,7 @@ import { QueryClient, dehydrate } from '@tanstack/react-query';
 import { Providers } from '@/providers';
 import { getInitialIsLoggedIn, getUserServer, checkAuthServer } from '@/features/account/queries/get-auth-state.server';
 import { ConsentBanner } from '@/features/consent';
+import { GoogleTagManager } from '@/lib/analytics/google-tag-manager';
 import { omitRouteScopedMessages } from '@/i18n/client-messages';
 import { JsonLd } from '@/shared/components/JsonLd';
 import { ErrorReportingProvider } from '@/lib/error-reporting/error-reporting-provider';
@@ -98,6 +99,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             >
               {children}
               <ConsentBanner undecidedOnServer={consentUndecided} />
+              <GoogleTagManager />
             </Providers>
           </ErrorReportingProvider>
         </NextIntlClientProvider>

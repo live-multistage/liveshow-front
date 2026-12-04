@@ -19,6 +19,14 @@ describe('OrganizerAcquisitionHero', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(3);
   });
 
+  it('shows the secondary "how it works" link before the primary partner CTA', () => {
+    render(<OrganizerAcquisitionHero />);
+
+    const secondary = screen.getByRole('link', { name: 'secondary' });
+    const primary = screen.getAllByRole('link', { name: /^cta/ })[0];
+    expect(secondary.compareDocumentPosition(primary) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('disables the CTAs and hides the hint when applications are closed', () => {
     render(<OrganizerAcquisitionHero applicationsOpen={false} />);
 
