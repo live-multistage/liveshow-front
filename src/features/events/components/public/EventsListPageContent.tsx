@@ -3,7 +3,7 @@
 import { useState, useMemo, useRef, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
   CustomSelect,
   CustomSelectContent,
@@ -30,12 +30,12 @@ const MAX_SEARCH_LENGTH = 120;
 type ViewMode = 'grid' | 'list';
 
 const SORT_OPTIONS = [
-  { id: 'date-asc',   label: 'DATA (MAIS PRÓXIMA)' },
-  { id: 'date-desc',  label: 'DATA (MAIS DISTANTE)' },
-  { id: 'name-asc',   label: 'NOME (A → Z)' },
-  { id: 'name-desc',  label: 'NOME (Z → A)' },
-  { id: 'live-first', label: 'AO VIVO PRIMEIRO' },
-];
+  { id: 'date-asc',   labelKey: 'dateAsc' },
+  { id: 'date-desc',  labelKey: 'dateDesc' },
+  { id: 'name-asc',   labelKey: 'nameAsc' },
+  { id: 'name-desc',  labelKey: 'nameDesc' },
+  { id: 'live-first', labelKey: 'liveFirst' },
+] as const;
 
 function capitalize(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
@@ -51,7 +51,9 @@ export function EventsListPageContent({
   pageSize: number;
 }) {
   const t = useTranslations('events.list');
+  const tPage = useTranslations('events.list.page');
   const tFilter = useTranslations('events.activeFilter');
+  const locale = useLocale();
   const router = useRouter();
   const searchParams = useSearchParams();
   const gridTopRef = useRef<HTMLDivElement>(null);
@@ -110,7 +112,7 @@ export function EventsListPageContent({
 
   const CHIPS: { id: ChipId; label: string; icon: React.ReactNode }[] = [
     {
-      id: 'all', label: 'TODOS',
+      id: 'all', label: tPage('chips.all'),
       icon: (
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" />
@@ -119,11 +121,11 @@ export function EventsListPageContent({
       ),
     },
     {
-      id: 'live', label: 'AO VIVO',
+      id: 'live', label: tPage('chips.live'),
       icon: <span className={styles.chipLiveDot} />,
     },
     {
-      id: 'replay', label: 'COM REPRISE',
+      id: 'replay', label: tPage('chips.replay'),
       icon: (
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M3 12a9 9 0 1 1 3 6.7M3 21v-5h5" />
@@ -131,7 +133,7 @@ export function EventsListPageContent({
       ),
     },
     {
-      id: 'today', label: 'HOJE',
+      id: 'today', label: tPage('chips.today'),
       icon: (
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <rect x="3" y="4" width="18" height="18" rx="2" /><path d="M3 9h18M8 2v4M16 2v4" />
@@ -139,7 +141,7 @@ export function EventsListPageContent({
       ),
     },
     {
-      id: 'weekend', label: 'FIM DE SEMANA',
+      id: 'weekend', label: tPage('chips.weekend'),
       icon: (
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M5 12h14M12 5v14" />
@@ -147,7 +149,7 @@ export function EventsListPageContent({
       ),
     },
     {
-      id: 'free', label: 'GRATUITOS',
+      id: 'free', label: tPage('chips.free'),
       icon: (
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <circle cx="12" cy="12" r="9" /><path d="M12 7v10M9 10h6M9 14h6" />
@@ -159,8 +161,8 @@ export function EventsListPageContent({
   const sortedShows = [...SHOWS].sort((a, b) => {
     if (sort === 'date-asc')   return new Date(a.date).getTime() - new Date(b.date).getTime();
     if (sort === 'date-desc')  return new Date(b.date).getTime() - new Date(a.date).getTime();
-    if (sort === 'name-asc')   return a.title.localeCompare(b.title, 'pt-BR');
-    if (sort === 'name-desc')  return b.title.localeCompare(a.title, 'pt-BR');
+    if (sort === 'name-asc')   return a.title.localeCompare(b.title, locale);
+    if (sort === 'name-desc')  return b.title.localeCompare(a.title, locale);
     if (sort === 'live-first') return (b.isLive ? 1 : 0) - (a.isLive ? 1 : 0);
     return 0;
   });
@@ -190,7 +192,7 @@ export function EventsListPageContent({
         {/* Header */}
         <div className={styles.header}>
           <div>
-            <div className={styles.eyebrow}>CATÁLOGO</div>
+            <div className={styles.eyebrow}>{tPage('eyebrow')}</div>
             <h1 className={styles.title}>{t('title')}</h1>
             <p className={styles.subtitle}>{t('subtitle')}</p>
           </div>
@@ -201,20 +203,20 @@ export function EventsListPageContent({
                 <div className={styles.statCardGlow} />
                 <div className={`${styles.statLabel} ${styles.statLabelLive}`}>
                   <span className={styles.statLiveDot} />
-                  AO VIVO AGORA
+                  {tPage('liveNow')}
                 </div>
                 <div className={styles.statValue}>
                   <span className={styles.statNumber}>{counts?.live ?? '—'}</span>
-                  <span className={styles.statUnit}>eventos</span>
+                  <span className={styles.statUnit}>{tPage('eventsUnit')}</span>
                 </div>
               </div>
               <div className={styles.statCard}>
-                <div className={styles.statLabel}>CATÁLOGO</div>
+                <div className={styles.statLabel}>{tPage('eyebrow')}</div>
                 <div className={styles.statValue}>
-                  <span className={styles.statNumber} title={total.toLocaleString('pt-BR')}>
-                    {formatCount(total)}
+                  <span className={styles.statNumber} title={total.toLocaleString(locale)}>
+                    {formatCount(total, locale)}
                   </span>
-                  <span className={styles.statUnit}>no total</span>
+                  <span className={styles.statUnit}>{tPage('totalUnit')}</span>
                 </div>
               </div>
             </div>
@@ -236,7 +238,7 @@ export function EventsListPageContent({
               className={styles.searchInput}
             />
             {search && (
-              <button onClick={() => setSearch('')} className={styles.searchClear} aria-label="Limpar busca">
+              <button onClick={() => setSearch('')} className={styles.searchClear} aria-label={tPage('clearSearch')}>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <path d="M5 5l14 14M19 5L5 19" />
                 </svg>
@@ -247,7 +249,7 @@ export function EventsListPageContent({
           <div className={styles.sort}>
             <CustomSelect value={sort} onValueChange={handleSortChange}>
               <CustomSelectTrigger
-                aria-label="Ordenar"
+                aria-label={tPage('sortAria')}
                 leadingIcon={
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <path d="M3 6h18M6 12h12M10 18h4" />
@@ -258,7 +260,7 @@ export function EventsListPageContent({
               </CustomSelectTrigger>
               <CustomSelectContent align="end">
                 {SORT_OPTIONS.map((opt) => (
-                  <CustomSelectItem key={opt.id} value={opt.id}>{opt.label}</CustomSelectItem>
+                  <CustomSelectItem key={opt.id} value={opt.id}>{tPage(`sort.${opt.labelKey}`)}</CustomSelectItem>
                 ))}
               </CustomSelectContent>
             </CustomSelect>
@@ -279,9 +281,9 @@ export function EventsListPageContent({
                 {c.label}
                 <span
                   className={isActive ? styles.chipBadgeActive : styles.chipBadgeInactive}
-                  title={counts ? counts[c.id].toLocaleString('pt-BR') : undefined}
+                  title={counts ? counts[c.id].toLocaleString(locale) : undefined}
                 >
-                  {counts ? formatCount(counts[c.id]) : '—'}
+                  {counts ? formatCount(counts[c.id], locale) : '—'}
                 </span>
               </button>
             );
@@ -305,13 +307,13 @@ export function EventsListPageContent({
         <div className={styles.countRow}>
           <h2 className={styles.countLabel}>
             <span className={styles.countNum}>{isLoading ? '—' : total}</span>
-            {' EVENTOS ENCONTRADOS'}
+            {` ${tPage('found')}`}
           </h2>
           <div className={styles.viewToggle}>
             <button
               className={`${styles.viewBtn} ${view === 'grid' ? styles.viewBtnActive : ''}`}
               onClick={() => setView('grid')}
-              aria-label="Vista em grade"
+              aria-label={tPage('gridView')}
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" />
@@ -321,7 +323,7 @@ export function EventsListPageContent({
             <button
               className={`${styles.viewBtn} ${view === 'list' ? styles.viewBtnActive : ''}`}
               onClick={() => setView('list')}
-              aria-label="Vista em lista"
+              aria-label={tPage('listView')}
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M3 6h18M3 12h18M3 18h18" />
@@ -335,7 +337,7 @@ export function EventsListPageContent({
           <div className={styles.empty}>
             <p className={styles.emptyTitle}>{t('error')}</p>
             <button onClick={() => refetch()} className={styles.clearBtn}>
-              Tentar novamente
+              {tPage('retry')}
             </button>
           </div>
         )}
@@ -343,8 +345,8 @@ export function EventsListPageContent({
         {/* Empty state */}
         {!isLoading && !isError && sortedShows.length === 0 && (
           <div className={styles.empty}>
-            <p className={styles.emptyTitle}>Nenhum evento encontrado</p>
-            <p className={styles.emptySubtitle}>Tente outra busca ou remova os filtros.</p>
+            <p className={styles.emptyTitle}>{t('noResults')}</p>
+            <p className={styles.emptySubtitle}>{tPage('emptySubtitle')}</p>
             <button onClick={() => router.push(hrefForClearedSearch(searchParams), { scroll: false })} className={styles.clearBtn}>
               {t('clearFilters')}
             </button>

@@ -68,8 +68,10 @@ export const createEventSchema = z
       invalid_type_error: 'Selecione uma categoria',
     }),
     tags: z.array(z.string().min(1).max(80)).max(20).default([]),
-    startsAt: z.string().min(1, 'Obrigatório'),
-    endsAt: z.string().min(1, 'Obrigatório'),
+    // Messages here are createEvent.location.errors.* keys, translated by
+    // EventLocationStep: zod's own default ("Required") leaked in English.
+    startsAt: z.string({ required_error: 'required' }).min(1, 'required'),
+    endsAt: z.string({ required_error: 'required' }).min(1, 'required'),
     venue: z.string().max(255).optional(),
     city: z.string().max(100).optional(),
     country: z.string().max(100).optional(),
@@ -80,7 +82,7 @@ export const createEventSchema = z
     publiclyFunded: z.boolean().default(false),
   })
   .refine((d) => new Date(d.endsAt) > new Date(d.startsAt), {
-    message: 'Fim deve ser após o início',
+    message: 'endsBeforeStart',
     path: ['endsAt'],
   });
 

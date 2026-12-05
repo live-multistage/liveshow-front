@@ -270,6 +270,34 @@
         "nav": "Paginación",
         "prevAria": "Página anterior",
         "nextAria": "Página siguiente"
+      },
+      "page": {
+        "eyebrow": "CATÁLOGO",
+        "liveNow": "EN VIVO AHORA",
+        "eventsUnit": "eventos",
+        "totalUnit": "en total",
+        "sortAria": "Ordenar",
+        "sort": {
+          "dateAsc": "FECHA (MÁS PRÓXIMA)",
+          "dateDesc": "FECHA (MÁS LEJANA)",
+          "nameAsc": "NOMBRE (A → Z)",
+          "nameDesc": "NOMBRE (Z → A)",
+          "liveFirst": "EN VIVO PRIMERO"
+        },
+        "chips": {
+          "all": "TODOS",
+          "live": "EN VIVO",
+          "replay": "CON REPETICIÓN",
+          "today": "HOY",
+          "weekend": "FIN DE SEMANA",
+          "free": "GRATIS"
+        },
+        "clearSearch": "Limpiar búsqueda",
+        "found": "EVENTOS ENCONTRADOS",
+        "gridView": "Vista en cuadrícula",
+        "listView": "Vista en lista",
+        "retry": "Reintentar",
+        "emptySubtitle": "Prueba otra búsqueda o quita los filtros."
       }
     },
     "detail": {
@@ -992,7 +1020,11 @@
       "countryLabel": "País",
       "countryPlaceholder": "Ej: Argentina",
       "startsAtLabel": "Inicio",
-      "endsAtLabel": "Fin"
+      "endsAtLabel": "Fin",
+      "errors": {
+        "required": "Obligatorio",
+        "endsBeforeStart": "El fin debe ser posterior al inicio"
+      }
     },
     "production": {
       "hint": "Define cuántas cámaras estarán disponibles para el público durante la transmisión.",
@@ -2050,7 +2082,7 @@
         "taxRegime": "Régimen tributario",
         "ibsCbsCst": "CST IBS/CBS",
         "ibsCbsClassTrib": "cClassTrib IBS/CBS",
-        "serviceDescriptionTemplate": "Discriminación (usa {orderId})",
+        "serviceDescriptionTemplate": "Discriminación (usa '{orderId}')",
         "active": "Emisor activo",
         "save": "Guardar",
         "saved": "Emisor actualizado.",
