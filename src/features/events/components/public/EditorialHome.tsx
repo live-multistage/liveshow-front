@@ -13,10 +13,9 @@ import styles from './EditorialHomeContent.module.scss';
 
 interface Props {
   initialPage: HomeRailsResponse | null;
-  applicationsOpen?: boolean;
 }
 
-export function EditorialHome({ initialPage, applicationsOpen }: Props) {
+export function EditorialHome({ initialPage }: Props) {
   const t = useTranslations('home');
   const heroSlides = pickHeroSlides(initialPage?.rails ?? []).map(eventToShow);
 
@@ -32,7 +31,7 @@ export function EditorialHome({ initialPage, applicationsOpen }: Props) {
         {heroSlides.length > 0 ? (
           <EditorialHero slides={heroSlides} />
         ) : (
-          <HomeHeroFallback initialPage={initialPage ?? undefined} applicationsOpen={applicationsOpen} />
+          <HomeHeroFallback initialPage={initialPage ?? undefined} />
         )}
       </Suspense>
       <Suspense fallback={null}>

@@ -427,29 +427,53 @@
       "retry": "Intentar de nuevo",
       "seeAllEvents": "Ver toda la programación"
     },
-    "acquisition": {
-      "label": "Para organizadores",
-      "title": "Transmite tu evento en vivo",
-      "titleAccent": "y vende entradas en un solo lugar.",
-      "subtitle": "Conciertos, partidos, conferencias y clases con múltiples cámaras, con entrada digital, pago y repetición. Sin armar una plataforma.",
-      "cta": "Quiero ser socio",
-      "ctaHint": "Toma menos de 5 minutos.",
-      "ctaClosed": "Inscripciones cerradas por ahora",
-      "secondary": "Ver cómo funciona",
-      "proofsLabel": "Lo que ganas",
+    "comingSoon": {
+      "label": "Programación en preparación",
+      "title": "Los próximos eventos en vivo",
+      "titleAccent": "están por llegar.",
+      "subtitle": "Shows, partidos, conferencias y clases transmitidos con varias cámaras, con entrada digital y replay.",
+      "guest": {
+        "subtitle": "Crea tu cuenta y te avisamos cuando abra la programación.",
+        "cta": "Crear cuenta y recibir aviso",
+        "secondary": "Ya tengo cuenta",
+        "hint": "Gratis. Toma menos de 1 minuto."
+      },
+      "member": {
+        "subtitle": "Sigue a artistas y organizadores y te avisamos cuando publiquen un evento.",
+        "cta": "Seguir artistas",
+        "secondary": "Ver la programación",
+        "hint": "El aviso llega a tus notificaciones."
+      },
+      "poster": "Próximamente",
+      "posterLive": "En vivo pronto",
+      "kindsTitle": "Lo que vas a ver aquí",
+      "kinds": {
+        "shows": "Shows",
+        "games": "Partidos",
+        "conferences": "Conferencias",
+        "classes": "Clases",
+        "theater": "Teatro",
+        "standup": "Stand-up"
+      },
+      "proofsLabel": "Cómo funciona para quien mira",
       "cameras": {
-        "title": "Varias cámaras",
-        "text": "El público elige el ángulo, tú controlas la transmisión."
+        "title": "Tú eliges la cámara",
+        "text": "Cambia de ángulo en cualquier momento de la transmisión."
       },
       "tickets": {
-        "title": "Entradas y pago listos",
-        "text": "Vende en línea y cobra sin integrar nada."
+        "title": "Entrada digital",
+        "text": "Compra en pocos toques y mira desde cualquier lugar."
       },
       "replay": {
-        "title": "Repetición al terminar el evento",
-        "text": "Quien no pudo verlo aún puede, y tú sigues vendiendo."
+        "title": "¿Te lo perdiste? Hay replay",
+        "text": "Míralo después, a tu ritmo."
       },
-      "finalTitle": "Tu primer evento puede estar aquí."
+      "organizer": {
+        "label": "Para organizadores",
+        "title": "¿Organizas eventos?",
+        "text": "Transmite en vivo y vende entradas en showon.io.",
+        "cta": "Hazte socio"
+      }
     }
   },
   "language": {
