@@ -1,3 +1,4 @@
+@use 'sass:map';
 @use '../../../styles/_variables' as *;
 
 // ── Builder container ─────────────────────────────────────────────
@@ -452,6 +453,25 @@
   font-size: 0.78rem;
   color: $text-muted;
   padding: 0.5rem 0;
+}
+
+// ── Transcode mode notice (source forces a full ladder) ───────────
+.transcodeNotice {
+  display: flex;
+  align-items: flex-start;
+  gap: map.get($space, sm);
+  margin-top: map.get($space, sm);
+  padding: map.get($space, sm) map.get($space, md);
+  border: 1px solid rgba($warning, 0.34);
+  border-radius: map.get($radius, sm);
+  background: rgba($warning, 0.08);
+  color: $warning;
+  font-size: 12px;
+  line-height: 1.45;
+
+  svg { flex: none; margin-top: 2px; }
+  p { margin: 0; color: $text-secondary; }
+  strong { color: $warning; }
 }
 
 // ── Signal badge (ingest + transcode status) ──────────────────────

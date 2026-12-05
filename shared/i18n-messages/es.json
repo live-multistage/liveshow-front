@@ -1480,7 +1480,14 @@
     "receivingSignal": "Recibiendo señal",
     "noSignal": "Sin señal",
     "moveUp": "Subir",
-    "moveDown": "Bajar"
+    "moveDown": "Bajar",
+    "ladderNoticeTitle": "Esta cámara se está recodificando por completo (cuesta el doble de servidor).",
+    "ladderReasonGop": "En OBS, en Ajustes › Salida › Emisión, define el \"Intervalo de fotogramas clave\" en 2 s y reinicia la transmisión.",
+    "ladderReasonGopJitter": "Los fotogramas clave llegan a intervalos irregulares. En OBS, define el \"Intervalo de fotogramas clave\" en 2 s (no lo dejes en 0/automático) y reinicia la transmisión.",
+    "ladderReasonProfile": "El perfil H.264 no es compatible con todos los dispositivos. En OBS, define el \"Perfil\" como high (o main), sin 10 bits, y reinicia la transmisión.",
+    "ladderReasonCodec": "El video no está en H.264. En OBS, elige un codificador H.264 (x264, NVENC H.264 o Apple VT H.264) y reinicia la transmisión.",
+    "ladderReasonHeight": "La resolución enviada supera 1080p. En OBS, en Video, define la resolución de salida en 1920x1080 y reinicia la transmisión.",
+    "ladderReasonBitrate": "El bitrate enviado supera el límite. En OBS, reduce la tasa de bits de video (hasta 6000 Kbps) y reinicia la transmisión."
   },
   "organization": {
     "public": {

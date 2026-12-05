@@ -1480,7 +1480,14 @@
     "receivingSignal": "Receiving signal",
     "noSignal": "No signal",
     "moveUp": "Move up",
-    "moveDown": "Move down"
+    "moveDown": "Move down",
+    "ladderNoticeTitle": "This camera is being fully re-encoded (it costs twice the server capacity).",
+    "ladderReasonGop": "In OBS, under Settings › Output › Streaming, set \"Keyframe Interval\" to 2 s and restart the stream.",
+    "ladderReasonGopJitter": "Keyframes arrive at an irregular interval. In OBS, set \"Keyframe Interval\" to 2 s (not 0/auto) and restart the stream.",
+    "ladderReasonProfile": "The H.264 profile is not supported on every device. In OBS, set \"Profile\" to high (or main), not 10-bit, and restart the stream.",
+    "ladderReasonCodec": "The video is not H.264. In OBS, pick an H.264 encoder (x264, NVENC H.264 or Apple VT H.264) and restart the stream.",
+    "ladderReasonHeight": "The resolution sent is above 1080p. In OBS, under Video, set the output resolution to 1920x1080 and restart the stream.",
+    "ladderReasonBitrate": "The bitrate sent is above the limit. In OBS, lower the video bitrate (up to 6000 Kbps) and restart the stream."
   },
   "organization": {
     "public": {

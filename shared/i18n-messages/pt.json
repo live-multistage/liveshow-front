@@ -1480,7 +1480,14 @@
     "receivingSignal": "Recebendo sinal",
     "noSignal": "Sem sinal",
     "moveUp": "Mover para cima",
-    "moveDown": "Mover para baixo"
+    "moveDown": "Mover para baixo",
+    "ladderNoticeTitle": "Esta câmera está sendo recodificada por inteiro (custa o dobro de servidor).",
+    "ladderReasonGop": "No OBS, em Configurações › Saída › Transmissão, defina o \"Intervalo de keyframe\" em 2 s e reinicie a transmissão.",
+    "ladderReasonGopJitter": "Os keyframes chegam em intervalo irregular. No OBS, defina o \"Intervalo de keyframe\" em 2 s (não deixe em 0/automático) e reinicie a transmissão.",
+    "ladderReasonProfile": "O perfil H.264 não é compatível com todos os aparelhos. No OBS, defina o \"Perfil\" como high (ou main), sem 10 bits, e reinicie a transmissão.",
+    "ladderReasonCodec": "O vídeo não está em H.264. No OBS, escolha um codificador H.264 (x264, NVENC H.264 ou Apple VT H.264) e reinicie a transmissão.",
+    "ladderReasonHeight": "A resolução enviada passa de 1080p. No OBS, em Vídeo, defina a resolução de saída em 1920x1080 e reinicie a transmissão.",
+    "ladderReasonBitrate": "O bitrate enviado está acima do limite. No OBS, reduza a taxa de bits de vídeo (até 6000 Kbps) e reinicie a transmissão."
   },
   "organization": {
     "public": {

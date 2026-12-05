@@ -110,6 +110,23 @@ export interface FeedIngestResponse {
 // ── Transcode job (GET /transcode/cameras/:cameraId/job) ──
 export type TranscodeStatus = 'PENDING' | 'RUNNING' | 'ENDED' | 'FAILED';
 
+// How the job encodes: ladder = every rung re-encoded (~2x the CPU of
+// passthrough-top, where the source is copied as the top rung).
+export type TranscodeMode = 'ladder' | 'passthrough-top' | 'passthrough-only';
+
+// Why the job runs in its mode (orchestrator PassthroughPolicy codes).
+export type TranscodeModeReason =
+  | 'copyable'
+  | 'passthrough-disabled'
+  | 'probe-unavailable'
+  | 'codec'
+  | 'profile'
+  | 'height'
+  | 'bitrate'
+  | 'gop'
+  | 'gop-jitter'
+  | 'idle';
+
 export interface TranscodeRendition {
   label: string;
   width: number;
@@ -126,6 +143,9 @@ export interface TranscodeJobResponse {
   cameraId: string;
   packageId: string;
   status: TranscodeStatus;
+  mode: TranscodeMode;
+  // null on jobs started before the API persisted it.
+  modeReason: TranscodeModeReason | null;
   pid: number | null;
   error: string | null;
   originDir: string;
