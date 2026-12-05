@@ -111,7 +111,7 @@ export function CameraIngestSetup(props: Props) {
   const t = useTranslations('ingestSetup');
   const [open, setOpen] = useState(false);
   return (
-    <div>
+    <div className={open ? styles.setupOpen : undefined}>
       <button type="button" className={styles.toggle} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
         <SlidersHorizontal size={12} aria-hidden /> {open ? t('toggleClose') : t('toggleOpen')}
       </button>
