@@ -8,24 +8,6 @@
   background: $surface-dark;
 }
 
-.blob {
-  position: absolute;
-  top: -140px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 640px;
-  height: 420px;
-  max-width: 160%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 46, 158, 0.13), transparent 62%);
-  pointer-events: none;
-  animation: emptyStateDrift 13s ease-in-out infinite;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-}
-
 .grid {
   position: absolute;
   inset: 0;
@@ -196,15 +178,6 @@
   color: $text-secondary;
 }
 
-@keyframes emptyStateDrift {
-  0%,
-  100% {
-    transform: translate(-50%, 0) scale(1);
-  }
-  50% {
-    transform: translate(calc(-50% + 30px), -20px) scale(1.08);
-  }
-}
 
 @keyframes emptyStatePulse {
   0%,
