@@ -22,6 +22,7 @@ import { ChapterCard, chapterNumber } from './ChapterCard';
 import { ChapterPreview } from './ChapterPreview';
 import { ChaptersEmpty, ChaptersHeader, ChaptersUnavailable } from './ChaptersShell';
 import styles from './ReplayChapters.module.scss';
+import { useStreamLabels } from '@/features/streams/utils/stream-labels';
 
 interface Props {
   eventId: string;
@@ -33,6 +34,7 @@ interface Props {
 export function ReplayChaptersEditor({ eventId, chapters, window, readOnly }: Props) {
   const t = useTranslations('replayChaptersEditor');
   const { stages } = useEventStagesQuery(eventId);
+  const labels = useStreamLabels();
   const { data: lineup = [] } = useEventLineup(eventId);
   const { data: schedule } = useEventSchedule(eventId);
   const multiStage = stages.length > 1;
@@ -43,7 +45,7 @@ export function ReplayChaptersEditor({ eventId, chapters, window, readOnly }: Pr
 
   const spanMs = window.endsAtMs - window.startsAtMs;
   const replayDuration = formatOffset(spanMs, spanMs);
-  const stageOptions = useMemo(() => stages.map((s) => ({ id: s.id, name: s.name })), [stages]);
+  const stageOptions = useMemo(() => stages.map((s) => ({ id: s.id, name: labels.stage(s) })), [stages, labels]);
   // Not-declined only for picking; every lineup name for display, so a chapter
   // that still lists an artist who later declined keeps showing their name.
   const lineupOptions = useMemo(

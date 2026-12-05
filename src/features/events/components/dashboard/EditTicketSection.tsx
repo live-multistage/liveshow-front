@@ -23,6 +23,7 @@ import {
   SelectValue,
 } from '@live-show/design-system';
 import styles from './TicketSection.module.scss';
+import { useStreamLabels } from '@/features/streams/utils/stream-labels';
 
 interface TicketProductLike {
   id: string;
@@ -80,6 +81,7 @@ const EMPTY_FORM: Partial<TicketFormInput> = {
 
 export function EditTicketSection({ eventId, stagesEventId, tickets, physicalTicketsEnabled = true }: Props) {
   const t = useTranslations('editTicket');
+  const labels = useStreamLabels();
 
   const createMutation = useCreateTicketProductMutation(eventId ?? '');
   const updateMutation = useUpdateTicketProductMutation(eventId ?? '');
@@ -365,7 +367,7 @@ export function EditTicketSection({ eventId, stagesEventId, tickets, physicalTic
                         );
                       }}
                     />
-                    <span>{stream.title}</span>
+                    <span>{labels.stream(stream)}</span>
                   </label>
                 ))}
               </div>
@@ -399,7 +401,7 @@ export function EditTicketSection({ eventId, stagesEventId, tickets, physicalTic
                           );
                         }}
                       />
-                      <span>{stage.name}</span>
+                      <span>{labels.stage(stage)}</span>
                     </label>
                   ))}
                 </div>
@@ -414,7 +416,7 @@ export function EditTicketSection({ eventId, stagesEventId, tickets, physicalTic
                       aria-labelledby={`stage-group-${stream.id}`}
                       className={styles.stageGroup}
                     >
-                      <span id={`stage-group-${stream.id}`} className={styles.stageGroupTitle}>{stream.title}</span>
+                      <span id={`stage-group-${stream.id}`} className={styles.stageGroupTitle}>{labels.stream(stream)}</span>
                       {renderStages(groupStages)}
                     </div>
                   ))}
