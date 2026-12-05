@@ -7,6 +7,7 @@ import { OrganizationHeader } from '../components/OrganizationHeader';
 import { useOrganization } from '../hooks/use-organizations';
 import { useOrganizationMembers } from '../hooks/use-organization-members';
 import { useOrganizationEvents } from '../hooks/use-organizations';
+import { useOrganizationAnalytics } from '../hooks/use-organization-analytics';
 import type { OrganizationMemberResponse } from '../types/organization.types';
 import type { EventResponse, EventStatus } from '@/features/events/types/event.types';
 import styles from './OrganizationDashboardPage.module.scss';
@@ -126,15 +127,28 @@ export function OrganizationDashboardPage({ organizationId }: Props) {
   const t = useTranslations('organizations');
   const { data: org,      isLoading: orgLoading,     isError: orgError  } = useOrganization(organizationId);
   const { data: members = [],                                            } = useOrganizationMembers(organizationId);
-  const { data: events  = [], isLoading: eventsLoading                   } = useOrganizationEvents(organizationId, 'all');
+  const { data: events  = []                                             } = useOrganizationEvents(organizationId, 'all');
+  const { data: upcoming = [], isLoading: eventsLoading                  } = useOrganizationEvents(organizationId, 'upcoming');
+  // Same query (and cache) as the org Analytics tab.
+  const { data: analytics, isLoading: analyticsLoading, isError: analyticsError } = useOrganizationAnalytics(organizationId, 'month');
 
   if (orgLoading) return <p className={styles.state}>Carregando...</p>;
   if (orgError || !org) return <p className={`${styles.state} ${styles.stateError}`}>{t('notFoundOrg')}</p>;
 
   const foundedDate = new Date(org.createdAt).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
-  const upcomingEvents = events
-    .filter((e) => e.status === 'LIVE' || e.status === 'PUBLISHED' || e.status === 'SCHEDULED' || e.status === 'DRAFT')
+  // 'upcoming' = public (non-draft) events that are live or start in the future.
+  const upcomingEvents = upcoming
+    .filter((e) => e.status !== 'FINISHED')
+    .sort((a, b) => new Date(a.startsAt).getTime() - new Date(b.startsAt).getTime())
     .slice(0, 5);
+
+  // No FX conversion: tickets add up across currencies, revenue shows the
+  // primary currency (BRL when present), like the Analytics tab's default.
+  const sales = analytics?.salesByCurrency ?? [];
+  const totalTickets = sales.reduce((sum, c) => sum + c.summary.totalOrders, 0);
+  const primarySales = sales.find((c) => c.currency === 'BRL') ?? sales[0];
+  const revenue = (primarySales?.summary.totalRevenue ?? 0)
+    .toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   return (
     <div className={styles.page}>
@@ -152,8 +166,8 @@ export function OrganizationDashboardPage({ organizationId }: Props) {
           <div className={styles.kpiStrip}>
             <KpiCard label={t('kpiEvents')}   value={events.length}   unit={t('kpiEventsUnit')}    kind="event" />
             <KpiCard label={t('kpiMembers')}   value={members.length}  unit={t('kpiMembersUnit')} kind="team" />
-            <KpiCard label={t('kpiTickets')} value="—"               unit={t('kpiTicketsUnit')}  kind="ticket" />
-            <KpiCard label={t('kpiRevenue')}   value="—"               unit="BRL"       kind="sales" accent />
+            <KpiCard label={t('kpiTickets')} value={analyticsLoading ? '…' : analyticsError ? '—' : totalTickets} unit={t('kpiTicketsUnit')} kind="ticket" />
+            <KpiCard label={t('kpiRevenue')} value={analyticsLoading ? '…' : analyticsError ? '—' : revenue} unit={primarySales?.currency ?? 'BRL'} kind="sales" accent />
           </div>
 
           {/* About */}
@@ -198,7 +212,7 @@ export function OrganizationDashboardPage({ organizationId }: Props) {
             />
             {eventsLoading && <p className={styles.muted}>Carregando eventos...</p>}
             {!eventsLoading && upcomingEvents.length === 0 && (
-              <p className={styles.muted}>Nenhum evento cadastrado.</p>
+              <p className={styles.muted}>Nenhum evento programado.</p>
             )}
             <div className={styles.eventList}>
               {upcomingEvents.map((e) => (
