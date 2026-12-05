@@ -11,28 +11,14 @@ export function MyListEmptyIllustration() {
       aria-hidden="true"
       className={styles.illustration}
     >
-      <defs>
-        <linearGradient id="ticketLeft" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#161326" />
-          <stop offset="1" stopColor="#0e0e18" />
-        </linearGradient>
-        <linearGradient id="ticketRight" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#241228" />
-          <stop offset="1" stopColor="#120a16" />
-        </linearGradient>
-        <linearGradient id="ticketCenter" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#2a0f24" />
-          <stop offset="1" stopColor="#140a13" />
-        </linearGradient>
-      </defs>
-
       <rect
         x="0"
         y="0"
         width="130"
         height="70"
         rx="12"
-        fill="url(#ticketLeft)"
+        fill="#141418"
+        stroke="rgba(255,255,255,0.06)"
         transform="translate(20 30) rotate(-9 65 35)"
       />
       <rect
@@ -41,12 +27,13 @@ export function MyListEmptyIllustration() {
         width="130"
         height="70"
         rx="12"
-        fill="url(#ticketRight)"
+        fill="#1a1a1f"
+        stroke="rgba(255,255,255,0.06)"
         transform="translate(40 22) rotate(9 65 35)"
       />
 
       <g transform="translate(25 22)">
-        <rect x="0" y="0" width="140" height="76" rx="14" fill="url(#ticketCenter)" stroke="rgba(255,46,158,0.35)" />
+        <rect x="0" y="0" width="140" height="76" rx="14" fill="#1c1218" stroke="rgba(255,46,158,0.35)" />
         <text x="14" y="20" fontFamily="'Space Mono', monospace" fontSize="8" fill="#ff8ec9">
           INGRESSO
         </text>

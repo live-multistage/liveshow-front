@@ -36,7 +36,6 @@ export function EmptyStatePanel({
 }: EmptyStatePanelProps) {
   return (
     <div className={styles.panel}>
-      <div className={styles.blob} aria-hidden="true" />
       <div className={styles.grid} aria-hidden="true" />
 
       <div className={styles.content}>
