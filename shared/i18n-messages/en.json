@@ -1928,6 +1928,10 @@
       "event_collaborations": {
         "name": "Cross-organization collaborations",
         "description": "Invitations to share an event with another organization. Enable per organization."
+      },
+      "edge_ladder": {
+        "name": "Encoder ladder",
+        "description": "Accepts a source carrying several aligned qualities (OBS multitrack) and copies each one without re-encoding. Per organization; needs ABR_EDGE_LADDER_ENABLED on the server."
       }
     },
     "adPartnerships": {

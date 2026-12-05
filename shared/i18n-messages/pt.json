@@ -1928,6 +1928,10 @@
       "event_collaborations": {
         "name": "Colaborações entre organizações",
         "description": "Convites para dividir um evento com outra organização. Ligue por organização."
+      },
+      "edge_ladder": {
+        "name": "Ladder do encoder",
+        "description": "Aceita fonte com várias qualidades alinhadas (OBS multitrack) e copia cada uma sem reencodar. Por organização; exige ABR_EDGE_LADDER_ENABLED no servidor."
       }
     },
     "adPartnerships": {
