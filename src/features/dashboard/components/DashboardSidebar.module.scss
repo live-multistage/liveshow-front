@@ -14,7 +14,7 @@
   overflow: hidden;
 
   // Mobile uses the DashboardMobileNav chrome (top bar + bottom nav) instead.
-  @media (max-width: 820px) { display: none; }
+  @media (max-width: $dashboard-mobile-max) { display: none; }
 }
 
 // ─── Logo ─────────────────────────────────────────────────────

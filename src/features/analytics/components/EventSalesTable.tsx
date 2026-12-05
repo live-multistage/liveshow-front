@@ -24,7 +24,7 @@ function gradientFor(id: string): string {
 }
 
 function metaLine(row: EventSalesRow): string {
-  const date = new Date(row.startsAt);
+  const date = new Date(row.startsAt ?? NaN);
   const dateLabel = Number.isNaN(date.getTime())
     ? null
     : date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });

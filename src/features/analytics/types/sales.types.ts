@@ -30,7 +30,8 @@ export interface EventSalesRow {
   eventId: string;
   eventTitle: string;
   currency: string;
-  startsAt: string;
+  /** ISO instant; null only if the event no longer exists. */
+  startsAt: string | null;
   venue: string | null;
   city: string | null;
   thumbnailUrl: string | null;
