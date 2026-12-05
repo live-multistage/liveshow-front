@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { LiveFrame, TrackingMessageType } from '@live-show/api-contracts';
 import { config } from '@/config';
 import { tokenStore } from '@/lib/auth/token-store';
+import { refreshAccessToken as sharedRefreshAccessToken } from '@/lib/auth/refresh-access-token';
 import { trackingAdminService } from '../services/tracking-admin.service';
 
 export interface LiveFilter {
@@ -32,16 +33,9 @@ const BASE_RECONNECT_DELAY_MS = 3000;
 const MAX_RECONNECT_DELAY_MS = 60_000;
 const MAX_CONSECUTIVE_FAILURES = 5;
 
-async function refreshAccessToken(): Promise<string | null> {
-  try {
-    const res = await fetch('/api/auth/refresh', { method: 'POST' });
-    if (!res.ok) return null;
-    const data = (await res.json()) as { accessToken: string };
-    tokenStore.set(data.accessToken);
-    return data.accessToken;
-  } catch {
-    return null;
-  }
+// Shared single-flight refresher; null means "could not refresh now".
+function refreshAccessToken(): Promise<string | null> {
+  return sharedRefreshAccessToken().catch(() => null);
 }
 
 // Identifies a frame for dedupe across the SSE stream and the recent-frames

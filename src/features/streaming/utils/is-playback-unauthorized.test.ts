@@ -35,6 +35,10 @@ describe('isPlaybackUnauthorized', () => {
     expect(isPlaybackUnauthorized(new RefreshFailedError())).toBe(true);
   });
 
+  it('is false for a transient refresh failure (5xx/network)', () => {
+    expect(isPlaybackUnauthorized(new RefreshFailedError(false))).toBe(false);
+  });
+
   it('is false for a 500 AxiosError', () => {
     expect(isPlaybackUnauthorized(makeHttpError(500))).toBe(false);
   });

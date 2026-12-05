@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
-import { API_URL, setAuthCookies, clearAuthCookies } from '../_cookies';
+import { setAuthCookies, clearAuthCookies } from '../_cookies';
+import { refreshUpstream } from '../_refresh-upstream';
 import { isTokenExpired, getTokenRememberMe } from '@/lib/auth/jwt.server';
 
 // "No session" is the normal answer for an anonymous visitor, not an error —
@@ -27,20 +28,20 @@ export async function GET() {
     return response;
   }
 
-  const upstream = await fetch(`${API_URL}/auth/refresh`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ refreshToken }),
-  });
+  const result = await refreshUpstream(refreshToken);
 
-  if (!upstream.ok) {
+  if (result.kind === 'rejected') {
     const response = anonymous();
     clearAuthCookies(response);
     return response;
   }
 
-  const data = await upstream.json() as { accessToken: string; refreshToken: string };
-  const response = NextResponse.json({ accessToken: data.accessToken, authenticated: true });
-  setAuthCookies(response, data.accessToken, data.refreshToken, getTokenRememberMe(data.refreshToken));
+  // Cookies stay: the session may well be alive, the API just didn't answer.
+  if (result.kind === 'unavailable') {
+    return NextResponse.json({ authenticated: false }, { status: 503 });
+  }
+
+  const response = NextResponse.json({ accessToken: result.accessToken, authenticated: true });
+  setAuthCookies(response, result.accessToken, result.refreshToken, getTokenRememberMe(result.refreshToken));
   return response;
 }

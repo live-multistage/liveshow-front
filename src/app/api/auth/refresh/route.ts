@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
-import { API_URL, setAuthCookies, clearAuthCookies } from '../_cookies';
+import { setAuthCookies, clearAuthCookies } from '../_cookies';
+import { refreshUpstream } from '../_refresh-upstream';
 import { getTokenRememberMe } from '@/lib/auth/jwt.server';
 
 export async function POST() {
@@ -11,20 +12,20 @@ export async function POST() {
     return NextResponse.json({ error: 'No refresh token' }, { status: 401 });
   }
 
-  const upstream = await fetch(`${API_URL}/auth/refresh`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ refreshToken }),
-  });
+  const result = await refreshUpstream(refreshToken);
 
-  if (!upstream.ok) {
+  if (result.kind === 'rejected') {
     const response = NextResponse.json({ error: 'Refresh failed' }, { status: 401 });
     clearAuthCookies(response);
     return response;
   }
 
-  const data = await upstream.json();
-  const response = NextResponse.json({ accessToken: data.accessToken });
-  setAuthCookies(response, data.accessToken, data.refreshToken, getTokenRememberMe(data.refreshToken));
+  // Cookies stay: a transient API failure must not log the user out.
+  if (result.kind === 'unavailable') {
+    return NextResponse.json({ error: 'Refresh unavailable' }, { status: 503 });
+  }
+
+  const response = NextResponse.json({ accessToken: result.accessToken });
+  setAuthCookies(response, result.accessToken, result.refreshToken, getTokenRememberMe(result.refreshToken));
   return response;
 }
