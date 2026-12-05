@@ -5,25 +5,12 @@ import { SalesDashboard } from '@/features/analytics/components/SalesDashboard';
 import { EventSalesTable } from '@/features/analytics/components/EventSalesTable';
 import { useGetMySalesQuery } from '@/features/analytics/hooks/use-my-sales';
 import { useGetEventSalesQuery } from '@/features/analytics/hooks/use-event-sales';
+import { toSalesCsv } from '@/features/analytics/utils/sales-csv';
 import type { EventSalesRow, SalesGranularity } from '@/features/analytics/types/sales.types';
 import styles from './page.module.scss';
 
-function toCsv(rows: EventSalesRow[]): string {
-  const header = ['Evento', 'Data', 'Local', 'Moeda', 'Vendas', 'Receita'];
-  const escape = (v: string) => `"${v.replace(/"/g, '""')}"`;
-  const lines = rows.map((r) => {
-    const date = new Date(r.startsAt);
-    const dateLabel = Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('pt-BR');
-    const place = r.city ?? r.venue ?? '';
-    return [r.eventTitle, dateLabel, place, r.currency, String(r.totalOrders), r.totalRevenue.toFixed(2)]
-      .map(escape)
-      .join(',');
-  });
-  return [header.map(escape).join(','), ...lines].join('\n');
-}
-
 function downloadCsv(rows: EventSalesRow[]) {
-  const blob = new Blob([`﻿${toCsv(rows)}`], { type: 'text/csv;charset=utf-8' });
+  const blob = new Blob([`﻿${toSalesCsv(rows)}`], { type: 'text/csv;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
