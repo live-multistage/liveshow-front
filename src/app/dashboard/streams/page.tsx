@@ -1,15 +1,19 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { StreamsPageContent } from '@/features/streams';
+import { StreamsPageContent, EdgeLadderFlagProvider } from '@/features/streams';
+import { fetchFeatureFlags } from '@/features/feature-flags';
 
 export const metadata: Metadata = { title: 'Transmissões' };
 
 // StreamsPageContent lê `?eventId=` com useSearchParams — sem o Suspense o
 // build reclama do bailout de CSR na página inteira.
-export default function DashboardStreamsPage() {
+export default async function DashboardStreamsPage() {
+  const flags = await fetchFeatureFlags();
   return (
-    <Suspense>
-      <StreamsPageContent />
-    </Suspense>
+    <EdgeLadderFlagProvider enabled={flags.edge_ladder}>
+      <Suspense>
+        <StreamsPageContent />
+      </Suspense>
+    </EdgeLadderFlagProvider>
   );
 }

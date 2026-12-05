@@ -4,7 +4,7 @@ import type {
   StreamResponse, StageResponse, FeedResponse, CameraResponse,
   CreateStreamRequest, CreateStageRequest, CreateFeedRequest, CreateCameraRequest,
   CameraIngestResponse, FeedIngestResponse, TranscodeJobResponse, UpdateStreamRequest,
-  StreamStatsResponse,
+  StreamStatsResponse, IngestProfile, ObsEncoder, ObsMultitrackConfig,
 } from '../types/stream.types';
 
 export const streamsService = {
@@ -141,6 +141,11 @@ export const streamsService = {
     return data;
   },
 
+  updateIngestProfile: async (cameraId: string, ingestProfile: IngestProfile): Promise<CameraResponse> => {
+    const { data } = await httpClient.patch<CameraResponse>(`/cameras/${cameraId}`, { ingestProfile });
+    return data;
+  },
+
   // ── Ops stats (admin control-room strip) ───────────────────────
   getStreamStats: async (streamId: string): Promise<StreamStatsResponse> => {
     const { data } = await httpClient.get<StreamStatsResponse>(`/streams/${streamId}/stats`);
@@ -155,6 +160,13 @@ export const streamsService = {
 
   regenerateCameraKey: async (cameraId: string): Promise<CameraIngestResponse> => {
     const { data } = await httpClient.post<CameraIngestResponse>(`/cameras/${cameraId}/regenerate-key`);
+    return data;
+  },
+
+  getObsMultitrackConfig: async (cameraId: string, encoder: ObsEncoder): Promise<ObsMultitrackConfig> => {
+    const { data } = await httpClient.get<ObsMultitrackConfig>(`/cameras/${cameraId}/ingest/obs-multitrack`, {
+      params: { encoder },
+    });
     return data;
   },
 
