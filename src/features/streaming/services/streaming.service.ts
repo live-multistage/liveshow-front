@@ -1,4 +1,5 @@
 import { httpClient } from '@/lib/http/client';
+import { getSessionId } from '@/lib/analytics/session-id';
 import type { LivePlaybackResponse, LiveAccessResponse, ReplayChapter, ReplayChaptersResponse, ReplayPlaybackResponse } from '../types/live.types';
 
 export const streamingService = {
@@ -17,7 +18,11 @@ export const streamingService = {
   // Resolve the event's live cameras (each with an origin manifest path).
   // The backend 403s when not entitled; callers should gate with checkLiveAccess first.
   getLivePlayback: async (eventId: string): Promise<LivePlaybackResponse> => {
-    const { data } = await httpClient.get<LivePlaybackResponse>(`/shows/${eventId}/live-playback`);
+    // visitId keeps an anonymous viewer's LL-HLS admission across polls once the
+    // event hits LL_MAX_VIEWERS (logged-in viewers are keyed by user id).
+    const { data } = await httpClient.get<LivePlaybackResponse>(`/shows/${eventId}/live-playback`, {
+      params: { visitId: getSessionId() },
+    });
     return data;
   },
 
