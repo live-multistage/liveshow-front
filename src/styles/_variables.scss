@@ -56,6 +56,8 @@ $sm: 640px;
 $md: 768px;
 $lg: 1024px;
 $xl: 1280px;
+// Dashboard switches to the mobile chrome (DashboardMobileNav) at or below this width.
+$dashboard-mobile-max: 820px;
 
 // ── Page builder tokens ───────────────────────────────────────────
 // mirrors packages/design-tokens (space, radius, shadow, typo). Keep in sync by hand; variables.tokens.test.ts guards it.
