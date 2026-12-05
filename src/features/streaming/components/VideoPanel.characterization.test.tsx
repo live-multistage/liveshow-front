@@ -139,10 +139,10 @@ describe('VideoPanel characterization — hls build', () => {
 });
 
 describe('VideoPanel characterization — MANIFEST_PARSED', () => {
-  it('reports levels sorted by height desc, applies selectedLevel and autoplays', () => {
+  it('reports levels sorted by height desc, applies selectedHeight and autoplays', () => {
     const onLevelsReady = vi.fn();
     render(
-      <VideoPanel camera={cam()} {...baseProps} selectedLevel={1} onLevelsReady={onLevelsReady} />,
+      <VideoPanel camera={cam()} {...baseProps} selectedHeight={720} onLevelsReady={onLevelsReady} />,
     );
     const hls = lastHls();
     hls.levels = [{ height: 480 }, { height: 1080 }, { height: 720 }];
@@ -153,7 +153,7 @@ describe('VideoPanel characterization — MANIFEST_PARSED', () => {
       { index: 2, height: 720 },
       { index: 0, height: 480 },
     ]);
-    expect(hls.currentLevel).toBe(1);
+    expect(hls.currentLevel).toBe(2);
     expect(playMock).toHaveBeenCalled();
   });
 

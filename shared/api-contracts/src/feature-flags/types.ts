@@ -21,7 +21,8 @@ export type FeatureFlagKey =
   | 'page_builder'
   | 'page_builder_v2'
   | 'advertiser_platform'
-  | 'tracking';
+  | 'tracking'
+  | 'edge_ladder';
 
 export type FeatureFlags = Record<FeatureFlagKey, boolean>;
 
@@ -70,4 +71,7 @@ export const DEFAULT_FEATURE_FLAGS = {
   advertiser_platform: true,
   // Ships off — first-party event tracking platform (ingest, plan, reports).
   tracking: false,
+  // Ships off — cameras publishing their own ladder (OBS multitrack, SRT
+  // multi-PID); enabled per organization for the pilot.
+  edge_ladder: false,
 } satisfies Record<FeatureFlagKey, boolean>;

@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 import { streamsService } from '../services/streams.service';
 import { normalizeError } from '@/lib/http/errors';
 import { STREAM_KEYS } from '../queries/streams.queries';
-import type { CameraResponse } from '../types/stream.types';
+import type { CameraResponse, IngestProfile } from '../types/stream.types';
 
 export function useCreateCameraMutation(feedId: string, onSuccess?: () => void) {
   const qc = useQueryClient();
@@ -82,6 +82,39 @@ export function useClearCameraThumbnailMutation(cameraId: string, feedId: string
     },
     onError: () => {
       toast.error('Falha ao remover a thumbnail da câmera.');
+    },
+  });
+}
+
+// Per-camera ingest profile (edge-ladder). Optimistic: the radio moves at
+// once and rolls back if the API refuses, so the panel never shows a profile
+// the server does not have.
+export function useUpdateIngestProfileMutation(cameraId: string, feedId: string) {
+  const qc = useQueryClient();
+  const key = STREAM_KEYS.cameras(feedId);
+  return useMutation({
+    mutationFn: async (ingestProfile: IngestProfile) => {
+      try {
+        return await streamsService.updateCamera(cameraId, { ingestProfile });
+      } catch (err) {
+        throw normalizeError(err);
+      }
+    },
+    onMutate: async (ingestProfile) => {
+      await qc.cancelQueries({ queryKey: key });
+      const previous = qc.getQueryData<CameraResponse[]>(key);
+      qc.setQueryData(key, (prev: CameraResponse[] | undefined) =>
+        prev?.map((c) => (c.id === cameraId ? { ...c, ingestProfile } : c)),
+      );
+      return { previous };
+    },
+    onError: (_err, _profile, ctx) => {
+      if (ctx?.previous) qc.setQueryData(key, ctx.previous);
+    },
+    onSuccess: (data: CameraResponse) => {
+      qc.setQueryData(key, (prev: CameraResponse[] | undefined) =>
+        prev?.map((c) => (c.id === data.id ? data : c)),
+      );
     },
   });
 }

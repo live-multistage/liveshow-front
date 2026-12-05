@@ -4,7 +4,7 @@ import type {
   StreamResponse, StageResponse, FeedResponse, CameraResponse,
   CreateStreamRequest, CreateStageRequest, CreateFeedRequest, CreateCameraRequest,
   CameraIngestResponse, FeedIngestResponse, TranscodeJobResponse, UpdateStreamRequest,
-  StreamStatsResponse,
+  StreamStatsResponse, UpdateCameraRequest, ObsMultitrackConfig, ObsMultitrackEncoder,
 } from '../types/stream.types';
 
 export const streamsService = {
@@ -136,8 +136,9 @@ export const streamsService = {
   },
 
   // thumbnailUrl: null clears it, reverting to the platform default poster.
-  updateCamera: async (cameraId: string, payload: { thumbnailUrl: string | null }): Promise<CameraResponse> => {
-    const { data } = await httpClient.patch<CameraResponse>(`/cameras/${cameraId}`, payload);
+  // The API route is PUT (partial body); PATCH has no handler.
+  updateCamera: async (cameraId: string, payload: UpdateCameraRequest): Promise<CameraResponse> => {
+    const { data } = await httpClient.put<CameraResponse>(`/cameras/${cameraId}`, payload);
     return data;
   },
 
@@ -150,6 +151,14 @@ export const streamsService = {
   // ── Ingest credentials (admin) ─────────────────────────────────
   getCameraIngest: async (cameraId: string): Promise<CameraIngestResponse> => {
     const { data } = await httpClient.get<CameraIngestResponse>(`/cameras/${cameraId}/ingest`);
+    return data;
+  },
+
+  // OBS "Multitrack video" JSON for a ladder-ready RTMPS publish.
+  getObsMultitrackConfig: async (cameraId: string, encoder: ObsMultitrackEncoder): Promise<ObsMultitrackConfig> => {
+    const { data } = await httpClient.get<ObsMultitrackConfig>(`/cameras/${cameraId}/ingest/obs-multitrack`, {
+      params: { encoder },
+    });
     return data;
   },
 

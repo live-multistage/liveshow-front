@@ -38,6 +38,10 @@ vi.mock('../queries/ingest.queries', () => ({
 }));
 
 vi.mock('@/features/streaming', () => ({ useViewerCount: () => ({ currentViewers: 0 }) }));
+
+vi.mock('@/features/feature-flags/queries/get-org-feature-flags', () => ({
+  useOrgFeatureFlagsQuery: () => ({ data: undefined }),
+}));
 vi.mock('../mutations/stream.mutations', () => ({
   useCreateStreamMutation: () => ({}),
   useReorderStreamsMutation: () => ({ mutate: vi.fn(), isPending: false }),

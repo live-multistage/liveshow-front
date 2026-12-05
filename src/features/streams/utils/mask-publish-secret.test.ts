@@ -9,6 +9,12 @@ describe('maskPublishSecret', () => {
     );
   });
 
+  it('masks the pass= credential of the RTMPS publish URL', () => {
+    const url = 'rtmps://h:1936/cam_1?user=publisher&pass=abc123';
+    expect(maskPublishSecret(url)).toBe('rtmps://h:1936/cam_1?user=publisher&pass=••••••••');
+    expect(maskPublishSecret('rtmps://h:1936/cam_1?pass=abc123&x=1')).toBe('rtmps://h:1936/cam_1?pass=••••••••&x=1');
+  });
+
   it('leaves an old-format URL (no :publisher:) unchanged', () => {
     const url = 'srt://h:8890?streamid=publish:cam_64622481ca6c26e008832c8440353aeb&latency=200&mode=caller';
     expect(maskPublishSecret(url)).toBe(url);

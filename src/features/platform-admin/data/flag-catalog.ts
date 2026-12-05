@@ -1,4 +1,4 @@
-// Static catalog for the 19 global feature flag keys the backend exposes.
+// Static catalog for the 20 global feature flag keys the backend exposes.
 // An unknown key (new backend flag not yet cataloged) falls back to
 // { group: 'other', scope: 'all' } via flagMeta() instead of throwing.
 export type FlagGroup = 'player' | 'account' | 'payments' | 'other';
@@ -30,6 +30,9 @@ export const FLAG_CATALOG: Record<string, FlagMeta> = {
   event_collaborations: { group: 'player', scope: 'all' },
   fiscal_emission: { group: 'payments', scope: 'admins' },
   mailing: { group: 'account', scope: 'admins' },
+  // Edge ladder: copies a multi-quality source per rung; also needs the
+  // server env ABR_EDGE_LADDER_ENABLED and the camera ingest profile.
+  edge_ladder: { group: 'player', scope: 'admins', beta: true },
 };
 
 export function flagMeta(key: string): FlagMeta {

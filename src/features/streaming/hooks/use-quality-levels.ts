@@ -14,25 +14,23 @@ export const AUTO_LEVEL = -1;
 // string.
 export function qualityAnalyticsLabel(level: number, levels: QualityLevel[]): string {
   if (level === AUTO_LEVEL) return 'auto';
-  const found = levels.find((l) => l.index === level);
-  return found ? `${found.height}p` : 'auto';
+  return levels.some((l) => l.height === level) ? `${level}p` : 'auto';
 }
 
 // ABR quality state shared by the live and replay players: the levels the
-// primary panel reported, the viewer's selection (-1 = auto) and the label
+// primary panel reported, the viewer's selected target height (-1 = auto) and the label
 // the quality button shows.
 export function useQualityLevels() {
   const [levels, setLevels] = useState<QualityLevel[]>([]);
-  const [currentLevel, setCurrentLevel] = useState(-1);
+  const [currentHeight, setCurrentHeight] = useState(AUTO_LEVEL);
 
-  const activeLevel = levels.find((l) => l.index === currentLevel);
-  const qualityLabel = currentLevel === -1 ? 'Auto' : activeLevel ? `${activeLevel.height}p` : 'Auto';
+  const qualityLabel = qualityAnalyticsLabel(currentHeight, levels) === 'auto' ? 'Auto' : `${currentHeight}p`;
 
   return {
     levels,
     onLevelsReady: setLevels,
-    currentLevel,
-    onSelectLevel: setCurrentLevel,
+    currentHeight,
+    onSelectLevel: setCurrentHeight,
     qualityLabel,
   };
 }

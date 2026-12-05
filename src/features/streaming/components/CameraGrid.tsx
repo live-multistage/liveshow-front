@@ -31,7 +31,7 @@ export interface CameraGridProps {
   // carries up).
   onPlaying?: (latencyMode: string) => void;
   onBuffered?: (durationMs: number) => void;
-  selectedLevel?: number;
+  selectedHeight?: number;
   onLevelsReady?: (levels: QualityLevel[]) => void;
   globalMuted: boolean;
   onGlobalMutedChange: (muted: boolean) => void;
@@ -81,7 +81,7 @@ export function CameraGrid({
   eventId,
   onPlaying,
   onBuffered,
-  selectedLevel,
+  selectedHeight,
   onLevelsReady,
   globalMuted,
   onGlobalMutedChange,
@@ -280,7 +280,7 @@ export function CameraGrid({
               clockRole={isPrimary ? 'master' : 'follower'}
               clockRef={clockRef}
               volume={volume}
-              selectedLevel={selectedLevel}
+              selectedHeight={selectedHeight}
               // In-player panels stay full quality even when hidden/small: any
               // of them can be promoted to main, and forcing a rendition switch
               // on promote (low → full) flushes the buffer and stalls ~1s. Only

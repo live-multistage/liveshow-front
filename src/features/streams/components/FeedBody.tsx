@@ -12,6 +12,10 @@ import { IngestCredentials } from './IngestCredentials';
 import { CameraThumbnail } from './CameraThumbnail';
 import { SignalBadge } from './SignalBadge';
 import { TranscodeModeNotice } from './TranscodeModeNotice';
+import { IngestModeStatus } from './IngestModeStatus';
+import { CameraIngestSetup } from './IngestSetupPanel';
+import { useEdgeLadderEnabled } from '../context/EdgeLadderFlagContext';
+import { deriveIngestModeStatus } from '../utils/ingest-mode-status';
 import { HlsPreview } from './HlsPreview';
 import styles from './StreamBuilder.module.scss';
 
@@ -44,6 +48,9 @@ function CameraRow({
   const { data: job } = useActiveTranscodeJobQuery(cam.id, isLiveStream);
 
   const live = ingest?.cameras.find((c) => c.id === cam.id)?.live ?? false;
+  const edgeLadder = useEdgeLadderEnabled();
+  const profile = cam.ingestProfile ?? 'AUTO';
+  const modeStatus = edgeLadder ? deriveIngestModeStatus({ canMonitor, live, job, profile }) : null;
 
   return (
     <div className={styles.camera}>
@@ -51,7 +58,7 @@ function CameraRow({
         <span className={`${styles.cameraDot} ${cam.enabled ? styles.enabled : ''}`} />
         <span className={styles.cameraName}>{cam.name}</span>
         <span className={styles.cameraPriority}>p:{cam.priority}</span>
-        {canMonitor && <SignalBadge live={live} jobStatus={job?.status} />}
+        {canMonitor && <SignalBadge live={live} jobStatus={job?.status} jobMode={job?.mode} />}
 
         {isLiveStream && job?.status === 'RUNNING' && (
           <button
@@ -84,8 +91,17 @@ function CameraRow({
           <Video size={12} />
         </button>
       </div>
-      {job?.status === 'RUNNING' && <TranscodeModeNotice mode={job.mode} modeReason={job.modeReason} />}
-      <IngestCredentials cameraId={cam.id} />
+      {edgeLadder ? (
+        <>
+          {modeStatus && <IngestModeStatus status={modeStatus} job={job} />}
+          <CameraIngestSetup cameraId={cam.id} feedId={feedId} profile={profile} />
+        </>
+      ) : (
+        <>
+          {job?.status === 'RUNNING' && <TranscodeModeNotice mode={job.mode} modeReason={job.modeReason} />}
+          <IngestCredentials cameraId={cam.id} />
+        </>
+      )}
       <CameraThumbnail cameraId={cam.id} feedId={feedId} thumbnailUrl={cam.thumbnailUrl} />
     </div>
   );

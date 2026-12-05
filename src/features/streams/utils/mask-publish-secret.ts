@@ -4,9 +4,11 @@
 // URLs (no :publisher: segment) have nothing to mask and pass through as-is.
 const PUBLISH_SECRET = /(streamid=publish:[^:&]+:[^:&]+:)[^&]+/;
 const PUBLISHER_MARKER = ':publisher:';
+// RTMPS publish URL: credentials ride in the query (…?user=publisher&pass=…).
+const PASS_PARAM = /([?&]pass=)[^&]+/;
 
 export function maskPublishSecret(url: string): string {
-  const masked = url.replace(PUBLISH_SECRET, '$1••••••••');
+  const masked = url.replace(PUBLISH_SECRET, '$1••••••••').replace(PASS_PARAM, '$1••••••••');
   if (masked !== url) return masked;
 
   // Fail closed: the URL claims to carry a publish secret (":publisher:" is
