@@ -1474,6 +1474,7 @@
     "healthBad": "CRITICAL",
     "jobPENDING": "Starting",
     "jobRUNNING": "Transcoding",
+    "jobRunningEdgeLadder": "On air",
     "jobENDED": "Ended",
     "jobFAILED": "Failed",
     "transcodeFailed": "Transcode failure",

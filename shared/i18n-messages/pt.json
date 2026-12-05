@@ -1474,6 +1474,7 @@
     "healthBad": "CRÍTICA",
     "jobPENDING": "Iniciando",
     "jobRUNNING": "Transcodificando",
+    "jobRunningEdgeLadder": "No ar",
     "jobENDED": "Encerrado",
     "jobFAILED": "Falhou",
     "transcodeFailed": "Falha no transcode",

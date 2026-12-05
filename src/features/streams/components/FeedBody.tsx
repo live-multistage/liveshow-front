@@ -58,7 +58,7 @@ function CameraRow({
         <span className={`${styles.cameraDot} ${cam.enabled ? styles.enabled : ''}`} />
         <span className={styles.cameraName}>{cam.name}</span>
         <span className={styles.cameraPriority}>p:{cam.priority}</span>
-        {canMonitor && <SignalBadge live={live} jobStatus={job?.status} />}
+        {canMonitor && <SignalBadge live={live} jobStatus={job?.status} jobMode={job?.mode} />}
 
         {isLiveStream && job?.status === 'RUNNING' && (
           <button
