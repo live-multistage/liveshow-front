@@ -176,6 +176,50 @@
   &:hover { border-color: rgba(255, 46, 158, .4); color: #fff; }
 }
 
+// ── Phone: stack logo, identity and actions ──────────────────────
+// The three-column row squeezes the meta column to nothing at phone widths,
+// so the actions end up over the @slug. Stack instead, actions full width.
+
+@media (max-width: $sm) {
+  .identityRow {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 0 16px 20px;
+    align-items: start;
+  }
+
+  .logoWrap,
+  .logo,
+  .logoInitials {
+    width: 84px;
+    height: 84px;
+  }
+
+  .name { font-size: 24px; }
+
+  .metaRow {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+    padding-bottom: 0;
+  }
+
+  .btnGhost {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .btnPrimary {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .tabs { overflow-x: auto; }
+}
+
 // ── Tabs ──────────────────────────────────────────────────────────
 
 .tabs {
