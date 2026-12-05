@@ -22,17 +22,6 @@ $pad-x: clamp(16px, 5vw, 64px);
   }
 }
 
-.glow {
-  position: absolute;
-  top: -25%;
-  left: -15%;
-  width: min(70vw, 900px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 46, 158, 0.18), rgba(152, 16, 250, 0.08) 60%, transparent);
-  pointer-events: none;
-}
-
 .wrap {
   position: relative;
   display: grid;
@@ -144,7 +133,8 @@ $pad-x: clamp(16px, 5vw, 64px);
   font-size: 13px;
 }
 
-// "Em breve" poster stack, carried over from the old empty home.
+// Idle camera monitors (the multi-camera product before the stream starts).
+// Flat dark panels with broadcast marks; no gradient blobs.
 .stack {
   position: relative;
   height: clamp(340px, 40vw, 480px);
@@ -157,43 +147,38 @@ $pad-x: clamp(16px, 5vw, 64px);
   }
 }
 
-.poster {
+.monitor {
   position: absolute;
   width: 56%;
   aspect-ratio: 2 / 3;
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.07);
   overflow: hidden;
+  background-color: #0b0b0d;
+  // Faint scanlines, the only texture.
+  background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.024) 0 1px, transparent 1px 3px);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.67);
+  font-family: var(--font-mono, 'Space Mono', monospace);
 }
 
-.p1 {
+.left {
   left: 0;
   top: 10%;
   transform: rotate(-7deg);
-  background: radial-gradient(90% 70% at 30% 20%, rgba(152, 16, 250, 0.4), transparent 60%), #050406;
 }
 
-.p3 {
+.right {
   right: 0;
   top: 8%;
   transform: rotate(7deg);
-  background:
-    radial-gradient(90% 70% at 70% 30%, rgba(255, 142, 201, 0.33), transparent 60%),
-    radial-gradient(80% 60% at 20% 90%, rgba(152, 16, 250, 0.27), transparent 60%),
-    #050406;
 }
 
-.p2 {
+.center {
   left: 22%;
   top: 0;
   z-index: 2;
-  border-color: rgba(255, 46, 158, 0.5);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 46, 158, 0.2);
-  background:
-    radial-gradient(120% 90% at 30% 20%, rgba(255, 46, 158, 0.33), transparent 55%),
-    radial-gradient(90% 90% at 80% 90%, rgba(152, 16, 250, 0.4), transparent 60%),
-    #050406;
+  border-color: $pink;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px $pink;
 
   .tag {
     color: $pink-light;
@@ -201,17 +186,73 @@ $pad-x: clamp(16px, 5vw, 64px);
   }
 }
 
+// Viewfinder corner brackets.
+.corners {
+  $c: rgba(255, 255, 255, 0.33);
+  position: absolute;
+  inset: 14px;
+  background:
+    linear-gradient($c, $c) top left / 16px 1px no-repeat,
+    linear-gradient($c, $c) top left / 1px 16px no-repeat,
+    linear-gradient($c, $c) top right / 16px 1px no-repeat,
+    linear-gradient($c, $c) top right / 1px 16px no-repeat,
+    linear-gradient($c, $c) bottom left / 16px 1px no-repeat,
+    linear-gradient($c, $c) bottom left / 1px 16px no-repeat,
+    linear-gradient($c, $c) bottom right / 16px 1px no-repeat,
+    linear-gradient($c, $c) bottom right / 1px 16px no-repeat;
+}
+
+.cam {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #e4e4e7;
+}
+
+.rec {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $pink;
+  animation: blink 1.2s steps(1) infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.timecode {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #a1a1aa;
+
+  // Too narrow on phones to share the bottom row with the tag.
+  @media (max-width: $md - 1) {
+    display: none;
+  }
+}
+
 .tag {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  font-family: var(--font-mono, 'Space Mono', monospace);
+  right: 24px;
+  bottom: 20px;
   font-size: 10px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 5px 9px;
   border-radius: 999px;
-  background: rgba(8, 8, 10, 0.75);
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: #c7c7cd;
 }
@@ -223,32 +264,10 @@ $pad-x: clamp(16px, 5vw, 64px);
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   display: grid;
   place-items: center;
   color: #fff;
-}
-
-.cap {
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 14px;
-}
-
-.bar {
-  display: block;
-  height: 10px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.12);
-  margin-top: 8px;
-}
-
-.short {
-  width: 60%;
-  height: 8px;
-  background: rgba(255, 255, 255, 0.08);
 }
 
 .section {
