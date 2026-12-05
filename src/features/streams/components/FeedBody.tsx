@@ -11,6 +11,7 @@ import { InlineAddForm } from './InlineAddForm';
 import { IngestCredentials } from './IngestCredentials';
 import { CameraThumbnail } from './CameraThumbnail';
 import { SignalBadge } from './SignalBadge';
+import { TranscodeModeNotice } from './TranscodeModeNotice';
 import { HlsPreview } from './HlsPreview';
 import styles from './StreamBuilder.module.scss';
 
@@ -83,6 +84,7 @@ function CameraRow({
           <Video size={12} />
         </button>
       </div>
+      {job?.status === 'RUNNING' && <TranscodeModeNotice mode={job.mode} modeReason={job.modeReason} />}
       <IngestCredentials cameraId={cam.id} />
       <CameraThumbnail cameraId={cam.id} feedId={feedId} thumbnailUrl={cam.thumbnailUrl} />
     </div>
