@@ -25,10 +25,13 @@ vi.mock('../mutations/camera.mutations', () => ({
 import { IngestSetupPanel, CameraIngestSetup } from './IngestSetupPanel';
 
 const SRT = 'srt://h:8890?streamid=publish:cam_1:publisher:abc123&latency=200000';
+const RTMPS = 'rtmps://h:1936/cam_1?user=publisher&pass=abc123';
 const ingest = {
   id: 'cam-1', streamKey: 'cam_1',
-  ingest: { protocol: 'srt', url: SRT, host: 'h', port: 8890, latency: 200, streamId: 'x' },
-  rtmps: { server: 'rtmps://h:1936/live', streamKey: 'cam_1?user=publisher&pass=abc123' },
+  ingest: {
+    protocol: 'srt', url: SRT, host: 'h', port: 8890, latency: 200, streamId: 'x',
+    rtmps: { url: RTMPS, streamKey: '' },
+  },
 } as CameraIngestResponse;
 
 const tabNames = () => screen.getAllByRole('tab').map((t) => t.textContent);
@@ -77,18 +80,28 @@ describe('IngestSetupPanel', () => {
     expect(screen.getByRole('alert').textContent).toBe('profileSaveError');
   });
 
-  it('copies the OBS multitrack JSON and shows the RTMPS server', async () => {
+  it('copies the OBS multitrack JSON', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.assign(navigator, { clipboard: { writeText } });
     render(<IngestSetupPanel cameraId="cam-1" feedId="f" profile="LADDER" />);
-    expect(screen.getByText('rtmps://h:1936/live')).toBeDefined();
     fireEvent.click(screen.getByRole('button', { name: /copyJson/ }));
     expect(JSON.parse(writeText.mock.calls[0][0])).toEqual(configState.data);
     await waitFor(() => expect(screen.getByRole('button', { name: /copied/ })).toBeDefined());
   });
 
+  it('shows the RTMPS URL as the OBS server with pass= masked, copies the real one, and asks for a blank key', () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { clipboard: { writeText } });
+    render(<IngestSetupPanel cameraId="cam-1" feedId="f" profile="LADDER" />);
+    expect(document.body.textContent).not.toContain('abc123');
+    expect(screen.getByText(RTMPS.replace('abc123', '••••••••'))).toBeDefined();
+    expect(screen.getByText('obsKeyBlank')).toBeDefined();
+    fireEvent.click(screen.getByTitle('Copiar'));
+    expect(writeText).toHaveBeenCalledWith(RTMPS);
+  });
+
   it('points to SRT when the server has no RTMPS ingest', () => {
-    ingestState.data = { ...ingest, rtmps: null };
+    ingestState.data = { ...ingest, ingest: { ...ingest.ingest, rtmps: null } };
     render(<IngestSetupPanel cameraId="cam-1" feedId="f" profile="LADDER" />);
     expect(screen.getByText('obsUnavailable')).toBeDefined();
   });

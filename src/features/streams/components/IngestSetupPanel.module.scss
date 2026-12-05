@@ -67,7 +67,6 @@ $r-sm: map.get($radius, sm);
 .req { display: flex; align-items: center; gap: $sm; margin: 0; font-size: 12px; color: $text-secondary; svg { color: $text-muted; flex: none; } }
 .hint { margin: 0; font-size: 12px; color: $text-secondary; }
 
-.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 
 .encoderRow { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
 .encoderField { display: flex; flex-direction: column; gap: 3px; flex: 0 1 240px; min-width: 0; }
@@ -160,7 +159,7 @@ $r-sm: map.get($radius, sm);
 // ≤ 820px: the dashboard's mobile breakpoint.
 @media (max-width: $dashboard-mobile-max) {
   .panel { padding: $md; }
-  .profiles, .steps, .rules, .two { grid-template-columns: minmax(0, 1fr); }
+  .profiles, .steps, .rules { grid-template-columns: minmax(0, 1fr); }
   .preset { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 

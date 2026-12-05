@@ -8,15 +8,20 @@ import type { IngestModeStatus as Status } from '../utils/ingest-mode-status';
 import { TranscodeModeNotice } from './TranscodeModeNotice';
 import styles from './IngestSetupPanel.module.scss';
 
-const RULE_KEYS: Record<LadderRule, string> = {
+export const RULE_KEYS: Record<LadderRule, string> = {
   tracks: 'ruleTracks',
   codec: 'ruleCodec',
-  heights: 'ruleHeights',
+  profile: 'ruleProfile',
+  height: 'ruleHeight',
+  step: 'ruleStep',
   aspect: 'ruleAspect',
   fps: 'ruleFps',
+  'gop-jitter': 'ruleGopJitter',
   gop: 'ruleGop',
-  keyframes: 'ruleKeyframes',
+  'keyframes-unmeasured': 'ruleKeyframesUnmeasured',
+  'keyframes-misaligned': 'ruleKeyframesMisaligned',
   bitrate: 'ruleBitrate',
+  'bitrate-total': 'ruleBitrateTotal',
   'rung-stalled': 'ruleRungStalled',
 };
 

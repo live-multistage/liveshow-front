@@ -1928,6 +1928,10 @@
       "event_collaborations": {
         "name": "Cross-organization collaborations",
         "description": "Invitations to share an event with another organization. Enable per organization."
+      },
+      "edge_ladder": {
+        "name": "Encoder ladder",
+        "description": "Accepts a source carrying several aligned qualities (OBS multitrack) and copies each one without re-encoding. Per organization; needs ABR_EDGE_LADDER_ENABLED on the server."
       }
     },
     "adPartnerships": {
@@ -6264,6 +6268,7 @@
     "tabIntegrator": "Integrator (ffmpeg)",
     "obsRequirement": "Needs OBS 31.1 or newer (30.2 or newer on Windows).",
     "obsUnavailable": "RTMPS publishing is not enabled on this server yet. Use the SRT tab for now.",
+    "obsKeyBlank": "Leave OBS's Stream key field blank: the server address already carries the authentication.",
     "serverRtmps": "Server (RTMPS)",
     "serverSrt": "Server (SRT URL)",
     "streamKey": "Stream key",
@@ -6276,7 +6281,7 @@
     "jsonLoading": "Generating configuration...",
     "jsonError": "Could not generate the configuration. Try again.",
     "showJson": "Show configuration (1080p · 720p · 480p · 360p, 2 s keyframe, 30 fps)",
-    "obsStep1": "In Settings › Stream, pick the <b>Custom</b> service and paste the server and the key.",
+    "obsStep1": "In Settings › Stream, pick the <b>Custom</b> service, paste the server and <b>leave the key blank</b>.",
     "obsStep2": "Turn on <b>Multitrack Video</b> and paste the configuration into <b>Config override (JSON)</b>.",
     "obsStep3": "Click <b>Start Streaming</b>. Within seconds this camera shows <b>Several qualities received</b>.",
     "presetTitle": "Recommended encoder settings",
@@ -6315,13 +6320,18 @@
     "modeFallback": "Back to single quality",
     "modeFallbackFooter": "The server now converts a single quality. The event stays on air. Restart streaming in the encoder to send every quality again.",
     "ruleTracks": "Only one H.264 video track arrived. In OBS, turn on Multitrack Video and paste this camera's configuration.",
-    "ruleCodec": "One of the qualities is not H.264 (baseline, main or high). Use the configuration generated here without changing the encoder.",
-    "ruleHeights": "Qualities need different heights, up to 1080p, each at least 1.3× the one below.",
+    "ruleCodec": "One of the qualities is not H.264. Use the configuration generated here without changing the encoder.",
+    "ruleProfile": "One of the qualities uses an H.264 profile that cannot be copied. Use baseline, main or high.",
+    "ruleHeight": "One of the qualities is above 1080p. Use 1080p at most.",
+    "ruleStep": "Qualities need different heights, each at least 1.3× the one below.",
     "ruleAspect": "Qualities do not share the same aspect ratio. Use the same ratio (16:9) on all of them.",
     "ruleFps": "Qualities arrive at different or irregular fps. Use the same fps (30) on all of them.",
+    "ruleGopJitter": "The keyframe interval is irregular. Use a fixed 2 s keyframe and turn off scene-change keyframes.",
     "ruleGop": "The keyframe interval is not fixed at 2 s. Set 2 s on every quality.",
-    "ruleKeyframes": "The keyframes of the qualities are not aligned. In OBS, use a single encoder group with the same keyframe interval (2 s) and turn off scene-change keyframes.",
-    "ruleBitrate": "The bitrate is over the limit (8000 Kbps per quality, 16000 Kbps in total). Lower the bitrate.",
+    "ruleKeyframesUnmeasured": "Keyframe alignment could not be checked. Make sure every quality sends a keyframe every 2 s.",
+    "ruleKeyframesMisaligned": "The keyframes of the qualities are not aligned. In OBS, use a single encoder group with the same keyframe interval (2 s) and turn off scene-change keyframes.",
+    "ruleBitrate": "One of the qualities is over 8000 Kbps. Lower its bitrate.",
+    "ruleBitrateTotal": "The qualities add up to more than 16000 Kbps. Lower the bitrate.",
     "ruleRungStalled": "One of the qualities stopped arriving."
   }
 }

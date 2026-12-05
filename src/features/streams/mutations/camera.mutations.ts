@@ -95,7 +95,7 @@ export function useUpdateIngestProfileMutation(cameraId: string, feedId: string)
   return useMutation({
     mutationFn: async (ingestProfile: IngestProfile) => {
       try {
-        return await streamsService.updateIngestProfile(cameraId, ingestProfile);
+        return await streamsService.updateCamera(cameraId, { ingestProfile });
       } catch (err) {
         throw normalizeError(err);
       }

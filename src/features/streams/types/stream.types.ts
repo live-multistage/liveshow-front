@@ -45,20 +45,24 @@ export interface CameraResponse {
   // Fallback poster shown when the camera has no live signal (showon's logo
   // is used when this is unset).
   thumbnailUrl?: string | null;
-  // How the encoder is expected to publish (SDD edge-ladder §3.3). Absent on
-  // an API without the edge-ladder contract; read it as AUTO.
+  // Edge ladder: how the server treats this camera's source. Absent on APIs
+  // older than the edge-ladder release; read it as AUTO.
   ingestProfile?: IngestProfile;
   createdAt: string;
   updatedAt: string;
 }
 
-// AUTO: the server probes and uses the source ladder when it meets the
-// contract. SINGLE: always transcode from one rendition. LADDER: same as AUTO
-// on the server, but a rejected ladder becomes a visible alert.
+// AUTO = the server detects a multi-quality (ladder-ready) source; SINGLE =
+// always one quality; LADDER = like AUTO, but the panel shows multi-quality
+// instructions and a rejected ladder as an alert.
 export type IngestProfile = 'AUTO' | 'SINGLE' | 'LADDER';
 
-export interface UpdateIngestProfileRequest {
-  ingestProfile: IngestProfile;
+// PUT /cameras/:cameraId
+export interface UpdateCameraRequest {
+  name?: string;
+  priority?: number;
+  thumbnailUrl?: string | null;
+  ingestProfile?: IngestProfile;
 }
 
 export interface CreateStreamRequest {
@@ -89,36 +93,41 @@ export interface IngestConnection {
   port: number;
   latency: number;
   streamId: string;
+  // RTMPS publish (OBS custom service, Enhanced RTMP multitrack). Null until
+  // the deployment provisions RTMPS; absent on older APIs.
+  rtmps?: RtmpsConnection | null;
 }
 
-// OBS multitrack (Enhanced RTMP) endpoint: "Servidor" and "Chave" fields of
-// OBS's custom service. The key carries the publish credentials.
 export interface RtmpsConnection {
-  server: string;
+  // OBS → Server. Carries the path and the publish credentials.
+  url: string;
+  // OBS → Stream key. Empty on purpose: everything is in `url`.
   streamKey: string;
+}
+
+// GET /cameras/:cameraId/ingest/obs-multitrack?encoder=… — the OBS
+// "Multitrack video" config (GoLiveApi::Config) to paste as JSON override.
+export type ObsMultitrackEncoder = 'x264' | 'nvenc' | 'apple';
+
+export interface ObsMultitrackConfig {
+  meta: { service: string; schema_version: string; config_id: string };
+  ingest_endpoints: { protocol: string; url_template: string }[];
+  encoder_configurations: {
+    type: string;
+    width: number;
+    height: number;
+    framerate: { numerator: number; denominator: number };
+    settings: Record<string, unknown>;
+    canvas_index: number;
+  }[];
+  audio_configurations: {
+    live: { codec: string; track_id: number; channels: number; settings: { bitrate: number } }[];
+  };
 }
 
 export interface CameraIngestResponse extends CameraResponse {
   streamKey: string;
   ingest: IngestConnection;
-  // Present when the edge-ladder RTMPS ingest is enabled.
-  rtmps?: RtmpsConnection | null;
-}
-
-// Encoder families the OBS multitrack config is generated for.
-export type ObsEncoder = 'x264' | 'nvenc' | 'apple';
-
-// GET /cameras/:id/ingest/obs-multitrack — OBS GoLiveApi::Config, pasted
-// verbatim into OBS's "config override (JSON)" field. Only the parts the panel
-// reads are typed; the rest passes through untouched.
-export interface ObsMultitrackConfig {
-  encoder_configurations: Array<{
-    type: string;
-    width: number;
-    height: number;
-    [key: string]: unknown;
-  }>;
-  [key: string]: unknown;
 }
 
 // ── Live ingest status (GET /feeds/:feedId/ingest) ──
@@ -148,20 +157,26 @@ export interface FeedIngestResponse {
 export type TranscodeStatus = 'PENDING' | 'RUNNING' | 'ENDED' | 'FAILED';
 
 // How the job encodes: ladder = every rung re-encoded (~2x the CPU of
-// passthrough-top, where the source is copied as the top rung).
-// edge-ladder = the source already carries the ladder; every rung is copied.
+// passthrough-top, where the source is copied as the top rung); edge-ladder =
+// the source sent every quality itself and each rung is a copy (no encode).
 export type TranscodeMode = 'ladder' | 'passthrough-top' | 'passthrough-only' | 'edge-ladder';
 
-// Ladder contract rules (SDD edge-ladder §1.1, C1–C6) plus the live watchdog.
+// Ladder contract rules (orchestrator LadderContractValidator), as carried in
+// `ladder-rejected:<rule>`.
 export type LadderRule =
   | 'tracks'
   | 'codec'
-  | 'heights'
+  | 'profile'
+  | 'height'
+  | 'step'
   | 'aspect'
   | 'fps'
+  | 'gop-jitter'
   | 'gop'
-  | 'keyframes'
+  | 'keyframes-unmeasured'
+  | 'keyframes-misaligned'
   | 'bitrate'
+  | 'bitrate-total'
   | 'rung-stalled';
 
 // Why the job runs in its mode (orchestrator PassthroughPolicy codes).
@@ -175,11 +190,13 @@ export type TranscodeModeReason =
   | 'bitrate'
   | 'gop'
   | 'gop-jitter'
+  // Long GOP copied with GOP-long segments (ABR_PASSTHROUGH_MAX_GOP_SEC).
+  | 'long-gop'
   | 'idle'
-  // The source sent several renditions but broke a ladder rule at start…
-  | `ladder_rejected:${LadderRule}`
-  // …or broke one mid-live, and the job fell back to a single rendition.
-  | `ladder_violated:${LadderRule}`;
+  // Edge ladder: accepted, or rejected by the contract (the job then runs the
+  // single-quality path on the source's first track).
+  | 'ladder-ready'
+  | `ladder-rejected:${LadderRule}`;
 
 export interface TranscodeRendition {
   label: string;

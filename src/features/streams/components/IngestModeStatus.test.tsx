@@ -4,7 +4,8 @@ import type { TranscodeJobResponse } from '../types/stream.types';
 
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
 
-import { IngestModeStatus } from './IngestModeStatus';
+import { IngestModeStatus, RULE_KEYS } from './IngestModeStatus';
+import pt from '../../../../shared/i18n-messages/pt.json';
 
 const ladderJob = { mode: 'ladder', modeReason: 'gop' } as TranscodeJobResponse;
 
@@ -24,10 +25,10 @@ describe('IngestModeStatus', () => {
   });
 
   it('explains a rejected ladder in plain words', () => {
-    render(<IngestModeStatus status={{ kind: 'rejected', rule: 'keyframes' }} job={null} />);
+    render(<IngestModeStatus status={{ kind: 'rejected', rule: 'keyframes-misaligned' }} job={null} />);
     const s = screen.getByRole('status');
     expect(s.textContent).toContain('modeRejected');
-    expect(s.textContent).toContain('ruleKeyframes');
+    expect(s.textContent).toContain('ruleKeyframesMisaligned');
     expect(s.textContent).toContain('modeRejectedFooter');
   });
 
@@ -39,5 +40,10 @@ describe('IngestModeStatus', () => {
   it('waits for the encoder', () => {
     render(<IngestModeStatus status={{ kind: 'waiting' }} job={null} />);
     expect(screen.getByRole('status').textContent).toContain('modeWaiting');
+  });
+
+  it('has pt copy for every ladder rule the server can report', () => {
+    const messages = pt.ingestSetup as Record<string, string>;
+    expect(Object.values(RULE_KEYS).filter((key) => !messages[key])).toEqual([]);
   });
 });

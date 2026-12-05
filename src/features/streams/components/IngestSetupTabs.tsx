@@ -8,7 +8,7 @@ import { useObsMultitrackConfigQuery } from '../queries/ingest.queries';
 import { useCopyToClipboard } from '../hooks/use-copy-to-clipboard';
 import { maskPublishSecret } from '../utils/mask-publish-secret';
 import { buildFfmpegReferenceCommand } from '../utils/ffmpeg-reference-command';
-import type { CameraIngestResponse, ObsEncoder } from '../types/stream.types';
+import type { CameraIngestResponse, IngestConnection, ObsMultitrackEncoder } from '../types/stream.types';
 import { CopyField } from './CopyField';
 import styles from './IngestSetupPanel.module.scss';
 
@@ -25,19 +25,19 @@ function CopyButton({ text, label, primary, disabled }: { text: string; label: s
 
 // Organizers on a Mac get the Apple VideoToolbox config first; everyone else
 // x264, which runs on any machine.
-function defaultEncoder(): ObsEncoder {
+function defaultEncoder(): ObsMultitrackEncoder {
   return typeof navigator !== 'undefined' && /Mac/i.test(navigator.userAgent) ? 'apple' : 'x264';
 }
 
-export function ObsMultitrackTab({ cameraId, rtmps }: { cameraId: string; rtmps: CameraIngestResponse['rtmps'] }) {
+export function ObsMultitrackTab({ cameraId, rtmps }: { cameraId: string; rtmps: IngestConnection['rtmps'] }) {
   const t = useTranslations('ingestSetup');
-  const [encoder, setEncoder] = useState<ObsEncoder>(defaultEncoder);
+  const [encoder, setEncoder] = useState<ObsMultitrackEncoder>(defaultEncoder);
   const config = useObsMultitrackConfigQuery(cameraId, encoder, Boolean(rtmps));
 
   if (!rtmps) return <div className={styles.tabPanel}><p className={styles.hint}>{t('obsUnavailable')}</p></div>;
 
   const json = config.data ? JSON.stringify(config.data, null, 2) : '';
-  const encoders: { value: ObsEncoder; label: string }[] = [
+  const encoders: { value: ObsMultitrackEncoder; label: string }[] = [
     { value: 'x264', label: t('encoderX264') },
     { value: 'nvenc', label: t('encoderNvenc') },
     { value: 'apple', label: t('encoderApple') },
@@ -46,14 +46,13 @@ export function ObsMultitrackTab({ cameraId, rtmps }: { cameraId: string; rtmps:
   return (
     <div className={styles.tabPanel}>
       <p className={styles.req}><Info size={14} aria-hidden /> {t('obsRequirement')}</p>
-      <div className={styles.two}>
-        <CopyField label={t('serverRtmps')} value={rtmps.server} />
-        <CopyField label={t('streamKey')} value={rtmps.streamKey} secret />
-      </div>
+      {/* The URL carries the path and the publish credentials; OBS's key field stays empty. */}
+      <CopyField label={t('serverRtmps')} value={rtmps.url} displayValue={maskPublishSecret(rtmps.url)} />
+      <p className={styles.hint}>{t('obsKeyBlank')}</p>
       <div className={styles.encoderRow}>
         <label className={styles.encoderField}>
           <span className={styles.groupLabel}>{t('encoder')}</span>
-          <SimpleCustomSelect value={encoder} onValueChange={(v) => setEncoder(v as ObsEncoder)} options={encoders} />
+          <SimpleCustomSelect value={encoder} onValueChange={(v) => setEncoder(v as ObsMultitrackEncoder)} options={encoders} />
         </label>
         <CopyButton text={json} label={config.isLoading ? t('jsonLoading') : t('copyJson')} primary disabled={!json} />
       </div>

@@ -3,7 +3,7 @@
 import { useQuery, useQueries } from '@tanstack/react-query';
 import { streamsService } from '../services/streams.service';
 import { STREAM_KEYS } from './streams.queries';
-import type { ObsEncoder } from '../types/stream.types';
+import type { ObsMultitrackEncoder } from '../types/stream.types';
 
 export const INGEST_KEYS = {
   feed: (feedId: string) => ['ingest', 'feed', feedId] as const,
@@ -131,7 +131,7 @@ export function useCameraIngestQuery(cameraId: string, enabled: boolean) {
 
 // OBS multitrack config (edge-ladder). Fetched while the OBS tab is open; the
 // panel copies it verbatim, so it only changes when the encoder does.
-export function useObsMultitrackConfigQuery(cameraId: string, encoder: ObsEncoder, enabled: boolean) {
+export function useObsMultitrackConfigQuery(cameraId: string, encoder: ObsMultitrackEncoder, enabled: boolean) {
   return useQuery({
     queryKey: INGEST_KEYS.obsMultitrack(cameraId, encoder),
     queryFn: () => streamsService.getObsMultitrackConfig(cameraId, encoder),

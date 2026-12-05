@@ -5,11 +5,12 @@
  * the picker deselects the camera that is currently main.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, fireEvent } from '@testing-library/react';
+import { render, fireEvent, act } from '@testing-library/react';
 import { CameraGrid } from './CameraGrid';
 import type { LiveCamera } from '../types/live.types';
 
 const h = vi.hoisted(() => {
+  const instances: InstanceType<typeof MockHls>[] = [];
   class MockHls {
     static isSupported = () => true;
     static Events = {
@@ -27,12 +28,16 @@ const h = vi.hoisted(() => {
     loadSource = vi.fn();
     attachMedia = vi.fn();
     destroy = vi.fn();
-    on = vi.fn();
+    handlers = new Map<string, () => void>();
+    on = vi.fn((evt: string, cb: () => void) => {
+      this.handlers.set(evt, cb);
+    });
     constructor(config: Record<string, unknown>) {
       this.config = config;
+      instances.push(this);
     }
   }
-  return { MockHls };
+  return { MockHls, instances };
 });
 
 vi.mock('hls.js', () => ({ default: h.MockHls }));
@@ -166,5 +171,43 @@ describe('CameraGrid — camera drawer selection', () => {
 
     expect(onToggleCamera).toHaveBeenCalledWith('cam-b');
     expect(onMainCameraChange).toHaveBeenCalledWith('cam-b');
+  });
+});
+
+describe('CameraGrid quality by height', () => {
+  const parse = (hls: (typeof h.instances)[number], ladder: number[]) => {
+    hls.levels = ladder.map((height) => ({ height }));
+    act(() => hls.handlers.get(h.MockHls.Events.MANIFEST_PARSED)?.());
+    return hls;
+  };
+  // cam-a has 4 rungs, cam-b has 3 and no 720.
+  const renderGrid = (selectedHeight: number) => {
+    h.instances.length = 0;
+    render(<CameraGrid
+        {...baseProps}
+        activeCameraIds={['cam-a', 'cam-b']}
+        mainCameraId="cam-a"
+        selectedHeight={selectedHeight}
+      />);
+    const [a, b] = h.instances;
+    return { a: parse(a, [1080, 720, 480, 360]), b: parse(b, [1080, 480, 360]) };
+  };
+
+  it('720 resolves to 720 where it exists and 480 where it does not', () => {
+    const { a, b } = renderGrid(720);
+    expect(a.currentLevel).toBe(1);
+    expect(b.currentLevel).toBe(1); // 480 in [1080, 480, 360]
+  });
+
+  it('480 resolves to 480 on both cameras', () => {
+    const { a, b } = renderGrid(480);
+    expect(a.levels[a.currentLevel].height).toBe(480);
+    expect(b.levels[b.currentLevel].height).toBe(480);
+  });
+
+  it('auto stays auto', () => {
+    const { a, b } = renderGrid(-1);
+    expect(a.currentLevel).toBe(-1);
+    expect(b.currentLevel).toBe(-1);
   });
 });

@@ -80,7 +80,7 @@ export function IngestSetupPanel({ cameraId, feedId, profile }: Props) {
       >
         {(active) => (
           <>
-            {active === 'obs' && <ObsMultitrackTab cameraId={cameraId} rtmps={data.rtmps} />}
+            {active === 'obs' && <ObsMultitrackTab cameraId={cameraId} rtmps={data.ingest.rtmps} />}
             {active === 'srt' && <SrtSingleTab ingest={data} />}
             {active === 'integrator' && <IntegratorTab ingest={data} />}
           </>

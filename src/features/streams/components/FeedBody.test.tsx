@@ -33,7 +33,7 @@ import { EdgeLadderFlagProvider } from '../context/EdgeLadderFlagContext';
 
 const feed = { id: 'feed-1' } as FeedResponse;
 const rejectedJob = {
-  status: 'RUNNING', mode: 'passthrough-top', modeReason: 'ladder_rejected:keyframes', packageId: 'p',
+  status: 'RUNNING', mode: 'passthrough-top', modeReason: 'ladder-rejected:keyframes-misaligned', packageId: 'p',
   renditions: [{ label: '1080p', width: 1920, height: 1080, bitrateKbps: 5000, fps: 30, codec: 'h264', gop: 60 }],
 } as TranscodeJobResponse;
 

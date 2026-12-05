@@ -34,18 +34,25 @@ describe('deriveIngestModeStatus', () => {
   it('reports server conversion on AUTO, even when a ladder was rejected', () => {
     expect(deriveIngestModeStatus({ canMonitor: true, live: true, job: job('passthrough-top', 'copyable'), profile: 'AUTO' }))
       .toEqual({ kind: 'converting', rungs: ['1080p', '480p', '360p'] });
-    expect(deriveIngestModeStatus({ canMonitor: true, live: true, job: job('passthrough-top', 'ladder_rejected:keyframes'), profile: 'AUTO' }))
+    expect(deriveIngestModeStatus({ canMonitor: true, live: true, job: job('passthrough-top', 'ladder-rejected:keyframes-misaligned'), profile: 'AUTO' }))
       .toMatchObject({ kind: 'converting' });
   });
 
   it('turns a rejected ladder into an alert on the LADDER profile', () => {
-    expect(deriveIngestModeStatus({ canMonitor: true, live: true, job: job('passthrough-top', 'ladder_rejected:keyframes'), profile: 'LADDER' }))
-      .toEqual({ kind: 'rejected', rule: 'keyframes' });
+    expect(deriveIngestModeStatus({ canMonitor: true, live: true, job: job('passthrough-top', 'ladder-rejected:keyframes-misaligned'), profile: 'LADDER' }))
+      .toEqual({ kind: 'rejected', rule: 'keyframes-misaligned' });
   });
 
-  it('flags a mid-live fallback on any profile', () => {
-    expect(deriveIngestModeStatus({ canMonitor: true, live: true, job: job('passthrough-top', 'ladder_violated:rung-stalled'), profile: 'AUTO' }))
+  it('flags a mid-live fallback (rung-stalled is only raised live) on any profile', () => {
+    expect(deriveIngestModeStatus({ canMonitor: true, live: true, job: job('passthrough-top', 'ladder-rejected:rung-stalled'), profile: 'AUTO' }))
       .toEqual({ kind: 'fallback', rule: 'rung-stalled' });
+    expect(deriveIngestModeStatus({ canMonitor: true, live: true, job: job('ladder', 'ladder-rejected:rung-stalled'), profile: 'LADDER' }))
+      .toEqual({ kind: 'fallback', rule: 'rung-stalled' });
+  });
+
+  it('reports a copied ladder as received whatever the reason', () => {
+    expect(deriveIngestModeStatus({ canMonitor: true, live: true, job: job('edge-ladder', 'ladder-ready'), profile: 'LADDER' }))
+      .toMatchObject({ kind: 'ladder' });
   });
 
   it('labels the forced single-rendition profile', () => {

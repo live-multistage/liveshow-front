@@ -6,7 +6,7 @@ let respond: () => Promise<unknown> = () => Promise.resolve();
 const calls: unknown[][] = [];
 vi.mock('../services/streams.service', () => ({
   streamsService: {
-    updateIngestProfile: (...args: unknown[]) => { calls.push(args); return respond(); },
+    updateCamera: (...args: unknown[]) => { calls.push(args); return respond(); },
   },
 }));
 
@@ -31,12 +31,12 @@ function setup() {
 describe('useUpdateIngestProfileMutation', () => {
   beforeEach(() => { calls.length = 0; });
 
-  it('PATCHes the camera and keeps the saved profile in the cameras cache', async () => {
+  it('PUTs the camera and keeps the saved profile in the cameras cache', async () => {
     respond = () => Promise.resolve({ ...cam, ingestProfile: 'LADDER' });
     const { result, profile } = setup();
     act(() => result.current.mutate('LADDER'));
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(calls).toEqual([['cam-1', 'LADDER']]);
+    expect(calls).toEqual([['cam-1', { ingestProfile: 'LADDER' }]]);
     expect(profile()).toBe('LADDER');
   });
 
