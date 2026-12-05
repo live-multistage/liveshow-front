@@ -8,7 +8,7 @@ const state = vi.hoisted(() => ({
   liveAccess: { data: false as boolean | undefined, isLoading: false },
   replayAccess: { data: false as boolean | undefined, isLoading: false },
   playback: { data: { live: false } },
-  myTickets: { data: [] as string[] | undefined, isLoading: false },
+  myTickets: { data: [] as string[] | undefined, isLoading: false, isError: false },
   cartItems: [] as Array<{ ticketProductId: string }>,
 }));
 
@@ -24,7 +24,10 @@ vi.mock('@/features/checkout/services/checkout.service', () => ({
 vi.mock('../../queries/get-event', () => ({
   useServiceFeeRateQuery: () => ({ data: 0 }),
   eventKeys: { myTickets: (id: string) => ['events', 'my-tickets', id] },
-  useMyEventTicketsQuery: () => state.myTickets,
+  useMyEventTicketsQuery: () => ({
+    ...state.myTickets,
+    isSuccess: !state.myTickets.isLoading && !state.myTickets.isError,
+  }),
 }));
 vi.mock('@/features/cart', () => ({
   useAddToCartMutation: () => ({ mutate: state.addToCartMutate, isPending: false }),
@@ -136,7 +139,7 @@ beforeEach(() => {
   state.liveAccess = { data: false, isLoading: false };
   state.replayAccess = { data: false, isLoading: false };
   state.playback = { data: { live: false } };
-  state.myTickets = { data: [], isLoading: false };
+  state.myTickets = { data: [], isLoading: false, isError: false };
   state.cartItems = [];
   window.matchMedia = vi.fn().mockImplementation((q: string) => ({
     matches: false, media: q, addEventListener: () => {}, removeEventListener: () => {},
@@ -325,7 +328,7 @@ describe('TicketPanel — per-product ownership', () => {
   });
 
   it('a free-ticket owner during LIVE still sees the paid tier with its buy actions', () => {
-    state.myTickets = { data: ['tp-free'], isLoading: false };
+    state.myTickets = { data: ['tp-free'], isLoading: false, isError: false };
 
     renderPanel([FREE, PAID], makeEvent({ status: 'LIVE' }));
 
@@ -337,7 +340,7 @@ describe('TicketPanel — per-product ownership', () => {
   });
 
   it('marks the owned product "yourTicket" and never offers it again', () => {
-    state.myTickets = { data: ['tp-free'], isLoading: false };
+    state.myTickets = { data: ['tp-free'], isLoading: false, isError: false };
 
     renderPanel([FREE, PAID], makeEvent({ status: 'LIVE' }));
 
@@ -348,7 +351,7 @@ describe('TicketPanel — per-product ownership', () => {
   });
 
   it('buys the first product the viewer does not own', async () => {
-    state.myTickets = { data: ['tp-free'], isLoading: false };
+    state.myTickets = { data: ['tp-free'], isLoading: false, isError: false };
 
     renderPanel([FREE, PAID], makeEvent({ status: 'LIVE' }));
     await userEvent.click(screen.getByRole('button', { name: 'buyTicket' }));
@@ -357,7 +360,7 @@ describe('TicketPanel — per-product ownership', () => {
   });
 
   it('owning every product shows the secured panel', () => {
-    state.myTickets = { data: ['tp-free', 'tp-pro'], isLoading: false };
+    state.myTickets = { data: ['tp-free', 'tp-pro'], isLoading: false, isError: false };
 
     renderPanel([FREE, PAID], makeEvent({ status: 'LIVE' }));
 
@@ -368,7 +371,18 @@ describe('TicketPanel — per-product ownership', () => {
   // Ruling: an empty owned list while loading must never read as "access with
   // no product behind it" (secured) and then flip.
   it('does not flash the secured state while the owned list is loading', () => {
-    state.myTickets = { data: undefined, isLoading: true };
+    state.myTickets = { data: undefined, isLoading: true, isError: false };
+
+    renderPanel([FREE, PAID], makeEvent({ status: 'LIVE' }));
+
+    expect(screen.queryByText('ticketSecured')).not.toBeInTheDocument();
+    expect(screen.getByText('Pro')).toBeInTheDocument();
+  });
+
+  // QA 2026-12-05: a 401 on /my-tickets left data undefined and isLoading
+  // false, so a replay grant read as "secured" and hid the paid ticket.
+  it('does not show the secured state when the owned list failed to load', () => {
+    state.myTickets = { data: undefined, isLoading: false, isError: true };
 
     renderPanel([FREE, PAID], makeEvent({ status: 'LIVE' }));
 
@@ -377,7 +391,7 @@ describe('TicketPanel — per-product ownership', () => {
   });
 
   it('a product already in the cart links straight to checkout', () => {
-    state.myTickets = { data: ['tp-free'], isLoading: false };
+    state.myTickets = { data: ['tp-free'], isLoading: false, isError: false };
     state.cartItems = [{ ticketProductId: 'tp-pro' }];
 
     renderPanel([FREE, PAID], makeEvent({ status: 'LIVE' }));
