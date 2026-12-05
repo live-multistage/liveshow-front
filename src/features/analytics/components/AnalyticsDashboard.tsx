@@ -2,7 +2,6 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { Download } from 'lucide-react';
 import { useGetEventSalesQuery } from '../hooks/use-event-sales';
 import { useGetEventMetricsQuery } from '../hooks/use-event-metrics';
 import { useGetEventQuery } from '@/features/events/queries/get-event';
@@ -23,6 +22,12 @@ import styles from './AnalyticsDashboard.module.scss';
 
 // ─── Types ────────────────────────────────────────────────────────
 type Range = '24h' | '7d' | 'all';
+
+const PERIOD_LABEL: Record<Range, string> = {
+  '24h': 'últimas 24h',
+  '7d': 'últimos 7 dias',
+  all: 'evento completo',
+};
 
 // ─── Origin channel display metadata ─────────────────────────────
 const ORIGIN_CHANNEL_META: Record<SalesChannel, { label: string; color: string }> = {
@@ -645,13 +650,21 @@ export function AnalyticsDashboard({ eventId, eventTitle }: AnalyticsDashboardPr
   const peakAt       = metrics?.peakAt ?? null;
   const savedCount   = metrics?.savedCount ?? 0;
 
-  const conversionRate = funnel.viewCount > 0 ? funnel.purchaseCount / funnel.viewCount : null;
   const completionPct  = funnel.completionRate !== null
     ? `${(funnel.completionRate * 100).toFixed(0)}% completion rate`
     : 'sem dados suficientes';
 
-  const current = metrics?.currentWindow ?? null;
-  const previous = metrics?.previousWindow ?? null;
+  // funnel.* is always all-time; only currentWindow honours the 24h/7d range.
+  // Without a window (range "all", or an API that did not send one) the KPIs
+  // fall back to the all-time totals and say so.
+  const current = rangeWindow ? metrics?.currentWindow ?? null : null;
+  const previous = rangeWindow ? metrics?.previousWindow ?? null : null;
+  const periodLabel = PERIOD_LABEL[current ? range : 'all'];
+  const kpiViews = current ? current.viewCount : funnel.viewCount;
+  const kpiPurchases = current ? current.purchaseCount : funnel.purchaseCount;
+  const kpiAvgWatch = current ? current.avgWatchSeconds : funnel.avgWatchSeconds;
+  const conversionRate = kpiViews > 0 ? kpiPurchases / kpiViews : null;
+  const ticketsDelta = current && previous ? computeDelta(current.purchaseCount, previous.purchaseCount) : null;
   const viewsDelta = current && previous ? computeDelta(current.viewCount, previous.viewCount) : null;
   const conversionDelta = current && previous && current.viewCount > 0 && previous.viewCount > 0
     ? computeDelta(
@@ -711,10 +724,12 @@ export function AnalyticsDashboard({ eventId, eventTitle }: AnalyticsDashboardPr
       <div className={styles.header}>
         <div>
           <div className={styles.headerMeta}>
-            <span className={styles.liveBadge}>
-              <span className={styles.liveDot} />
-              AO VIVO AGORA
-            </span>
+            {eventData?.status === 'LIVE' && (
+              <span className={styles.liveBadge}>
+                <span className={styles.liveDot} />
+                AO VIVO AGORA
+              </span>
+            )}
           </div>
           <h1 className={styles.title}>{displayTitle}</h1>
           <div className={styles.titleMeta}>
@@ -733,19 +748,16 @@ export function AnalyticsDashboard({ eventId, eventTitle }: AnalyticsDashboardPr
               </button>
             ))}
           </div>
-          <button className={styles.exportBtn}>
-            <Download size={13} />
-            EXPORTAR
-          </button>
         </div>
       </div>
 
       {/* KPI Cards */}
+      <div className={styles.kpiPeriod}>Período: {periodLabel}</div>
       <div className={styles.kpiGrid}>
         <KpiCard
           label="VISUALIZAÇÕES"
-          value={metricsLoading ? '…' : fmtCompact(funnel.viewCount)}
-          sub={metricsLoading ? '…' : `${fmtCompact(funnel.uniqueViewCount)} espectadores únicos`}
+          value={metricsLoading ? '…' : fmtCompact(kpiViews)}
+          sub={metricsLoading ? '…' : current ? periodLabel : `${fmtCompact(funnel.uniqueViewCount)} espectadores únicos`}
           iconBg="rgba(255,46,158,.14)"
           iconColor="#ff8ec9"
           iconPath={<><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></>}
@@ -754,13 +766,15 @@ export function AnalyticsDashboard({ eventId, eventTitle }: AnalyticsDashboardPr
         />
         <KpiCard
           label="INGRESSOS VENDIDOS"
-          value={salesLoading ? '…' : totalOrders.toLocaleString('pt-BR')}
-          sub={salesLoading ? '…' : `${fmtCurrency(totalRevenue)} em receita`}
+          value={current
+            ? (metricsLoading ? '…' : current.purchaseCount.toLocaleString('pt-BR'))
+            : (salesLoading ? '…' : totalOrders.toLocaleString('pt-BR'))}
+          sub={current ? periodLabel : salesLoading ? '…' : `${fmtCurrency(totalRevenue)} em receita`}
           iconBg="rgba(155,123,255,.14)"
           iconColor="#bba6ff"
           iconPath={<path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-4Z" />}
-          delta="+18%"
-          deltaUp
+          delta={ticketsDelta?.delta ?? ''}
+          deltaUp={ticketsDelta?.deltaUp ?? true}
           accent
         />
         <KpiCard
@@ -775,8 +789,8 @@ export function AnalyticsDashboard({ eventId, eventTitle }: AnalyticsDashboardPr
         />
         <KpiCard
           label="TEMPO MÉDIO ASSISTIDO"
-          value={metricsLoading ? '…' : fmtAvgWatch(funnel.avgWatchSeconds)}
-          sub={metricsLoading ? '…' : completionPct}
+          value={metricsLoading ? '…' : fmtAvgWatch(kpiAvgWatch)}
+          sub={metricsLoading ? '…' : current ? periodLabel : completionPct}
           iconBg="rgba(255,209,102,.14)"
           iconColor="#ffd166"
           iconPath={<><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>}
@@ -786,7 +800,7 @@ export function AnalyticsDashboard({ eventId, eventTitle }: AnalyticsDashboardPr
         <KpiCard
           label="SALVOS"
           value={metricsLoading ? '…' : fmtCompact(savedCount)}
-          sub="pessoas salvaram o evento"
+          sub={current ? 'total do evento' : 'pessoas salvaram o evento'}
           iconBg="rgba(127,224,160,.14)"
           iconColor="#7fe0a0"
           iconPath={<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />}
@@ -796,7 +810,7 @@ export function AnalyticsDashboard({ eventId, eventTitle }: AnalyticsDashboardPr
         <KpiCard
           label="TROCAS DE CÂMERA"
           value={metricsLoading ? '…' : fmtCompact(funnel.cameraSwitchCount)}
-          sub="mudanças de ângulo/grade"
+          sub={current ? 'total do evento' : 'mudanças de ângulo/grade'}
           iconBg="rgba(187,166,255,.14)"
           iconColor="#bba6ff"
           iconPath={<><rect x="3" y="5" width="14" height="14" rx="2" /><path d="M17 9l4-2v10l-4-2" /></>}

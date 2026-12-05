@@ -129,25 +129,15 @@
   background: rgba(255,46,158,.14);
   color: #ff5fb4;
 }
-.exportBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: transparent;
-  border: 1px solid rgba(255,255,255,.14);
-  color: #e7e7ea;
+
+// ── KPI Grid ───────────────────────────────────────────────────────
+.kpiPeriod {
+  margin-bottom: 10px;
   font-family: var(--font-space-mono), 'Space Mono', monospace;
   font-size: 11px;
   letter-spacing: .06em;
-  padding: 0 16px;
-  height: 40px;
-  border-radius: 12px;
-  cursor: pointer;
-  transition: border-color 0.15s, color 0.15s;
-  &:hover { border-color: rgba(255,46,158,.4); color: #fff; }
+  color: #8f8f97;
 }
-
-// ── KPI Grid ───────────────────────────────────────────────────────
 .kpiGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
