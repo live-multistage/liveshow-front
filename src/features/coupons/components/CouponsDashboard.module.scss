@@ -579,7 +579,8 @@ $yellow: #ffd166;
 
   .statusCell { justify-content: space-between; }
 
-  [data-label]::before {
+  // Scoped to .row: CSS Modules rejects a selector with no local class.
+  .row [data-label]::before {
     content: attr(data-label);
     display: block;
     margin-bottom: 4px;
