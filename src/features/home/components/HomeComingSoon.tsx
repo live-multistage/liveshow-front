@@ -13,6 +13,12 @@ const PROOFS = [
   { key: 'tickets', Icon: Ticket },
   { key: 'replay', Icon: History },
 ] as const;
+// Painted back to front: the live one sits on top.
+const MONITORS = [
+  { pos: 'left', cam: 'CAM 01', live: false },
+  { pos: 'right', cam: 'CAM 03', live: false },
+  { pos: 'center', cam: 'CAM 02', live: true },
+] as const;
 
 // Shown on the home when the platform has no events to headline. It talks to
 // viewers: what will stream here and how to get told when it does. Visitors are
@@ -29,7 +35,6 @@ export function HomeComingSoon() {
   return (
     <div className={styles.root}>
       <section className={styles.hero} aria-labelledby="home-coming-soon-title">
-        <div className={styles.glow} aria-hidden="true" />
         <div className={styles.wrap}>
           <div>
             <span className={styles.label}>
@@ -55,19 +60,22 @@ export function HomeComingSoon() {
               <p className={styles.hint}>{t(`${who}.hint`)}</p>
             </div>
           </div>
+          {/* Three idle camera monitors: the multi-camera product, before the stream starts. */}
           <div className={styles.stack} aria-hidden="true">
-            {(['p1', 'p3', 'p2'] as const).map((p) => (
-              <div key={p} className={`${styles.poster} ${styles[p]}`}>
-                <span className={styles.tag}>{t(p === 'p2' ? 'posterLive' : 'poster')}</span>
-                {p === 'p2' ? (
+            {MONITORS.map(({ pos, cam, live }) => (
+              <div key={pos} className={`${styles.monitor} ${styles[pos]}`}>
+                <span className={styles.corners} />
+                <span className={styles.cam}>
+                  {live ? <span className={styles.rec} /> : null}
+                  {cam}
+                </span>
+                {live ? (
                   <span className={styles.bell}>
                     <Bell size={26} strokeWidth={1.8} />
                   </span>
                 ) : null}
-                <span className={styles.cap}>
-                  <span className={styles.bar} />
-                  <span className={`${styles.bar} ${styles.short}`} />
-                </span>
+                <span className={styles.timecode}>00:00:00:00</span>
+                <span className={styles.tag}>{t(live ? 'posterLive' : 'poster')}</span>
               </div>
             ))}
           </div>
