@@ -169,3 +169,5 @@ $r-sm: map.get($radius, sm);
 
 // DS Tabs list doesn't scroll; at 390px the three labels overflow.
 .tabs :global([role='tablist']) { overflow-x: auto; scrollbar-width: none; }
+// DS tabs shrink and wrap their labels; keep them whole so the list scrolls instead.
+.tabs :global([role='tab']) { flex-shrink: 0; white-space: nowrap; }
