@@ -271,7 +271,7 @@ function Stage(gridProps: PlayerStagePartProps) {
       analytics.track('playback_started', {
         eventId: playbackEventId,
         mode: trackedMode,
-        quality: qualityAnalyticsLabel(qualityRef.current.currentLevel, qualityRef.current.levels),
+        quality: qualityAnalyticsLabel(qualityRef.current.currentHeight, qualityRef.current.levels),
         latencyMode,
         startupMs: Date.now() - openedAtRef.current,
       });
@@ -311,7 +311,7 @@ function Stage(gridProps: PlayerStagePartProps) {
             onPlaying={handlePlaying}
             onBuffered={handleBuffered}
             cameras={shell.stageCameras}
-            selectedLevel={quality.currentLevel}
+            selectedHeight={quality.currentHeight}
             onLevelsReady={quality.onLevelsReady}
             globalMuted={audio.globalMuted}
             onGlobalMutedChange={audio.setGlobalMuted}

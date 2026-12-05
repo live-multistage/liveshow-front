@@ -31,7 +31,7 @@ interface VideoPanelProps {
   onSelect?: () => void;
   isFocused?: boolean;
   showLabel?: boolean;
-  selectedLevel?: number;
+  selectedHeight?: number;
   onLevelsReady?: (levels: QualityLevel[]) => void;
   // Camera whose audio track should play through this panel's hls instance
   // (live AND replay — both use hls.js; only Safari's native HLS path, which
@@ -40,10 +40,10 @@ interface VideoPanelProps {
   selectedAudioCameraId?: string;
   // Language track of the selected audio camera (see usePlayerAudio).
   selectedAudioTrackIndex?: number;
-  // Pin this panel to the smallest rendition, overriding selectedLevel. Used
+  // Pin this panel to the smallest rendition, overriding selectedHeight. Used
   // for background/thumbnail panels (hidden, PIP, rail, strip previews) that
   // stay decoding for instant switching but don't need full quality — cuts
-  // their CPU/bandwidth. Cleared (→ auto/selectedLevel) the moment the panel
+  // their CPU/bandwidth. Cleared (→ auto/selectedHeight) the moment the panel
   // becomes the main view, which upshifts over a segment or two, no reload.
   lowQuality?: boolean;
   // Controlled from LivePlayer's toolbar — one mute switch for every tile,
@@ -123,7 +123,7 @@ export function VideoPanel({
   onSelect,
   isFocused = false,
   showLabel = true,
-  selectedLevel,
+  selectedHeight,
   onLevelsReady,
   selectedAudioCameraId,
   selectedAudioTrackIndex,
@@ -162,7 +162,7 @@ export function VideoPanel({
     isFocused,
     dvrActive,
     paused,
-    selectedLevel,
+    selectedHeight,
     lowQuality,
     selectedAudioCameraId,
     selectedAudioTrackIndex,

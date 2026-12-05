@@ -152,16 +152,16 @@ function Quality() {
   const { shell, playbackEventId } = usePlayer();
   const t = useTranslations('player');
   const analytics = useAnalytics();
-  const { levels, currentLevel, qualityLabel, onSelectLevel } = shell.quality;
+  const { levels, currentHeight, qualityLabel, onSelectLevel } = shell.quality;
 
   if (levels.length === 0) return null;
 
   const handleSelect = (id: string) => {
     const next = Number(id);
-    if (next !== currentLevel) {
+    if (next !== currentHeight) {
       analytics.track('quality_changed', {
         eventId: playbackEventId,
-        from: qualityAnalyticsLabel(currentLevel, levels),
+        from: qualityAnalyticsLabel(currentHeight, levels),
         to: qualityAnalyticsLabel(next, levels),
         auto: next === AUTO_LEVEL,
       });
@@ -173,9 +173,9 @@ function Quality() {
     <PlayerMenu
       items={[
         { id: String(AUTO_LEVEL), label: t('qualityAuto') },
-        ...levels.map(({ index, height }) => ({ id: String(index), label: `${height}p` })),
+        ...levels.map(({ height }) => ({ id: String(height), label: `${height}p` })),
       ]}
-      activeId={String(currentLevel)}
+      activeId={String(currentHeight)}
       onSelect={handleSelect}
       trigger={qualityLabel}
       triggerClassName={controls.qualityBtn}

@@ -15,6 +15,8 @@ import type { LiveCamera } from '../types/live.types';
 import { audioTrackIndexForCamera } from '../components/audio-track';
 import { reachableLivePosition, watchStuckStart } from './hls-start-watchdog';
 import { longGopLiveSync } from './long-gop-latency';
+import { levelIndexForHeight } from './quality-height';
+import { AUTO_LEVEL } from './use-quality-levels';
 
 export interface QualityLevel {
   index: number;
@@ -126,6 +128,10 @@ function lowestLevelIndex(hls: Hls): number {
   return min;
 }
 
+function heightToLevel(hls: Hls, height: number): number {
+  return height === AUTO_LEVEL ? AUTO_LEVEL : levelIndexForHeight(hls.levels, height);
+}
+
 // Best-effort unmuted autoplay (YouTube-style): try to play with sound; if the
 // browser blocks autoplay-with-sound, fall back to muted (always allowed) and
 // notify the parent so its mute UI matches reality. Only attempts unmuted when
@@ -155,7 +161,8 @@ export interface UseHlsPlayerOptions {
   // Replay's shared paused state — read at MANIFEST_PARSED time to decide
   // whether a freshly-parsed panel may autoplay.
   paused?: boolean;
-  selectedLevel?: number;
+  // Target height in px (-1 = auto), resolved per panel against its own ladder.
+  selectedHeight?: number;
   lowQuality: boolean;
   selectedAudioCameraId?: string;
   // Source track of the selected audio camera (language). 0 = program audio.
@@ -195,7 +202,7 @@ export function useHlsPlayer({
   isFocused,
   dvrActive = false,
   paused,
-  selectedLevel,
+  selectedHeight,
   lowQuality,
   selectedAudioCameraId,
   selectedAudioTrackIndex = 0,
@@ -215,8 +222,8 @@ export function useHlsPlayer({
   // quality choice rather than whatever it was when the load effect ran.
   const lowQualityRef = useRef(lowQuality);
   lowQualityRef.current = lowQuality;
-  const selectedLevelRef = useRef(selectedLevel);
-  selectedLevelRef.current = selectedLevel;
+  const selectedHeightRef = useRef(selectedHeight);
+  selectedHeightRef.current = selectedHeight;
   // llPath carries a fresh ?token= on every 5s playback poll — a new string
   // each time. The build effect must NOT depend on it (that would rebuild
   // the player every poll); it depends on the stable hasLl boolean below.
@@ -248,7 +255,7 @@ export function useHlsPlayer({
     if (!hls.levels || hls.levels.length === 0) return;
     hls.currentLevel = lowQualityRef.current
       ? lowestLevelIndex(hls)
-      : (selectedLevelRef.current ?? -1);
+      : heightToLevel(hls, selectedHeightRef.current ?? AUTO_LEVEL);
   };
 
   const [error, setError] = useState(false);
@@ -647,7 +654,7 @@ export function useHlsPlayer({
   useEffect(() => {
     if (hlsRef.current) applyLevel(hlsRef.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lowQuality, selectedLevel]);
+  }, [lowQuality, selectedHeight]);
 
   useEffect(() => {
     const hls = hlsRef.current;
