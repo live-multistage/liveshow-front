@@ -1,3 +1,5 @@
+@use '../../../../styles/_variables' as *;
+
 .table {
   width: 100%;
   border-collapse: collapse;
@@ -26,6 +28,29 @@
     border-top: 1px solid rgba(255, 255, 255, .06);
     font-size: 13.5px;
     vertical-align: middle;
+  }
+}
+
+// Phones: the columns (TESTE/AÇÕES) were cut off by the card, so each row
+// becomes a stacked card with the header hidden.
+@media (max-width: $sm) {
+  .headRow { display: none; }
+
+  .bodyRow {
+    display: block;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, .06);
+
+    td {
+      display: block;
+      padding: 4px 0;
+      border-top: none;
+    }
+
+    td:last-child > div {
+      justify-content: flex-start;
+      flex-wrap: wrap;
+    }
   }
 }
 
