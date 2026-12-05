@@ -6334,5 +6334,14 @@
     "ruleBitrate": "One of the qualities is over 8000 Kbps. Lower its bitrate.",
     "ruleBitrateTotal": "The qualities add up to more than 16000 Kbps. Lower the bitrate.",
     "ruleRungStalled": "One of the qualities stopped arriving."
+  },
+  "streamLabels": {
+    "stream0": "Main broadcast",
+    "streamN": "Broadcast {n}",
+    "stage0": "Main stage",
+    "stageN": "Stage {n}",
+    "feed0": "Main",
+    "feedN": "Angle {n}",
+    "cameraN": "Camera {n}"
   }
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEventCamerasQuery, useEventStreamsQuery, useIngestPreviewCameras } from '@/features/streams';
+import { useStreamLabels } from '@/features/streams/utils/stream-labels';
 
 export interface ChannelCamera {
   id: string;
@@ -20,6 +21,7 @@ export function useChannelCameras(broadcastEventId: string): {
   withSignal: number;
   isLoading: boolean;
 } {
+  const labels = useStreamLabels();
   const eventId = broadcastEventId || null;
   const { cameras, isLoading } = useEventCamerasQuery(eventId);
   const { data: streams = [] } = useEventStreamsQuery(eventId);
@@ -31,8 +33,8 @@ export function useChannelCameras(broadcastEventId: string): {
 
   const withContext = cameras.map((camera) => ({
     id: camera.id,
-    name: camera.name,
-    stageName: camera.stageName,
+    name: labels.camera(camera),
+    stageName: labels.stage({ name: camera.stageName, position: camera.stagePosition }),
     live: liveIds.has(camera.id),
   }));
 

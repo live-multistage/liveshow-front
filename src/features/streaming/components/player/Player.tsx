@@ -303,7 +303,7 @@ function Stage(gridProps: PlayerStagePartProps) {
         pauseAdLayout={shell.pauseAdLayout}
         adsEnabled={adsEnabled}
       >
-        {offlineStream && <TransmissionOfflineState title={offlineStream.title} />}
+        {offlineStream && <TransmissionOfflineState title={offlineStream.title} position={offlineStream.position} />}
         {shell.activeStage && !offlineStream && (
           <CameraGrid
             key={shell.activeStage.stageId}

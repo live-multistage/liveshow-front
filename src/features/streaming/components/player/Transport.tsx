@@ -13,6 +13,7 @@ import controls from '../transport/transport-controls.module.scss';
 import { useAnalytics } from '@/lib/analytics/tracking';
 import { AUTO_LEVEL, qualityAnalyticsLabel } from '../../hooks/use-quality-levels';
 import { usePlayer } from './PlayerContext';
+import { useStreamLabels } from '@/features/streams/utils/stream-labels';
 import styles from './Transport.module.scss';
 
 // <LiveBadge/> or <ReplayBadge/> — the bar doesn't know which mode it serves.
@@ -80,13 +81,14 @@ function Volume() {
 function AudioCamera() {
   const { shell } = usePlayer();
   const t = useTranslations('player');
+  const labels = useStreamLabels();
   const { stageCameras, audio } = shell;
 
   if (stageCameras.length <= 1) return null;
 
   return (
     <PlayerMenu
-      items={stageCameras.map((camera) => ({ id: camera.cameraId, label: camera.name }))}
+      items={stageCameras.map((camera) => ({ id: camera.cameraId, label: labels.camera(camera) }))}
       activeId={audio.effectiveAudioCameraId}
       onSelect={audio.handleAudioCameraChange}
       trigger={<Settings size={16} />}

@@ -6,6 +6,7 @@ import type { LiveCamera } from '../types/live.types';
 import type { ViewMode } from './camera-layout';
 import { DRAWER_W, DRAWER_BOTTOM, MAX_ACTIVE_CAMERAS } from './camera-layout';
 import styles from './CameraGrid.module.scss';
+import { useStreamLabels } from '@/features/streams/utils/stream-labels';
 
 const MODES: { id: ViewMode; labelKey: string; icon: typeof Square }[] = [
   { id: 'solo', labelKey: 'viewModeSolo', icon: Square },
@@ -41,6 +42,7 @@ export function CameraDrawer({
   onClose,
 }: CameraDrawerProps) {
   const t = useTranslations('player');
+  const labels = useStreamLabels();
 
   return (
     <div className={styles.drawer} style={{ width: DRAWER_W, bottom: DRAWER_BOTTOM }}>
@@ -97,7 +99,7 @@ export function CameraDrawer({
                 }}
                 title={isLibras ? t('librasWindowMandatory') : t('removeFromComposition')}
               >
-                <span className={styles.activeRowName}>{c.name}</span>
+                <span className={styles.activeRowName}>{labels.camera(c)}</span>
                 {isLibras ? (
                   <span className={styles.activeRowLibras}>LIBRAS</span>
                 ) : (

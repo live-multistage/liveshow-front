@@ -17,6 +17,7 @@ import type { ReplaySegmentCoverage } from '../utils/replay-timeline';
 import { CameraPlaceholder } from './CameraPlaceholder';
 import { CameraOfflinePoster } from './CameraOfflinePoster';
 import styles from './VideoPanel.module.scss';
+import { useStreamLabels } from '@/features/streams/utils/stream-labels';
 
 // Re-exported so existing importers (CameraGrid, tests) keep their paths.
 export { playBestEffort } from '../hooks/use-hls-player';
@@ -149,6 +150,7 @@ export function VideoPanel({
   onBuffered,
 }: VideoPanelProps) {
   const t = useTranslations('player');
+  const cameraName = useStreamLabels().camera(camera);
   const analytics = useAnalytics();
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -175,7 +177,7 @@ export function VideoPanel({
       console.warn(`[ll-fallback] camera=${camera.cameraId} reason=${reason} detail=${detail ?? '-'}`);
     },
     onFatalError: () => {
-      toast.error(t('signalLostTitle', { name: camera.name }), {
+      toast.error(t('signalLostTitle', { name: cameraName }), {
         id: `stream-error-${camera.cameraId}`,
         description: t('signalLostDesc'),
       });
@@ -285,7 +287,7 @@ export function VideoPanel({
                 LIVE
               </span>
             )}
-            <span className={styles.cameraLabel}>{camera.name}</span>
+            <span className={styles.cameraLabel}>{cameraName}</span>
           </div>
         )}
         {showMuteButton && mode === 'live' && (

@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { Button } from '@/shared/components/Button';
 import { useDeleteStreamMutation } from '../mutations/stream.mutations';
 import type { StreamResponse } from '../types/stream.types';
+import { useStreamLabels } from '../utils/stream-labels';
 import styles from './StreamBuilder.module.scss';
 
 const STATUS_LABEL = {
@@ -29,7 +30,7 @@ interface Props {
   end: LifecycleAction;
   cancel: LifecycleAction;
   rollback: LifecycleAction;
-  onRename: (title: string, description?: string) => Promise<unknown>;
+  onRename: (title: string | null, description?: string) => Promise<unknown>;
   isRenaming: boolean;
   onDeleted?: (id: string) => void;
   // false for a program-owned stream: it never transitions LIVE, so
@@ -45,10 +46,11 @@ export function StreamHeader({
   onMove, canMoveUp, canMoveDown,
 }: Props) {
   const t = useTranslations('controlRoom');
+  const labels = useStreamLabels();
   const { status } = stream;
   const isTerminal = status === 'ENDED' || status === 'CANCELLED';
   const [editing, setEditing] = useState(false);
-  const [title, setTitle] = useState(stream.title);
+  const [title, setTitle] = useState(stream.title ?? '');
   const [description, setDescription] = useState(stream.description ?? '');
   const [renameError, setRenameError] = useState<string | null>(null);
   const del = useDeleteStreamMutation(stream.eventId, onDeleted);
@@ -56,7 +58,7 @@ export function StreamHeader({
   // Builder stays mounted across stream selection changes (no key), so re-seed
   // the edit inputs when a different stream is selected to avoid stale values.
   useEffect(() => {
-    setTitle(stream.title);
+    setTitle(stream.title ?? '');
     setDescription(stream.description ?? '');
     setEditing(false);
   }, [stream.id]);
@@ -77,10 +79,10 @@ export function StreamHeader({
           <Button
             size="sm" variant="success" isLoading={isRenaming}
             onClick={async () => {
-              if (!title.trim()) return;
               setRenameError(null);
               try {
-                await onRename(title.trim(), description.trim() || undefined);
+                // Blank title = back to the localized default name.
+                await onRename(title.trim() || null, description.trim() || undefined);
                 setEditing(false);
               } catch {
                 setRenameError('Falha ao salvar. Tente novamente.');
@@ -103,7 +105,7 @@ export function StreamHeader({
           {status === 'LIVE' && <span className={styles.pulse} />}
           {STATUS_LABEL[status]}
         </span>
-        <h2 className={styles.streamTitle}>{stream.title}</h2>
+        <h2 className={styles.streamTitle}>{labels.stream(stream)}</h2>
         {stream.description && <p className={styles.streamDesc}>{stream.description}</p>}
         <div className={styles.streamActionsWrap}>
           {onMove && (

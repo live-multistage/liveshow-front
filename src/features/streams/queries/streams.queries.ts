@@ -5,9 +5,11 @@ import { streamsService } from '../services/streams.service';
 import type { StageResponse, CameraResponse, FeedResponse } from '../types/stream.types';
 
 export interface CameraWithContext extends CameraResponse {
-  stageName: string;
+  // Raw stage name (null = default label) and its position, to label it.
+  stageName: string | null;
+  stagePosition: number;
   stageSlug: string;
-  feedName: string;
+  feedName: string | null;
 }
 
 export const STREAM_KEYS = {
@@ -172,6 +174,7 @@ export function useEventCamerasQuery(eventId: string | null): {
         return cams.map((c) => ({
           ...c,
           stageName: stage.name,
+          stagePosition: stage.position,
           stageSlug: stage.slug,
           feedName: feed.name,
         }));

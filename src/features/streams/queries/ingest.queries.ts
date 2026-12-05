@@ -3,6 +3,7 @@
 import { useQuery, useQueries } from '@tanstack/react-query';
 import { streamsService } from '../services/streams.service';
 import { STREAM_KEYS } from './streams.queries';
+import { useStreamLabels } from '../utils/stream-labels';
 import type { ObsMultitrackEncoder } from '../types/stream.types';
 
 export const INGEST_KEYS = {
@@ -51,6 +52,7 @@ export interface IngestPreviewCamera {
 // (primary first). Mirrors useOnAirCamera, but keyed on ingest `live` instead
 // of a RUNNING transcode job — so it resolves at READY, before going live.
 export function useIngestPreviewCameras(streamId: string | null, enabled: boolean): IngestPreviewCamera[] {
+  const labels = useStreamLabels();
   const stagesQuery = useQuery({
     queryKey: STREAM_KEYS.stages(streamId ?? ''),
     queryFn: () => streamsService.listStages(streamId!),
@@ -61,12 +63,12 @@ export function useIngestPreviewCameras(streamId: string | null, enabled: boolea
   const feedQueries = useQueries({
     queries: stages.map((stage) => ({
       queryKey: INGEST_KEYS.onAirFeeds(stage.id),
-      queryFn: async () => ({ feeds: await streamsService.listFeeds(stage.id), stageName: stage.name }),
+      queryFn: async () => ({ feeds: await streamsService.listFeeds(stage.id), stage: { name: stage.name, position: stage.position } }),
       enabled: enabled && stages.length > 0,
     })),
   });
   const feedsWithStage = feedQueries.flatMap((q) =>
-    q.data ? q.data.feeds.map((feed) => ({ feed, stageName: q.data!.stageName })) : [],
+    q.data ? q.data.feeds.map((feed) => ({ feed, stageName: labels.stage(q.data!.stage) })) : [],
   );
 
   // Shares INGEST_KEYS.feed(feedId) with useFeedIngestQuery, so the shape stored
@@ -86,7 +88,7 @@ export function useIngestPreviewCameras(streamId: string | null, enabled: boolea
     q.data
       ? q.data.cameras
           .filter((c) => c.enabled && c.live)
-          .map((c) => ({ cameraId: c.id, cameraName: c.name, stageName: feedsWithStage[i].stageName, priority: c.priority }))
+          .map((c) => ({ cameraId: c.id, cameraName: labels.camera(c), stageName: feedsWithStage[i].stageName, priority: c.priority }))
       : [],
   );
   return candidates
@@ -158,6 +160,7 @@ export function useOnAirCamera(streamId: string | null, enabled: boolean): {
   onAir: OnAirCamera | null;
   isLoading: boolean;
 } {
+  const labels = useStreamLabels();
   const stagesQuery = useQuery({
     queryKey: STREAM_KEYS.stages(streamId ?? ''),
     queryFn: () => streamsService.listStages(streamId!),
@@ -168,12 +171,12 @@ export function useOnAirCamera(streamId: string | null, enabled: boolean): {
   const feedQueries = useQueries({
     queries: stages.map((stage) => ({
       queryKey: INGEST_KEYS.onAirFeeds(stage.id),
-      queryFn: async () => ({ feeds: await streamsService.listFeeds(stage.id), stageName: stage.name }),
+      queryFn: async () => ({ feeds: await streamsService.listFeeds(stage.id), stage: { name: stage.name, position: stage.position } }),
       enabled: enabled && stages.length > 0,
     })),
   });
   const feedsWithStage = feedQueries.flatMap((q) =>
-    q.data ? q.data.feeds.map((feed) => ({ feed, stageName: q.data!.stageName })) : [],
+    q.data ? q.data.feeds.map((feed) => ({ feed, stageName: labels.stage(q.data!.stage) })) : [],
   );
 
   const cameraQueries = useQueries({
@@ -201,7 +204,7 @@ export function useOnAirCamera(streamId: string | null, enabled: boolean): {
   jobQueries.forEach((q, i) => {
     if (onAir || !q.data || q.data.status !== 'RUNNING') return;
     const cam = cameras[i];
-    onAir = { cameraId: cam.id, cameraName: cam.name, stageName: cam.stageName, packageId: q.data.packageId, startedAt: q.data.startedAt };
+    onAir = { cameraId: cam.id, cameraName: labels.camera(cam), stageName: cam.stageName, packageId: q.data.packageId, startedAt: q.data.startedAt };
   });
 
   const isLoading =

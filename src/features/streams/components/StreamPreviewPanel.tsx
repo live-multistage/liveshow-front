@@ -7,6 +7,7 @@ import { useViewerCount } from '@/features/streaming';
 import { useOnAirCamera, useIngestPreviewCameras, useCameraPreviewQuery } from '../queries/ingest.queries';
 import { HlsVideo } from './HlsVideo';
 import type { StreamResponse } from '../types/stream.types';
+import { useStreamLabels } from '../utils/stream-labels';
 import styles from './StreamPreviewPanel.module.scss';
 
 interface Props {
@@ -20,6 +21,7 @@ interface Props {
 // signal, so producers can frame cameras before going live. Hidden otherwise.
 export function StreamPreviewPanel({ stream, eventId, eventTitle }: Props) {
   const t = useTranslations('controlRoom');
+  const labels = useStreamLabels();
   const isLive = stream.status === 'LIVE';
   const isReady = stream.status === 'READY';
 
@@ -74,7 +76,7 @@ export function StreamPreviewPanel({ stream, eventId, eventTitle }: Props) {
             <span className={styles.dot} />
             {isLive ? t('onAir') : t('ready')}
           </div>
-          <h2 className={styles.title}>{stream.title}</h2>
+          <h2 className={styles.title}>{labels.stream(stream)}</h2>
           {eventTitle && <div className={styles.subtitle}>{eventTitle} · {t('mainStream')}</div>}
 
           {isLive && (

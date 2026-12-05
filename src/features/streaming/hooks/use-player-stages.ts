@@ -8,7 +8,8 @@ import { useTranslations } from 'next-intl';
 // matter here.
 export interface PlayerStageLike<C extends { cameraId: string; priority: number }> {
   stageId: string;
-  name: string;
+  // null = never named; the player shows the localized default.
+  name: string | null;
   slug: string;
   position: number;
   cameras: C[];

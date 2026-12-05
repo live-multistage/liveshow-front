@@ -17,6 +17,7 @@ import { useStreamCamerasQuery } from '@/features/streams/queries/streams.querie
 import type { StreamResponse } from '@/features/streams/types/stream.types';
 import { startAllCameras, stopAllCameras, type OrchestrationResult } from '../lib/stream-camera-orchestration';
 import type { CallVendorRequest } from '../lib/camera-transmission';
+import { useStreamLabels } from '@/features/streams/utils/stream-labels';
 
 interface StreamLifecycleBarProps {
   stream: StreamResponse;
@@ -41,6 +42,7 @@ function summarize(result: OrchestrationResult): string {
 }
 
 export function StreamLifecycleBar({ stream, eventId, obsConnected, callVendorRequest }: StreamLifecycleBarProps) {
+  const labels = useStreamLabels();
   const queryClient = useQueryClient();
   const { cameras, isLoading: camerasLoading } = useStreamCamerasQuery(stream.id);
 
@@ -99,7 +101,7 @@ export function StreamLifecycleBar({ stream, eventId, obsConnected, callVendorRe
     <div className={styles.lifecycleBar}>
       <div className={styles.row}>
         <Badge variant={STATUS_BADGE_VARIANT[stream.status]}>{STATUS_LABEL[stream.status]}</Badge>
-        <span className={styles.cardTitle}>{stream.title}</span>
+        <span className={styles.cardTitle}>{labels.stream(stream)}</span>
       </div>
       <div className={styles.rowWrap}>
         {stream.status === 'DRAFT' && (

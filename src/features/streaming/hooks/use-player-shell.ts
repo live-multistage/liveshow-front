@@ -14,12 +14,13 @@ import { useCameraSelection } from './use-camera-selection';
 import { usePlayerStages } from './use-player-stages';
 import type { PlayerStageLike } from './use-player-stages';
 import { usePlayerHotkeys, VOLUME_STEP, clampVolume } from './use-player-hotkeys';
+import { useStreamLabels } from '@/features/streams/utils/stream-labels';
 
 // A transmission as the shell needs it — live streams carry `live`, replay
 // streams don't (they carry their own timeline, which the replay layer reads).
 export interface PlayerStreamLike<C extends { cameraId: string; priority: number }> {
   id: string;
-  title: string;
+  title: string | null;
   position: number;
   live?: boolean;
   // Replay only: length of this transmission's replay window (the selector shows it).
@@ -81,6 +82,7 @@ export function usePlayerShell({
   onStageChange,
   hotkeysEnabled = true,
 }: UsePlayerShellOptions) {
+  const labels = useStreamLabels();
   const containerRef = useRef<HTMLDivElement>(null);
   const { isFullscreen, toggleFullscreen } = useFullscreen(containerRef);
   const { togglePictureInPicture } = usePictureInPicture(containerRef);
@@ -189,8 +191,8 @@ export function usePlayerShell({
   const quality = useQualityLevels();
 
   const effectiveViewMode: ViewMode = activeCameraIds.length <= 1 ? 'solo' : viewMode;
-  const mainCameraName = stageCameras.find((c) => c.cameraId === effectiveMainCameraId)?.name;
-  const metaLine = [activeStage?.name, mainCameraName, quality.qualityLabel].filter(Boolean).join(' · ');
+  const mainCamera = stageCameras.find((c) => c.cameraId === effectiveMainCameraId);
+  const metaLine = [activeStage && labels.stage(activeStage), mainCamera && labels.camera(mainCamera), quality.qualityLabel].filter(Boolean).join(' · ');
 
   usePlayerHotkeys({
     onToggleFullscreen: toggleFullscreen,

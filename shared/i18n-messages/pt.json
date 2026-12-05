@@ -6334,5 +6334,14 @@
     "ruleBitrate": "Uma das qualidades passou de 8000 Kbps. Reduza a taxa de bits dela.",
     "ruleBitrateTotal": "A soma das qualidades passou de 16000 Kbps. Reduza a taxa de bits.",
     "ruleRungStalled": "Uma das qualidades parou de chegar."
+  },
+  "streamLabels": {
+    "stream0": "Transmissão principal",
+    "streamN": "Transmissão {n}",
+    "stage0": "Palco principal",
+    "stageN": "Palco {n}",
+    "feed0": "Principal",
+    "feedN": "Ângulo {n}",
+    "cameraN": "Câmera {n}"
   }
 }
