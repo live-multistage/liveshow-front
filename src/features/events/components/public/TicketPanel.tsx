@@ -87,10 +87,11 @@ export function TicketPanel({ event, tickets }: Props) {
   // must never hide the paid full event. While the owned list is unknown we
   // pass hasAccess=false: an empty list plus access would read as "granted
   // outside orders" (secured) and flash before flipping to the real state.
+  // Same when the query failed: an error is "unknown", not "owns nothing".
   const myTickets = useMyEventTicketsQuery(event.id, isLoggedIn);
   const view = buildTicketPanelView(tickets, myTickets.data ?? [], {
     isFinished,
-    hasAccess: owns && !myTickets.isLoading,
+    hasAccess: owns && myTickets.isSuccess,
   });
   const ownsSome = view.tiers.some((tier) => tier.state === 'owned');
   const ticket = view.buyable.find((t) => t.id === selected) ?? view.buyable[0];

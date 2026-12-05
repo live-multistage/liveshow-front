@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useOrganizationMembers } from '../hooks/use-organization-members';
 import { useOrganizationEvents } from '../hooks/use-organizations';
-import { useOrganizationSettings } from '../hooks/use-organization-settings';
 import type { OrganizationResponse } from '../types/organization.types';
 import styles from './OrganizationHeader.module.scss';
 
@@ -61,16 +60,12 @@ export function OrganizationHeader({ organization: org }: Props) {
 
   const { data: members = [] }  = useOrganizationMembers(org.id);
   const { data: allEvents = [] } = useOrganizationEvents(org.id, 'all');
-  const { data: settings }      = useOrganizationSettings(org.id);
 
-  const bannerUrl  = org.bannerUrl ?? settings?.bannerUrl ?? null;
-  const logoUrl    = org.logoUrl   ?? settings?.logoUrl   ?? null;
+  const bannerUrl  = org.bannerUrl ?? null;
+  const logoUrl    = org.logoUrl   ?? null;
   const logoColor  = avatarColor(org.id);
   const initials   = getInitials(org.name);
   const foundedYear = new Date(org.createdAt).getFullYear();
-  const city       = settings?.city;
-  const country    = settings?.country;
-  const location   = [city, country].filter(Boolean).join(', ');
 
   const badgeCounts: Record<string, number> = {
     events: allEvents.length,
@@ -109,12 +104,6 @@ export function OrganizationHeader({ organization: org }: Props) {
             <span>@{org.slug}</span>
             <span className={styles.dot}>·</span>
             <span>Fundada em {foundedYear}</span>
-            {location && (
-              <>
-                <span className={styles.dot}>·</span>
-                <span>{location}</span>
-              </>
-            )}
           </div>
         </div>
 

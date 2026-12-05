@@ -30,6 +30,7 @@ import { EventSchedule } from '../public/EventSchedule';
 import { VodUploadCard } from '../VodUploadCard/VodUploadCard';
 import { EventMetadataSection } from '@/features/metadata';
 import { formatDate, formatTime, formatDuration } from '../../utils/event-formatters';
+import { toDateTimeLocal } from '@/shared/components/DateTimePicker/date-time-input.utils';
 import { eventHref, publicOrigin } from '../../utils/slug';
 import type { EventResponse } from '../../types/event.types';
 import styles from './EventDashboardDetailContent.module.scss';
@@ -38,10 +39,6 @@ const STATUS_MOD: Record<string, string> = {
   DRAFT: styles.statusDraft, PUBLISHED: styles.statusPublished, SCHEDULED: styles.statusPublished,
   LIVE: styles.statusLive, FINISHED: styles.statusFinished, CANCELLED: styles.statusCancelled,
 };
-
-function toDatetimeLocal(iso: string) {
-  return new Date(iso).toISOString().slice(0, 16);
-}
 
 interface Props {
   id: string;
@@ -99,8 +96,8 @@ export function EventDashboardDetailContent({
       slug: event.slug,
       title: event.title,
       description: event.description,
-      startsAt: toDatetimeLocal(event.startsAt),
-      endsAt: toDatetimeLocal(event.endsAt),
+      startsAt: toDateTimeLocal(new Date(event.startsAt)),
+      endsAt: toDateTimeLocal(new Date(event.endsAt)),
       latencyMode: event.latencyMode ?? 'STANDARD',
       publiclyFunded: event.publiclyFunded ?? false,
     });

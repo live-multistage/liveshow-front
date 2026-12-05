@@ -415,6 +415,20 @@ describe('EventDashboardDetailContent finished-event editing', () => {
     expect(payload.endsAt).toBeDefined();
     expect(payload.latencyMode).toBe('STANDARD');
   });
+
+  // QA 2026-12-05: the form showed UTC wall-clock digits and the submit parsed
+  // them as local time, so every save in BRT pushed the event +3h.
+  it('keeps the same instant on an unchanged save outside UTC', async () => {
+    const originalTz = process.env.TZ;
+    process.env.TZ = 'America/Sao_Paulo';
+    try {
+      const payload = await editAndSave('PUBLISHED');
+      expect(payload.startsAt).toBe(new Date(EVENT.startsAt).toISOString());
+      expect(payload.endsAt).toBe(new Date(EVENT.endsAt).toISOString());
+    } finally {
+      process.env.TZ = originalTz;
+    }
+  });
 });
 
 // ── Friendly URL (slug) ────────────────────────────────────────────

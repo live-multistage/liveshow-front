@@ -7,7 +7,6 @@ import { OrganizationHeader } from '../components/OrganizationHeader';
 import { useOrganization } from '../hooks/use-organizations';
 import { useOrganizationMembers } from '../hooks/use-organization-members';
 import { useOrganizationEvents } from '../hooks/use-organizations';
-import { useOrganizationSettings } from '../hooks/use-organization-settings';
 import type { OrganizationMemberResponse } from '../types/organization.types';
 import type { EventResponse, EventStatus } from '@/features/events/types/event.types';
 import styles from './OrganizationDashboardPage.module.scss';
@@ -128,13 +127,11 @@ export function OrganizationDashboardPage({ organizationId }: Props) {
   const { data: org,      isLoading: orgLoading,     isError: orgError  } = useOrganization(organizationId);
   const { data: members = [],                                            } = useOrganizationMembers(organizationId);
   const { data: events  = [], isLoading: eventsLoading                   } = useOrganizationEvents(organizationId, 'all');
-  const { data: settings                                                 } = useOrganizationSettings(organizationId);
 
   if (orgLoading) return <p className={styles.state}>Carregando...</p>;
   if (orgError || !org) return <p className={`${styles.state} ${styles.stateError}`}>{t('notFoundOrg')}</p>;
 
   const foundedDate = new Date(org.createdAt).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
-  const location    = [settings?.city, settings?.country].filter(Boolean).join(', ') || null;
   const upcomingEvents = events
     .filter((e) => e.status === 'LIVE' || e.status === 'PUBLISHED' || e.status === 'SCHEDULED' || e.status === 'DRAFT')
     .slice(0, 5);
@@ -181,10 +178,6 @@ export function OrganizationDashboardPage({ organizationId }: Props) {
               <div>
                 <div className={styles.aboutLabel}>FUNDAÇÃO</div>
                 <div className={styles.aboutValue}>{foundedDate}</div>
-              </div>
-              <div>
-                <div className={styles.aboutLabel}>SEDE</div>
-                <div className={styles.aboutValue}>{location ?? '—'}</div>
               </div>
             </div>
           </div>

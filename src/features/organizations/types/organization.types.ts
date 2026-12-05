@@ -24,22 +24,6 @@ export function canManageOrg(role: OrganizationRole | undefined): boolean {
   return role !== undefined && ORG_MANAGE_ROLES.includes(role);
 }
 
-export interface OrganizationSettings {
-  id: string;
-  organizationId: string;
-  logoUrl?: string;
-  bannerUrl?: string;
-  email?: string;
-  supportEmail?: string;
-  phone?: string;
-  legalName?: string;
-  documentNumber?: string;
-  country?: string;
-  state?: string;
-  city?: string;
-  timezone?: string;
-}
-
 export interface OrganizationMemberResponse {
   id: string;
   organizationId: string;
@@ -112,18 +96,6 @@ export interface UpdateMemberRoleRequest {
 export interface AddMemberRequest {
   userId: string;
   role?: OrganizationRole;
-}
-
-export interface UpdateOrganizationSettingsRequest {
-  email?: string;
-  supportEmail?: string;
-  phone?: string;
-  legalName?: string;
-  documentNumber?: string;
-  country?: string;
-  state?: string;
-  city?: string;
-  timezone?: string;
 }
 
 export interface StripeAccountRequirements {

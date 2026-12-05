@@ -392,7 +392,7 @@ export function SettingsPageContent({ twoFactorEnabled }: Props) {
               </div>
               {changePassword.error && (
                 <p className={styles.errorBanner}>
-                  {changePassword.error.message === 'WRONG_CURRENT_PASSWORD' ? 'Senha atual incorreta.' : 'Não foi possível alterar a senha.'}
+                  {changePassword.error.message === 'WRONG_CURRENT_PASSWORD' ? t('password.errorWrongCurrent') : t('password.errorGeneric')}
                 </p>
               )}
               <button type="submit" className={styles.btnPrimary} disabled={changePassword.isPending}>

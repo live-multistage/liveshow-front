@@ -270,6 +270,34 @@
         "nav": "Pagination",
         "prevAria": "Previous page",
         "nextAria": "Next page"
+      },
+      "page": {
+        "eyebrow": "CATALOG",
+        "liveNow": "LIVE NOW",
+        "eventsUnit": "events",
+        "totalUnit": "in total",
+        "sortAria": "Sort",
+        "sort": {
+          "dateAsc": "DATE (SOONEST)",
+          "dateDesc": "DATE (LATEST)",
+          "nameAsc": "NAME (A → Z)",
+          "nameDesc": "NAME (Z → A)",
+          "liveFirst": "LIVE FIRST"
+        },
+        "chips": {
+          "all": "ALL",
+          "live": "LIVE",
+          "replay": "WITH REPLAY",
+          "today": "TODAY",
+          "weekend": "WEEKEND",
+          "free": "FREE"
+        },
+        "clearSearch": "Clear search",
+        "found": "EVENTS FOUND",
+        "gridView": "Grid view",
+        "listView": "List view",
+        "retry": "Try again",
+        "emptySubtitle": "Try another search or remove the filters."
       }
     },
     "detail": {
@@ -685,7 +713,8 @@
       "platformStreams": "Streams",
       "platformRevenue": "Revenue",
       "channels": "Channels",
-      "artists": "Artists"
+      "artists": "Artists",
+      "more": "More"
     },
     "roles": {
       "ADMIN": "Admin",
@@ -992,7 +1021,11 @@
       "countryLabel": "Country",
       "countryPlaceholder": "e.g. United States",
       "startsAtLabel": "Start",
-      "endsAtLabel": "End"
+      "endsAtLabel": "End",
+      "errors": {
+        "required": "Required",
+        "endsBeforeStart": "End must be after the start"
+      }
     },
     "production": {
       "hint": "Set how many cameras will be available to the audience during the broadcast.",
@@ -2050,7 +2083,7 @@
         "taxRegime": "Tax regime",
         "ibsCbsCst": "CST IBS/CBS",
         "ibsCbsClassTrib": "cClassTrib IBS/CBS",
-        "serviceDescriptionTemplate": "Description (use {orderId})",
+        "serviceDescriptionTemplate": "Description (use '{orderId}')",
         "active": "Issuer active",
         "save": "Save",
         "saved": "Issuer updated.",

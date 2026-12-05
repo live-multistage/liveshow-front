@@ -26,9 +26,11 @@ export function useLoginMutation(callbackUrl?: string) {
       });
       const data = await res.json() as LoginResult & { message?: string; code?: string };
       if (!res.ok) {
-        // A 429 from the rate limiter has no JSON `code` of its own — map it
-        // to the same key mobile uses so the UI never shows a raw message.
-        const code = data.code ?? (res.status === 429 ? 'TOO_MANY_ATTEMPTS' : undefined);
+        // A 429 from the rate limiter, or a 401 from an API that predates
+        // coded login errors, has no JSON `code` — map them to the keys
+        // mobile uses so the UI never shows a raw (English) message.
+        const fallbackCode = res.status === 429 ? 'TOO_MANY_ATTEMPTS' : res.status === 401 ? 'INVALID_CREDENTIALS' : undefined;
+        const code = data.code ?? fallbackCode;
         const err: AppError = { message: data.message ?? 'Login failed', status: res.status, code };
         throw err;
       }

@@ -270,6 +270,34 @@
         "nav": "Paginação",
         "prevAria": "Página anterior",
         "nextAria": "Próxima página"
+      },
+      "page": {
+        "eyebrow": "CATÁLOGO",
+        "liveNow": "AO VIVO AGORA",
+        "eventsUnit": "eventos",
+        "totalUnit": "no total",
+        "sortAria": "Ordenar",
+        "sort": {
+          "dateAsc": "DATA (MAIS PRÓXIMA)",
+          "dateDesc": "DATA (MAIS DISTANTE)",
+          "nameAsc": "NOME (A → Z)",
+          "nameDesc": "NOME (Z → A)",
+          "liveFirst": "AO VIVO PRIMEIRO"
+        },
+        "chips": {
+          "all": "TODOS",
+          "live": "AO VIVO",
+          "replay": "COM REPRISE",
+          "today": "HOJE",
+          "weekend": "FIM DE SEMANA",
+          "free": "GRATUITOS"
+        },
+        "clearSearch": "Limpar busca",
+        "found": "EVENTOS ENCONTRADOS",
+        "gridView": "Vista em grade",
+        "listView": "Vista em lista",
+        "retry": "Tentar novamente",
+        "emptySubtitle": "Tente outra busca ou remova os filtros."
       }
     },
     "detail": {
@@ -685,7 +713,8 @@
       "platformStreams": "Streams",
       "platformRevenue": "Receita",
       "channels": "Canais",
-      "artists": "Artistas"
+      "artists": "Artistas",
+      "more": "Mais"
     },
     "roles": {
       "ADMIN": "Admin",
@@ -992,7 +1021,11 @@
       "countryLabel": "País",
       "countryPlaceholder": "Ex: Brasil",
       "startsAtLabel": "Início",
-      "endsAtLabel": "Fim"
+      "endsAtLabel": "Fim",
+      "errors": {
+        "required": "Obrigatório",
+        "endsBeforeStart": "Fim deve ser após o início"
+      }
     },
     "production": {
       "hint": "Defina quantas câmeras estarão disponíveis para o público durante a transmissão.",
@@ -2050,7 +2083,7 @@
         "taxRegime": "Regime tributário",
         "ibsCbsCst": "CST IBS/CBS",
         "ibsCbsClassTrib": "cClassTrib IBS/CBS",
-        "serviceDescriptionTemplate": "Discriminação (use {orderId})",
+        "serviceDescriptionTemplate": "Discriminação (use '{orderId}')",
         "active": "Emissor ativo",
         "save": "Salvar",
         "saved": "Emissor atualizado.",

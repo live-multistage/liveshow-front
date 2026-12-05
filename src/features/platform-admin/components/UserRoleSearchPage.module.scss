@@ -1,3 +1,5 @@
+@use '../../../styles/_variables' as *;
+
 // Design-specific accent with no matching CSS custom property.
 $user-search-pink: #ff7ec2;
 
@@ -77,6 +79,8 @@ $user-search-pink: #ff7ec2;
   gap: 16px;
   align-items: center;
   padding: 13px 20px;
+
+  @media (max-width: $sm) { display: none; }
   background: #0c0c0f;
   border-bottom: 1px solid rgba(255, 255, 255, .07);
   font-family: var(--font-space-mono), 'Space Mono', monospace;
@@ -93,6 +97,13 @@ $user-search-pink: #ff7ec2;
   gap: 16px;
   align-items: center;
   padding: 14px 20px;
+
+  // Phones: one column, so the user's name/e-mail can't be squeezed to 0
+  // next to the role trigger.
+  @media (max-width: $sm) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
   border-bottom: 1px solid rgba(255, 255, 255, .05);
   transition: background .15s ease;
 
@@ -153,6 +164,11 @@ $user-search-pink: #ff7ec2;
   min-width: 170px;
   justify-content: space-between;
   margin-left: auto;
+
+  @media (max-width: $sm) {
+    min-width: 0;
+    margin-left: 0;
+  }
   transition: border-color .15s ease;
 
   &:hover { border-color: rgba(255, 46, 158, .34); }

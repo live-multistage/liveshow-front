@@ -12,6 +12,7 @@ import type {
   ReactionEmoji,
 } from '@live-show/api-contracts';
 import { tokenStore } from '@/lib/auth/token-store';
+import { refreshAccessToken as sharedRefreshAccessToken } from '@/lib/auth/refresh-access-token';
 import { normalizeError } from '@/lib/http/errors';
 import { useAuth } from '@/features/account/hooks/use-auth';
 import { chatService } from '../services/chat.service';
@@ -55,16 +56,9 @@ function emptyReactionCounts(): Record<ReactionEmoji, number> {
   );
 }
 
-async function refreshAccessToken(): Promise<string | null> {
-  try {
-    const res = await fetch('/api/auth/refresh', { method: 'POST' });
-    if (!res.ok) return null;
-    const data = (await res.json()) as { accessToken: string };
-    tokenStore.set(data.accessToken);
-    return data.accessToken;
-  } catch {
-    return null;
-  }
+// Shared single-flight refresher; null means "could not refresh now".
+function refreshAccessToken(): Promise<string | null> {
+  return sharedRefreshAccessToken().catch(() => null);
 }
 
 export type ChatStatus = 'connecting' | 'live' | 'reconnecting';

@@ -14,6 +14,8 @@ interface Props {
 export function EventLocationStep({ register, errors, control }: Props) {
   const t = useTranslations('createEvent.location');
   const startsAt = useWatch({ control, name: 'startsAt' });
+  // Schema messages for the date fields are keys under createEvent.location.errors.
+  const dateError = (message?: string) => (message ? t(`errors.${message}`) : undefined);
 
   return (
     <section className={styles.section}>
@@ -54,7 +56,7 @@ export function EventLocationStep({ register, errors, control }: Props) {
               <DateTimePicker
                 value={field.value}
                 onChange={field.onChange}
-                error={errors.startsAt?.message}
+                error={dateError(errors.startsAt?.message)}
                 label={t('startsAtLabel')}
                 required
               />
@@ -69,7 +71,7 @@ export function EventLocationStep({ register, errors, control }: Props) {
               <DateTimePicker
                 value={field.value}
                 onChange={field.onChange}
-                error={errors.endsAt?.message}
+                error={dateError(errors.endsAt?.message)}
                 min={startsAt}
                 label={t('endsAtLabel')}
                 required
