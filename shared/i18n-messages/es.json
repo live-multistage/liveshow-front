@@ -713,7 +713,8 @@
       "platformStreams": "Streams",
       "platformRevenue": "Ingresos",
       "channels": "Canales",
-      "artists": "Artistas"
+      "artists": "Artistas",
+      "more": "Más"
     },
     "roles": {
       "ADMIN": "Admin",
