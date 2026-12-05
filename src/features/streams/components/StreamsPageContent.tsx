@@ -14,6 +14,7 @@ import { StreamCard } from './StreamCard';
 import { StreamBuilder } from './StreamBuilder';
 import { StreamSetupTutorial } from './StreamSetupTutorial';
 import { StreamsHowItWorks } from './StreamsHowItWorks';
+import { EdgeLadderFlagProvider, useOrgEdgeLadderEnabled } from '../context/EdgeLadderFlagContext';
 import { SimpleCustomSelect } from '@live-show/design-system';
 import type { StreamResponse } from '../types/stream.types';
 import styles from './StreamsPageContent.module.scss';
@@ -188,6 +189,10 @@ export function StreamsPageContent() {
     events.find((e) => e.id === selectedEventId) ??
     (orphanSeed && orphanSeed.id === selectedEventId ? orphanSeed : undefined);
 
+  // A channel container seeded from the URL is not in `events`: it keeps the
+  // global flag.
+  const edgeLadder = useOrgEdgeLadderEnabled(events.find((e) => e.id === selectedEventId)?.organizationId);
+
   const handleEventChange = (eventId: string) => {
     setSelectedEventId(eventId || null);
     setSelectedStream(null);
@@ -297,16 +302,18 @@ export function StreamsPageContent() {
         {/* Right: workspace */}
         <div className={styles.workspace}>
           {selectedStream ? (
-            <StreamBuilder
-              stream={selectedStream}
-              eventId={selectedEventId!}
-              eventTitle={activeEvent?.title}
-              onStreamUpdated={handleStreamUpdated}
-              onStreamDeleted={() => setSelectedStream(null)}
-              onMove={(direction) => reorder.mutate(reorderStreams(streams, selectedStream.id, direction))}
-              canMoveUp={selectedIndex > 0 && !reorder.isPending}
-              canMoveDown={selectedIndex >= 0 && selectedIndex < orderedStreams.length - 1 && !reorder.isPending}
-            />
+            <EdgeLadderFlagProvider enabled={edgeLadder}>
+              <StreamBuilder
+                stream={selectedStream}
+                eventId={selectedEventId!}
+                eventTitle={activeEvent?.title}
+                onStreamUpdated={handleStreamUpdated}
+                onStreamDeleted={() => setSelectedStream(null)}
+                onMove={(direction) => reorder.mutate(reorderStreams(streams, selectedStream.id, direction))}
+                canMoveUp={selectedIndex > 0 && !reorder.isPending}
+                canMoveDown={selectedIndex >= 0 && selectedIndex < orderedStreams.length - 1 && !reorder.isPending}
+              />
+            </EdgeLadderFlagProvider>
           ) : (
             <div className={styles.placeholder}>
               <svg
