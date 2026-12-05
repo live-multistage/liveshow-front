@@ -12,11 +12,7 @@ vi.mock('@/features/events/components/public/editorial/EditorialHero', () => ({
   ),
 }));
 
-vi.mock('./OrganizerAcquisitionHero', () => ({
-  OrganizerAcquisitionHero: ({ applicationsOpen }: { applicationsOpen?: boolean }) => (
-    <div data-testid="acquisition">{String(applicationsOpen)}</div>
-  ),
-}));
+vi.mock('./HomeComingSoon', () => ({ HomeComingSoon: () => <div data-testid="coming-soon" /> }));
 
 import { HomeHeroFallback } from './HomeHeroFallback';
 
@@ -61,17 +57,17 @@ describe('HomeHeroFallback', () => {
     expect(screen.queryByTestId('hero-skeleton')).not.toBeInTheDocument();
   });
 
-  it('invites organizers when the feed settles with no events', () => {
+  it('shows the coming-soon page when the feed settles with no events', () => {
     query.mockReturnValue({ data: { pages: [page([])] }, isFetching: false });
-    render(<HomeHeroFallback applicationsOpen={false} />);
+    render(<HomeHeroFallback />);
 
-    expect(screen.getByTestId('acquisition')).toHaveTextContent('false');
+    expect(screen.getByTestId('coming-soon')).toBeInTheDocument();
   });
 
-  it('invites organizers when the feed failed and there is nothing to show', () => {
+  it('shows the coming-soon page when the feed failed and there is nothing to show', () => {
     query.mockReturnValue({ data: undefined, isFetching: false, isError: true });
     render(<HomeHeroFallback />);
 
-    expect(screen.getByTestId('acquisition')).toBeInTheDocument();
+    expect(screen.getByTestId('coming-soon')).toBeInTheDocument();
   });
 });

@@ -427,29 +427,53 @@
       "retry": "Try again",
       "seeAllEvents": "See the full schedule"
     },
-    "acquisition": {
-      "label": "For organizers",
-      "title": "Stream your live event",
-      "titleAccent": "and sell tickets in one place.",
-      "subtitle": "Concerts, games, conferences and classes on multiple cameras, with digital tickets, payments and replay. No platform to build.",
-      "cta": "Become a partner",
-      "ctaHint": "Takes under 5 minutes.",
-      "ctaClosed": "Applications closed for now",
-      "secondary": "See how it works",
-      "proofsLabel": "What you get",
+    "comingSoon": {
+      "label": "Lineup in the works",
+      "title": "The next live events",
+      "titleAccent": "are on their way.",
+      "subtitle": "Concerts, games, conferences and classes streamed from multiple cameras, with digital tickets and replay.",
+      "guest": {
+        "subtitle": "Create your account and we'll let you know when the lineup opens.",
+        "cta": "Sign up to get notified",
+        "secondary": "I already have an account",
+        "hint": "Free. Takes less than a minute."
+      },
+      "member": {
+        "subtitle": "Follow artists and organizers and we'll let you know when they publish an event.",
+        "cta": "Follow artists",
+        "secondary": "See the schedule",
+        "hint": "You'll get the alert in your notifications."
+      },
+      "poster": "Coming soon",
+      "posterLive": "Live soon",
+      "kindsTitle": "What's coming here",
+      "kinds": {
+        "shows": "Concerts",
+        "games": "Games",
+        "conferences": "Conferences",
+        "classes": "Classes",
+        "theater": "Theater",
+        "standup": "Stand-up"
+      },
+      "proofsLabel": "How it works for viewers",
       "cameras": {
-        "title": "Multiple cameras",
-        "text": "Viewers pick the angle, you control the broadcast."
+        "title": "You pick the camera",
+        "text": "Switch angles at any moment of the stream."
       },
       "tickets": {
-        "title": "Tickets and payments ready",
-        "text": "Sell online and get paid without integrating anything."
+        "title": "Digital tickets",
+        "text": "Buy in a few taps and watch from anywhere."
       },
       "replay": {
-        "title": "Replay when the event ends",
-        "text": "Anyone who missed it can still watch, and you keep selling."
+        "title": "Missed it? There's a replay",
+        "text": "Watch later, on your own time."
       },
-      "finalTitle": "Your first event could be here."
+      "organizer": {
+        "label": "For organizers",
+        "title": "Do you run events?",
+        "text": "Stream live and sell tickets on showon.io.",
+        "cta": "Become a partner"
+      }
     }
   },
   "language": {
