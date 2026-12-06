@@ -14,6 +14,7 @@ const h = vi.hoisted(() => {
     streams: [] as Row[], stages: [] as Row[], feeds: [] as Row[], cameras: [] as Row[],
     live: new Set<string>(),
     undoAllowed: true,
+    stats: null as null | Record<string, unknown>,
     calls: [] as Array<[string, ...unknown[]]>,
   };
   let seq = 0;
@@ -87,9 +88,10 @@ const h = vi.hoisted(() => {
     prepare: setStatus('READY'),
     start: setStatus('LIVE'),
     getCameraIngest: () => new Promise(() => {}),
+    getStreamStats: async () => db.stats,
   };
   return { db, service, reset: () => {
-    db.streams = []; db.stages = []; db.feeds = []; db.cameras = []; db.live.clear(); db.calls = []; db.undoAllowed = true; seq = 0;
+    db.streams = []; db.stages = []; db.feeds = []; db.cameras = []; db.live.clear(); db.calls = []; db.undoAllowed = true; db.stats = null; seq = 0;
   } };
 });
 
@@ -314,6 +316,35 @@ describe('Transmissões page', () => {
     expect(screen.getAllByText('Recebendo').length).toBeGreaterThan(0);
     await user.click(start);
     await waitFor(() => expect(calls('LIVE')).toHaveLength(1));
+  });
+
+  it('shows the live metrics only once on air, without jargon', async () => {
+    searchParams = new URLSearchParams({ eventId: 'ev-today' });
+    h.db.streams.push({ id: 's-1', eventId: 'ev-today', programId: null, title: 'Show', status: 'READY', position: 0, createdAt: '', updatedAt: '' });
+    h.db.stats = { ingestBitrateMbps: null, ingestRttMs: null, originLatencySec: null, health: 'OTIMA', healthReasons: [] };
+    const { unmount } = renderPage();
+
+    await screen.findByRole('button', { name: /Show/ });
+    expect(screen.queryByText('ESPECTADORES')).not.toBeInTheDocument();
+    unmount();
+
+    h.db.streams[0].status = 'LIVE';
+    renderPage();
+    expect(await screen.findByText('QUALIDADE DO ENVIO')).toBeInTheDocument();
+    expect(screen.getByText('ATRASO')).toBeInTheDocument();
+    expect(screen.queryByText(/bitrate|latência/i)).not.toBeInTheDocument();
+    // No signal must never read as "Ótima".
+    expect(await screen.findByText('SEM SINAL')).toBeInTheDocument();
+    expect(screen.queryByText('ÓTIMA')).not.toBeInTheDocument();
+  });
+
+  it('reports the send health once the live signal arrives', async () => {
+    searchParams = new URLSearchParams({ eventId: 'ev-today' });
+    h.db.streams.push({ id: 's-1', eventId: 'ev-today', programId: null, title: 'Show', status: 'LIVE', position: 0, createdAt: '', updatedAt: '' });
+    h.db.stats = { ingestBitrateMbps: 4.2, ingestRttMs: 30, originLatencySec: 3.1, health: 'OTIMA', healthReasons: [] };
+    renderPage();
+    expect(await screen.findByText('ÓTIMA')).toBeInTheDocument();
+    expect(screen.queryByText('SEM SINAL')).not.toBeInTheDocument();
   });
 
   it('keeps the full builder for a channel container opened from the URL', async () => {

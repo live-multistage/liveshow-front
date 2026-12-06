@@ -42,38 +42,39 @@ function useLiveClock(startedAt: string | null | undefined) {
 }
 
 // ── Stats strip ───────────────────────────────────────────────────
+// Only rendered while LIVE (option D: before that the readiness strip owns the space).
 function StatsStrip({ stream, eventId }: { stream: StreamResponse; eventId: string }) {
   const t = useTranslations('controlRoom');
   const HEALTH_LABEL = { OTIMA: t('healthGood'), ATENCAO: t('healthWarn'), CRITICA: t('healthBad') } as const;
-  const isLive = stream.status === 'LIVE';
-  // READY already has ingest flowing (OBS connected), so bitrate/RTT/health
-  // are real pre-live; latency only exists once a transcode is RUNNING.
-  const monitorable = isLive || stream.status === 'READY';
   // The clock counts from when a camera actually went on air (RUNNING transcode
   // job startedAt), NOT from stream status or page open. No on-air camera → dash.
-  const { onAir } = useOnAirCamera(stream.id, isLive);
+  const { onAir } = useOnAirCamera(stream.id, true);
   const timer = useLiveClock(onAir?.startedAt);
-  const { data: stats } = useStreamStatsQuery(stream.id, monitorable);
-  const { currentViewers } = useViewerCount(isLive ? eventId : undefined, stream.id);
+  const { data: stats } = useStreamStatsQuery(stream.id, true);
+  const { currentViewers } = useViewerCount(eventId, stream.id);
+  // Health is computed server-side even with no ingest; without a bitrate there
+  // is nothing arriving, so "Ótima" would mislead.
+  const hasSignal = stats?.ingestBitrateMbps != null;
 
   const healthClass =
-    stats?.health === 'CRITICA' ? styles.healthDotBad
+    !hasSignal ? styles.offlineDot
+    : stats?.health === 'CRITICA' ? styles.healthDotBad
     : stats?.health === 'ATENCAO' ? styles.healthDotWarn
     : styles.healthDot;
 
   return (
     <div className={styles.statsStrip}>
-      <div className={`${styles.statCard} ${isLive ? styles.statCardLive : ''}`}>
-        {isLive && <div className={styles.statCardGlow} />}
+      <div className={`${styles.statCard} ${styles.statCardLive}`}>
+        <div className={styles.statCardGlow} />
         <div className={styles.statLabel}>
-          <span className={isLive ? styles.liveDot : styles.offlineDot} />
-          {isLive ? t('liveBadge') : t('offline')}
+          <span className={styles.liveDot} />
+          {t('liveBadge')}
         </div>
         <div className={styles.statValue}>{onAir ? timer : '—'}</div>
       </div>
       <div className={styles.statCard}>
         <div className={styles.statLabel}>{t('viewersLabel')}</div>
-        <div className={styles.statValue}>{isLive ? currentViewers.toLocaleString('pt-BR') : '—'}</div>
+        <div className={styles.statValue}>{currentViewers.toLocaleString('pt-BR')}</div>
       </div>
       <div className={styles.statCard}>
         <div className={styles.statLabel}>{t('bitrateLabel')}</div>
@@ -91,12 +92,12 @@ function StatsStrip({ stream, eventId }: { stream: StreamResponse; eventId: stri
       </div>
       <div
         className={styles.statCard}
-        title={stats?.healthReasons.length ? stats.healthReasons.join(' · ') : undefined}
+        title={hasSignal && stats?.healthReasons.length ? stats.healthReasons.join(' · ') : undefined}
       >
         <div className={styles.statLabel}>{t('healthLabel')}</div>
         <div className={styles.statHealthRow}>
           <span className={healthClass} />
-          <span className={styles.statValue}>{stats ? HEALTH_LABEL[stats.health] : '—'}</span>
+          <span className={styles.statValue}>{!stats ? '—' : hasSignal ? HEALTH_LABEL[stats.health] : t('healthNoSignal')}</span>
         </div>
       </div>
     </div>
@@ -207,7 +208,7 @@ export function StreamsPageContent() {
   };
 
   const showQuickCreate = !!selectedEventId && !streamsLoading && !isChannel && (creating || orderedStreams.length === 0);
-  const monitorable = selected && (selected.status === 'READY' || selected.status === 'LIVE');
+  const isLive = selected?.status === 'LIVE';
 
   return (
     <div className={guided.page}>
@@ -223,7 +224,7 @@ export function StreamsPageContent() {
         <div className={`${guided.card} ${guided.noEvent}`}>{t('noEvent')}</div>
       ) : (
         <>
-          {monitorable && !showQuickCreate && <StatsStrip stream={selected} eventId={selectedEventId} />}
+          {isLive && !showQuickCreate && <StatsStrip stream={selected} eventId={selectedEventId} />}
           <div className={guided.layout}>
             <aside className={`${guided.card} ${guided.sidebar}`} aria-label={t('sidebarTitle')}>
               <div className={guided.sbHead}>
