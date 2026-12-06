@@ -12,13 +12,13 @@ import type {
 // Seeds the per-level caches from the tree the server returned, so the editor
 // renders the new stream at once instead of fanning out N requests.
 function seedTree(qc: ReturnType<typeof useQueryClient>, tree: QuickCreateStreamResponse) {
-  const { stages, ...stream } = tree;
+  const { stream, stages } = tree;
   qc.setQueryData(STREAM_KEYS.stages(stream.id), stages.map(({ feeds: _f, ...stage }) => stage));
   for (const stage of stages) {
     qc.setQueryData(STREAM_KEYS.feeds(stage.id), stage.feeds.map(({ cameras: _c, ...feed }) => feed));
     for (const feed of stage.feeds) qc.setQueryData(STREAM_KEYS.cameras(feed.id), feed.cameras);
   }
-  return stream as StreamResponse;
+  return stream;
 }
 
 export function useQuickCreateStreamMutation(eventId: string) {

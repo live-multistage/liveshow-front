@@ -45,7 +45,7 @@ export function ReplayChaptersEditor({ eventId, chapters, window, readOnly }: Pr
 
   const spanMs = window.endsAtMs - window.startsAtMs;
   const replayDuration = formatOffset(spanMs, spanMs);
-  const stageOptions = useMemo(() => stages.map((s) => ({ id: s.id, name: labels.stage(s) })), [stages, labels]);
+  const stageOptions = useMemo(() => stages.map((s) => ({ id: s.id, name: labels.stage(s, stages.filter((x) => x.streamId === s.streamId)) })), [stages, labels]);
   // Not-declined only for picking; every lineup name for display, so a chapter
   // that still lists an artist who later declined keeps showing their name.
   const lineupOptions = useMemo(

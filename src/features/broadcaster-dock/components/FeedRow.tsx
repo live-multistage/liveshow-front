@@ -67,7 +67,7 @@ export function FeedRow({ feedId, feedName, canDelete, onDelete, callVendorReque
             <CameraRow
               key={camera.id}
               cameraId={camera.id}
-              cameraName={labels.camera(camera)}
+              cameraName={labels.camera(camera, camerasQuery.data)}
               callVendorRequest={callVendorRequest}
             />
           ))}

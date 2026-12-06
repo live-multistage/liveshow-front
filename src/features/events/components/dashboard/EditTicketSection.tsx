@@ -367,7 +367,7 @@ export function EditTicketSection({ eventId, stagesEventId, tickets, physicalTic
                         );
                       }}
                     />
-                    <span>{labels.stream(stream)}</span>
+                    <span>{labels.stream(stream, streams)}</span>
                   </label>
                 ))}
               </div>
@@ -401,7 +401,7 @@ export function EditTicketSection({ eventId, stagesEventId, tickets, physicalTic
                           );
                         }}
                       />
-                      <span>{labels.stage(stage)}</span>
+                      <span>{labels.stage(stage, stages.filter((s) => s.streamId === stage.streamId))}</span>
                     </label>
                   ))}
                 </div>
@@ -416,7 +416,7 @@ export function EditTicketSection({ eventId, stagesEventId, tickets, physicalTic
                       aria-labelledby={`stage-group-${stream.id}`}
                       className={styles.stageGroup}
                     >
-                      <span id={`stage-group-${stream.id}`} className={styles.stageGroupTitle}>{labels.stream(stream)}</span>
+                      <span id={`stage-group-${stream.id}`} className={styles.stageGroupTitle}>{labels.stream(stream, streams)}</span>
                       {renderStages(groupStages)}
                     </div>
                   ))}

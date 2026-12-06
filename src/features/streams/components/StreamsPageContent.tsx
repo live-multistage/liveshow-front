@@ -104,7 +104,7 @@ function StatsStrip({ stream, eventId }: { stream: StreamResponse; eventId: stri
 }
 
 // ── Sidebar card ──────────────────────────────────────────────────
-function StreamSideCard({ stream, active, onClick }: { stream: StreamResponse; active: boolean; onClick: () => void }) {
+function StreamSideCard({ stream, siblings, active, onClick }: { stream: StreamResponse; siblings: StreamResponse[]; active: boolean; onClick: () => void }) {
   const t = useTranslations('streamsGuided');
   const labels = useStreamLabels();
   const tree = useStreamTree(stream.id, stream.status);
@@ -112,7 +112,7 @@ function StreamSideCard({ stream, active, onClick }: { stream: StreamResponse; a
   const inSetup = stream.status === 'DRAFT' || stream.status === 'READY';
   return (
     <button type="button" className={guided.sCard} aria-current={active ? 'true' : undefined} onClick={onClick}>
-      <span className={guided.sCardTitle}>{labels.stream(stream)}</span>
+      <span className={guided.sCardTitle}>{labels.stream(stream, siblings)}</span>
       {inSetup && !tree.isLoading
         ? next.kind === 'start'
           ? <StatusPill kind="ok">{t('cardReady')}</StatusPill>
@@ -179,15 +179,15 @@ export function StreamsPageContent() {
   const handleCreated = (tree: QuickCreateStreamResponse, cameraCount: number) => {
     const firstCameraId = tree.stages[0]?.feeds[0]?.cameras[0]?.id ?? null;
     setCreating(false);
-    setSelectedId(tree.id);
-    setCreated({ streamId: tree.id, firstCameraId });
+    setSelectedId(tree.stream.id);
+    setCreated({ streamId: tree.stream.id, firstCameraId });
     canUndoRef.current = true;
     toast.success(t('toastCreated', { count: cameraCount }), {
       duration: UNDO_TOAST_MS,
       action: {
         label: t('undo'),
         onClick: () => {
-          if (canUndoRef.current) runUndo(tree.id);
+          if (canUndoRef.current) runUndo(tree.stream.id);
           else toast.error(t('undoRefused'));
         },
       },
@@ -235,6 +235,7 @@ export function StreamsPageContent() {
                 <StreamSideCard
                   key={stream.id}
                   stream={stream}
+                  siblings={orderedStreams}
                   active={!creating && selected?.id === stream.id}
                   onClick={() => {
                     setCreating(false);

@@ -1,5 +1,6 @@
 'use client';
 
+import { playerCameraName } from '../../utils/player-labels';
 import type { ReactNode } from 'react';
 import { Settings, Headphones, PictureInPicture, Maximize, Minimize } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
@@ -88,7 +89,7 @@ function AudioCamera() {
 
   return (
     <PlayerMenu
-      items={stageCameras.map((camera) => ({ id: camera.cameraId, label: labels.camera(camera) }))}
+      items={stageCameras.map((camera) => ({ id: camera.cameraId, label: playerCameraName(labels, camera, stageCameras) }))}
       activeId={audio.effectiveAudioCameraId}
       onSelect={audio.handleAudioCameraChange}
       trigger={<Settings size={16} />}

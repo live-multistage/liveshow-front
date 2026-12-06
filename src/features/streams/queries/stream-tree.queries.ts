@@ -74,15 +74,19 @@ export function useStreamTree(streamId: string, status: StreamStatus) {
   const camerasByFeed = new Map(feeds.map((feed, i) => [feed.id, [...(cameraQueries[i]?.data ?? [])].sort((a, b) => a.priority - b.priority)]));
 
   const tree: TreeStage[] = stages.map((stage, si) => {
-    const stageLabel = labels.stage(stage);
-    const stageFeeds: TreeFeed[] = (feedsByStage[si] ?? []).map((feed) => ({
-      feed,
-      label: labels.feed(feed),
-      cameras: (camerasByFeed.get(feed.id) ?? []).map((camera) => {
-        const live = liveIds.has(camera.id);
-        return { camera, feedId: feed.id, label: labels.camera(camera), stageLabel, live, ever: live || !!camera.firstSignalAt };
-      }),
-    }));
+    const stageLabel = labels.stage(stage, stages);
+    const siblingFeeds = feedsByStage[si] ?? [];
+    const stageFeeds: TreeFeed[] = siblingFeeds.map((feed) => {
+      const siblingCameras = camerasByFeed.get(feed.id) ?? [];
+      return {
+        feed,
+        label: labels.feed(feed, siblingFeeds),
+        cameras: siblingCameras.map((camera) => {
+          const live = liveIds.has(camera.id);
+          return { camera, feedId: feed.id, label: labels.camera(camera, siblingCameras), stageLabel, live, ever: live || !!camera.firstSignalAt };
+        }),
+      };
+    });
     return { stage, label: stageLabel, feeds: stageFeeds, cameras: stageFeeds.flatMap((f) => f.cameras) };
   });
 

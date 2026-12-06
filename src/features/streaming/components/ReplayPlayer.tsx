@@ -1,5 +1,6 @@
 'use client';
 
+import { playerStageName } from '../utils/player-labels';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { ReplayCameraPlayback, ReplayChapter, ReplayEventTimeline, ReplayStagePlayback, ReplayPlaybackStream, LiveCamera, LockedStreamOffer } from '../types/live.types';
@@ -154,7 +155,7 @@ export function ReplayPlayer({ cameras: rawCameras, stages: rawStages, primaryCa
     if (!chaptersAvailable) setChaptersOpen(false);
   }, [chaptersAvailable, setChaptersOpen]);
   const stageNames = useMemo(
-    () => (shell.stages.length > 1 ? Object.fromEntries(shell.stages.map((s) => [s.stageId, labels.stage(s)])) : null),
+    () => (shell.stages.length > 1 ? Object.fromEntries(shell.stages.map((s) => [s.stageId, playerStageName(labels, s, shell.stages)])) : null),
     [shell.stages, labels],
   );
 

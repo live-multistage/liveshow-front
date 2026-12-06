@@ -1,5 +1,6 @@
 'use client';
 
+import { playerCameraName } from '../utils/player-labels';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { KeyboardEvent } from 'react';
@@ -261,6 +262,7 @@ export function CameraGrid({
           >
             <VideoPanel
               camera={cam}
+              label={playerCameraName(labels, cam, cameras)}
               eventId={eventId}
               onSelect={role === 'strip' ? undefined : onSelect}
               // Focus (and its live-edge seek) tracks the MAIN video only. Do
@@ -319,7 +321,7 @@ export function CameraGrid({
               <>
                 {!stripDisabled && <span className={styles.stripAdd}>{t('addCamera')}</span>}
                 <div className={styles.stripInfo}>
-                  <p className={styles.stripName}>{labels.camera(cam)}</p>
+                  <p className={styles.stripName}>{playerCameraName(labels, cam, cameras)}</p>
                   <p className={styles.stripAngle}>{cam.slug}</p>
                 </div>
               </>

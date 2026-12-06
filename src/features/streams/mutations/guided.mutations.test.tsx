@@ -33,7 +33,7 @@ import {
 const base = { createdAt: '', updatedAt: '' };
 const camera = { ...base, id: 'c-1', feedId: 'f-1', name: null, slug: 'c1', priority: 1, enabled: true, firstSignalAt: null };
 const tree = {
-  ...base, id: 's-1', eventId: 'ev-1', programId: null, title: null, status: 'DRAFT', position: 0,
+  stream: { ...base, id: 's-1', eventId: 'ev-1', programId: null, title: null, status: 'DRAFT', position: 0 },
   stages: [{ ...base, id: 'st-1', streamId: 's-1', name: null, slug: 'st', position: 0,
     feeds: [{ ...base, id: 'f-1', stageId: 'st-1', name: null, slug: 'f', position: 0, cameras: [camera] }] }],
 };

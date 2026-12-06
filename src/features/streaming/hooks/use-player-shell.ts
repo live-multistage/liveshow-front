@@ -1,5 +1,6 @@
 'use client';
 
+import { playerCameraName, playerStageName } from '../utils/player-labels';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { pickActiveStream } from '@live-show/api-contracts';
 import type { PauseLayout } from '@/features/advertisements/utils/pause-layout';
@@ -192,7 +193,7 @@ export function usePlayerShell({
 
   const effectiveViewMode: ViewMode = activeCameraIds.length <= 1 ? 'solo' : viewMode;
   const mainCamera = stageCameras.find((c) => c.cameraId === effectiveMainCameraId);
-  const metaLine = [activeStage && labels.stage(activeStage), mainCamera && labels.camera(mainCamera), quality.qualityLabel].filter(Boolean).join(' · ');
+  const metaLine = [activeStage && playerStageName(labels, activeStage, stages), mainCamera && playerCameraName(labels, mainCamera, stageCameras), quality.qualityLabel].filter(Boolean).join(' · ');
 
   usePlayerHotkeys({
     onToggleFullscreen: toggleFullscreen,

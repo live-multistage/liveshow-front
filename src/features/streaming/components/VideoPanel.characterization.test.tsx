@@ -84,6 +84,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
+const LABEL = 'Câmera A';
 const cam = (over: Partial<LiveCamera> = {}): LiveCamera => ({
   cameraId: 'cam-a',
   name: 'Câmera A',
@@ -107,7 +108,7 @@ function lastHls() {
 
 describe('VideoPanel characterization — hls build', () => {
   it('creates an hls instance on the STANDARD src with standard live tuning', () => {
-    render(<VideoPanel camera={cam()} {...baseProps} />);
+    render(<VideoPanel label={LABEL} camera={cam()} {...baseProps} />);
     expect(h.instances).toHaveLength(1);
     const hls = lastHls();
     expect(hls.loadSource).toHaveBeenCalledWith(expect.stringContaining('/origin/pkg-1/master.m3u8'));
@@ -117,7 +118,7 @@ describe('VideoPanel characterization — hls build', () => {
   });
 
   it('prefers the LL-HLS src with LL tuning when llPath is present (live)', () => {
-    render(<VideoPanel camera={cam({ llPath: '/ll/sk-1/index.m3u8?token=t1' })} {...baseProps} />);
+    render(<VideoPanel label={LABEL} camera={cam({ llPath: '/ll/sk-1/index.m3u8?token=t1' })} {...baseProps} />);
     const hls = lastHls();
     expect(hls.loadSource).toHaveBeenCalledWith(expect.stringContaining('/ll/sk-1/index.m3u8'));
     expect(hls.config.lowLatencyMode).toBe(true);
@@ -125,13 +126,13 @@ describe('VideoPanel characterization — hls build', () => {
   });
 
   it('shows the connecting state and builds nothing while manifestPath is null', () => {
-    const { getByText } = render(<VideoPanel camera={cam({ manifestPath: null })} {...baseProps} />);
+    const { getByText } = render(<VideoPanel label={LABEL} camera={cam({ manifestPath: null })} {...baseProps} />);
     expect(getByText('connecting')).toBeTruthy();
     expect(h.instances).toHaveLength(0);
   });
 
   it('destroys the hls instance on unmount', () => {
-    const { unmount } = render(<VideoPanel camera={cam()} {...baseProps} />);
+    const { unmount } = render(<VideoPanel label={LABEL} camera={cam()} {...baseProps} />);
     const hls = lastHls();
     unmount();
     expect(hls.destroy).toHaveBeenCalled();
@@ -142,7 +143,7 @@ describe('VideoPanel characterization — MANIFEST_PARSED', () => {
   it('reports levels sorted by height desc, applies selectedHeight and autoplays', () => {
     const onLevelsReady = vi.fn();
     render(
-      <VideoPanel camera={cam()} {...baseProps} selectedHeight={720} onLevelsReady={onLevelsReady} />,
+      <VideoPanel label={LABEL} camera={cam()} {...baseProps} selectedHeight={720} onLevelsReady={onLevelsReady} />,
     );
     const hls = lastHls();
     hls.levels = [{ height: 480 }, { height: 1080 }, { height: 720 }];
@@ -158,7 +159,7 @@ describe('VideoPanel characterization — MANIFEST_PARSED', () => {
   });
 
   it('pins lowQuality panels to the smallest rendition', () => {
-    render(<VideoPanel camera={cam()} {...baseProps} lowQuality />);
+    render(<VideoPanel label={LABEL} camera={cam()} {...baseProps} lowQuality />);
     const hls = lastHls();
     hls.levels = [{ height: 1080 }, { height: 240 }, { height: 720 }];
     act(() => hls.emit(h.MockHls.Events.MANIFEST_PARSED));
@@ -166,7 +167,7 @@ describe('VideoPanel characterization — MANIFEST_PARSED', () => {
   });
 
   it('replay does NOT autoplay when the shared paused state is already set', () => {
-    render(<VideoPanel camera={cam()} {...baseProps} mode="replay" paused />);
+    render(<VideoPanel label={LABEL} camera={cam()} {...baseProps} mode="replay" paused />);
     const hls = lastHls();
     pauseMock.mockClear();
     playMock.mockClear();
@@ -177,7 +178,7 @@ describe('VideoPanel characterization — MANIFEST_PARSED', () => {
 
 describe('VideoPanel characterization — audio track selection', () => {
   it('applies the selected camera audio once AUDIO_TRACKS_UPDATED fires', () => {
-    render(<VideoPanel camera={cam()} {...baseProps} selectedAudioCameraId="cam-b" />);
+    render(<VideoPanel label={LABEL} camera={cam()} {...baseProps} selectedAudioCameraId="cam-b" />);
     const hls = lastHls();
     hls.audioTracks = [
       { id: 0, name: 'cam-a' },
@@ -188,7 +189,7 @@ describe('VideoPanel characterization — audio track selection', () => {
   });
 
   it('keeps the manifest default when no track NAME matches', () => {
-    render(<VideoPanel camera={cam()} {...baseProps} selectedAudioCameraId="cam-zz" />);
+    render(<VideoPanel label={LABEL} camera={cam()} {...baseProps} selectedAudioCameraId="cam-zz" />);
     const hls = lastHls();
     hls.audioTracks = [{ id: 0, name: 'cam-a' }];
     act(() => hls.emit(h.MockHls.Events.AUDIO_TRACKS_UPDATED));
@@ -197,7 +198,7 @@ describe('VideoPanel characterization — audio track selection', () => {
 
   it('re-applies when selectedAudioCameraId changes after tracks exist', () => {
     const { rerender } = render(
-      <VideoPanel camera={cam()} {...baseProps} selectedAudioCameraId="cam-a" />,
+      <VideoPanel label={LABEL} camera={cam()} {...baseProps} selectedAudioCameraId="cam-a" />,
     );
     const hls = lastHls();
     hls.audioTracks = [
@@ -206,13 +207,13 @@ describe('VideoPanel characterization — audio track selection', () => {
     ];
     act(() => hls.emit(h.MockHls.Events.AUDIO_TRACKS_UPDATED));
     expect(hls.audioTrack).toBe(0);
-    rerender(<VideoPanel camera={cam()} {...baseProps} selectedAudioCameraId="cam-b" />);
+    rerender(<VideoPanel label={LABEL} camera={cam()} {...baseProps} selectedAudioCameraId="cam-b" />);
     expect(hls.audioTrack).toBe(1);
   });
 
   it('switches to the language track in place, without rebuilding the player (keeps position)', () => {
     const { rerender } = render(
-      <VideoPanel camera={cam()} {...baseProps} selectedAudioCameraId="cam-a" selectedAudioTrackIndex={1} />,
+      <VideoPanel label={LABEL} camera={cam()} {...baseProps} selectedAudioCameraId="cam-a" selectedAudioTrackIndex={1} />,
     );
     const hls = lastHls();
     hls.audioTracks = [
@@ -222,7 +223,7 @@ describe('VideoPanel characterization — audio track selection', () => {
     act(() => hls.emit(h.MockHls.Events.AUDIO_TRACKS_UPDATED));
     expect(hls.audioTrack).toBe(1);
 
-    rerender(<VideoPanel camera={cam()} {...baseProps} selectedAudioCameraId="cam-a" selectedAudioTrackIndex={0} />);
+    rerender(<VideoPanel label={LABEL} camera={cam()} {...baseProps} selectedAudioCameraId="cam-a" selectedAudioTrackIndex={0} />);
     expect(hls.audioTrack).toBe(0);
     expect(h.instances).toHaveLength(1);
   });
@@ -232,7 +233,7 @@ describe('VideoPanel characterization — LL fallback', () => {
   const llCam = () => cam({ llPath: '/ll/sk-1/index.m3u8?token=t1' });
 
   it('falls back to STANDARD after 3 buffer stalls within 30s, tracking the reason', () => {
-    render(<VideoPanel camera={llCam()} {...baseProps} />);
+    render(<VideoPanel label={LABEL} camera={llCam()} {...baseProps} />);
     expect(h.instances).toHaveLength(1);
     const ll = lastHls();
     act(() => {
@@ -253,7 +254,7 @@ describe('VideoPanel characterization — LL fallback', () => {
   });
 
   it('falls back to STANDARD on a fatal LL error (no toast, no error state)', () => {
-    const { queryByText } = render(<VideoPanel camera={llCam()} {...baseProps} />);
+    const { queryByText } = render(<VideoPanel label={LABEL} camera={llCam()} {...baseProps} />);
     act(() => {
       lastHls().emit(h.MockHls.Events.ERROR, { details: 'levelLoadError', fatal: true });
     });
@@ -267,7 +268,7 @@ describe('VideoPanel characterization — LL fallback', () => {
   });
 
   it('a non-recoverable fatal STANDARD error shows no-signal and the lost-signal toast', () => {
-    const { getByText } = render(<VideoPanel camera={cam()} {...baseProps} />);
+    const { getByText } = render(<VideoPanel label={LABEL} camera={cam()} {...baseProps} />);
     act(() => {
       lastHls().emit(h.MockHls.Events.ERROR, {
         type: h.MockHls.ErrorTypes.OTHER_ERROR,
@@ -281,7 +282,7 @@ describe('VideoPanel characterization — LL fallback', () => {
   });
 
   it('a fatal NETWORK error retries (stream booting) instead of showing signal lost', () => {
-    const { queryByText } = render(<VideoPanel camera={cam()} {...baseProps} />);
+    const { queryByText } = render(<VideoPanel label={LABEL} camera={cam()} {...baseProps} />);
     act(() => {
       lastHls().emit(h.MockHls.Events.ERROR, {
         type: h.MockHls.ErrorTypes.NETWORK_ERROR,
@@ -297,7 +298,7 @@ describe('VideoPanel characterization — LL fallback', () => {
   });
 
   it('a fatal 403 (auth) shows signal lost immediately — no retry loop', () => {
-    const { getByText } = render(<VideoPanel camera={cam()} {...baseProps} />);
+    const { getByText } = render(<VideoPanel label={LABEL} camera={cam()} {...baseProps} />);
     act(() => {
       lastHls().emit(h.MockHls.Events.ERROR, {
         type: h.MockHls.ErrorTypes.NETWORK_ERROR,
@@ -315,12 +316,12 @@ describe('VideoPanel characterization — LL fallback', () => {
 describe('VideoPanel characterization — element/prop sync', () => {
   it('syncs muted and volume onto the element', () => {
     const { container, rerender } = render(
-      <VideoPanel camera={cam()} {...baseProps} muted volume={0.5} />,
+      <VideoPanel label={LABEL} camera={cam()} {...baseProps} muted volume={0.5} />,
     );
     const video = container.querySelector('video')!;
     expect(video.muted).toBe(true);
     expect(video.volume).toBe(0.5);
-    rerender(<VideoPanel camera={cam()} {...baseProps} muted={false} volume={0.9} />);
+    rerender(<VideoPanel label={LABEL} camera={cam()} {...baseProps} muted={false} volume={0.9} />);
     expect(video.muted).toBe(false);
     expect(video.volume).toBe(0.9);
   });
@@ -329,7 +330,7 @@ describe('VideoPanel characterization — element/prop sync', () => {
     const onMutedChange = vi.fn();
     const onSelect = vi.fn();
     const { container } = render(
-      <VideoPanel camera={cam()} muted onMutedChange={onMutedChange} onSelect={onSelect} />,
+      <VideoPanel label={LABEL} camera={cam()} muted onMutedChange={onMutedChange} onSelect={onSelect} />,
     );
     fireEvent.click(container.querySelector('button')!);
     expect(onMutedChange).toHaveBeenCalledWith(false);
@@ -340,22 +341,22 @@ describe('VideoPanel characterization — element/prop sync', () => {
 describe('VideoPanel characterization — replay controls', () => {
   it('paused prop drives pause/play on the element', () => {
     const { rerender } = render(
-      <VideoPanel camera={cam()} {...baseProps} mode="replay" paused />,
+      <VideoPanel label={LABEL} camera={cam()} {...baseProps} mode="replay" paused />,
     );
     expect(pauseMock).toHaveBeenCalled();
-    rerender(<VideoPanel camera={cam()} {...baseProps} mode="replay" paused={false} />);
+    rerender(<VideoPanel label={LABEL} camera={cam()} {...baseProps} mode="replay" paused={false} />);
     expect(playMock).toHaveBeenCalled();
   });
 
   it('seekCommand applies currentTime, and a new token re-applies the same time', () => {
     const { container, rerender } = render(
-      <VideoPanel camera={cam()} {...baseProps} mode="replay" seekCommand={{ time: 42, token: 1 }} />,
+      <VideoPanel label={LABEL} camera={cam()} {...baseProps} mode="replay" seekCommand={{ time: 42, token: 1 }} />,
     );
     const video = container.querySelector('video')!;
     expect(video.currentTime).toBe(42);
     video.currentTime = 50;
     rerender(
-      <VideoPanel camera={cam()} {...baseProps} mode="replay" seekCommand={{ time: 42, token: 2 }} />,
+      <VideoPanel label={LABEL} camera={cam()} {...baseProps} mode="replay" seekCommand={{ time: 42, token: 2 }} />,
     );
     expect(video.currentTime).toBe(42);
   });
@@ -365,6 +366,7 @@ describe('VideoPanel characterization — replay controls', () => {
     const onEnded = vi.fn();
     const { container } = render(
       <VideoPanel
+        label={LABEL}
         camera={cam()} {...baseProps} mode="replay"
         isTimeSource onProgress={onProgress} onEnded={onEnded}
       />,
@@ -382,7 +384,7 @@ describe('VideoPanel characterization — replay controls', () => {
 // de áudio dela ou colocá-la no main rail."
 describe('VideoPanel — câmera adicionada com a reprodução já rodando (replay)', () => {
   it('autoplays a panel that mounts while the shared state is playing', () => {
-    render(<VideoPanel camera={cam()} {...baseProps} mode="replay" paused={false} />);
+    render(<VideoPanel label={LABEL} camera={cam()} {...baseProps} mode="replay" paused={false} />);
     act(() => lastHls().emit(h.MockHls.Events.MANIFEST_PARSED));
     expect(playMock).toHaveBeenCalled();
   });
@@ -390,6 +392,7 @@ describe('VideoPanel — câmera adicionada com a reprodução já rodando (repl
   it('autoplays even when it is neither focused nor the audio source', () => {
     render(
       <VideoPanel
+        label={LABEL}
         camera={cam()}
         {...baseProps}
         mode="replay"
@@ -404,12 +407,12 @@ describe('VideoPanel — câmera adicionada com a reprodução já rodando (repl
 
   it('starts once play is pressed after mounting paused', () => {
     const { rerender } = render(
-      <VideoPanel camera={cam()} {...baseProps} mode="replay" paused />,
+      <VideoPanel label={LABEL} camera={cam()} {...baseProps} mode="replay" paused />,
     );
     act(() => lastHls().emit(h.MockHls.Events.MANIFEST_PARSED));
     playMock.mockClear();
 
-    rerender(<VideoPanel camera={cam()} {...baseProps} mode="replay" paused={false} />);
+    rerender(<VideoPanel label={LABEL} camera={cam()} {...baseProps} mode="replay" paused={false} />);
 
     expect(playMock).toHaveBeenCalled();
   });
@@ -433,6 +436,7 @@ describe('VideoPanel — replay coverage translation', () => {
   it('seeks to the translated LOCAL seconds, skipping the gap across two stretches', () => {
     const { container } = render(
       <VideoPanel
+        label={LABEL}
         camera={cam()} {...baseProps} mode="replay"
         coverage={twoStretchCoverage}
         seekCommand={{ time: 25_000, token: 1 }}
@@ -450,6 +454,7 @@ describe('VideoPanel — replay coverage translation', () => {
     ];
     const { container } = render(
       <VideoPanel
+        label={LABEL}
         camera={cam()} {...baseProps} mode="replay"
         paused={false}
         coverage={lateCoverage}
@@ -465,6 +470,7 @@ describe('VideoPanel — replay coverage translation', () => {
   it('an instant inside a reconnect gap renders a placeholder', () => {
     const { container } = render(
       <VideoPanel
+        label={LABEL}
         camera={cam()} {...baseProps} mode="replay"
         coverage={twoStretchCoverage}
         seekCommand={{ time: 15_000, token: 1 }}
@@ -479,6 +485,7 @@ describe('VideoPanel — replay coverage translation', () => {
     ];
     const { container, rerender } = render(
       <VideoPanel
+        label={LABEL}
         camera={cam()} {...baseProps} mode="replay"
         paused={false}
         coverage={lateCoverage}
@@ -490,6 +497,7 @@ describe('VideoPanel — replay coverage translation', () => {
 
     rerender(
       <VideoPanel
+        label={LABEL}
         camera={cam()} {...baseProps} mode="replay"
         paused={false}
         coverage={lateCoverage}
@@ -505,7 +513,7 @@ describe('VideoPanel — replay coverage translation', () => {
 
   it('a live panel with no coverage prop behaves as before (regression guard)', () => {
     const { container } = render(
-      <VideoPanel camera={cam()} {...baseProps} seekCommand={{ time: 42, token: 1 }} />,
+      <VideoPanel label={LABEL} camera={cam()} {...baseProps} seekCommand={{ time: 42, token: 1 }} />,
     );
     const video = container.querySelector('video')!;
     expect(video.currentTime).toBe(42);

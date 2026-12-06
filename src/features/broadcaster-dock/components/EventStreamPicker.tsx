@@ -149,7 +149,7 @@ export function EventStreamPicker({ callVendorRequest, onSelected, userId }: Eve
       {streamsQuery.data?.map((stream) => (
         <EventStreamCard
           key={stream.id}
-          title={labels.stream(stream)}
+          title={labels.stream(stream, streamsQuery.data)}
           statusBadge={
             stream.status === 'LIVE'
               ? { label: 'AO VIVO', variant: 'live' }

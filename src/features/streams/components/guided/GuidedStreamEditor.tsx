@@ -15,9 +15,9 @@ import {
 } from '../../mutations/stream.mutations';
 import { useAddStageMutation, useRenameStreamMutation } from '../../mutations/guided.mutations';
 import { useStreamTree } from '../../queries/stream-tree.queries';
+import { useStreamTitle } from '../../queries/streams.queries';
 import { useOnAirCamera } from '../../queries/ingest.queries';
 import { deriveReadiness } from '../../utils/readiness';
-import { useStreamLabels } from '../../utils/stream-labels';
 import type { StreamResponse, StreamStatus } from '../../types/stream.types';
 import { StreamPreviewPanel } from '../StreamPreviewPanel';
 import { StreamsHowItWorks } from '../StreamsHowItWorks';
@@ -53,7 +53,7 @@ export function GuidedStreamEditor({
   onStreamDeleted, onMove, canMoveUp, canMoveDown,
 }: Props) {
   const t = useTranslations('streamsGuided');
-  const labels = useStreamLabels();
+  const streamTitle = useStreamTitle(stream);
   const mobile = useMediaQuery('(max-width: 820px)');
   const { status } = stream;
   const isLive = status === 'LIVE';
@@ -99,7 +99,7 @@ export function GuidedStreamEditor({
           <div className={styles.wsTitleRow} id={`stream-title-${stream.id}`}>
             <InlineName
               name={stream.title}
-              fallback={labels.stream(stream)}
+              fallback={streamTitle}
               className={styles.titleName}
               ariaLabel={t('streamNameAria')}
               disabled={!editable}

@@ -100,7 +100,7 @@ export interface RenameRequest {
 }
 
 // POST /events/:eventId/streams/quick — creates the whole tree in one
-// transaction with every name null (labels come from positions).
+// transaction with every name null (labels come from the sibling order).
 export interface QuickCreateStreamRequest {
   stages: number;
   camerasPerStage: number;
@@ -116,7 +116,11 @@ export interface QuickCreateStageNode extends StageResponse {
   feeds: QuickCreateFeedNode[];
 }
 
-export interface QuickCreateStreamResponse extends StreamResponse {
+// 201 body: the stream and its tree, every node in its usual response shape.
+// Cameras carry no stream key: credentials still come from the camera's
+// ingest endpoints.
+export interface QuickCreateStreamResponse {
+  stream: StreamResponse;
   stages: QuickCreateStageNode[];
 }
 

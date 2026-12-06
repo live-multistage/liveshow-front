@@ -1,5 +1,6 @@
 'use client';
 
+import { playerCameraName } from '../utils/player-labels';
 import { X, Square, PanelRight, LayoutGrid, Minus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { LiveCamera } from '../types/live.types';
@@ -99,7 +100,7 @@ export function CameraDrawer({
                 }}
                 title={isLibras ? t('librasWindowMandatory') : t('removeFromComposition')}
               >
-                <span className={styles.activeRowName}>{labels.camera(c)}</span>
+                <span className={styles.activeRowName}>{playerCameraName(labels, c, cameras)}</span>
                 {isLibras ? (
                   <span className={styles.activeRowLibras}>LIBRAS</span>
                 ) : (

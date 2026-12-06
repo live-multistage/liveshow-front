@@ -17,7 +17,6 @@ import type { ReplaySegmentCoverage } from '../utils/replay-timeline';
 import { CameraPlaceholder } from './CameraPlaceholder';
 import { CameraOfflinePoster } from './CameraOfflinePoster';
 import styles from './VideoPanel.module.scss';
-import { useStreamLabels } from '@/features/streams/utils/stream-labels';
 
 // Re-exported so existing importers (CameraGrid, tests) keep their paths.
 export { playBestEffort } from '../hooks/use-hls-player';
@@ -25,6 +24,8 @@ export type { QualityLevel } from '../hooks/use-hls-player';
 
 interface VideoPanelProps {
   camera: LiveCamera;
+  // Display name (default resolved against the stage's cameras by the caller).
+  label: string;
   // The event actually on screen — required for low_latency_fallback
   // analytics (fires from any panel, not just the primary one).
   eventId?: string;
@@ -119,6 +120,7 @@ interface VideoPanelProps {
 
 export function VideoPanel({
   camera,
+  label,
   eventId,
   isActive = false,
   onSelect,
@@ -150,7 +152,7 @@ export function VideoPanel({
   onBuffered,
 }: VideoPanelProps) {
   const t = useTranslations('player');
-  const cameraName = useStreamLabels().camera(camera);
+  const cameraName = label;
   const analytics = useAnalytics();
   const videoRef = useRef<HTMLVideoElement>(null);
 

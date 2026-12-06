@@ -57,6 +57,7 @@ export function StageFeedManager({ streamId, streamStatus, onContinue, onBack, c
         <StageRow
           key={stage.id}
           stage={stage}
+          siblings={stagesQuery.data}
           canCreate={canCreate}
           canDelete={canDelete}
           onDeleteStage={(id) => deleteStage.mutate(id)}

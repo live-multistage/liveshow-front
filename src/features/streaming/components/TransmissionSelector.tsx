@@ -7,13 +7,12 @@ import { useTranslations } from 'next-intl';
 import type { LockedStreamOffer } from '../types/live.types';
 import { LockedStreamItem } from './LockedStreamItem';
 import styles from './TransmissionSelector.module.scss';
-import { useStreamLabels, type StreamLabels } from '@/features/streams/utils/stream-labels';
+import { useStreamLabels } from '@/features/streams/utils/stream-labels';
+import { streamTitle } from '../utils/player-labels';
 
 // Live streams carry `live`; replay streams don't and may carry their window length.
 // A stream without a title reads as its localized default ("Transmissão principal").
-export function streamTitle(labels: StreamLabels, s: { title: string | null; position?: number }): string {
-  return labels.stream({ title: s.title, position: s.position ?? 0 });
-}
+export { streamTitle };
 
 export interface SelectorStream {
   id: string;
@@ -64,6 +63,8 @@ export function TransmissionSelector({ streams, activeStreamId, onStreamChange, 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const active = streams.find((s) => s.id === activeStreamId) ?? streams[0];
+  // Every stream of the event, sold ones included, numbers the unnamed ones.
+  const siblings = [...streams, ...lockedStreams];
 
   const close = () => {
     setOpen(false);
@@ -107,12 +108,12 @@ export function TransmissionSelector({ streams, activeStreamId, onStreamChange, 
         ref={triggerRef}
         className={`${styles.trigger} ${open ? styles.triggerOpen : ''}`}
         onClick={() => setOpen(!open)}
-        aria-label={`${t('switchTransmission')}: ${active ? streamTitle(labels, active) : ''}`}
+        aria-label={`${t('switchTransmission')}: ${active ? streamTitle(labels, active, siblings) : ''}`}
         aria-expanded={open}
         aria-haspopup="dialog"
       >
         <Radio size={16} aria-hidden="true" />
-        <span className={styles.triggerLabel}>{active && streamTitle(labels, active)}</span>
+        <span className={styles.triggerLabel}>{active && streamTitle(labels, active, siblings)}</span>
         <Chevron size={14} aria-hidden="true" className={styles.triggerLabel} />
       </button>
 
@@ -149,7 +150,7 @@ export function TransmissionSelector({ streams, activeStreamId, onStreamChange, 
                 >
                   <span className={`${styles.dot} ${st.live ? styles.dotLive : ''}`} aria-hidden="true" />
                   <span className={styles.rowText}>
-                    <span className={styles.rowTitle}>{streamTitle(labels, s)}</span>
+                    <span className={styles.rowTitle}>{streamTitle(labels, s, siblings)}</span>
                     <span className={`${styles.rowStatus} ${st.accent ? styles.rowStatusLive : ''}`}>{st.label}</span>
                   </span>
                   {isActive && <Check size={16} aria-hidden="true" className={styles.check} />}
@@ -163,6 +164,7 @@ export function TransmissionSelector({ streams, activeStreamId, onStreamChange, 
                   <LockedStreamItem
                     key={locked.id}
                     locked={locked}
+                    siblings={siblings}
                     status={replay ? t('replay') : locked.live ? t('live') : t('transmissionOffline')}
                     pending={unlockPending}
                     onUnlock={onUnlockStream}

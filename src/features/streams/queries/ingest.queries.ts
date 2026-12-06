@@ -63,12 +63,12 @@ export function useIngestPreviewCameras(streamId: string | null, enabled: boolea
   const feedQueries = useQueries({
     queries: stages.map((stage) => ({
       queryKey: INGEST_KEYS.onAirFeeds(stage.id),
-      queryFn: async () => ({ feeds: await streamsService.listFeeds(stage.id), stage: { name: stage.name, position: stage.position } }),
+      queryFn: async () => ({ feeds: await streamsService.listFeeds(stage.id), stage: { id: stage.id, name: stage.name, position: stage.position } }),
       enabled: enabled && stages.length > 0,
     })),
   });
   const feedsWithStage = feedQueries.flatMap((q) =>
-    q.data ? q.data.feeds.map((feed) => ({ feed, stageName: labels.stage(q.data!.stage) })) : [],
+    q.data ? q.data.feeds.map((feed) => ({ feed, stageName: labels.stage(q.data!.stage, stages) })) : [],
   );
 
   // Shares INGEST_KEYS.feed(feedId) with useFeedIngestQuery, so the shape stored
@@ -88,7 +88,7 @@ export function useIngestPreviewCameras(streamId: string | null, enabled: boolea
     q.data
       ? q.data.cameras
           .filter((c) => c.enabled && c.live)
-          .map((c) => ({ cameraId: c.id, cameraName: labels.camera(c), stageName: feedsWithStage[i].stageName, priority: c.priority }))
+          .map((c) => ({ cameraId: c.id, cameraName: labels.camera(c, q.data!.cameras), stageName: feedsWithStage[i].stageName, priority: c.priority }))
       : [],
   );
   return candidates
@@ -171,25 +171,26 @@ export function useOnAirCamera(streamId: string | null, enabled: boolean): {
   const feedQueries = useQueries({
     queries: stages.map((stage) => ({
       queryKey: INGEST_KEYS.onAirFeeds(stage.id),
-      queryFn: async () => ({ feeds: await streamsService.listFeeds(stage.id), stage: { name: stage.name, position: stage.position } }),
+      queryFn: async () => ({ feeds: await streamsService.listFeeds(stage.id), stage: { id: stage.id, name: stage.name, position: stage.position } }),
       enabled: enabled && stages.length > 0,
     })),
   });
   const feedsWithStage = feedQueries.flatMap((q) =>
-    q.data ? q.data.feeds.map((feed) => ({ feed, stageName: labels.stage(q.data!.stage) })) : [],
+    q.data ? q.data.feeds.map((feed) => ({ feed, stageName: labels.stage(q.data!.stage, stages) })) : [],
   );
 
   const cameraQueries = useQueries({
-    queries: feedsWithStage.map(({ feed, stageName }) => ({
+    queries: feedsWithStage.map(({ feed }) => ({
       queryKey: INGEST_KEYS.onAirCameras(feed.id),
-      queryFn: async () => {
-        const cams = await streamsService.listCameras(feed.id);
-        return cams.map((c) => ({ ...c, stageName }));
-      },
+      queryFn: () => streamsService.listCameras(feed.id),
       enabled: enabled && feedsWithStage.length > 0,
     })),
   });
-  const cameras = cameraQueries.flatMap((q) => q.data ?? []);
+  // Labels are applied here, not cached: they depend on the viewer's locale
+  // and on the siblings (cameras of the same feed).
+  const cameras = cameraQueries.flatMap((q, i) =>
+    (q.data ?? []).map((c) => ({ ...c, cameraName: labels.camera(c, q.data!), stageName: feedsWithStage[i].stageName })),
+  );
 
   const jobQueries = useQueries({
     queries: cameras.map((cam) => ({
@@ -204,7 +205,7 @@ export function useOnAirCamera(streamId: string | null, enabled: boolean): {
   jobQueries.forEach((q, i) => {
     if (onAir || !q.data || q.data.status !== 'RUNNING') return;
     const cam = cameras[i];
-    onAir = { cameraId: cam.id, cameraName: labels.camera(cam), stageName: cam.stageName, packageId: q.data.packageId, startedAt: q.data.startedAt };
+    onAir = { cameraId: cam.id, cameraName: cam.cameraName, stageName: cam.stageName, packageId: q.data.packageId, startedAt: q.data.startedAt };
   });
 
   const isLoading =

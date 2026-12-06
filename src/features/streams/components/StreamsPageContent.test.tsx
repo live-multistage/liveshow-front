@@ -49,7 +49,7 @@ const h = vi.hoisted(() => {
         db.cameras.push(...cameras);
         return { ...stage, feeds: [{ ...feed, cameras }] };
       });
-      return { ...stream, stages };
+      return { stream, stages };
     },
     undoCreate: async (streamId: string) => {
       call('undoCreate', streamId);
@@ -206,7 +206,7 @@ describe('Transmissões page', () => {
 
     expect(calls('quickCreate')).toEqual([['ev-today', { stages: 2, camerasPerStage: 1 }]]);
     await user.keyboard('{Escape}');
-    expect(await screen.findByRole('region', { name: 'Palco principal' })).toBeInTheDocument();
+    expect(await screen.findByRole('region', { name: 'Palco 1' })).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Palco 2' })).toBeInTheDocument();
   });
 

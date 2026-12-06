@@ -5,7 +5,8 @@ import type { CSSProperties } from 'react';
 import { useTranslations } from 'next-intl';
 import { ReportButton } from '@/features/reports';
 import type { LiveStage, LockedStreamOffer } from '../types/live.types';
-import { TransmissionSelector, streamTitle } from './TransmissionSelector';
+import { TransmissionSelector } from './TransmissionSelector';
+import { playerStageName, streamTitle } from '../utils/player-labels';
 import type { SelectorStream } from './TransmissionSelector';
 import styles from './Header.module.scss';
 import { useStreamLabels } from '@/features/streams/utils/stream-labels';
@@ -93,7 +94,7 @@ export function Header({
   const t = useTranslations('player');
   const labels = useStreamLabels();
   const multiStream = streams.length > 0 && streams.length + lockedStreams.length >= 2 && !!onStreamChange;
-  const activeStreamTitle = multiStream ? streamTitle(labels, streams.find((s) => s.id === activeStreamId) ?? streams[0]) : null;
+  const activeStreamTitle = multiStream ? streamTitle(labels, streams.find((s) => s.id === activeStreamId) ?? streams[0], [...streams, ...lockedStreams]) : null;
   return (
     <header className={`${styles.header} ${className ?? ''}`} style={style}>
       <button onClick={onExit} className={styles.backBtn} aria-label={t('back')}>
@@ -135,7 +136,7 @@ export function Header({
               onClick={() => onStageChange(stage.stageId)}
             >
               <span className={styles.tabDot} />
-              {labels.stage(stage)}
+              {playerStageName(labels, stage, stages)}
               <span className={styles.tabCount}>{stage.cameras.length}</span>
             </button>
           ))}

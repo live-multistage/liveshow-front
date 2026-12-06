@@ -65,13 +65,15 @@ function InlineCreateRow({ placeholder, isPending, error, onCreate }: InlineCrea
 
 interface StageRowProps {
   stage: StageResponse;
+  // The stream's stages, to name an unnamed one ("Palco principal" / "Palco n").
+  siblings: StageResponse[];
   canCreate: boolean;
   canDelete: boolean;
   onDeleteStage: (id: string) => void;
   callVendorRequest: CallVendorRequest;
 }
 
-export function StageRow({ stage, canCreate, canDelete, onDeleteStage, callVendorRequest }: StageRowProps) {
+export function StageRow({ stage, siblings, canCreate, canDelete, onDeleteStage, callVendorRequest }: StageRowProps) {
   const labels = useStreamLabels();
   const [expanded, setExpanded] = useState(false);
   const feedsQuery = useStageFeedsQuery(expanded ? stage.id : null);
@@ -87,7 +89,7 @@ export function StageRow({ stage, canCreate, canDelete, onDeleteStage, callVendo
           onClick={() => setExpanded((v) => !v)}
         >
           <ChevronRight className={`${styles.chevron} ${expanded ? styles.chevronOpen : ''}`} />
-          <span className={styles.cardTitle}>{labels.stage(stage)}</span>
+          <span className={styles.cardTitle}>{labels.stage(stage, siblings)}</span>
         </button>
         {canDelete && (
           <button
@@ -109,7 +111,7 @@ export function StageRow({ stage, canCreate, canDelete, onDeleteStage, callVendo
             <FeedRow
               key={feed.id}
               feedId={feed.id}
-              feedName={labels.feed(feed)}
+              feedName={labels.feed(feed, feedsQuery.data)}
               canDelete={canDelete}
               onDelete={(id) => deleteFeed.mutate(id)}
               callVendorRequest={callVendorRequest}

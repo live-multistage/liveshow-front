@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 import { Button } from '@/shared/components/Button';
 import { useDeleteStreamMutation } from '../mutations/stream.mutations';
 import type { StreamResponse } from '../types/stream.types';
-import { useStreamLabels } from '../utils/stream-labels';
+import { useStreamTitle } from '../queries/streams.queries';
 import styles from './StreamBuilder.module.scss';
 
 const STATUS_LABEL = {
@@ -46,7 +46,7 @@ export function StreamHeader({
   onMove, canMoveUp, canMoveDown,
 }: Props) {
   const t = useTranslations('controlRoom');
-  const labels = useStreamLabels();
+  const streamTitle = useStreamTitle(stream);
   const { status } = stream;
   const isTerminal = status === 'ENDED' || status === 'CANCELLED';
   const [editing, setEditing] = useState(false);
@@ -105,7 +105,7 @@ export function StreamHeader({
           {status === 'LIVE' && <span className={styles.pulse} />}
           {STATUS_LABEL[status]}
         </span>
-        <h2 className={styles.streamTitle}>{labels.stream(stream)}</h2>
+        <h2 className={styles.streamTitle}>{streamTitle}</h2>
         {stream.description && <p className={styles.streamDesc}>{stream.description}</p>}
         <div className={styles.streamActionsWrap}>
           {onMove && (
