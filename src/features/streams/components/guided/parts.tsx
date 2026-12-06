@@ -51,7 +51,7 @@ export function Counter({
 // an unnamed node shows its localized default as placeholder, so clearing the
 // field (or never typing) keeps the default. Enter or blur saves, Esc reverts.
 export function InlineName({
-  name, fallback, ariaLabel, onSave, className, disabled, focusSignal,
+  name, fallback, ariaLabel, onSave, className, disabled, focusSignal, uppercase = false,
 }: {
   name: string | null;
   fallback: string;
@@ -61,6 +61,8 @@ export function InlineName({
   disabled?: boolean;
   // Bump to focus the field (menu "Renomear").
   focusSignal?: number;
+  // Caps + letter-spacing run wider than `size`'s average glyph.
+  uppercase?: boolean;
 }) {
   const initial = name?.trim() ?? '';
   const [value, setValue] = useState(initial);
@@ -90,7 +92,7 @@ export function InlineName({
       placeholder={fallback}
       aria-label={ariaLabel}
       disabled={disabled}
-      size={Math.max(shown.length + 1, 4)}
+      size={Math.max(Math.ceil(shown.length * (uppercase ? 1.4 : 1)) + 1, 4)}
       maxLength={120}
       onChange={(e) => setValue(e.target.value)}
       onKeyDown={(e) => {

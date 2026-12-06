@@ -84,6 +84,7 @@ export function StageGroup({
           name={stage.name}
           fallback={label}
           className={styles.stageName}
+          uppercase
           ariaLabel={t('stageNameAria', { stage: label })}
           disabled={!editable}
           focusSignal={renameSignal}

@@ -28,6 +28,13 @@ describe('InlineName', () => {
   });
 });
 
+describe('InlineName width', () => {
+  it('reserves extra room for an uppercase name so the default is not clipped', () => {
+    wrap(<InlineName name={null} fallback="Escenario principal" ariaLabel="Nome" onSave={vi.fn()} uppercase />);
+    expect(Number(screen.getByRole('textbox', { name: 'Nome' }).getAttribute('size'))).toBeGreaterThanOrEqual(27);
+  });
+});
+
 describe('ReadinessStrip on a phone', () => {
   const cam = (id: string, label: string, ever = false, live = false): TreeCamera =>
     ({ camera: { id } as TreeCamera['camera'], feedId: 'f', label, stageLabel: 'Palco principal', ever, live });
