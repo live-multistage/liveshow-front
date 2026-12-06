@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { DashboardGuard, DashboardSidebar, DashboardMobileNav } from '@/features/dashboard';
-import { Toaster } from '@live-show/design-system';
 import { fetchFeatureFlags } from '@/features/feature-flags';
 import styles from './layout.module.scss';
 
@@ -24,7 +23,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
             </div>
           </div>
         </div>
-        <Toaster />
       </DashboardGuard>
     </NextIntlClientProvider>
   );
