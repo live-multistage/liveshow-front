@@ -5,11 +5,11 @@ import { useTranslations } from 'next-intl';
 import { SlidersHorizontal } from 'lucide-react';
 import { Skeleton, Tabs } from '@live-show/design-system';
 import { useCameraIngestQuery } from '../queries/ingest.queries';
-import { useRegenerateCameraKeyMutation } from '../mutations/ingest.mutations';
 import { useUpdateIngestProfileMutation } from '../mutations/camera.mutations';
 import type { IngestProfile } from '../types/stream.types';
 import { IngestProfileSelector } from './IngestProfileSelector';
 import { IntegratorTab, ObsMultitrackTab, SrtSingleTab } from './IngestSetupTabs';
+import { RotateKeyButton } from './RotateKeyButton';
 import styles from './IngestSetupPanel.module.scss';
 
 type EncoderTab = 'obs' | 'srt' | 'integrator';
@@ -35,7 +35,6 @@ interface Props {
 export function IngestSetupPanel({ cameraId, feedId, profile }: Props) {
   const t = useTranslations('ingestSetup');
   const { data, isLoading, isError, refetch } = useCameraIngestQuery(cameraId, true);
-  const regenerate = useRegenerateCameraKeyMutation(cameraId);
   const saveProfile = useUpdateIngestProfileMutation(cameraId, feedId);
   const [tab, setTab] = useState<EncoderTab>(TABS_BY_PROFILE[profile][0]);
 
@@ -92,14 +91,7 @@ export function IngestSetupPanel({ cameraId, feedId, profile }: Props) {
           <span>{t('host', { host: data.ingest.host, port: data.ingest.port })}</span>
           <span>{t('latency', { latency: data.ingest.latency })}</span>
         </div>
-        <button
-          type="button"
-          className={styles.regenBtn}
-          disabled={regenerate.isPending}
-          onClick={() => { if (confirm(t('rotateConfirm'))) regenerate.mutate(); }}
-        >
-          {regenerate.isPending ? t('rotating') : t('rotateKey')}
-        </button>
+        <RotateKeyButton cameraId={cameraId} className={styles.regenBtn} />
       </div>
     </div>
   );

@@ -10,12 +10,14 @@ interface Props {
   title: string;
   text: string;
   pending: boolean;
+  /** Defaults to "Remover". */
+  confirmLabel?: string;
   onCancel: () => void;
   onConfirm: () => void;
 }
 
 // In-page confirmation for destructive actions (never window.confirm).
-export function ConfirmDialog({ open, title, text, pending, onCancel, onConfirm }: Props) {
+export function ConfirmDialog({ open, title, text, pending, confirmLabel, onCancel, onConfirm }: Props) {
   const t = useTranslations('streamsGuided');
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onCancel()}>
@@ -25,7 +27,7 @@ export function ConfirmDialog({ open, title, text, pending, onCancel, onConfirm 
         <div className={styles.confirmActions}>
           <button type="button" className={`${styles.btn} ${styles.btnG}`} onClick={onCancel}>{t('confirmCancel')}</button>
           <button type="button" className={`${styles.btn} ${styles.btnDanger}`} onClick={onConfirm} disabled={pending} aria-busy={pending}>
-            {pending && <Spinner />} {t('confirmRemove')}
+            {pending && <Spinner />} {confirmLabel ?? t('confirmRemove')}
           </button>
         </div>
       </DialogContent>
