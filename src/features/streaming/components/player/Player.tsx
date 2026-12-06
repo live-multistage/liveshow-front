@@ -18,6 +18,8 @@ import { PlayerStage as StageFrame } from '../PlayerStage';
 import { RecommendedOverlay } from '../RecommendedOverlay';
 import type { LockedStreamOffer } from '../../types/live.types';
 import { TransmissionOfflineState } from '../TransmissionOfflineState';
+import { useStreamLabels } from '@/features/streams/utils/stream-labels';
+import { streamTitle } from '../../utils/player-labels';
 import { PlayerProvider, usePlayer } from './PlayerContext';
 import type { PlayerContextValue, PlayerMode } from './PlayerContext';
 import styles from './PlayerParts.module.scss';
@@ -200,6 +202,7 @@ export type PlayerStagePartProps = Pick<
 function Stage(gridProps: PlayerStagePartProps) {
   const { shell, mode, playbackEventId, adsEnabled, preview } = usePlayer();
   const { audio, quality } = shell;
+  const labels = useStreamLabels();
   const analytics = useAnalytics();
   const trackedMode = analyticsMode(mode);
   // Replay streams carry no `live`, so this never fires in replay.
@@ -303,7 +306,8 @@ function Stage(gridProps: PlayerStagePartProps) {
         pauseAdLayout={shell.pauseAdLayout}
         adsEnabled={adsEnabled}
       >
-        {offlineStream && <TransmissionOfflineState title={offlineStream.title} />}
+        {/* ponytail: siblings = granted streams only; Stage has no lockedStreams, so with streams for sale the number can differ from the selector's */}
+        {offlineStream && <TransmissionOfflineState title={streamTitle(labels, offlineStream, shell.streams)} />}
         {shell.activeStage && !offlineStream && (
           <CameraGrid
             key={shell.activeStage.stageId}

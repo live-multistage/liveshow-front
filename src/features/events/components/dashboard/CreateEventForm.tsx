@@ -4,18 +4,18 @@ import { useMemo } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
-import { ChevronRight, ChevronLeft } from 'lucide-react';
+import Link from 'next/link';
+import { ChevronRight, ChevronLeft, Radio } from 'lucide-react';
 import { createEventSchema, type CreateEventFormValues } from '../../schemas/create-event.schema';
 import { useMyOrganizationsQuery } from '@/features/organizations/queries/get-my-organizations';
 import { canManageOrg } from '@/features/organizations/types/organization.types';
-import { useCreateEventWizard } from '../../hooks/use-create-event-wizard';
+import { IMAGES_STEP, TICKETS_STEP, useCreateEventWizard } from '../../hooks/use-create-event-wizard';
 import { CreateEventStepper } from './CreateEventStepper';
 import { EventPhotoUploader } from './EventPhotoUploader';
 import { EventPreviewPanel } from './EventPreviewPanel';
 import { EventInfoStep } from './steps/EventInfoStep';
 import { EventLocationStep } from './steps/EventLocationStep';
 import { EventProductionStep } from './steps/EventProductionStep';
-import { EventStreamStep } from './steps/EventStreamStep';
 import { EventTicketsStep } from './steps/EventTicketsStep';
 import type { EventResponse } from '../../types/event.types';
 import styles from './CreateEventForm.module.scss';
@@ -46,7 +46,7 @@ export function CreateEventForm({
   const wizard = useCreateEventWizard(format, onSuccess);
   const {
     step, setStep, tickets, setTickets, ticketsError,
-    streamConfig, setStreamConfig, createdEvent, mutation,
+    createdEvent, mutation,
   } = wizard;
 
   const stepContent: Record<number, React.ReactNode> = {
@@ -63,9 +63,7 @@ export function CreateEventForm({
     ),
     2: <EventLocationStep register={register} errors={errors} control={control} />,
     3: <EventProductionStep register={register} errors={errors} format={format} />,
-    // VOD events skip this step entirely (see useCreateEventWizard advance/back).
-    4: format === 'VOD' ? null : <EventStreamStep value={streamConfig} onChange={setStreamConfig} />,
-    5: (
+    [TICKETS_STEP]: (
       <EventTicketsStep
         tickets={tickets}
         onTicketsChange={setTickets}
@@ -77,18 +75,24 @@ export function CreateEventForm({
     ),
   };
 
-  if (step === 6 && createdEvent) {
+  if (step === IMAGES_STEP && createdEvent) {
+    // A live event ends on setting up its broadcast (VOD has nothing to stream).
+    const setupStream = createdEvent.format !== 'VOD' && (
+      <Link href={`/dashboard/streams?eventId=${createdEvent.id}`} className={styles.btnNext}>
+        <Radio size={16} aria-hidden /> {t('setupStream')}
+      </Link>
+    );
     return (
       <>
-        <CreateEventStepper current={6} format={format} />
-        <EventPhotoUploader event={createdEvent} onDone={wizard.finish} />
+        <CreateEventStepper current={IMAGES_STEP} />
+        <EventPhotoUploader event={createdEvent} onDone={wizard.finish} primaryAction={setupStream || undefined} />
       </>
     );
   }
 
   return (
     <div className={styles.wizard}>
-      <CreateEventStepper current={step} format={format} onNavigate={setStep} />
+      <CreateEventStepper current={step} onNavigate={setStep} />
 
       <div className={styles.layout}>
         <form onSubmit={handleSubmit(wizard.submit)} className={styles.form}>
@@ -103,13 +107,13 @@ export function CreateEventForm({
 
             <div className={styles.navSpacer} />
 
-            {step < 5 && (
+            {step < TICKETS_STEP && (
               <button type="button" onClick={() => wizard.advance(trigger)} className={styles.btnNext}>
                 {t('nav.next')} <ChevronRight size={16} />
               </button>
             )}
 
-            {step === 5 && (
+            {step === TICKETS_STEP && (
               <button type="submit" className={styles.btnNext} disabled={mutation.isPending}>
                 {mutation.isPending ? t('nav.creating') : t('nav.create')}
               </button>

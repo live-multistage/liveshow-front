@@ -1,5 +1,6 @@
 'use client';
 
+import { playerCameraName } from '../utils/player-labels';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { KeyboardEvent } from 'react';
@@ -13,6 +14,7 @@ import { computeSlotLayout, resolveEffectiveMode, HIDDEN_STYLE, DRAWER_W, MAX_AC
 import type { Role, ViewMode } from './camera-layout';
 import { CameraDrawer } from './CameraDrawer';
 import styles from './CameraGrid.module.scss';
+import { useStreamLabels } from '@/features/streams/utils/stream-labels';
 
 export type { QualityLevel };
 export type { ViewMode } from './camera-layout';
@@ -108,6 +110,7 @@ export function CameraGrid({
   onClosePicker = () => {},
 }: CameraGridProps) {
   const t = useTranslations('player');
+  const labels = useStreamLabels();
   const stageRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
   // Shared wall-clock: the primary panel writes its PROGRAM-DATE-TIME position
@@ -259,6 +262,7 @@ export function CameraGrid({
           >
             <VideoPanel
               camera={cam}
+              label={playerCameraName(labels, cam, cameras)}
               eventId={eventId}
               onSelect={role === 'strip' ? undefined : onSelect}
               // Focus (and its live-edge seek) tracks the MAIN video only. Do
@@ -317,7 +321,7 @@ export function CameraGrid({
               <>
                 {!stripDisabled && <span className={styles.stripAdd}>{t('addCamera')}</span>}
                 <div className={styles.stripInfo}>
-                  <p className={styles.stripName}>{cam.name}</p>
+                  <p className={styles.stripName}>{playerCameraName(labels, cam, cameras)}</p>
                   <p className={styles.stripAngle}>{cam.slug}</p>
                 </div>
               </>

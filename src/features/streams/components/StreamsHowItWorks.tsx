@@ -5,30 +5,30 @@ import { Radio, Layers, Rss, Camera, Plug, ChevronDown, BookOpen } from 'lucide-
 import styles from './StreamsHowItWorks.module.scss';
 
 const CONCEPTS = [
-  { icon: Radio, name: 'Stream', desc: 'A transmissão do evento. Dê um título para identificá-la.' },
-  { icon: Layers, name: 'Palco', desc: 'Agrupa as câmeras do evento (ex: Palco Principal).' },
-  { icon: Rss, name: 'Feed', desc: 'Canais de vídeo dentro do palco (ex: Câmera Central).' },
-  { icon: Camera, name: 'Câmera', desc: 'Recebe o sinal do OBS ou software de streaming via SRT.' },
+  { icon: Radio, name: 'Transmissão', desc: 'O que o público assiste. Vem com o nome Transmissão principal; dá para mudar.' },
+  { icon: Layers, name: 'Palco', desc: 'Agrupa as câmeras de um lugar do evento (ex.: Palco principal).' },
+  { icon: Rss, name: 'Ângulo', desc: 'Opcional: separa as câmeras de um palco em grupos (ex.: Plateia).' },
+  { icon: Camera, name: 'Câmera', desc: 'Recebe o sinal do encoder (OBS ou outro programa).' },
 ] as const;
 
 const STEPS = [
   <>Selecione o <strong>evento</strong> no topo da tela.</>,
-  <>Clique em <strong>Nova transmissão</strong> — ou use <strong>Como começar</strong> para o passo a passo guiado.</>,
-  <>Dentro da stream, crie um <strong>palco</strong>, depois um <strong>feed</strong> e então uma <strong>câmera</strong>.</>,
-  <>Na câmera, abra <strong>Credenciais OBS</strong> para ver o Servidor (SRT URL) e a Stream Key.</>,
-  <>Configure seu broadcaster com essas credenciais e inicie a transmissão.</>,
+  <>Clique em <strong>Criar transmissão pronta</strong> e diga quantas câmeras. Os nomes vêm prontos.</>,
+  <>Em cada câmera, abra <strong>Configurar envio</strong> e copie o servidor e a chave de transmissão para o encoder.</>,
+  <>Clique em <strong>Preparar transmissão</strong>: o servidor passa a aceitar o sinal. O público ainda não vê nada.</>,
+  <>Quando todas as câmeras estiverem recebendo, clique em <strong>Iniciar transmissão</strong>.</>,
 ] as const;
 
 const OBS_STEPS = [
   <>Abra o OBS Studio e vá em <strong>Configurações → Transmissão</strong>.</>,
   <>Em <strong>Serviço</strong>, selecione <strong>Personalizado</strong>.</>,
-  <>Cole o <strong>Servidor (SRT URL)</strong> no campo "Servidor".</>,
-  <>Cole a <strong>Stream Key</strong> no campo "Chave de transmissão".</>,
+  <>Cole o <strong>servidor</strong> no campo "Servidor".</>,
+  <>Cole a <strong>chave de transmissão</strong> no campo "Chave de transmissão".</>,
   <>Clique em <strong>OK</strong> e depois em <strong>Iniciar transmissão</strong>.</>,
 ] as const;
 
-export function StreamsHowItWorks() {
-  const [open, setOpen] = useState(false);
+export function StreamsHowItWorks({ defaultOpen = false }: { defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
 
   return (
     <section className={styles.panel}>
@@ -39,7 +39,7 @@ export function StreamsHowItWorks() {
       >
         <BookOpen size={14} className={styles.toggleIcon} />
         <span className={styles.toggleLabel}>COMO FUNCIONA</span>
-        <span className={styles.toggleHint}>Stream › Palco › Feed › Câmera</span>
+        <span className={styles.toggleHint}>Transmissão › Palco › Câmera</span>
         <ChevronDown size={16} className={`${styles.chevron} ${open ? styles.chevronOpen : ''}`} />
       </button>
 
@@ -84,12 +84,11 @@ export function StreamsHowItWorks() {
           <div className={styles.section}>
             <div className={styles.sectionLabel}>
               <Plug size={12} className={styles.sectionLabelIcon} />
-              CONECTAR UM BROADCASTER
+              CONECTAR O ENCODER
             </div>
             <p className={styles.paragraph}>
-              As câmeras recebem vídeo pelo protocolo <strong>SRT</strong>. Cada câmera tem seu
-              próprio <strong>Servidor (SRT URL)</strong> e <strong>Stream Key</strong>, disponíveis
-              no botão <strong>Credenciais OBS</strong> da câmera.
+              Cada câmera tem seu próprio <strong>servidor</strong> e <strong>chave de transmissão</strong>,
+              no painel <strong>Configurar envio</strong> da câmera.
             </p>
             <div className={styles.obsCard}>
               <div className={styles.obsTitle}>OBS Studio</div>
@@ -103,9 +102,9 @@ export function StreamsHowItWorks() {
               </ol>
             </div>
             <p className={styles.note}>
-              Streamlabs, vMix e ffmpeg seguem o mesmo padrão SRT — use o Servidor e a Stream Key nos
-              campos equivalentes. Vazou uma key? Use <strong>Rotacionar key</strong> na câmera: novas
-              conexões com a key antiga passam a ser recusadas na hora e uma transmissão ativa com ela é
+              Streamlabs, vMix e ffmpeg seguem o mesmo padrão: use o servidor e a chave nos campos
+              equivalentes. Vazou uma chave? Use <strong>Trocar chave</strong> no painel da câmera: novas
+              conexões com a chave antiga passam a ser recusadas na hora e uma transmissão ativa com ela é
               encerrada.
             </p>
           </div>

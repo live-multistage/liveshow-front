@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import Image from 'next/image';
 import { useUploadGalleryPhotoMutation } from '../../mutations/upload-event-asset.mutation';
 import { useEventAssetUpload } from '../../hooks/use-event-asset-upload';
@@ -11,9 +11,12 @@ import styles from './EventPhotoUploader.module.scss';
 interface Props {
   event: EventResponse;
   onDone: () => void;
+  // Main next step shown beside "Concluir" (the create wizard passes
+  // "Configurar transmissão"); "Concluir" then becomes secondary.
+  primaryAction?: ReactNode;
 }
 
-export function EventPhotoUploader({ event, onDone }: Props) {
+export function EventPhotoUploader({ event, onDone, primaryAction }: Props) {
   const { banner, thumbnail, teaser, handleAsset } = useEventAssetUpload(event);
   const [gallery, setGallery] = useState<EventPhotoResponse[]>([]);
 
@@ -109,9 +112,10 @@ export function EventPhotoUploader({ event, onDone }: Props) {
       </div>
 
       <div className={styles.actions}>
-        <button type="button" className={styles.done} onClick={onDone}>
+        <button type="button" className={primaryAction ? styles.doneSecondary : styles.done} onClick={onDone}>
           Concluir
         </button>
+        {primaryAction}
       </div>
     </div>
   );

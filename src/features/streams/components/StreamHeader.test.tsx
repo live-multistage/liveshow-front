@@ -5,6 +5,7 @@ import type { StreamResponse } from '../types/stream.types';
 
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
 vi.mock('../mutations/stream.mutations', () => ({ useDeleteStreamMutation: () => ({ mutate: vi.fn() }) }));
+vi.mock('../queries/streams.queries', () => ({ useStreamTitle: (s: { title: string }) => s.title }));
 
 const stream: StreamResponse = {
   id: 's', eventId: 'e', programId: null, title: 'Main', status: 'READY', position: 0,

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import { useTranslations } from 'next-intl';
 import { Copy, Check, Eye, EyeOff } from 'lucide-react';
 import styles from './IngestCredentials.module.scss';
 
@@ -20,6 +21,7 @@ export function CopyField({
   displayValue?: string;
   secret?: boolean;
 }) {
+  const t = useTranslations('ingestSetup');
   const [copied, setCopied] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const copiedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -45,11 +47,11 @@ export function CopyField({
       <div className={styles.fieldRow}>
         <code className={`${styles.fieldValue} ${secret ? styles.fieldValueSecret : ''}`}>{shown}</code>
         {secret && (
-          <button className={styles.iconBtn} onClick={() => setRevealed((r) => !r)} title={revealed ? 'Ocultar' : 'Revelar'}>
+          <button className={styles.iconBtn} onClick={() => setRevealed((r) => !r)} title={revealed ? t('toggleClose') : t('reveal')}>
             {revealed ? <EyeOff size={13} /> : <Eye size={13} />}
           </button>
         )}
-        <button className={styles.iconBtn} onClick={copy} title="Copiar">
+        <button className={styles.iconBtn} onClick={copy} title={t('copy')}>
           {copied ? <Check size={13} /> : <Copy size={13} />}
         </button>
       </div>

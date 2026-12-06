@@ -5,7 +5,9 @@ export interface StreamResponse {
   eventId: string | null;
   // Set instead of eventId on a program-owned stream (channel programming).
   programId: string | null;
-  title: string;
+  // null = never named: every screen shows the localized default from the
+  // position (see utils/stream-labels).
+  title: string | null;
   description?: string;
   status: StreamStatus;
   position: number;
@@ -16,7 +18,8 @@ export interface StreamResponse {
 export interface StageResponse {
   id: string;
   streamId: string;
-  name: string;
+  // null = default label from the position ("Palco principal", "Palco 2").
+  name: string | null;
   slug: string;
   description?: string;
   position: number;
@@ -27,7 +30,8 @@ export interface StageResponse {
 export interface FeedResponse {
   id: string;
   stageId: string;
-  name: string;
+  // null = default label from the position ("Principal", "Ângulo 2").
+  name: string | null;
   slug: string;
   description?: string;
   position: number;
@@ -38,7 +42,8 @@ export interface FeedResponse {
 export interface CameraResponse {
   id: string;
   feedId: string;
-  name: string;
+  // null = default label from the order ("Câmera 1").
+  name: string | null;
   slug: string;
   priority: number;
   enabled: boolean;
@@ -48,6 +53,9 @@ export interface CameraResponse {
   // Edge ladder: how the server treats this camera's source. Absent on APIs
   // older than the edge-ladder release; read it as AUTO.
   ingestProfile?: IngestProfile;
+  // ISO time of the camera's first ingest session ever; null = it never sent
+  // a signal. "Envio configurado" counts on this. Absent on older APIs.
+  firstSignalAt?: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -59,31 +67,66 @@ export type IngestProfile = 'AUTO' | 'SINGLE' | 'LADDER';
 
 // PUT /cameras/:cameraId
 export interface UpdateCameraRequest {
-  name?: string;
+  // null = back to the localized default label.
+  name?: string | null;
   priority?: number;
   thumbnailUrl?: string | null;
   ingestProfile?: IngestProfile;
 }
 
 export interface CreateStreamRequest {
-  title: string;
+  title: string | null;
   description?: string;
 }
 
 export interface CreateStageRequest {
-  name: string;
+  name: string | null;
   description?: string;
 }
 
 export interface CreateFeedRequest {
-  name: string;
+  name: string | null;
   description?: string;
 }
 
 export interface CreateCameraRequest {
-  name: string;
+  name: string | null;
   priority?: number;
 }
+
+// PUT /stages/:stageId · PUT /feeds/:feedId — null = back to the default label.
+export interface RenameRequest {
+  name: string | null;
+}
+
+// POST /events/:eventId/streams/quick — creates the whole tree in one
+// transaction with every name null (labels come from the sibling order).
+export interface QuickCreateStreamRequest {
+  stages: number;
+  camerasPerStage: number;
+}
+
+export const QUICK_CREATE_LIMITS = { stages: 6, camerasPerStage: 8 } as const;
+
+export interface QuickCreateFeedNode extends FeedResponse {
+  cameras: CameraResponse[];
+}
+
+export interface QuickCreateStageNode extends StageResponse {
+  feeds: QuickCreateFeedNode[];
+}
+
+// 201 body: the stream and its tree, every node in its usual response shape.
+// Cameras carry no stream key: credentials still come from the camera's
+// ingest endpoints.
+export interface QuickCreateStreamResponse {
+  stream: StreamResponse;
+  stages: QuickCreateStageNode[];
+}
+
+// DELETE /streams/:id?undo=true refuses with this code once the stream left
+// DRAFT or any of its cameras sent a signal.
+export const UNDO_NOT_ALLOWED = 'UNDO_NOT_ALLOWED';
 
 // ── Ingest credentials (admin view, returned by camera ingest endpoints) ──
 export interface IngestConnection {
@@ -140,7 +183,7 @@ export interface IngestSessionInfo {
 
 export interface FeedCameraIngest {
   id: string;
-  name: string;
+  name: string | null;
   slug: string;
   priority: number;
   enabled: boolean;
@@ -230,7 +273,8 @@ export interface TranscodeJobResponse {
 
 // ── Stream update ──
 export interface UpdateStreamRequest {
-  title?: string;
+  // null = back to the localized default label.
+  title?: string | null;
   description?: string;
   position?: number;
 }

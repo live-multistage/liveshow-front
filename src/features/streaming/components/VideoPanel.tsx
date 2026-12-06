@@ -24,6 +24,8 @@ export type { QualityLevel } from '../hooks/use-hls-player';
 
 interface VideoPanelProps {
   camera: LiveCamera;
+  // Display name (default resolved against the stage's cameras by the caller).
+  label: string;
   // The event actually on screen — required for low_latency_fallback
   // analytics (fires from any panel, not just the primary one).
   eventId?: string;
@@ -118,6 +120,7 @@ interface VideoPanelProps {
 
 export function VideoPanel({
   camera,
+  label,
   eventId,
   isActive = false,
   onSelect,
@@ -149,6 +152,7 @@ export function VideoPanel({
   onBuffered,
 }: VideoPanelProps) {
   const t = useTranslations('player');
+  const cameraName = label;
   const analytics = useAnalytics();
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -175,7 +179,7 @@ export function VideoPanel({
       console.warn(`[ll-fallback] camera=${camera.cameraId} reason=${reason} detail=${detail ?? '-'}`);
     },
     onFatalError: () => {
-      toast.error(t('signalLostTitle', { name: camera.name }), {
+      toast.error(t('signalLostTitle', { name: cameraName }), {
         id: `stream-error-${camera.cameraId}`,
         description: t('signalLostDesc'),
       });
@@ -285,7 +289,7 @@ export function VideoPanel({
                 LIVE
               </span>
             )}
-            <span className={styles.cameraLabel}>{camera.name}</span>
+            <span className={styles.cameraLabel}>{cameraName}</span>
           </div>
         )}
         {showMuteButton && mode === 'live' && (

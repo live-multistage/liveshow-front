@@ -44,24 +44,35 @@ function DialogOverlay({
   );
 }
 
+// side="right": a full-height side panel (560px on desktop, full screen on
+// small viewports) instead of the centered modal. hideClose drops the corner
+// X when the panel brings its own close/back control.
 function DialogContent({
   className,
   children,
+  side = "center",
+  hideClose = false,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Content>) {
+}: React.ComponentProps<typeof DialogPrimitive.Content> & {
+  side?: "center" | "right";
+  hideClose?: boolean;
+}) {
   return (
     <DialogPortal data-slot="dialog-portal">
       <DialogOverlay />
       <DialogPrimitive.Content
         data-slot="dialog-content"
-        className={cn(styles.content, className)}
+        data-side={side}
+        className={cn(side === "right" ? styles.sideContent : styles.content, className)}
         {...props}
       >
         {children}
-        <DialogPrimitive.Close className={styles.close}>
-          <XIcon />
-          <span className={styles.srOnly}>Close</span>
-        </DialogPrimitive.Close>
+        {!hideClose && (
+          <DialogPrimitive.Close className={styles.close}>
+            <XIcon />
+            <span className={styles.srOnly}>Close</span>
+          </DialogPrimitive.Close>
+        )}
       </DialogPrimitive.Content>
     </DialogPortal>
   );

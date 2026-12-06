@@ -9,7 +9,7 @@ import { Button } from '@live-show/design-system';
 import { PAGE_LIMITS, type DraftConflict, type PageDetail, type PageSection, type PageSectionType, type PublicPage } from '@live-show/api-contracts';
 import { countInvalidFields, createEditorState, pageEditorReducer, selectInvalidSections } from '../hooks/page-editor-reducer';
 import { useDraftAutosave } from '../hooks/use-draft-autosave';
-import { useMediaQuery } from '../hooks/use-media-query';
+import { useMediaQuery } from '@/shared/hooks/use-media-query';
 import { usePagePreviewQuery } from '../queries/use-pages';
 import { EditorTopbar, formatClock } from './EditorTopbar';
 import { HistoryDrawer } from './HistoryDrawer';

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Monitor } from 'lucide-react';
 import { Button, Skeleton } from '@live-show/design-system';
-import { useMediaQuery } from '../hooks/use-media-query';
+import { useMediaQuery } from '@/shared/hooks/use-media-query';
 import { usePageQuery } from '../queries/use-pages';
 import { PAGES_LIST_HREF } from './EditorTopbar';
 import { PHONE_QUERY, PhoneNotice } from '../editor-v2/PhoneNotice';

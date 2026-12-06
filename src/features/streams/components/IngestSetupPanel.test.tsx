@@ -96,7 +96,7 @@ describe('IngestSetupPanel', () => {
     expect(document.body.textContent).not.toContain('abc123');
     expect(screen.getByText(RTMPS.replace('abc123', '••••••••'))).toBeDefined();
     expect(screen.getByText('obsKeyBlank')).toBeDefined();
-    fireEvent.click(screen.getByTitle('Copiar'));
+    fireEvent.click(screen.getByTitle('copy'));
     expect(writeText).toHaveBeenCalledWith(RTMPS);
   });
 

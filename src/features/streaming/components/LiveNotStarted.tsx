@@ -186,6 +186,7 @@ export function LiveNotStarted({ eventId, eventTitle, cameraCount, lockedStreams
                 <LockedStreamItem
                   key={locked.id}
                   locked={locked}
+                  siblings={lockedStreams}
                   status={locked.live ? t('live') : t('transmissionOffline')}
                   pending={unlock.pending}
                   onUnlock={unlock.unlock}

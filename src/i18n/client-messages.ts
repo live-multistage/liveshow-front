@@ -11,6 +11,7 @@ export const ROUTE_SCOPED_NAMESPACES = [
   'platformAdmin',
   'dashboard',
   'controlRoom',
+  'streamsGuided',
   'chat',
   'liveGate',
   'player',

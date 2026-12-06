@@ -1,69 +1,42 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import type { UseFormTrigger } from 'react-hook-form';
 import { useCreateEventMutation } from '../mutations/create-event.mutation';
-import { streamsService } from '@/features/streams/services/streams.service';
 import type { CreateEventFormValues } from '../schemas/create-event.schema';
 import type { AccessCapability, EventFormat, EventResponse } from '../types/event.types';
 import type { AddedTicket } from '../components/dashboard/TicketSection';
-import { emptyStreamConfig } from '../components/dashboard/steps/EventStreamStep';
-import type { StreamConfig } from '../components/dashboard/steps/EventStreamStep';
 
 const STEP_FIELDS: Partial<Record<number, (keyof CreateEventFormValues)[]>> = {
   1: ['organizationId', 'title', 'category', 'description'],
   2: ['startsAt', 'endsAt'],
   3: ['camerasCount'],
-  // step 4 (stream) has no required form fields
 };
 
-async function createStreamStructure(eventId: string, cfg: StreamConfig, fallbackTitle: string) {
-  if (!cfg.title.trim() && cfg.stages.length === 0) return;
-  const stream = await streamsService.create(eventId, {
-    title: cfg.title.trim() || fallbackTitle,
-  });
-  for (const stage of cfg.stages) {
-    const s = await streamsService.createStage(stream.id, { name: stage.name });
-    for (const feed of stage.feeds) {
-      const f = await streamsService.createFeed(s.id, { name: feed.name });
-      for (const cam of feed.cameras) {
-        await streamsService.createCamera(f.id, { name: cam.name, priority: cam.priority });
-      }
-    }
-  }
-}
+// Steps: 1 info, 2 location, 3 production, 4 tickets, 5 images (after the
+// event exists). The stream is set up afterwards on /dashboard/streams.
+export const TICKETS_STEP = 4;
+export const IMAGES_STEP = 5;
 
 export function useCreateEventWizard(format: EventFormat, onSuccess?: (event: EventResponse) => void) {
-  const t = useTranslations('createEvent');
   const [step, setStep] = useState(1);
   const [tickets, setTickets] = useState<AddedTicket[]>([]);
   const [ticketsError, setTicketsError] = useState<string | null>(null);
   const [createdEvent, setCreatedEvent] = useState<EventResponse | null>(null);
-  const [streamConfig, setStreamConfig] = useState<StreamConfig>(emptyStreamConfig);
 
-  const mutation = useCreateEventMutation(async (event) => {
-    if (format !== 'VOD') {
-      try {
-        await createStreamStructure(event.id, streamConfig, t('mainStreamTitle'));
-      } catch {
-        // stream creation is best-effort; user can finish setup in dashboard
-      }
-    }
+  const mutation = useCreateEventMutation((event) => {
     setCreatedEvent(event);
-    setStep(6);
+    setStep(IMAGES_STEP);
   });
 
-  // VOD events skip step 4 (stream topology) entirely — it has nothing to
-  // configure and the backend rejects non-REPLAY_VIEW tickets for VOD anyway.
   async function advance(trigger: UseFormTrigger<CreateEventFormValues>) {
     const fields = STEP_FIELDS[step];
     if (fields && fields.length > 0 && !(await trigger(fields))) return;
-    setStep((s) => (format === 'VOD' && s + 1 === 4 ? 5 : s + 1));
+    setStep((s) => s + 1);
   }
 
   function back() {
-    setStep((s) => (format === 'VOD' && s - 1 === 4 ? 3 : s - 1));
+    setStep((s) => s - 1);
   }
 
   function submit(values: CreateEventFormValues) {
@@ -117,8 +90,6 @@ export function useCreateEventWizard(format: EventFormat, onSuccess?: (event: Ev
     tickets,
     setTickets,
     ticketsError,
-    streamConfig,
-    setStreamConfig,
     createdEvent,
     mutation,
     advance,

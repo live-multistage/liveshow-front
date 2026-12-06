@@ -219,6 +219,22 @@
 .actions {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.doneSecondary {
+  background: none;
+  color: $text-secondary;
+  border: 1px solid $border;
+  border-radius: 6px;
+  padding: 0.7rem 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover { color: $text-primary; }
 }
 
 .done {

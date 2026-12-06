@@ -11,6 +11,9 @@
 }
 
 [data-sonner-toaster] [data-sonner-toast] {
+  /* A modal Radix Dialog sets pointer-events: none on <body>; without this a
+     toast action (e.g. Desfazer) shown over an open dialog can't be clicked. */
+  pointer-events: auto;
   --ls-accent: #{$text-primary};
   width: 380px;
   max-width: calc(100vw - 32px);
@@ -66,6 +69,15 @@
   font-size: 0.75rem;
   line-height: 1.45;
   color: $text-secondary;
+}
+
+/* ── Action (e.g. Desfazer) ────────────────────────────────────── */
+/* Same order as the content, so DOM order puts it after the text and before
+   the close X (order 3) instead of ahead of the icon. */
+[data-sonner-toaster] [data-sonner-toast] [data-button] {
+  order: 2;
+  flex: none;
+  align-self: center;
 }
 
 /* ── Close button ──────────────────────────────────────────────── */
