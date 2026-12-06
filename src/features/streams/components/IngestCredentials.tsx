@@ -10,10 +10,11 @@ import styles from './IngestCredentials.module.scss';
 
 interface Props {
   cameraId: string;
+  defaultOpen?: boolean;
 }
 
-export function IngestCredentials({ cameraId }: Props) {
-  const [open, setOpen] = useState(false);
+export function IngestCredentials({ cameraId, defaultOpen = false }: Props) {
+  const [open, setOpen] = useState(defaultOpen);
   const { data, isLoading, isError } = useCameraIngestQuery(cameraId, open);
   const regenerate = useRegenerateCameraKeyMutation(cameraId);
 

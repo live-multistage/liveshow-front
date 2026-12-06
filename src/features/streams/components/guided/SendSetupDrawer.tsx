@@ -47,7 +47,7 @@ export function SendSetupDrawer({ camera, onClose }: Props) {
             {edgeLadder ? (
               <IngestSetupPanel cameraId={camera.camera.id} feedId={camera.feedId} profile={camera.camera.ingestProfile ?? 'AUTO'} />
             ) : (
-              <IngestCredentials cameraId={camera.camera.id} />
+              <IngestCredentials cameraId={camera.camera.id} defaultOpen />
             )}
           </div>
           <div className={styles.dFoot}>

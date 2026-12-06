@@ -68,4 +68,10 @@ describe('IngestCredentials', () => {
     fireEvent.click(screen.getAllByTitle('Copiar')[0]);
     expect(writeText).toHaveBeenCalledWith(R1_URL);
   });
+  it('shows the credentials without the toggle click when defaultOpen', () => {
+    render(<IngestCredentials cameraId="cam-1" defaultOpen />);
+
+    expect(screen.getByText('Stream Key')).toBeDefined();
+    expect(screen.getByText('Ocultar credenciais')).toBeDefined();
+  });
 });
