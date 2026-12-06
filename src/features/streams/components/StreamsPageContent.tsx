@@ -159,8 +159,13 @@ export function StreamsPageContent() {
   // Undo stays offered only while the server would accept it; the editor
   // reports it and the toast's action reads it at click time.
   const canUndoRef = useRef(false);
+  const undoToastRef = useRef<string | number | null>(null);
   const onUndoAvailability = useCallback((can: boolean) => {
     canUndoRef.current = can;
+    if (can || undoToastRef.current === null) return;
+    // Brief: once the stream is prepared or a camera sent signal, the toast closes.
+    toast.dismiss(undoToastRef.current);
+    undoToastRef.current = null;
   }, []);
 
   const runUndo = (streamId: string) =>
@@ -182,7 +187,7 @@ export function StreamsPageContent() {
     setSelectedId(tree.stream.id);
     setCreated({ streamId: tree.stream.id, firstCameraId });
     canUndoRef.current = true;
-    toast.success(t('toastCreated', { count: cameraCount }), {
+    undoToastRef.current = toast.success(t('toastCreated', { count: cameraCount }), {
       duration: UNDO_TOAST_MS,
       action: {
         label: t('undo'),

@@ -241,6 +241,22 @@ describe('Transmissões page', () => {
     expect(await screen.findByText(/Não dá mais para desfazer/)).toBeInTheDocument();
   });
 
+  it('closes the Desfazer toast once the stream is prepared', async () => {
+    searchParams = new URLSearchParams({ eventId: 'ev-today' });
+    const user = userEvent.setup();
+    renderPage();
+
+    await screen.findByText('Este evento ainda não tem transmissão');
+    await createReady(user);
+    await screen.findByRole('dialog', { name: 'Configurar envio' });
+    await user.keyboard('{Escape}');
+    expect(screen.getByRole('button', { name: 'Desfazer' })).toBeInTheDocument();
+
+    await user.click(screen.getAllByRole('button', { name: 'Preparar transmissão' }).at(-1)!);
+
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Desfazer' })).not.toBeInTheDocument());
+  });
+
   it('renames a camera in place and a blank name goes back to the default', async () => {
     searchParams = new URLSearchParams({ eventId: 'ev-today' });
     const user = userEvent.setup();
