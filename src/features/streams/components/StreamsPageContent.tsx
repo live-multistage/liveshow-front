@@ -190,6 +190,7 @@ export function StreamsPageContent() {
     canUndoRef.current = true;
     undoToastRef.current = toast.success(t('toastCreated', { count: cameraCount }), {
       duration: UNDO_TOAST_MS,
+      className: guided.undoToast,
       action: {
         label: t('undo'),
         onClick: () => {

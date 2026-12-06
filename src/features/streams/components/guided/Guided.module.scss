@@ -880,6 +880,20 @@ $popover-bg: #141417;
   list-style: none;
 }
 
+// The Desfazer toast opens together with the send panel (and, on mobile, the
+// next-step dock), so it is lifted above their actions instead of covering
+// "Pronto, configurei" or the fixed button + bottom nav. Sonner pins each
+// toast with `bottom: 0` inside its offset list; only this toast moves.
+.undoToast[data-sonner-toast][data-y-position='bottom'] {
+  // Panel footer (~67px) plus breathing room.
+  bottom: 72px;
+
+  @media (max-width: $dashboard-mobile-max) {
+    // Dock (84px nav + ~70px button) plus breathing room.
+    bottom: calc(144px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 .dock {
   position: fixed;
   left: 0;

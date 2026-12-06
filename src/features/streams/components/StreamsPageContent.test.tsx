@@ -187,6 +187,8 @@ describe('Transmissões page', () => {
     expect(calls('quickCreate')).toEqual([['ev-today', { stages: 1, camerasPerStage: 3 }]]);
     expect(await screen.findByRole('dialog', { name: 'Configurar envio' })).toHaveTextContent('Câmera 1 · Palco principal');
     expect(screen.getByText('Transmissão criada com 3 câmeras.')).toBeInTheDocument();
+    // Lifted clear of the panel footer and the mobile next-step dock (see .undoToast).
+    expect(screen.getByText('Transmissão criada com 3 câmeras.').closest('[data-sonner-toast]')?.className).toMatch(/undoToast/);
 
     await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Fechar' }));
     expect(screen.getByRole('textbox', { name: 'Nome da transmissão' })).toHaveAttribute('placeholder', 'Transmissão principal');
