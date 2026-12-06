@@ -6,7 +6,7 @@ import styles from './StreamCard.module.scss';
 
 export const STATUS_LABEL: Record<StreamStatus, string> = {
   DRAFT:     'RASCUNHO',
-  READY:     'PRONTO',
+  READY:     'PREPARADA',
   LIVE:      'AO VIVO',
   ENDED:     'ENCERRADO',
   CANCELLED: 'CANCELADO',

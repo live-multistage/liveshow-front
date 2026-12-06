@@ -293,6 +293,9 @@ describe('Transmissões page', () => {
     await user.click(screen.getByRole('button', { name: 'Preparar transmissão' }));
     await waitFor(() => expect(calls('READY')).toHaveLength(1));
     expect(await screen.findByRole('button', { name: /Aguardando sinal/ })).toBeDisabled();
+    // READY is "Preparada"; "Pronta" is reserved for the 4/4 card badge.
+    expect(screen.queryByText(/^pronta$/i)).not.toBeInTheDocument();
+    expect(screen.getAllByText('Preparada').length).toBeGreaterThan(1);
 
   });
 

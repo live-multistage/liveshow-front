@@ -10,7 +10,7 @@ import { useStreamTitle } from '../queries/streams.queries';
 import styles from './StreamBuilder.module.scss';
 
 const STATUS_LABEL = {
-  DRAFT: 'Rascunho', READY: 'Pronto', LIVE: 'Ao Vivo', ENDED: 'Encerrado', CANCELLED: 'Cancelado',
+  DRAFT: 'Rascunho', READY: 'Preparada', LIVE: 'Ao Vivo', ENDED: 'Encerrado', CANCELLED: 'Cancelado',
 } as const;
 
 const STATUS_MOD = {
