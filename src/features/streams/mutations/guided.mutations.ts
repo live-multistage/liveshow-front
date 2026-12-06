@@ -125,3 +125,76 @@ export function useRenameStreamMutation(eventId: string | null) {
     onSuccess: (data: StreamResponse) => qc.setQueryData(STREAM_KEYS.byEvent(eventId ?? ''), replaceIn(data)),
   });
 }
+
+// "Mudar ordem": swaps the order (priority) of two cameras of the same feed.
+export function useSwapCameraOrderMutation(feedId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ a, b }: { a: CameraResponse; b: CameraResponse }) => {
+      try {
+        return await Promise.all([
+          streamsService.updateCamera(a.id, { priority: b.priority }),
+          streamsService.updateCamera(b.id, { priority: a.priority }),
+        ]);
+      } catch (err) {
+        throw normalizeError(err);
+      }
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: STREAM_KEYS.cameras(feedId) }),
+  });
+}
+
+// "+ Câmera": a camera named by its order, at the end of the feed. A stage
+// without any feed (created with "+ Palco") gets its first feed on the way.
+export function useAddCameraMutation(stageId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ feedId, nextPriority }: { feedId: string | null; nextPriority: number }) => {
+      try {
+        const targetFeedId = feedId ?? (await streamsService.createFeed(stageId, { name: null })).id;
+        const camera = await streamsService.createCamera(targetFeedId, { name: null, priority: nextPriority });
+        return { feedId: targetFeedId, camera };
+      } catch (err) {
+        throw normalizeError(err);
+      }
+    },
+    onSuccess: ({ feedId }) => {
+      qc.invalidateQueries({ queryKey: STREAM_KEYS.feeds(stageId) });
+      qc.invalidateQueries({ queryKey: STREAM_KEYS.cameras(feedId) });
+    },
+  });
+}
+
+// "+ Ângulo" / "Separar em ângulos": a new feed named by its position.
+export function useAddFeedMutation(stageId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      try {
+        return await streamsService.createFeed(stageId, { name: null });
+      } catch (err) {
+        throw normalizeError(err);
+      }
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: STREAM_KEYS.feeds(stageId) }),
+  });
+}
+
+// "+ Palco": a stage named by its position, with its first feed and camera so
+// it is ready to configure like the ones the quick-create made.
+export function useAddStageMutation(streamId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      try {
+        const stage = await streamsService.createStage(streamId, { name: null });
+        const feed = await streamsService.createFeed(stage.id, { name: null });
+        await streamsService.createCamera(feed.id, { name: null, priority: 1 });
+        return stage;
+      } catch (err) {
+        throw normalizeError(err);
+      }
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: STREAM_KEYS.stages(streamId) }),
+  });
+}

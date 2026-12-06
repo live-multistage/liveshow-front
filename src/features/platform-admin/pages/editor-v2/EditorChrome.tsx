@@ -9,7 +9,7 @@ import { EditorTopbar } from '../components/EditorTopbar';
 import { CanvasCrumbs } from './CanvasCrumbs';
 import { CanvasEmpty } from './CanvasEmpty';
 import { CanvasStage } from './CanvasStage';
-import { useMediaQuery } from '../hooks/use-media-query';
+import { useMediaQuery } from '@/shared/hooks/use-media-query';
 import { SaveAsBlockProvider } from './left/SaveAsBlock';
 import { useEscapeClimb } from './use-escape-climb';
 import { BREAKPOINT_WIDTH, breakpointFromWidth, useBreakpoint, useBreakpointSetter } from './use-breakpoint';

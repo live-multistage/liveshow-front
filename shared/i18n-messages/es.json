@@ -6453,7 +6453,6 @@
     "menuMoveStreamDown": "Mover hacia abajo",
     "menuCancelStream": "Cancelar transmisión",
     "menuRemoveStream": "Eliminar transmisión",
-    "angle": "Ángulo · {angle}",
     "addCamera": "Cámara",
     "addStage": "Escenario",
     "addAngle": "Ángulo",
@@ -6483,6 +6482,7 @@
     "waitingEncoder": "Esperando el encoder…",
     "waitingEncoderText": "En cuanto el encoder se conecte, la imagen aparece aquí. El público todavía no ve nada.",
     "previewPrivate": "Solo tú ves esta vista previa. El público la ve cuando inicies.",
-    "onAirPublic": "El público está viendo esta cámara."
+    "onAirPublic": "El público está viendo esta cámara.",
+    "angleLabel": "Ángulo ·"
   }
 }
