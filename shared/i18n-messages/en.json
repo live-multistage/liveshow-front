@@ -963,7 +963,6 @@
       "info": "Info",
       "location": "Location & Date",
       "production": "Production",
-      "stream": "Stream",
       "tickets": "Tickets",
       "images": "Images",
       "schedule": "Schedule"
@@ -1032,21 +1031,6 @@
       "camerasLabel": "Number of Cameras *",
       "vodHint": "Video (VOD) event — camera setup doesn't apply."
     },
-    "stream": {
-      "hint": "Optional — you can configure this later in Dashboard → Streams.",
-      "titleLabel": "Stream Title",
-      "titlePlaceholder": "e.g. Main Broadcast",
-      "stagesLabel": "Stages",
-      "stagePlaceholder": "Stage name",
-      "addStage": "Stage",
-      "feedPlaceholder": "Feed name",
-      "addFeed": "Feed",
-      "cameraPlaceholder": "Camera name",
-      "addCamera": "Camera",
-      "removeCamera": "Remove camera",
-      "removeFeed": "Remove feed",
-      "removeStage": "Remove stage"
-    },
     "preview": {
       "heading": "Event page preview",
       "badge": "PREVIEW",
@@ -1056,7 +1040,6 @@
       "ticketsEmpty": "No tickets configured yet"
     },
     "replayTicketDesc": "Access to the recording after the event",
-    "mainStreamTitle": "Main Broadcast",
     "schedule": {
       "stepLabel": "Schedule",
       "title": "Schedule",
@@ -1089,7 +1072,8 @@
       "errSegmentRequired": "Enter the segment title",
       "savedToast": "Schedule saved.",
       "errorToast": "Could not save the schedule."
-    }
+    },
+    "setupStream": "Set up broadcast"
   },
   "dateTimeInput": {
     "invalidDate": "Invalid date. Use dd/mm/yyyy.",

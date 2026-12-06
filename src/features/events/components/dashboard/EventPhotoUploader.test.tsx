@@ -109,3 +109,17 @@ describe('EventPhotoUploader — teaser video field', () => {
     expect(await screen.findByTestId('teaser-video-preview')).toHaveAttribute('src', 'https://cdn.example.com/new.mp4');
   });
 });
+
+describe('EventPhotoUploader — next step', () => {
+  it('shows the main next step beside "Concluir" when given one', () => {
+    render(
+      <EventPhotoUploader
+        event={makeEvent()}
+        onDone={() => {}}
+        primaryAction={<a href="/dashboard/streams?eventId=ev-1">Configurar transmissão</a>}
+      />,
+    );
+    expect(screen.getByRole('link', { name: 'Configurar transmissão' })).toHaveAttribute('href', '/dashboard/streams?eventId=ev-1');
+    expect(screen.getByRole('button', { name: 'Concluir' })).toBeInTheDocument();
+  });
+});

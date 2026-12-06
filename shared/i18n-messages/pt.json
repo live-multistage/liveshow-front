@@ -963,7 +963,6 @@
       "info": "Informações",
       "location": "Local & Data",
       "production": "Produção",
-      "stream": "Stream",
       "tickets": "Ingressos",
       "images": "Imagens",
       "schedule": "Programação"
@@ -1032,21 +1031,6 @@
       "camerasLabel": "Quantidade de Câmeras *",
       "vodHint": "Evento em vídeo (VOD) — a configuração de câmeras não se aplica."
     },
-    "stream": {
-      "hint": "Opcional — você pode configurar isso depois em Dashboard → Streams.",
-      "titleLabel": "Título da Stream",
-      "titlePlaceholder": "ex: Transmissão Principal",
-      "stagesLabel": "Palcos",
-      "stagePlaceholder": "Nome do palco",
-      "addStage": "Palco",
-      "feedPlaceholder": "Nome do feed",
-      "addFeed": "Feed",
-      "cameraPlaceholder": "Nome da câmera",
-      "addCamera": "Câmera",
-      "removeCamera": "Remover câmera",
-      "removeFeed": "Remover feed",
-      "removeStage": "Remover palco"
-    },
     "preview": {
       "heading": "Prévia da página do evento",
       "badge": "PRÉVIA",
@@ -1056,7 +1040,6 @@
       "ticketsEmpty": "Nenhum ingresso configurado ainda"
     },
     "replayTicketDesc": "Acesso à gravação após o evento",
-    "mainStreamTitle": "Transmissão Principal",
     "schedule": {
       "stepLabel": "Programação",
       "title": "Programação",
@@ -1089,7 +1072,8 @@
       "errSegmentRequired": "Informe o título do segmento",
       "savedToast": "Programação salva.",
       "errorToast": "Não foi possível salvar a programação."
-    }
+    },
+    "setupStream": "Configurar transmissão"
   },
   "dateTimeInput": {
     "invalidDate": "Data inválida. Use dd/mm/aaaa.",

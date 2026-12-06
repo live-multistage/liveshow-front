@@ -1,7 +1,6 @@
-import { Info, MapPin, Camera, Ticket, Image, Radio, Check } from 'lucide-react';
+import { Info, MapPin, Camera, Ticket, Image, Check } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import type { EventFormat } from '../../types/event.types';
 import styles from './CreateEventForm.module.scss';
 
 interface Step {
@@ -14,22 +13,20 @@ const STEPS: Step[] = [
   { id: 1, key: 'info', icon: Info },
   { id: 2, key: 'location', icon: MapPin },
   { id: 3, key: 'production', icon: Camera },
-  { id: 4, key: 'stream', icon: Radio },
-  { id: 5, key: 'tickets', icon: Ticket },
-  { id: 6, key: 'images', icon: Image },
+  { id: 4, key: 'tickets', icon: Ticket },
+  { id: 5, key: 'images', icon: Image },
 ];
 
 interface Props {
   current: number;
-  format?: EventFormat;
   onNavigate?: (step: number) => void;
 }
 
-export function CreateEventStepper({ current, format, onNavigate }: Props) {
+// The stream is no longer built here: the wizard ends on the images step,
+// which links to /dashboard/streams to set it up.
+export function CreateEventStepper({ current, onNavigate }: Props) {
   const t = useTranslations('createEvent.steps');
-  // VOD events have no stream topology to configure — hide the step instead
-  // of rendering a screen the wizard will never route to.
-  const steps = format === 'VOD' ? STEPS.filter((s) => s.key !== 'stream') : STEPS;
+  const steps = STEPS;
 
   return (
     <div className={styles.stepper}>
@@ -41,7 +38,7 @@ export function CreateEventStepper({ current, format, onNavigate }: Props) {
           isLast={i === steps.length - 1}
           done={current > s.id}
           active={current === s.id}
-          onNavigate={s.id < 6 && current > s.id ? onNavigate : undefined}
+          onNavigate={s.id < 5 && current > s.id ? onNavigate : undefined}
         />
       ))}
     </div>
