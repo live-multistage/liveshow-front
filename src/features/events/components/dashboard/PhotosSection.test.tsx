@@ -82,7 +82,7 @@ describe('PhotosSection — teaser video field', () => {
 
   it('renders the teaser video field', () => {
     renderWithClient(makeEvent());
-    expect(screen.getByText('Teaser')).toBeInTheDocument();
+    expect(screen.getByText('Vídeo de divulgação')).toBeInTheDocument();
     expect(getTeaserInput()).toBeInTheDocument();
   });
 

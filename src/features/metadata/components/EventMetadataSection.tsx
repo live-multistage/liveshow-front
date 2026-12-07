@@ -195,7 +195,7 @@ export function EventMetadataSection({ eventId, readOnly = false }: Props) {
   return (
     <div className={styles.section}>
       <div className={styles.header}>
-        <h2 className={styles.title}>Metadata</h2>
+        <h2 className={styles.title}>Metadados</h2>
         {!showAddForm && !readOnly && (
           <button className={styles.btnAdd} onClick={() => setShowAddForm(true)}>
             <Plus size={12} /> Adicionar

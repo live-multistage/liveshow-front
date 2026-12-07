@@ -6,7 +6,7 @@ import styles from './CreateEventTips.module.scss';
 
 const POSITION_TIPS = [
   <>Título claro e específico — nome do evento + artista ou tema.</>,
-  <>Banner e thumbnail atraentes, na proporção certa e com pouco texto sobre a imagem.</>,
+  <>Capa e miniatura atraentes, na proporção certa e com pouco texto sobre a imagem.</>,
   <>Descrição que vende: o que é, quem se apresenta e qual o diferencial.</>,
   <>Categoria e tags corretas — é assim que o público te encontra na busca.</>,
   <>Data e hora realistas, publicadas com antecedência para dar tempo de divulgar.</>,
@@ -73,7 +73,7 @@ export function CreateEventTips() {
             <div className={styles.highlight}>
               <div className={styles.highlightTitle}>
                 <Sparkles size={14} className={styles.highlightIcon} />
-                Ingresso “Somente reprise” = venda contínua
+                Ingresso “Reprise” = venda contínua
               </div>
               <p className={styles.highlightText}>
                 No passo <strong>Ingressos</strong>, crie um ingresso marcando{' '}

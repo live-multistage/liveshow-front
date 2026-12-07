@@ -63,7 +63,7 @@ describe('EventPhotoUploader — teaser video field', () => {
 
   it('renders the teaser video field', () => {
     render(<EventPhotoUploader event={makeEvent()} onDone={() => {}} />);
-    expect(screen.getByText('Teaser')).toBeInTheDocument();
+    expect(screen.getByText('Vídeo de divulgação')).toBeInTheDocument();
     expect(getTeaserInput()).toBeInTheDocument();
   });
 

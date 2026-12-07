@@ -1013,7 +1013,7 @@
       "publiclyFundedHint": "Exige uma Janela de Libras obrigatória (NBR 15290) e aprovação de acessibilidade antes de publicar."
     },
     "location": {
-      "venueLabel": "Nome do Local / Venue",
+      "venueLabel": "Nome do local",
       "venuePlaceholder": "Ex: Estádio do Maracanã",
       "cityLabel": "Cidade",
       "cityPlaceholder": "Ex: Rio de Janeiro",
@@ -1037,7 +1037,8 @@
       "titlePlaceholder": "Título do evento",
       "noOrg": "Selecione uma organização",
       "ticketsHeading": "INGRESSOS",
-      "ticketsEmpty": "Nenhum ingresso configurado ainda"
+      "ticketsEmpty": "Nenhum ingresso configurado ainda",
+      "aboutHeading": "SOBRE O EVENTO"
     },
     "replayTicketDesc": "Acesso à gravação após o evento",
     "schedule": {
@@ -1110,9 +1111,9 @@
     "descPlaceholder": "Ex: Acesso ao evento ao vivo",
     "accessLabel": "Tipo de Acesso *",
     "liveView": "Ao Vivo",
-    "replayView": "Replay",
+    "replayView": "Reprise",
     "cameraView": "Câmeras",
-    "vodHint": "Eventos de vídeo vendem apenas acesso ao replay.",
+    "vodHint": "Eventos de vídeo vendem apenas acesso à reprise.",
     "camerasLimitLabel": "Limite de Câmeras",
     "camerasLimitPlaceholder": "Vazio = acesso a todas",
     "camerasLimitHint": "Deixe em branco para liberar todas as câmeras. Informe um número para limitar pelo índice de prioridade.",

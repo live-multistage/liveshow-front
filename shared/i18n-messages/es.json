@@ -1013,7 +1013,7 @@
       "publiclyFundedHint": "Exige una Ventana de Lengua de Señas obligatoria (NBR 15290) y aprobación de accesibilidad antes de publicar."
     },
     "location": {
-      "venueLabel": "Nombre del Lugar / Venue",
+      "venueLabel": "Nombre del lugar",
       "venuePlaceholder": "Ej: Estadio Maracaná",
       "cityLabel": "Ciudad",
       "cityPlaceholder": "Ej: Buenos Aires",
@@ -1037,7 +1037,8 @@
       "titlePlaceholder": "Título del evento",
       "noOrg": "Selecciona una organización",
       "ticketsHeading": "ENTRADAS",
-      "ticketsEmpty": "Aún no hay entradas configuradas"
+      "ticketsEmpty": "Aún no hay entradas configuradas",
+      "aboutHeading": "SOBRE EL EVENTO"
     },
     "replayTicketDesc": "Acceso a la grabación después del evento",
     "schedule": {
@@ -1110,9 +1111,9 @@
     "descPlaceholder": "Ej: Acceso al evento en vivo",
     "accessLabel": "Tipo de Acceso *",
     "liveView": "En Vivo",
-    "replayView": "Replay",
+    "replayView": "Repetición",
     "cameraView": "Cámaras",
-    "vodHint": "Los eventos en video solo venden acceso al replay.",
+    "vodHint": "Los eventos en video solo venden acceso a la repetición.",
     "camerasLimitLabel": "Límite de Cámaras",
     "camerasLimitPlaceholder": "Vacío = acceso a todas",
     "camerasLimitHint": "Deja en blanco para permitir todas las cámaras. Ingresa un número para limitar por índice de prioridad.",

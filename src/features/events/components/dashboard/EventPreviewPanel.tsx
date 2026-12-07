@@ -102,7 +102,7 @@ export function EventPreviewPanel({ control, orgs, tickets }: Props) {
       </div>
 
       <div className={`${eventStyles.section} ${styles.sectionSm}`}>
-        <div className={eventStyles.sectionLabel}>SOBRE O SHOW</div>
+        <div className={eventStyles.sectionLabel}>{tp('aboutHeading')}</div>
         <p className={`${eventStyles.description} ${styles.descriptionSm}`}>
           {description || tInfo('descPlaceholder')}
         </p>
