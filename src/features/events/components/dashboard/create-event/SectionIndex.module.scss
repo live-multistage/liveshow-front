@@ -1,0 +1,30 @@
+@use '../../../../../styles/_variables' as *;
+
+.index {
+  position: sticky;
+  top: map-get($space, lg);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: map-get($space, md);
+  padding: map-get($space, sm) map-get($space, md);
+  border-radius: map-get($radius, md);
+  color: $text-secondary;
+  font-size: 13px;
+  text-decoration: none;
+
+  &:hover {
+    color: $text-primary;
+  }
+}
+
+.active {
+  @extend .link;
+  background: $surface;
+  color: $text-primary;
+}

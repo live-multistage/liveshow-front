@@ -1,0 +1,102 @@
+@use '../../../../../styles/_variables' as *;
+
+.card {
+  background: $surface-card;
+  border: 1px solid $border-hairline;
+  border-radius: $card-radius;
+  padding: map-get($space, xl);
+  display: flex;
+  flex-direction: column;
+  gap: map-get($space, lg);
+  scroll-margin-top: map-get($space, xl);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: map-get($space, md);
+}
+
+.title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.note {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: map-get($space, xs);
+  font-family: var(--font-space-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $text-muted;
+}
+
+.badge {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 46, 158, 0.4);
+  color: $action;
+  font-family: var(--font-space-mono), monospace;
+  font-size: 11px;
+}
+
+.small {
+  width: 20px;
+  height: 20px;
+  font-size: 10px;
+}
+
+.done {
+  background: $success;
+  border-color: $success;
+  color: $text-primary;
+}
+
+.error {
+  border-color: $error;
+  color: $error;
+}
+
+.accordion {
+  background: $surface-card;
+  border: 1px solid $border-hairline;
+  border-radius: map-get($radius, lg);
+  scroll-margin-top: map-get($space, lg);
+}
+
+.toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: map-get($space, md);
+  padding: map-get($space, lg);
+  background: none;
+  border: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  .title {
+    font-size: 15px;
+  }
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: map-get($space, lg);
+  padding: 0 map-get($space, lg) map-get($space, lg);
+}
