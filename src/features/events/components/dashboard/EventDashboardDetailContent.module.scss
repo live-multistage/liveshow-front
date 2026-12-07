@@ -831,6 +831,8 @@
   border: 1px solid $border;
   border-radius: 16px;
   padding: 1.125rem 1.25rem;
+  // Same rhythm as .headerRow: the checklist now sits between the header and the grid.
+  margin-bottom: 2.125rem;
 }
 
 .checklistHead {

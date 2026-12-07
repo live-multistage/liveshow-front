@@ -225,6 +225,18 @@ export function EventDashboardDetailContent({
         </div>
       </div>
 
+      {/* What's left to publish sits right under the header while it matters, next to Publicar. */}
+      {event.status === 'DRAFT' && (
+        <div className={styles.checklist}>
+          <div className={styles.checklistHead}>{t('checklistTitle')}</div>
+          <ul className={styles.checklistItems}>
+            <ChecklistItem done label={t('checklistDate')} step={1} />
+            <ChecklistItem done={tickets.length > 0} label={t('checklistTicket')} step={2} />
+            <ChecklistItem done={!!event.description} label={t('checklistDescription')} step={3} />
+          </ul>
+        </div>
+      )}
+
       {event.publiclyFunded && <LibrasAccessibilityPanel eventId={id} />}
       {event.format === 'VOD' && vodUploadEnabled && <VodUploadCard eventId={id} />}
 
@@ -280,15 +292,6 @@ export function EventDashboardDetailContent({
             </div>
 
             {overlayPanel}
-
-            <div className={styles.checklist}>
-              <div className={styles.checklistHead}>{t('checklistTitle')}</div>
-              <ul className={styles.checklistItems}>
-                <ChecklistItem done label={t('checklistDate')} step={1} />
-                <ChecklistItem done={tickets.length > 0} label={t('checklistTicket')} step={2} />
-                <ChecklistItem done={!!event.description} label={t('checklistDescription')} step={3} />
-              </ul>
-            </div>
           </aside>
         </div>
       )}
