@@ -1,5 +1,10 @@
 import type { CreateEventPageValues } from '../schemas/create-event-page.schema';
-import type { PublishReadiness } from '../components/dashboard/create-event/types';
+import type {
+  PublishItem,
+  PublishItemKey,
+  PublishReadiness,
+} from '../components/dashboard/create-event/types';
+import { isTicketRowComplete } from './ticket-rows';
 
 export interface PublishReadinessInput {
   values: Pick<CreateEventPageValues, 'title' | 'startsAt' | 'endsAt' | 'description' | 'tickets' | 'publiclyFunded'>;
@@ -9,21 +14,50 @@ export interface PublishReadinessInput {
   showErrors: boolean;
 }
 
-// ponytail: contract stub from Task 0; track C (C1) implements it with this signature.
-export function derivePublishReadiness(_input: PublishReadinessInput): PublishReadiness {
+const MIN_TITLE = 3;
+const MIN_DESCRIPTION = 10;
+
+function hasValidDates(startsAt: string, endsAt: string): boolean {
+  if (!startsAt || !endsAt) return false;
+  const start = new Date(startsAt).getTime();
+  const end = new Date(endsAt).getTime();
+  return Number.isFinite(start) && Number.isFinite(end) && end > start;
+}
+
+export function derivePublishReadiness({
+  values,
+  hasCover,
+  streamReady,
+  librasPublishable,
+  showErrors,
+}: PublishReadinessInput): PublishReadiness {
+  const requiredDone: [PublishItemKey, boolean][] = [
+    ['title', values.title.trim().length >= MIN_TITLE],
+    ['date', hasValidDates(values.startsAt, values.endsAt)],
+    ['ticket', values.tickets.some(isTicketRowComplete)],
+    ['description', values.description.trim().length >= MIN_DESCRIPTION],
+  ];
+  const pendingState = showErrors ? 'error' : 'todo';
+
+  const items: PublishItem[] = [
+    ...requiredDone.map(([key, done]): PublishItem => ({
+      key,
+      state: done ? 'done' : pendingState,
+      required: true,
+    })),
+    { key: 'cover', state: hasCover ? 'softDone' : 'soft', required: false },
+    { key: 'stream', state: streamReady ? 'softDone' : 'soft', required: false },
+  ];
+
+  const missing = requiredDone.filter(([, done]) => !done).map(([key]) => key);
+  const blockedByLibras = values.publiclyFunded && !librasPublishable;
+
   return {
-    items: [
-      { key: 'title', state: 'todo', required: true },
-      { key: 'date', state: 'todo', required: true },
-      { key: 'ticket', state: 'todo', required: true },
-      { key: 'description', state: 'todo', required: true },
-      { key: 'cover', state: 'soft', required: false },
-      { key: 'stream', state: 'soft', required: false },
-    ],
-    doneRequired: 0,
+    items,
+    doneRequired: requiredDone.length - missing.length,
     totalRequired: 4,
-    missing: ['title', 'date', 'ticket', 'description'],
-    blockedByLibras: false,
-    canPublish: false,
+    missing,
+    blockedByLibras,
+    canPublish: missing.length === 0 && !blockedByLibras,
   };
 }

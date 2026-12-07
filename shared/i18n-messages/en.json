@@ -1186,7 +1186,8 @@
       "adsReplay": "Also show on the recording",
       "adsOn": "On: approved advertisers may appear. You can change it later on the event.",
       "adsOff": "Off: no ads appear on this event.",
-      "libras": "Add the sign language window camera and request the accessibility approval. You can save the draft meanwhile."
+      "libras": "Add the sign language window camera and request the accessibility approval. You can save the draft meanwhile.",
+      "openLibras": "Open sign language"
     },
     "publish": {
       "title": "To publish",
