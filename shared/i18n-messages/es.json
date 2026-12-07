@@ -960,23 +960,6 @@
     }
   },
   "createEvent": {
-    "back": "Eventos",
-    "heading": "Crear Evento",
-    "subheading": "Completa la información de tu evento",
-    "steps": {
-      "info": "Información",
-      "location": "Lugar & Fecha",
-      "production": "Producción",
-      "tickets": "Entradas",
-      "images": "Imágenes",
-      "schedule": "Programación"
-    },
-    "nav": {
-      "back": "Volver",
-      "next": "Siguiente",
-      "creating": "Creando...",
-      "create": "Crear Evento"
-    },
     "info": {
       "orgLabel": "Organización *",
       "orgPlaceholder": "Selecciona una organización",
@@ -1016,25 +999,6 @@
       "publiclyFundedLabel": "Financiado con dinero público",
       "publiclyFundedHint": "Exige una Ventana de Lengua de Señas obligatoria (NBR 15290) y aprobación de accesibilidad antes de publicar."
     },
-    "location": {
-      "venueLabel": "Nombre del lugar",
-      "venuePlaceholder": "Ej: Estadio Maracaná",
-      "cityLabel": "Ciudad",
-      "cityPlaceholder": "Ej: Buenos Aires",
-      "countryLabel": "País",
-      "countryPlaceholder": "Ej: Argentina",
-      "startsAtLabel": "Inicio",
-      "endsAtLabel": "Fin",
-      "errors": {
-        "required": "Obligatorio",
-        "endsBeforeStart": "El fin debe ser posterior al inicio"
-      }
-    },
-    "production": {
-      "hint": "Define cuántas cámaras estarán disponibles para el público durante la transmisión.",
-      "camerasLabel": "Cantidad de Cámaras *",
-      "vodHint": "Evento en video (VOD) — la configuración de cámaras no aplica."
-    },
     "preview": {
       "heading": "Vista previa de la página del evento",
       "badge": "VISTA PREVIA",
@@ -1044,7 +1008,6 @@
       "ticketsEmpty": "Aún no hay entradas configuradas",
       "aboutHeading": "SOBRE EL EVENTO"
     },
-    "replayTicketDesc": "Acceso a la grabación después del evento",
     "schedule": {
       "stepLabel": "Programación",
       "title": "Programación",
@@ -1077,8 +1040,7 @@
       "errSegmentRequired": "Ingresa el título del segmento",
       "savedToast": "Programación guardada.",
       "errorToast": "No se pudo guardar la programación."
-    },
-    "setupStream": "Configurar transmisión"
+    }
   },
   "createEventPage": {
     "eyebrow": "EVENTOS",
@@ -1096,6 +1058,7 @@
       "streamVod": "Video del evento",
       "review": "Revisión",
       "recommended": "Recomendado",
+      "index": "Secciones",
       "beforePublish": "Antes de publicar",
       "done": "Hecho",
       "fix": "Corregir"

@@ -960,23 +960,6 @@
     }
   },
   "createEvent": {
-    "back": "Events",
-    "heading": "Create Event",
-    "subheading": "Fill in the details for your event",
-    "steps": {
-      "info": "Info",
-      "location": "Location & Date",
-      "production": "Production",
-      "tickets": "Tickets",
-      "images": "Images",
-      "schedule": "Schedule"
-    },
-    "nav": {
-      "back": "Back",
-      "next": "Next",
-      "creating": "Creating...",
-      "create": "Create Event"
-    },
     "info": {
       "orgLabel": "Organization *",
       "orgPlaceholder": "Select an organization",
@@ -1016,25 +999,6 @@
       "publiclyFundedLabel": "Funded with public money",
       "publiclyFundedHint": "Requires a mandatory Libras (sign language) window (NBR 15290) and accessibility approval before publishing."
     },
-    "location": {
-      "venueLabel": "Venue name",
-      "venuePlaceholder": "e.g. Madison Square Garden",
-      "cityLabel": "City",
-      "cityPlaceholder": "e.g. New York",
-      "countryLabel": "Country",
-      "countryPlaceholder": "e.g. United States",
-      "startsAtLabel": "Start",
-      "endsAtLabel": "End",
-      "errors": {
-        "required": "Required",
-        "endsBeforeStart": "End must be after the start"
-      }
-    },
-    "production": {
-      "hint": "Set how many cameras will be available to the audience during the broadcast.",
-      "camerasLabel": "Number of Cameras *",
-      "vodHint": "Video (VOD) event — camera setup doesn't apply."
-    },
     "preview": {
       "heading": "Event page preview",
       "badge": "PREVIEW",
@@ -1044,7 +1008,6 @@
       "ticketsEmpty": "No tickets configured yet",
       "aboutHeading": "ABOUT THE EVENT"
     },
-    "replayTicketDesc": "Access to the recording after the event",
     "schedule": {
       "stepLabel": "Schedule",
       "title": "Schedule",
@@ -1077,8 +1040,7 @@
       "errSegmentRequired": "Enter the segment title",
       "savedToast": "Schedule saved.",
       "errorToast": "Could not save the schedule."
-    },
-    "setupStream": "Set up broadcast"
+    }
   },
   "createEventPage": {
     "eyebrow": "EVENTS",
@@ -1096,6 +1058,7 @@
       "streamVod": "Event video",
       "review": "Review",
       "recommended": "Recommended",
+      "index": "Sections",
       "beforePublish": "Before publishing",
       "done": "Done",
       "fix": "Fix"

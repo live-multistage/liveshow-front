@@ -960,23 +960,6 @@
     }
   },
   "createEvent": {
-    "back": "Eventos",
-    "heading": "Criar Evento",
-    "subheading": "Preencha as informações do seu evento",
-    "steps": {
-      "info": "Informações",
-      "location": "Local & Data",
-      "production": "Produção",
-      "tickets": "Ingressos",
-      "images": "Imagens",
-      "schedule": "Programação"
-    },
-    "nav": {
-      "back": "Voltar",
-      "next": "Próximo",
-      "creating": "Criando...",
-      "create": "Criar Evento"
-    },
     "info": {
       "orgLabel": "Organização *",
       "orgPlaceholder": "Selecione uma organização",
@@ -1016,25 +999,6 @@
       "publiclyFundedLabel": "Financiado com dinheiro público",
       "publiclyFundedHint": "Exige uma Janela de Libras obrigatória (NBR 15290) e aprovação de acessibilidade antes de publicar."
     },
-    "location": {
-      "venueLabel": "Nome do local",
-      "venuePlaceholder": "Ex: Estádio do Maracanã",
-      "cityLabel": "Cidade",
-      "cityPlaceholder": "Ex: Rio de Janeiro",
-      "countryLabel": "País",
-      "countryPlaceholder": "Ex: Brasil",
-      "startsAtLabel": "Início",
-      "endsAtLabel": "Fim",
-      "errors": {
-        "required": "Obrigatório",
-        "endsBeforeStart": "Fim deve ser após o início"
-      }
-    },
-    "production": {
-      "hint": "Defina quantas câmeras estarão disponíveis para o público durante a transmissão.",
-      "camerasLabel": "Quantidade de Câmeras *",
-      "vodHint": "Evento em vídeo (VOD) — a configuração de câmeras não se aplica."
-    },
     "preview": {
       "heading": "Prévia da página do evento",
       "badge": "PRÉVIA",
@@ -1044,7 +1008,6 @@
       "ticketsEmpty": "Nenhum ingresso configurado ainda",
       "aboutHeading": "SOBRE O EVENTO"
     },
-    "replayTicketDesc": "Acesso à gravação após o evento",
     "schedule": {
       "stepLabel": "Programação",
       "title": "Programação",
@@ -1077,8 +1040,7 @@
       "errSegmentRequired": "Informe o título do segmento",
       "savedToast": "Programação salva.",
       "errorToast": "Não foi possível salvar a programação."
-    },
-    "setupStream": "Configurar transmissão"
+    }
   },
   "createEventPage": {
     "eyebrow": "EVENTOS",
@@ -1096,6 +1058,7 @@
       "streamVod": "Vídeo do evento",
       "review": "Revisão",
       "recommended": "Recomendado",
+      "index": "Seções",
       "beforePublish": "Antes de publicar",
       "done": "Feito",
       "fix": "Corrigir"
