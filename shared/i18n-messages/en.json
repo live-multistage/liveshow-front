@@ -999,20 +999,6 @@
       "publiclyFundedLabel": "Funded with public money",
       "publiclyFundedHint": "Requires a mandatory Libras (sign language) window (NBR 15290) and accessibility approval before publishing."
     },
-    "location": {
-      "venueLabel": "Venue name",
-      "venuePlaceholder": "e.g. Madison Square Garden",
-      "cityLabel": "City",
-      "cityPlaceholder": "e.g. New York",
-      "countryLabel": "Country",
-      "countryPlaceholder": "e.g. United States",
-      "startsAtLabel": "Start",
-      "endsAtLabel": "End",
-      "errors": {
-        "required": "Required",
-        "endsBeforeStart": "End must be after the start"
-      }
-    },
     "preview": {
       "heading": "Event page preview",
       "badge": "PREVIEW",
@@ -1022,7 +1008,6 @@
       "ticketsEmpty": "No tickets configured yet",
       "aboutHeading": "ABOUT THE EVENT"
     },
-    "replayTicketDesc": "Access to the recording after the event",
     "schedule": {
       "stepLabel": "Schedule",
       "title": "Schedule",

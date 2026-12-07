@@ -999,20 +999,6 @@
       "publiclyFundedLabel": "Financiado con dinero público",
       "publiclyFundedHint": "Exige una Ventana de Lengua de Señas obligatoria (NBR 15290) y aprobación de accesibilidad antes de publicar."
     },
-    "location": {
-      "venueLabel": "Nombre del lugar",
-      "venuePlaceholder": "Ej: Estadio Maracaná",
-      "cityLabel": "Ciudad",
-      "cityPlaceholder": "Ej: Buenos Aires",
-      "countryLabel": "País",
-      "countryPlaceholder": "Ej: Argentina",
-      "startsAtLabel": "Inicio",
-      "endsAtLabel": "Fin",
-      "errors": {
-        "required": "Obligatorio",
-        "endsBeforeStart": "El fin debe ser posterior al inicio"
-      }
-    },
     "preview": {
       "heading": "Vista previa de la página del evento",
       "badge": "VISTA PREVIA",
@@ -1022,7 +1008,6 @@
       "ticketsEmpty": "Aún no hay entradas configuradas",
       "aboutHeading": "SOBRE EL EVENTO"
     },
-    "replayTicketDesc": "Acceso a la grabación después del evento",
     "schedule": {
       "stepLabel": "Programación",
       "title": "Programación",

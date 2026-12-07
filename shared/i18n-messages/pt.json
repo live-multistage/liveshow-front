@@ -999,20 +999,6 @@
       "publiclyFundedLabel": "Financiado com dinheiro público",
       "publiclyFundedHint": "Exige uma Janela de Libras obrigatória (NBR 15290) e aprovação de acessibilidade antes de publicar."
     },
-    "location": {
-      "venueLabel": "Nome do local",
-      "venuePlaceholder": "Ex: Estádio do Maracanã",
-      "cityLabel": "Cidade",
-      "cityPlaceholder": "Ex: Rio de Janeiro",
-      "countryLabel": "País",
-      "countryPlaceholder": "Ex: Brasil",
-      "startsAtLabel": "Início",
-      "endsAtLabel": "Fim",
-      "errors": {
-        "required": "Obrigatório",
-        "endsBeforeStart": "Fim deve ser após o início"
-      }
-    },
     "preview": {
       "heading": "Prévia da página do evento",
       "badge": "PRÉVIA",
@@ -1022,7 +1008,6 @@
       "ticketsEmpty": "Nenhum ingresso configurado ainda",
       "aboutHeading": "SOBRE O EVENTO"
     },
-    "replayTicketDesc": "Acesso à gravação após o evento",
     "schedule": {
       "stepLabel": "Programação",
       "title": "Programação",
