@@ -159,3 +159,18 @@ describe('LoginForm — credentials never go in the URL', () => {
     expect(screen.getByRole('button', { name: 'submit' })).not.toBeDisabled();
   });
 });
+
+describe('LoginForm — unknown error', () => {
+  it('erro sem código conhecido mostra mensagem genérica', () => {
+    mockedLogin.mockReturnValue({
+      mutate: vi.fn(),
+      isPending: false,
+      error: { code: undefined, message: 'Unexpected end of JSON input', status: 0 },
+    } as never);
+    mockedResend.mockReturnValue({ mutate: vi.fn(), isPending: false, error: null } as never);
+
+    render(<LoginForm />);
+    expect(screen.getByText('errors.GENERIC')).toBeInTheDocument();
+    expect(screen.queryByText('Unexpected end of JSON input')).not.toBeInTheDocument();
+  });
+});

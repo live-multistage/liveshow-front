@@ -3,6 +3,7 @@
 import type { EventResponse } from '@/features/events';
 import { useGetMySalesQuery } from '@/features/analytics/hooks/use-my-sales';
 import { SparklineCard } from '@/shared/charts/SparklineCard';
+import { useRevenueSummary, formatRevenue } from '../hooks/use-revenue-summary';
 import styles from './DashboardCharts.module.scss';
 
 function getLast6Months() {
@@ -50,28 +51,21 @@ export function DashboardCharts({ events, eventsOnly = false }: Props) {
   const months = getLast6Months().map((m) => m.label);
   const eventsData = buildEventsData(events);
   const { data: salesByCurrency } = useGetMySalesQuery('month');
+  const { slots: salesSlots, currency: primaryCurrency } = useRevenueSummary();
 
   // Overview mini-chart. Order COUNTS are currency-agnostic → summed across
-  // currencies. Revenue can't be summed without FX, so the revenue line shows
-  // the primary (largest) currency only; the per-currency breakdown lives on
-  // the dedicated /dashboard/sales panel.
+  // currencies. Revenue follows useRevenueSummary (primary currency only).
   const summaries = salesByCurrency ?? [];
   const slotCount = summaries[0]?.summary.data.length ?? 0;
   const orderTotals = Array.from({ length: slotCount }, (_, i) =>
     summaries.reduce((sum, c) => sum + (c.summary.data[i]?.orders ?? 0), 0),
   );
   const salesValues = orderTotals.slice(-6);
-  const salesSlots = (summaries[0]?.summary.data ?? []).slice(-6);
   const revenueValues = salesSlots.map((p) => p.revenue);
   // Labels from the same slots as the values. `months` stays for the Eventos
   // chart, which is computed client-side from event dates and so legitimately
   // uses the viewer's own calendar.
   const salesLabels = salesSlots.length > 0 ? salesSlots.map((p) => monthLabelFromKey(p.date)) : months;
-  // The revenue line is the primary currency only (see above), so the axis says
-  // which one instead of always claiming reais.
-  const primaryCurrency = summaries[0]?.currency ?? 'BRL';
-  const formatRevenue = (value: number) =>
-    value.toLocaleString('pt-BR', { style: 'currency', currency: primaryCurrency });
 
   return (
     <div className={styles.grid}>
@@ -91,7 +85,7 @@ export function DashboardCharts({ events, eventsOnly = false }: Props) {
             color="amber"
             data={revenueValues}
             labels={salesLabels}
-            formatValue={formatRevenue}
+            formatValue={(value) => formatRevenue(value, primaryCurrency)}
           />
         </>
       )}

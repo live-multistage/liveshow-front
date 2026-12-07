@@ -47,21 +47,21 @@ export function PhotosSection({ event }: Props) {
 
       <div className={styles.assetGrid}>
         <AssetSlotUpload
-          label="Banner"
+          label="Capa"
           hint="1920×600 recomendado"
           slot={banner}
           inputRef={bannerRef}
           onChange={(f) => handleAsset('banner', f)}
         />
         <AssetSlotUpload
-          label="Thumbnail"
+          label="Miniatura"
           hint="640×360 recomendado"
           slot={thumbnail}
           inputRef={thumbnailRef}
           onChange={(f) => handleAsset('thumbnail', f)}
         />
         <AssetSlotUpload
-          label="Teaser"
+          label="Vídeo de divulgação"
           hint="Vídeo até 30s, 50MB, MP4"
           slot={teaser}
           inputRef={teaserRef}

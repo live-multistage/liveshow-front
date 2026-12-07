@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { UseFormTrigger } from 'react-hook-form';
 import { useCreateEventMutation } from '../mutations/create-event.mutation';
 import type { CreateEventFormValues } from '../schemas/create-event.schema';
@@ -21,7 +21,12 @@ export const IMAGES_STEP = 5;
 export function useCreateEventWizard(format: EventFormat, onSuccess?: (event: EventResponse) => void) {
   const [step, setStep] = useState(1);
   const [tickets, setTickets] = useState<AddedTicket[]>([]);
+  const [draftTicket, setDraftTicket] = useState<AddedTicket | null>(null);
   const [ticketsError, setTicketsError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setTicketsError(null);
+  }, [tickets, draftTicket]);
   const [createdEvent, setCreatedEvent] = useState<EventResponse | null>(null);
 
   const mutation = useCreateEventMutation((event) => {
@@ -40,7 +45,10 @@ export function useCreateEventWizard(format: EventFormat, onSuccess?: (event: Ev
   }
 
   function submit(values: CreateEventFormValues) {
-    if (tickets.length === 0) {
+    // A complete ticket still in the form counts — organizers expect
+    // "Criar Evento" to take what they typed without a separate "Adicionar".
+    const allTickets = draftTicket ? [...tickets, draftTicket] : tickets;
+    if (allTickets.length === 0) {
       setTicketsError('Adicione ao menos um ingresso');
       return;
     }
@@ -50,13 +58,13 @@ export function useCreateEventWizard(format: EventFormat, onSuccess?: (event: Ev
     // tickets were added — never let a non-REPLAY_VIEW ticket reach the
     // backend for a VOD event, since that 400s after the event is created.
     const submittedTickets = format === 'VOD'
-      ? tickets.map(({ _key: _, ...t }) => ({
+      ? allTickets.map(({ _key: _, ...t }) => ({
         ...t,
         capabilities: ['REPLAY_VIEW'] as AccessCapability[],
         camerasLimit: null,
         capacity: null,
       }))
-      : tickets.map(({ _key: _, ...t }) => t);
+      : allTickets.map(({ _key: _, ...t }) => t);
 
     mutation.mutate({
       event: {
@@ -89,6 +97,7 @@ export function useCreateEventWizard(format: EventFormat, onSuccess?: (event: Ev
     setStep,
     tickets,
     setTickets,
+    setDraftTicket,
     ticketsError,
     createdEvent,
     mutation,

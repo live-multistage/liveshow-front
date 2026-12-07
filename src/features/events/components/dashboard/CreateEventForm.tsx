@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
@@ -18,7 +18,10 @@ import { EventLocationStep } from './steps/EventLocationStep';
 import { EventProductionStep } from './steps/EventProductionStep';
 import { EventTicketsStep } from './steps/EventTicketsStep';
 import type { EventResponse } from '../../types/event.types';
+import { toDateTimeLocal } from '@/shared/components/DateTimePicker/date-time-input.utils';
 import styles from './CreateEventForm.module.scss';
+
+const SUGGESTED_DURATION_HOURS = 3;
 
 interface Props {
   onSuccess?: (event: EventResponse) => void;
@@ -36,12 +39,39 @@ export function CreateEventForm({
   // the same); don't let them pick one they'd be 403'd on.
   const orgs = useMemo(() => allOrgs.filter((o) => canManageOrg(o.role)), [allOrgs]);
 
-  const { register, control, handleSubmit, trigger, setValue, formState: { errors } } = useForm<CreateEventFormValues>({
+  const {
+    register, control, handleSubmit, trigger, setValue, getValues, formState: { errors },
+  } = useForm<CreateEventFormValues>({
     resolver: zodResolver(createEventSchema),
     defaultValues: { camerasCount: 1, tags: [], format: 'LIVE', latencyMode: 'STANDARD', publiclyFunded: false },
   });
 
+  // One org to pick from = nothing to choose. Uses the manageable list, not
+  // allOrgs: a sole org the user can't host on must not be preselected.
+  useEffect(() => {
+    if (orgs.length === 1 && !getValues('organizationId')) setValue('organizationId', orgs[0].id);
+  }, [orgs, getValues, setValue]);
+
   const format = useWatch({ control, name: 'format' });
+  const [startsAt, endsAt] = useWatch({ control, name: ['startsAt', 'endsAt'] });
+
+  // Dates validate as they're typed: once "Próximo" flagged a date, filling it
+  // clears the error without another click. An empty end is suggested as
+  // start + 3h; an end the organizer already set is never overwritten.
+  useEffect(() => {
+    if (!startsAt) return;
+    if (errors.startsAt) void trigger('startsAt');
+    if (getValues('endsAt')) return;
+    const suggestedEnd = new Date(startsAt);
+    suggestedEnd.setHours(suggestedEnd.getHours() + SUGGESTED_DURATION_HOURS);
+    setValue('endsAt', toDateTimeLocal(suggestedEnd), { shouldValidate: !!errors.endsAt });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [startsAt]);
+
+  useEffect(() => {
+    if (endsAt && errors.endsAt) void trigger('endsAt');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [endsAt]);
 
   const wizard = useCreateEventWizard(format, onSuccess);
   const {
@@ -67,6 +97,7 @@ export function CreateEventForm({
       <EventTicketsStep
         tickets={tickets}
         onTicketsChange={setTickets}
+        onDraftChange={wizard.setDraftTicket}
         ticketsError={ticketsError}
         mutationError={mutation.error?.message ?? null}
         format={format}

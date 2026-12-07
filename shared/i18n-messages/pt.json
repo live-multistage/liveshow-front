@@ -73,7 +73,7 @@
         "USER_BLOCKED": "Sua conta foi temporariamente suspensa. Entre em contato com o suporte.",
         "TOO_MANY_ATTEMPTS": "Muitas tentativas de login. Tente novamente em alguns minutos.",
         "GOOGLE_FAILED": "Não foi possível continuar com o Google. Tente novamente.",
-        "GENERIC": "Não foi possível entrar. Tente novamente.",
+        "GENERIC": "Não conseguimos entrar agora. Tente de novo em instantes.",
         "EMAIL_NOT_VERIFIED": "Confirme seu e-mail para entrar. Enviamos um link para sua caixa de entrada."
       },
       "resendVerification": "Reenviar e-mail de confirmação"
@@ -748,7 +748,7 @@
         "upcomingHint": "Publicados e agendados",
         "draftsHint": "Eventos não publicados",
         "finishedHint": "Eventos concluídos",
-        "revenueHint": "Em breve"
+        "revenueHint": "Últimos 6 meses"
       },
       "artist": {
         "heading": "Painel do Artista",
@@ -829,6 +829,10 @@
       "nav": "Paginação",
       "prevAria": "Página anterior",
       "nextAria": "Próxima página"
+    },
+    "guard": {
+      "loadError": "Não foi possível carregar o painel.",
+      "retry": "Tentar de novo"
     }
   },
   "eventsPage": {
@@ -1013,7 +1017,7 @@
       "publiclyFundedHint": "Exige uma Janela de Libras obrigatória (NBR 15290) e aprovação de acessibilidade antes de publicar."
     },
     "location": {
-      "venueLabel": "Nome do Local / Venue",
+      "venueLabel": "Nome do local",
       "venuePlaceholder": "Ex: Estádio do Maracanã",
       "cityLabel": "Cidade",
       "cityPlaceholder": "Ex: Rio de Janeiro",
@@ -1037,7 +1041,8 @@
       "titlePlaceholder": "Título do evento",
       "noOrg": "Selecione uma organização",
       "ticketsHeading": "INGRESSOS",
-      "ticketsEmpty": "Nenhum ingresso configurado ainda"
+      "ticketsEmpty": "Nenhum ingresso configurado ainda",
+      "aboutHeading": "SOBRE O EVENTO"
     },
     "replayTicketDesc": "Acesso à gravação após o evento",
     "schedule": {
@@ -1110,9 +1115,9 @@
     "descPlaceholder": "Ex: Acesso ao evento ao vivo",
     "accessLabel": "Tipo de Acesso *",
     "liveView": "Ao Vivo",
-    "replayView": "Replay",
+    "replayView": "Reprise",
     "cameraView": "Câmeras",
-    "vodHint": "Eventos de vídeo vendem apenas acesso ao replay.",
+    "vodHint": "Eventos de vídeo vendem apenas acesso à reprise.",
     "camerasLimitLabel": "Limite de Câmeras",
     "camerasLimitPlaceholder": "Vazio = acesso a todas",
     "camerasLimitHint": "Deixe em branco para liberar todas as câmeras. Informe um número para limitar pelo índice de prioridade.",

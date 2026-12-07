@@ -42,9 +42,9 @@ export function CreateEventPageContent({
           vodUploadEnabled={vodUploadEnabled}
           lowLatencyEnabled={lowLatencyEnabled}
           physicalTicketsEnabled={physicalTicketsEnabled}
-          onSuccess={() => {
+          onSuccess={(event) => {
             queryClient.invalidateQueries({ queryKey: MY_EVENTS_KEY });
-            router.push('/dashboard/events');
+            router.push(`/dashboard/events/${event.id}`);
           }}
         />
       </div>

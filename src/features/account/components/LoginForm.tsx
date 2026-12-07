@@ -87,7 +87,7 @@ export function LoginForm({ callbackUrl, oauthError, socialLoginEnabled = true }
     })[code] ?? undefined;
 
   const isEmailNotVerified = error?.code === 'EMAIL_NOT_VERIFIED';
-  const errorMessage = error ? (getErrorMessage(error.code ?? '') ?? error.message) : null;
+  const errorMessage = error ? (getErrorMessage(error.code ?? '') ?? t('errors.GENERIC')) : null;
   const oauthErrorMessage = oauthError ? t('errors.GOOGLE_FAILED') : null;
 
   return (

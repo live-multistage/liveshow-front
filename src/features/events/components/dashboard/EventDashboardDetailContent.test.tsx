@@ -522,3 +522,34 @@ describe('EventDashboardDetailContent friendly URL', () => {
     expect(screen.queryByText('Request failed')).toBeNull();
   });
 });
+
+describe('EventDashboardDetailContent publish checklist', () => {
+  beforeEach(() => mockOrgs([makeOrg('org-owner', 'OWNER')]));
+
+  it('rascunho mostra "Para publicar" antes de Descrição', () => {
+    vi.mocked(useGetEventQuery).mockReturnValue({
+      data: { ...EVENT, status: 'DRAFT' },
+      isLoading: false,
+      isError: false,
+    } as unknown as ReturnType<typeof useGetEventQuery>);
+
+    renderPage();
+
+    const checklist = screen.getByText('checklistTitle');
+    const description = screen.getByText('description');
+    expect(checklist.compareDocumentPosition(description) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(checklist.closest('aside')).toBeNull();
+  });
+
+  it('evento publicado não mostra o checklist', () => {
+    vi.mocked(useGetEventQuery).mockReturnValue({
+      data: { ...EVENT, status: 'PUBLISHED' },
+      isLoading: false,
+      isError: false,
+    } as unknown as ReturnType<typeof useGetEventQuery>);
+
+    renderPage();
+
+    expect(screen.queryByText('checklistTitle')).not.toBeInTheDocument();
+  });
+});
