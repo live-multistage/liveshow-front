@@ -1,0 +1,138 @@
+@use '../../../../../styles/_variables' as *;
+@use './section-fields' as fields;
+
+@include fields.fields;
+
+.body {
+  gap: 0.75rem;
+}
+
+.ticket {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 1rem;
+  border: 1px solid $border;
+  border-radius: 12px;
+  background-color: $surface-dark;
+}
+
+.ticketError {
+  border-color: $error;
+}
+
+.ticketRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 10rem 2.25rem;
+  gap: 0.75rem;
+  align-items: start;
+
+  @media (max-width: $dashboard-mobile-max) {
+    grid-template-columns: minmax(0, 1fr) 2.25rem;
+
+    > :nth-child(2) {
+      grid-row: 2;
+    }
+  }
+}
+
+.remove {
+  margin-top: 1.375rem;
+}
+
+.priceInput {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  input {
+    padding-left: 2.25rem;
+  }
+}
+
+.currency {
+  position: absolute;
+  left: 0.75rem;
+  font-size: 0.875rem;
+  color: $text-muted;
+  pointer-events: none;
+}
+
+.freeTag {
+  align-self: flex-start;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $success-light;
+}
+
+.accessChip {
+  gap: 0.25rem;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}
+
+.capacity {
+  max-width: 14rem;
+}
+
+.suggestion {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border: 1px dashed rgba(255, 46, 158, 0.4);
+  border-radius: 12px;
+  background-color: $action-bg;
+
+  @media (max-width: $dashboard-mobile-max) {
+    flex-wrap: wrap;
+  }
+}
+
+.suggestionIcon {
+  flex-shrink: 0;
+  color: $action;
+}
+
+.suggestionText {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.875rem;
+  color: $text-primary;
+}
+
+.suggestionActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.suggestionPrice {
+  width: 7rem;
+}
+
+.addRow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.5rem;
+  border: 1px dashed $border;
+  border-radius: 12px;
+  background: transparent;
+  color: $text-secondary;
+  font-size: 0.875rem;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $action;
+    color: $text-primary;
+  }
+}
