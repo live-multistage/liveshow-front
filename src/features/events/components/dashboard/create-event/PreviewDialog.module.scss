@@ -1,0 +1,23 @@
+@use '../../../../../styles/_variables' as *;
+
+// Doubled class so it wins over the design-system dialog's centred box.
+.fullscreen.fullscreen {
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  align-content: start;
+  overflow-y: auto;
+  transform: none;
+  border: 0;
+  border-radius: 0;
+  background-color: $bg;
+  padding: 1.25rem 1rem 2rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: $text-primary;
+}

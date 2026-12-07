@@ -960,23 +960,6 @@
     }
   },
   "createEvent": {
-    "back": "Eventos",
-    "heading": "Criar Evento",
-    "subheading": "Preencha as informações do seu evento",
-    "steps": {
-      "info": "Informações",
-      "location": "Local & Data",
-      "production": "Produção",
-      "tickets": "Ingressos",
-      "images": "Imagens",
-      "schedule": "Programação"
-    },
-    "nav": {
-      "back": "Voltar",
-      "next": "Próximo",
-      "creating": "Criando...",
-      "create": "Criar Evento"
-    },
     "info": {
       "orgLabel": "Organização *",
       "orgPlaceholder": "Selecione uma organização",
@@ -1003,7 +986,7 @@
       },
       "tagsLabel": "Tags",
       "tagsPlaceholder": "Digite e pressione Enter",
-      "tagsHint": "Até 20 tags. Ajudam a posicionar o evento nas recomendações.",
+      "tagsHint": "Até 20 palavras-chave. Ajudam a posicionar o evento nas recomendações.",
       "tagsRemove": "Remover tag: {tag}",
       "noOrgs": "Crie uma organização antes de criar eventos.",
       "formatLabel": "Formato *",
@@ -1016,25 +999,6 @@
       "publiclyFundedLabel": "Financiado com dinheiro público",
       "publiclyFundedHint": "Exige uma Janela de Libras obrigatória (NBR 15290) e aprovação de acessibilidade antes de publicar."
     },
-    "location": {
-      "venueLabel": "Nome do local",
-      "venuePlaceholder": "Ex: Estádio do Maracanã",
-      "cityLabel": "Cidade",
-      "cityPlaceholder": "Ex: Rio de Janeiro",
-      "countryLabel": "País",
-      "countryPlaceholder": "Ex: Brasil",
-      "startsAtLabel": "Início",
-      "endsAtLabel": "Fim",
-      "errors": {
-        "required": "Obrigatório",
-        "endsBeforeStart": "Fim deve ser após o início"
-      }
-    },
-    "production": {
-      "hint": "Defina quantas câmeras estarão disponíveis para o público durante a transmissão.",
-      "camerasLabel": "Quantidade de Câmeras *",
-      "vodHint": "Evento em vídeo (VOD) — a configuração de câmeras não se aplica."
-    },
     "preview": {
       "heading": "Prévia da página do evento",
       "badge": "PRÉVIA",
@@ -1044,7 +1008,6 @@
       "ticketsEmpty": "Nenhum ingresso configurado ainda",
       "aboutHeading": "SOBRE O EVENTO"
     },
-    "replayTicketDesc": "Acesso à gravação após o evento",
     "schedule": {
       "stepLabel": "Programação",
       "title": "Programação",
@@ -1077,8 +1040,194 @@
       "errSegmentRequired": "Informe o título do segmento",
       "savedToast": "Programação salva.",
       "errorToast": "Não foi possível salvar a programação."
+    }
+  },
+  "createEventPage": {
+    "eyebrow": "EVENTOS",
+    "heading": "Novo evento",
+    "subheading": "Preencha de cima para baixo. A prévia ao lado mostra a página do evento.",
+    "back": "Eventos",
+    "statusUnsaved": "Não salvo",
+    "statusDraft": "Rascunho",
+    "statusPublished": "Publicado",
+    "sections": {
+      "essential": "Essencial",
+      "tickets": "Ingressos",
+      "page": "Página do evento",
+      "stream": "Transmissão",
+      "streamVod": "Vídeo do evento",
+      "review": "Revisão",
+      "recommended": "Recomendado",
+      "index": "Seções",
+      "beforePublish": "Antes de publicar",
+      "done": "Feito",
+      "fix": "Corrigir"
     },
-    "setupStream": "Configurar transmissão"
+    "essential": {
+      "org": "Organização",
+      "orgOnlyHint": "Sua única organização. Para criar em outra, crie a organização antes.",
+      "title": "Título do evento",
+      "titlePlaceholder": "Nome que o público vai ver",
+      "titleHint": "Ex.: Noite de Jazz no Parque",
+      "slug": "Endereço da página: {url}",
+      "category": "Categoria",
+      "categoryPlaceholder": "Escolher categoria",
+      "format": "Formato",
+      "formatLive": "Ao vivo",
+      "formatVod": "Gravado",
+      "formatLiveHint": "Transmissão em tempo real, com gravação depois.",
+      "formatLockedHint": "O formato não muda depois de salvar. Para trocar, crie outro evento.",
+      "formatVodHint": "Você envia o vídeo; o público assiste quando quiser.",
+      "vodDateHint": "Evento gravado não tem data de transmissão: a data é quando o vídeo fica à venda.",
+      "starts": "Começa",
+      "duration": "Duração",
+      "hours": "{n} h",
+      "ends": "Termina",
+      "endsHint": "Sugerido pela duração. Pode editar.",
+      "timezone": "Horário de Brasília (UTC−3)",
+      "venue": "Local",
+      "venuePlaceholder": "Ex.: Parque Ibirapuera",
+      "city": "Cidade",
+      "cityPlaceholder": "Ex.: São Paulo",
+      "optional": "opcional"
+    },
+    "tickets": {
+      "name": "Nome",
+      "namePlaceholder": "Ingresso",
+      "price": "Preço",
+      "free": "Gratuito",
+      "access": "Dá acesso a",
+      "live": "Ao vivo",
+      "replay": "Gravação depois",
+      "cameras": "Todas as câmeras",
+      "physical": "Entrada no local",
+      "vodOnly": "Acesso ao vídeo",
+      "vodHint": "Evento gravado só vende acesso ao vídeo.",
+      "capacity": "Capacidade do local",
+      "capacityPlaceholder": "Ex.: 500",
+      "add": "Outro ingresso",
+      "remove": "Remover ingresso",
+      "suggestionTitle": "Sugestão: venda também só a gravação",
+      "suggestionText": "Continua vendendo depois que o evento passa da data.",
+      "suggestionName": "Só a gravação",
+      "suggestionCreate": "Criar"
+    },
+    "page": {
+      "description": "Descrição",
+      "descriptionPlaceholder": "Conte o que vai acontecer",
+      "descriptionHint": "O que o público vai ver, quem participa, por quanto tempo fica a gravação.",
+      "descriptionCount": "{n} caracteres",
+      "cover": "Capa",
+      "coverHint": "Topo da página do evento. 1920×600, até 10 MB.",
+      "thumbnail": "Miniatura",
+      "thumbnailHint": "Card nas listas. 640×360. Sem ela, usamos a capa.",
+      "teaser": "Vídeo de divulgação",
+      "teaserHint": "MP4 até 30 s e 50 MB.",
+      "pickImage": "Escolher imagem",
+      "optionalSlot": "Opcional",
+      "keepsUntilSave": "Guardamos o arquivo e enviamos quando você salvar.",
+      "keywords": "Palavras-chave",
+      "keywordsHint": "Até 20. Ajudam o evento a aparecer nas recomendações.",
+      "publiclyFunded": "Financiado com dinheiro público",
+      "publiclyFundedHint": "Exige Janela de Libras e aprovação de acessibilidade (NBR 15290) antes de publicar."
+    },
+    "stream": {
+      "locked": "Salve o rascunho para criar a transmissão.",
+      "lockedNote": "Nada vai ao ar sozinho: você inicia quando quiser.",
+      "lockedVod": "Salve o rascunho para enviar o vídeo.",
+      "seeAll": "Ver todas em Transmissões",
+      "delay": "Atraso da transmissão",
+      "delayStandard": "Padrão · ~10 s",
+      "delayLow": "Baixo · 2–4 s",
+      "delayStandardHint": "O público escolhe a qualidade.",
+      "delayLowHint": "Sugerido para esportes, onde o atraso atrapalha.",
+      "vodTitle": "Vídeo do evento",
+      "vodHint": "Envie o arquivo. Ele fica disponível para quem comprou assim que terminar de processar."
+    },
+    "review": {
+      "adsTitle": "Anúncios no player",
+      "adsText": "Uma logo pequena aparece por alguns segundos num canto do player. Nunca cobre a transmissão, a Janela de Libras nem os controles. Você recebe parte da receita.",
+      "adsAllow": "Permitir neste evento",
+      "adsReplay": "Mostrar também na gravação",
+      "adsOn": "Ligado: anunciantes aprovados podem aparecer. Dá para mudar depois no evento.",
+      "adsOff": "Desligado: nenhum anúncio aparece neste evento.",
+      "libras": "Adicione a câmera da Janela de Libras e peça a aprovação de acessibilidade. Você pode salvar o rascunho enquanto isso.",
+      "openLibras": "Abrir Libras"
+    },
+    "publish": {
+      "title": "Para publicar",
+      "count": "{done} de {total}",
+      "missing": "Falta: {items}",
+      "ready": "Tudo certo para publicar",
+      "readyStream": "Transmissão pronta também.",
+      "readyNoStream": "A transmissão pode ficar para depois.",
+      "published": "Publicado",
+      "publishedReady": "Pronto para transmitir",
+      "prepareStream": "Preparar transmissão",
+      "librasTitle": "Falta a Janela de Libras",
+      "libras": "Falta a Janela de Libras e a aprovação de acessibilidade (NBR 15290).",
+      "recommended": "Recomendado",
+      "items": {
+        "title": "Título e categoria",
+        "date": "Data",
+        "ticket": "Ingresso",
+        "description": "Descrição",
+        "cover": "Capa",
+        "stream": "Transmissão pronta",
+        "streamVod": "Vídeo enviado"
+      }
+    },
+    "actions": {
+      "save": "Salvar rascunho",
+      "saving": "Salvando…",
+      "saved": "Salvo",
+      "savedAgo": "Rascunho salvo às {time}",
+      "publish": "Publicar",
+      "publishing": "Publicando…",
+      "whyMissing": "Para publicar falta: {items}",
+      "whyReady": "Tudo certo. Você pode publicar agora ou salvar o rascunho.",
+      "publishedAt": "Publicado às {time}",
+      "viewPage": "Ver página do evento",
+      "goToEvent": "Ir para o evento",
+      "preview": "Ver prévia da página",
+      "saveFailed": "Não foi possível salvar. Seus dados continuam aqui.",
+      "retry": "Tentar de novo",
+      "savedToast": "Rascunho salvo. Agora dá para criar a transmissão.",
+      "errorsBanner": "{count, plural, one {Falta # campo} other {Faltam # campos}}. As seções marcadas em vermelho mostram o que corrigir."
+    },
+    "leave": {
+      "title": "Sair sem salvar?",
+      "text": "O que você digitou se perde.",
+      "stay": "Continuar editando",
+      "leave": "Sair"
+    },
+    "preview": {
+      "label": "Como o público vê",
+      "live": "Ao vivo, enquanto digita",
+      "noDescription": "Sem descrição ainda.",
+      "noTickets": "Nenhum ingresso ainda.",
+      "dateTbd": "Data a definir",
+      "freeTag": "Grátis",
+      "address": "Endereço: {url}"
+    },
+    "errors": {
+      "orgRequired": "Selecione uma organização",
+      "titleMin": "Mínimo 3 caracteres",
+      "categoryRequired": "Selecione uma categoria",
+      "startRequired": "Escolha o dia e a hora em que começa",
+      "endRequired": "Escolha quando termina",
+      "endsBeforeStart": "O fim precisa ser depois do início",
+      "descriptionMin": "Escreva ao menos 10 caracteres",
+      "ticketRequired": "Crie ao menos um ingresso",
+      "ticketNameMin": "Mínimo 2 caracteres",
+      "ticketPriceRequired": "Informe o preço (0 = gratuito)",
+      "ticketPriceInvalid": "Preço não pode ser negativo",
+      "ticketAccessRequired": "Escolha ao menos um acesso",
+      "physicalNeedsStream": "Entrada no local precisa de Ao vivo ou Gravação depois",
+      "capacityRequired": "Informe a capacidade do local",
+      "coverTooBig": "A capa precisa ter até 10 MB (JPG, PNG ou WebP)",
+      "imageType": "Use JPG, PNG ou WebP"
+    }
   },
   "dateTimeInput": {
     "invalidDate": "Data inválida. Use dd/mm/aaaa.",
