@@ -206,3 +206,54 @@ describe('CreateEventForm — organization', () => {
     expect(select.value).toBe('');
   });
 });
+
+describe('CreateEventForm — dates', () => {
+  beforeEach(() => {
+    orgs = [ORG_A];
+  });
+
+  async function goToDates(user: User) {
+    await fillInfoStep(user);
+    await user.click(screen.getByRole('button', { name: /nav.next/ }));
+    await screen.findAllByPlaceholderText('datePlaceholder');
+  }
+
+  function typeDateTimeNoBlur(index: number, date: string, time: string) {
+    fireEvent.change(screen.getAllByPlaceholderText('timePlaceholder')[index], { target: { value: time } });
+    fireEvent.change(screen.getAllByPlaceholderText('datePlaceholder')[index], { target: { value: date } });
+  }
+
+  it('depois do erro, preencher o início apaga o "Obrigatório" sem clicar em Próximo', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<CreateEventForm />);
+    await goToDates(user);
+
+    await user.click(screen.getByRole('button', { name: /nav.next/ }));
+    await waitFor(() => expect(screen.getAllByText('errors.required')).toHaveLength(2));
+
+    typeDateTimeNoBlur(0, '10102027', '2000');
+    await waitFor(() => expect(screen.queryByText('errors.required')).not.toBeInTheDocument());
+  });
+
+  it('fim vazio vira início + 3h ao preencher o início', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<CreateEventForm />);
+    await goToDates(user);
+
+    typeDateTimeNoBlur(0, '10102027', '2200');
+    await waitFor(() => expect(screen.getAllByPlaceholderText('datePlaceholder')[1]).toHaveValue('11/10/2027'));
+    expect(screen.getAllByPlaceholderText('timePlaceholder')[1]).toHaveValue('01:00');
+  });
+
+  it('fim já preenchido não é sobrescrito', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<CreateEventForm />);
+    await goToDates(user);
+
+    typeDateTimeNoBlur(1, '12102027', '2300');
+    typeDateTimeNoBlur(0, '10102027', '2000');
+    await new Promise((r) => setTimeout(r, 50));
+    expect(screen.getAllByPlaceholderText('datePlaceholder')[1]).toHaveValue('12/10/2027');
+    expect(screen.getAllByPlaceholderText('timePlaceholder')[1]).toHaveValue('23:00');
+  });
+});

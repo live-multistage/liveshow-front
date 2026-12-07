@@ -106,9 +106,19 @@ export function DateTimePicker({
     }
   }
 
+  // Emit as soon as a full dd/mm/yyyy is typed, so the form validates (and
+  // clears "Obrigatório") without waiting for blur. Partial years never emit:
+  // parseDate would read "21/09/20" as 2020 mid-typing.
   function handleDateChange(text: string) {
-    setDateText(maskDate(text));
+    const masked = maskDate(text);
+    setDateText(masked);
     setInternalError('');
+    if (masked.length !== 10) return;
+    const parsed = parseDate(masked);
+    if (!parsed) return;
+    setDate(parsed);
+    setView(parsed);
+    emit(parsed, time);
   }
 
   function handleDateBlur() {
@@ -132,8 +142,14 @@ export function DateTimePicker({
   }
 
   function handleTimeChange(text: string) {
-    setTimeText(maskTime(text));
+    const masked = maskTime(text);
+    setTimeText(masked);
     setInternalError('');
+    if (masked.length !== 5) return;
+    const normalized = normalizeTime(masked);
+    if (!normalized) return;
+    setTime(normalized);
+    emit(date, normalized);
   }
 
   function handleTimeBlur() {

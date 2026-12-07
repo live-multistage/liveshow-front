@@ -18,7 +18,10 @@ import { EventLocationStep } from './steps/EventLocationStep';
 import { EventProductionStep } from './steps/EventProductionStep';
 import { EventTicketsStep } from './steps/EventTicketsStep';
 import type { EventResponse } from '../../types/event.types';
+import { toDateTimeLocal } from '@/shared/components/DateTimePicker/date-time-input.utils';
 import styles from './CreateEventForm.module.scss';
+
+const SUGGESTED_DURATION_HOURS = 3;
 
 interface Props {
   onSuccess?: (event: EventResponse) => void;
@@ -50,6 +53,25 @@ export function CreateEventForm({
   }, [orgs, getValues, setValue]);
 
   const format = useWatch({ control, name: 'format' });
+  const [startsAt, endsAt] = useWatch({ control, name: ['startsAt', 'endsAt'] });
+
+  // Dates validate as they're typed: once "Próximo" flagged a date, filling it
+  // clears the error without another click. An empty end is suggested as
+  // start + 3h; an end the organizer already set is never overwritten.
+  useEffect(() => {
+    if (!startsAt) return;
+    if (errors.startsAt) void trigger('startsAt');
+    if (getValues('endsAt')) return;
+    const suggestedEnd = new Date(startsAt);
+    suggestedEnd.setHours(suggestedEnd.getHours() + SUGGESTED_DURATION_HOURS);
+    setValue('endsAt', toDateTimeLocal(suggestedEnd), { shouldValidate: !!errors.endsAt });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [startsAt]);
+
+  useEffect(() => {
+    if (endsAt && errors.endsAt) void trigger('endsAt');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [endsAt]);
 
   const wizard = useCreateEventWizard(format, onSuccess);
   const {
