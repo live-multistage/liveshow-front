@@ -1,0 +1,14 @@
+@use 'sass:map';
+@use '../../../styles/_variables' as *;
+
+.loadError {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: map.get($space, lg);
+  color: $text-secondary;
+  text-align: center;
+  padding: map.get($space, xl);
+}

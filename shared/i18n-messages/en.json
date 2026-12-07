@@ -73,7 +73,7 @@
         "USER_BLOCKED": "Your account has been temporarily suspended. Please contact support.",
         "TOO_MANY_ATTEMPTS": "Too many login attempts. Please try again in a few minutes.",
         "GOOGLE_FAILED": "Couldn't continue with Google. Please try again.",
-        "GENERIC": "Could not sign in. Please try again.",
+        "GENERIC": "We couldn't sign you in right now. Try again in a moment.",
         "EMAIL_NOT_VERIFIED": "Confirm your email to sign in. We sent a link to your inbox."
       },
       "resendVerification": "Resend confirmation email"
@@ -748,7 +748,7 @@
         "upcomingHint": "Published & scheduled",
         "draftsHint": "Unpublished events",
         "finishedHint": "Completed events",
-        "revenueHint": "Coming soon"
+        "revenueHint": "Last 6 months"
       },
       "artist": {
         "heading": "Artist Overview",
@@ -829,6 +829,10 @@
       "nav": "Pagination",
       "prevAria": "Previous page",
       "nextAria": "Next page"
+    },
+    "guard": {
+      "loadError": "We couldn't load the dashboard.",
+      "retry": "Try again"
     }
   },
   "eventsPage": {
