@@ -43,7 +43,7 @@ const ORG_B = { id: '7a6b5c4d-3e2f-4a1b-9c8d-7e6f5a4b3c2d', name: 'Jazz Club', r
 
 let form: UseFormReturn<CreateEventPageValues>;
 
-function Harness(props: { orgs?: OrganizationResponse[]; vodUploadEnabled?: boolean; lowLatencyEnabled?: boolean }) {
+function Harness(props: { orgs?: OrganizationResponse[]; vodUploadEnabled?: boolean; lowLatencyEnabled?: boolean; formatLocked?: boolean }) {
   form = useForm<CreateEventPageValues>({ defaultValues: CREATE_EVENT_PAGE_DEFAULTS });
   return (
     <EssentialSection
@@ -54,6 +54,7 @@ function Harness(props: { orgs?: OrganizationResponse[]; vodUploadEnabled?: bool
       orgs={props.orgs ?? [ORG_A]}
       vodUploadEnabled={props.vodUploadEnabled ?? true}
       lowLatencyEnabled={props.lowLatencyEnabled ?? true}
+      formatLocked={props.formatLocked}
     />
   );
 }
@@ -128,6 +129,16 @@ describe('EssentialSection', () => {
     expect(form.getValues('format')).toBe('VOD');
     expect(screen.queryByPlaceholderText('venuePlaceholder')).not.toBeInTheDocument();
     expect(screen.getByText('vodDateHint')).toBeInTheDocument();
+  });
+
+  it('locks the format once the draft is saved', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(<Harness formatLocked />);
+    const vod = screen.getByRole('radio', { name: /formatVod/ });
+    expect(vod).toBeDisabled();
+    await user.click(vod);
+    expect(form.getValues('format')).toBe('LIVE');
+    expect(screen.getByText('formatLockedHint')).toBeInTheDocument();
   });
 
   it('does not offer Gravado without vod_upload', () => {

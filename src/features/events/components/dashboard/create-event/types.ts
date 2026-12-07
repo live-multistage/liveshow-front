@@ -59,6 +59,8 @@ export interface EssentialSectionProps extends FormSectionProps {
   orgs: OrganizationResponse[];
   vodUploadEnabled: boolean;
   lowLatencyEnabled: boolean;
+  /** The backend won't change the format after the first save (PATCH ignores it). */
+  formatLocked?: boolean;
 }
 export interface TicketRowsSectionProps extends FormSectionProps {
   format: EventFormat;
@@ -88,6 +90,7 @@ export interface PublishStripProps {
   readiness: PublishReadiness;
   status: SaveStatus;
   streamReady: boolean;
+  format?: EventFormat;
   onJumpTo: (key: PublishItemKey) => void;
 }
 export interface ActionBarProps {

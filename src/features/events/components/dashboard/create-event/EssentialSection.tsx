@@ -21,7 +21,7 @@ import styles from './EssentialSection.module.scss';
 // The DS Input is a plain function component (no forwardRef on React 18), so text
 // fields go through Controller instead of register().
 export function EssentialSection({
-  control, errors, setValue, orgs, vodUploadEnabled, lowLatencyEnabled,
+  control, errors, setValue, orgs, vodUploadEnabled, lowLatencyEnabled, formatLocked = false,
 }: EssentialSectionProps) {
   const t = useTranslations('createEventPage.essential');
   const tErr = useTranslations('createEventPage.errors');
@@ -154,6 +154,7 @@ export function EssentialSection({
               role="radio"
               aria-checked={!isVod}
               className={styles.segment}
+              disabled={formatLocked}
               onClick={() => pickFormat('LIVE')}
             >
               <Radio size={13} aria-hidden /> {t('formatLive')}
@@ -165,13 +166,14 @@ export function EssentialSection({
                 role="radio"
                 aria-checked={isVod}
                 className={styles.segment}
+                disabled={formatLocked}
                 onClick={() => pickFormat('VOD')}
               >
                 <Film size={13} aria-hidden /> {t('formatVod')}
               </button>
             )}
           </div>
-          <p className={styles.hint}>{isVod ? t('formatVodHint') : t('formatLiveHint')}</p>
+          <p className={styles.hint}>{formatLocked ? t('formatLockedHint') : isVod ? t('formatVodHint') : t('formatLiveHint')}</p>
         </div>
       </div>
 

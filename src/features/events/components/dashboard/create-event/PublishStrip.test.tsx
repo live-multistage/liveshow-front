@@ -66,6 +66,15 @@ describe('PublishStrip', () => {
     expect(onJumpTo).toHaveBeenCalledWith('stream');
   });
 
+  it('VOD names the stream item Vídeo enviado and offers no Preparar transmissão', () => {
+    renderPt(
+      <PublishStrip readiness={readinessWith([...ALL])} status="published" streamReady={false} format="VOD" onJumpTo={vi.fn()} />,
+    );
+    expect(screen.getByRole('status')).toHaveTextContent('Vídeo enviado');
+    expect(screen.getByRole('status')).not.toHaveTextContent('Transmissão pronta');
+    expect(screen.queryByRole('button', { name: 'Preparar transmissão' })).toBeNull();
+  });
+
   it('published with the stream ready says Pronto para transmitir', () => {
     renderPt(<PublishStrip readiness={readinessWith([...ALL])} status="published" streamReady onJumpTo={vi.fn()} />);
     expect(screen.getByRole('status')).toHaveTextContent('Pronto para transmitir');

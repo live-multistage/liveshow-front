@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { Check } from 'lucide-react';
 import { Button } from '@live-show/design-system';
 import { useMediaQuery } from '@/shared/hooks/use-media-query';
-import type { PublishItem, PublishReadiness, PublishStripProps, SaveStatus } from './types';
+import type { PublishItem, PublishItemKey, PublishReadiness, PublishStripProps, SaveStatus } from './types';
 import styles from './PublishStrip.module.scss';
 
 type PublishT = ReturnType<typeof useTranslations<'createEventPage.publish'>>;
@@ -33,8 +33,10 @@ function StepMark({ item, index }: { item: PublishItem; index: number }) {
   return <>{index + 1}</>;
 }
 
-export function PublishStrip({ readiness, status, streamReady, onJumpTo }: PublishStripProps) {
+export function PublishStrip({ readiness, status, streamReady, format, onJumpTo }: PublishStripProps) {
   const t = useTranslations('createEventPage.publish');
+  const isVod = format === 'VOD';
+  const itemLabel = (key: PublishItemKey) => (key === 'stream' && isVod ? t('items.streamVod') : t(`items.${key}`));
   const isMobile = useMediaQuery('(max-width: 820px)');
   const published = status === 'published';
   const blocker = publishBlocker(readiness, t);
@@ -83,7 +85,7 @@ export function PublishStrip({ readiness, status, streamReady, onJumpTo }: Publi
                 <span className={styles.mark}>
                   <StepMark item={item} index={index} />
                 </span>
-                {t(`items.${item.key}`)}
+                {itemLabel(item.key)}
                 {item.state === 'soft' && <span className={styles.recommended}>· {t('recommended')}</span>}
               </button>
             </li>
@@ -91,7 +93,7 @@ export function PublishStrip({ readiness, status, streamReady, onJumpTo }: Publi
         </ol>
       )}
 
-      {published && !streamReady && (
+      {published && !streamReady && !isVod && (
         <Button variant="outline" size="sm" className={styles.cta} onClick={() => onJumpTo('stream')}>
           {t('prepareStream')}
         </Button>

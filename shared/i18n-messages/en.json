@@ -1076,6 +1076,7 @@
       "formatLive": "Live",
       "formatVod": "Recorded",
       "formatLiveHint": "Real-time stream, with the recording afterwards.",
+      "formatLockedHint": "The format can't change after saving. To switch, create another event.",
       "formatVodHint": "You upload the video; the audience watches whenever they want.",
       "vodDateHint": "A recorded event has no stream date: the date is when the video goes on sale.",
       "starts": "Starts",

@@ -1076,6 +1076,7 @@
       "formatLive": "En vivo",
       "formatVod": "Grabado",
       "formatLiveHint": "Transmisión en tiempo real, con la grabación después.",
+      "formatLockedHint": "El formato no cambia después de guardar. Para cambiarlo, crea otro evento.",
       "formatVodHint": "Tú subes el video; el público lo ve cuando quiera.",
       "vodDateHint": "Un evento grabado no tiene fecha de transmisión: la fecha es cuando el video sale a la venta.",
       "starts": "Empieza",

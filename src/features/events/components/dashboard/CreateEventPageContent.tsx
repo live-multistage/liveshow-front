@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useMemo, useState, type ComponentType, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { useWatch, type Control } from 'react-hook-form';
+import { useWatch } from 'react-hook-form';
 import { AlertTriangle, ArrowLeft } from 'lucide-react';
 import {
   Badge,
@@ -16,7 +16,7 @@ import {
   DialogTitle,
 } from '@live-show/design-system';
 import { useMyOrganizationsQuery } from '@/features/organizations/queries/get-my-organizations';
-import { canManageOrg, type OrganizationResponse } from '@/features/organizations/types/organization.types';
+import { canManageOrg } from '@/features/organizations/types/organization.types';
 import { useMediaQuery } from '@/shared/hooks/use-media-query';
 import { useCreateEventPage } from '../../hooks/use-create-event-page';
 import type { CreateEventPageValues } from '../../schemas/create-event-page.schema';
@@ -40,14 +40,6 @@ interface Props {
   physicalTicketsEnabled?: boolean;
 }
 
-interface PreviewPanelProps {
-  control: Control<CreateEventPageValues>;
-  orgs: OrganizationResponse[];
-  coverUrl: string | null;
-  status: 'draft' | 'published';
-}
-// ponytail: the C3 props until track C lands; drop the cast after the merge.
-const Preview = EventPreviewPanel as unknown as ComponentType<PreviewPanelProps>;
 
 const SECTION_OF_ITEM: Record<PublishItemKey, SectionId> = {
   title: 'essential',
@@ -149,6 +141,7 @@ export function CreateEventPageContent({
         orgs={orgs}
         vodUploadEnabled={vodUploadEnabled}
         lowLatencyEnabled={lowLatencyEnabled}
+        formatLocked={savedEvent !== null}
       />
     ),
     tickets: <TicketRowsSection {...sectionProps} format={format} physicalTicketsEnabled={physicalTicketsEnabled} />,
@@ -175,7 +168,7 @@ export function CreateEventPageContent({
   };
 
   const preview = (
-    <Preview
+    <EventPreviewPanel
       control={control}
       orgs={orgs}
       coverUrl={page.assets.banner.previewUrl}
@@ -205,6 +198,7 @@ export function CreateEventPageContent({
           readiness={page.readiness}
           status={status}
           streamReady={page.streamReady}
+          format={format}
           onJumpTo={(key) => scrollToSection(SECTION_OF_ITEM[key])}
         />
         {page.showErrors && page.firstErrorSection && (
