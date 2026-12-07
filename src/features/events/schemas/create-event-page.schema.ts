@@ -70,6 +70,9 @@ export function emptyTicketRow(format: EventFormat): TicketRow {
 }
 
 export const CREATE_EVENT_PAGE_DEFAULTS: Partial<CreateEventPageValues> = {
+  title: '',
+  startsAt: '',
+  endsAt: '',
   format: 'LIVE',
   latencyMode: 'STANDARD',
   tags: [],

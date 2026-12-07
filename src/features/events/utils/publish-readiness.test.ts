@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { TicketRow } from '../schemas/create-event-page.schema';
+import { CREATE_EVENT_PAGE_DEFAULTS } from '../schemas/create-event-page.schema';
 import { derivePublishReadiness, type PublishReadinessInput } from './publish-readiness';
 
 vi.mock('./ticket-rows', () => ({
@@ -33,6 +34,11 @@ const stateOf = (input: PublishReadinessInput, key: string) =>
   derivePublishReadiness(input).items.find((i) => i.key === key)?.state;
 
 describe('derivePublishReadiness', () => {
+  it('reads the fresh form (the page defaults) without crashing', () => {
+    const values = CREATE_EVENT_PAGE_DEFAULTS as PublishReadinessInput['values'];
+    expect(derivePublishReadiness({ ...EMPTY, values }).missing).toEqual(['title', 'date', 'ticket', 'description']);
+  });
+
   it('empty form → 0 de 4, missing [title,date,ticket,description]', () => {
     const r = derivePublishReadiness(EMPTY);
     expect(r.doneRequired).toBe(0);
