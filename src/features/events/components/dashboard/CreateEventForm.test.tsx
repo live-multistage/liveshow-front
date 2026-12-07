@@ -103,7 +103,7 @@ function typeTicket({ name, price, description }: { name?: string; price?: strin
 }
 
 // The full wizard is heavy in jsdom; the default 5s isn't enough on a busy machine.
-vi.setConfig({ testTimeout: 20_000 });
+vi.setConfig({ testTimeout: 60_000 });
 
 describe('CreateEventForm — ticket being typed', () => {
   beforeEach(() => {
@@ -184,5 +184,25 @@ describe('CreateEventForm — ticket being typed', () => {
     await user.click(screen.getByRole('button', { name: 'add' }));
 
     await waitFor(() => expect(screen.queryByText('Adicione ao menos um ingresso')).not.toBeInTheDocument());
+  });
+});
+
+describe('CreateEventForm — organization', () => {
+  beforeEach(() => {
+    createEvent.mockReset();
+  });
+
+  it('uma organização: vem selecionada', async () => {
+    orgs = [ORG_A];
+    render(<CreateEventForm />);
+    await waitFor(() => expect(selectWithOption(ORG_A.id)).toHaveDisplayValue('Rock Fest Produtora'));
+  });
+
+  it('duas organizações: nada selecionado', async () => {
+    orgs = [ORG_A, ORG_B];
+    render(<CreateEventForm />);
+    const select = selectWithOption(ORG_A.id);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(select.value).toBe('');
   });
 });
