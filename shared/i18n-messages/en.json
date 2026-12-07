@@ -748,7 +748,7 @@
         "upcomingHint": "Published & scheduled",
         "draftsHint": "Unpublished events",
         "finishedHint": "Completed events",
-        "revenueHint": "Coming soon"
+        "revenueHint": "Last 6 months"
       },
       "artist": {
         "heading": "Artist Overview",

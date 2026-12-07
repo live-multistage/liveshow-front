@@ -748,7 +748,7 @@
         "upcomingHint": "Publicados e agendados",
         "draftsHint": "Eventos não publicados",
         "finishedHint": "Eventos concluídos",
-        "revenueHint": "Em breve"
+        "revenueHint": "Últimos 6 meses"
       },
       "artist": {
         "heading": "Painel do Artista",
