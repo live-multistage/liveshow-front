@@ -19,12 +19,10 @@ describe('TicketSection currency selector', () => {
     const nameInput = container.querySelector('input[name="name"]') as HTMLInputElement;
     const descInput = container.querySelector('input[name="description"]') as HTMLInputElement;
     const priceInput = container.querySelector('input[name="price"]') as HTMLInputElement;
-    const liveViewCheckbox = container.querySelector('input[name="liveView"]') as HTMLInputElement;
 
     await user.type(nameInput, 'VIP');
     await user.type(descInput, 'Acesso VIP completo');
     await user.type(priceInput, '100');
-    await user.click(liveViewCheckbox);
     await user.click(screen.getByRole('button', { name: 'add' }));
 
     await waitFor(() => expect(onChange).toHaveBeenCalledTimes(1));
@@ -54,5 +52,43 @@ describe('TicketSection — physical_tickets gate', () => {
   it('defaults to offering the physical-entry option when the prop is omitted', () => {
     render(<TicketSection tickets={[]} onChange={vi.fn()} />);
     expect(screen.getByText('Acesso presencial')).toBeInTheDocument();
+  });
+});
+
+describe('TicketSection — main ticket first', () => {
+  const replayNudge = 'Reprise';
+  const existing = {
+    _key: 'k1', name: 'Inteira', description: 'Acesso ao vivo', price: 50,
+    currency: DEFAULT_CURRENCY, capabilities: ['LIVE_VIEW' as const], camerasLimit: null,
+  };
+
+  it('Ao vivo vem marcado em evento ao vivo', () => {
+    const { container } = render(<TicketSection tickets={[]} onChange={vi.fn()} format="LIVE" />);
+    expect(container.querySelector('input[name="liveView"]')).toBeChecked();
+  });
+
+  it('VOD não marca Ao vivo', () => {
+    const { container } = render(<TicketSection tickets={[]} onChange={vi.fn()} format="VOD" />);
+    const live = container.querySelector('input[name="liveView"]');
+    expect(live === null || !(live as HTMLInputElement).checked).toBe(true);
+  });
+
+  it('sugestão de reprise só aparece depois do primeiro ingresso', () => {
+    const { rerender } = render(<TicketSection tickets={[]} onChange={vi.fn()} format="LIVE" />);
+    expect(screen.queryByText(replayNudge)).not.toBeInTheDocument();
+    rerender(<TicketSection tickets={[existing]} onChange={vi.fn()} format="LIVE" />);
+    expect(screen.getByText(replayNudge)).toBeInTheDocument();
+  });
+
+  it('depois de Adicionar, Ao vivo volta marcado', async () => {
+    const user = userEvent.setup({ delay: null });
+    const { container } = render(<TicketSection tickets={[]} onChange={vi.fn()} format="LIVE" />);
+    const input = (name: string) => container.querySelector(`input[name="${name}"]`) as HTMLInputElement;
+    await user.type(input('name'), 'VIP');
+    await user.type(input('description'), 'Acesso VIP completo');
+    await user.type(input('price'), '100');
+    await user.click(screen.getByRole('button', { name: 'add' }));
+    await waitFor(() => expect(input('name')).toHaveValue(''));
+    expect(input('liveView')).toBeChecked();
   });
 });

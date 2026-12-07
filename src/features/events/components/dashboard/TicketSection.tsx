@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import { useForm, useWatch, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -29,9 +29,30 @@ interface Props {
   // physical_tickets flag: off hides the PHYSICAL_ENTRY option on new tickets —
   // see docs/superpowers/specs/2026-09-05-feature-flags-expansion-design.md.
   physicalTicketsEnabled?: boolean;
+  // Receives the ticket being typed whenever it's complete and valid (null
+  // otherwise), so "Criar Evento" counts it without a click on "Adicionar".
+  onDraftChange?: (draft: AddedTicket | null) => void;
+  // Set when the event submit was refused for lack of tickets: a half-filled
+  // draft then shows its field errors instead of being silently dropped.
+  showDraftErrors?: boolean;
 }
 
-export function TicketSection({ tickets, onChange, format, physicalTicketsEnabled = true }: Props) {
+// The first ticket is the main one: a live event's starts with "Ao vivo"
+// ticked, since that's what nearly every organizer sells first.
+function ticketDefaults(isVod: boolean): Partial<TicketFormInput> {
+  return {
+    currency: DEFAULT_CURRENCY,
+    liveView: !isVod,
+    replayView: isVod,
+    cameraView: false,
+    physicalEntry: false,
+    camerasLimit: undefined,
+  };
+}
+
+export function TicketSection({
+  tickets, onChange, format, physicalTicketsEnabled = true, onDraftChange, showDraftErrors = false,
+}: Props) {
   const t = useTranslations('editTicket');
   // VOD events can only sell replay access — the backend 400s any other
   // capability. Lock the form to REPLAY_VIEW instead of letting the user
@@ -44,17 +65,12 @@ export function TicketSection({ tickets, onChange, format, physicalTicketsEnable
     control,
     reset,
     setValue,
+    trigger,
+    getValues,
     formState: { errors },
   } = useForm<TicketFormInput, unknown, TicketFormValues>({
     resolver: zodResolver(ticketSchema),
-    defaultValues: {
-      currency: DEFAULT_CURRENCY,
-      liveView: false,
-      replayView: isVod,
-      cameraView: false,
-      physicalEntry: false,
-      camerasLimit: undefined,
-    },
+    defaultValues: ticketDefaults(isVod),
   });
 
   const cameraView = useWatch({ control, name: 'cameraView' });
@@ -107,7 +123,7 @@ export function TicketSection({ tickets, onChange, format, physicalTicketsEnable
     return parts.join(' + ');
   }
 
-  const onAdd = (values: TicketFormValues) => {
+  const buildTicket = (values: TicketFormValues): AddedTicket => {
     const capabilities: AccessCapability[] = isVod
       ? ['REPLAY_VIEW']
       : [
@@ -117,7 +133,7 @@ export function TicketSection({ tickets, onChange, format, physicalTicketsEnable
         ...(values.physicalEntry ? ['PHYSICAL_ENTRY' as const] : []),
       ];
 
-    const ticket: AddedTicket = {
+    return {
       _key: crypto.randomUUID(),
       name: values.name,
       description: values.description,
@@ -127,10 +143,29 @@ export function TicketSection({ tickets, onChange, format, physicalTicketsEnable
       camerasLimit: !isVod && values.cameraView ? (values.camerasLimit ?? null) : null,
       capacity: !isVod && values.physicalEntry ? (values.capacity ?? null) : null,
     };
-
-    onChange([...tickets, ticket]);
-    reset();
   };
+
+  const onAdd = (values: TicketFormValues) => {
+    onChange([...tickets, buildTicket(values)]);
+    reset(ticketDefaults(isVod));
+  };
+
+  const draftValues = useWatch({ control });
+  const onDraftChangeRef = useRef(onDraftChange);
+  onDraftChangeRef.current = onDraftChange;
+  useEffect(() => {
+    const parsed = ticketSchema.safeParse(draftValues);
+    onDraftChangeRef.current?.(parsed.success ? buildTicket(parsed.data) : null);
+    // buildTicket only reads isVod, which is part of what the form renders.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draftValues, isVod]);
+
+  useEffect(() => {
+    if (!showDraftErrors) return;
+    const { name, price, description } = getValues();
+    const started = [name, price, description].some((v) => v !== undefined && String(v).trim() !== '');
+    if (started) void trigger();
+  }, [showDraftErrors, getValues, trigger]);
 
   const onRemove = (key: string) => {
     onChange(tickets.filter((ticket) => ticket._key !== key));
@@ -148,13 +183,15 @@ export function TicketSection({ tickets, onChange, format, physicalTicketsEnable
         </button>
       </div>
 
-      {!isVod && !hasReplayOnly && (
+      {/* Suggested only once the main ticket exists: offering replay-only
+          first made it look like the primary ticket. */}
+      {!isVod && tickets.length > 0 && !hasReplayOnly && (
         <div className={styles.replayNudge}>
           <div className={styles.replayNudgeIcon}>
             <Sparkles size={16} />
           </div>
           <div className={styles.replayNudgeBody}>
-            <p className={styles.replayNudgeTitle}>Recomendado: ingresso “Somente reprise”</p>
+            <p className={styles.replayNudgeTitle}>Reprise</p>
             <p className={styles.replayNudgeText}>
               Dá acesso só à gravação — continua vendendo depois que o evento passa da data.
             </p>
@@ -170,7 +207,7 @@ export function TicketSection({ tickets, onChange, format, physicalTicketsEnable
                 onChange={(e) => setReplayPrice(e.target.value)}
                 placeholder="0,00"
                 className={styles.replayNudgeInput}
-                aria-label="Preço do ingresso somente reprise"
+                aria-label="Preço do ingresso Reprise"
               />
             </div>
             <button
