@@ -960,23 +960,6 @@
     }
   },
   "createEvent": {
-    "back": "Events",
-    "heading": "Create Event",
-    "subheading": "Fill in the details for your event",
-    "steps": {
-      "info": "Info",
-      "location": "Location & Date",
-      "production": "Production",
-      "tickets": "Tickets",
-      "images": "Images",
-      "schedule": "Schedule"
-    },
-    "nav": {
-      "back": "Back",
-      "next": "Next",
-      "creating": "Creating...",
-      "create": "Create Event"
-    },
     "info": {
       "orgLabel": "Organization *",
       "orgPlaceholder": "Select an organization",
@@ -1030,11 +1013,6 @@
         "endsBeforeStart": "End must be after the start"
       }
     },
-    "production": {
-      "hint": "Set how many cameras will be available to the audience during the broadcast.",
-      "camerasLabel": "Number of Cameras *",
-      "vodHint": "Video (VOD) event — camera setup doesn't apply."
-    },
     "preview": {
       "heading": "Event page preview",
       "badge": "PREVIEW",
@@ -1077,8 +1055,7 @@
       "errSegmentRequired": "Enter the segment title",
       "savedToast": "Schedule saved.",
       "errorToast": "Could not save the schedule."
-    },
-    "setupStream": "Set up broadcast"
+    }
   },
   "createEventPage": {
     "eyebrow": "EVENTS",

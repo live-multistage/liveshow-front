@@ -6,7 +6,6 @@ const keys = [
   'eventDetail.schedule.title',
   'eventDetail.schedule.empty',
   'events.detail.related.title',
-  'createEvent.steps.schedule',
   'artists.listTitle',
   'artists.dashboard.catalog.title',
   'dashboard.nav.artists',

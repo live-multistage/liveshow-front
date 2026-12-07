@@ -13,10 +13,8 @@ export interface AssetSlot {
 
 export type EventAssetType = 'banner' | 'thumbnail' | 'teaserVideo';
 
-// Shared by PhotosSection (event edit) and EventPhotoUploader (create
-// wizard) — both drive the same three asset slots (banner/thumbnail/teaser)
-// through the same validate-then-upload flow. Kept here once instead of
-// duplicated per caller.
+// Drives the three asset slots (banner/thumbnail/teaser) of PhotosSection
+// (event edit) through one validate-then-upload flow.
 export function useEventAssetUpload(event: EventResponse, onUploaded?: (updated: EventResponse) => void) {
   const [banner, setBanner] = useState<AssetSlot>({ url: event.bannerUrl, uploading: false, error: null });
   const [thumbnail, setThumbnail] = useState<AssetSlot>({ url: event.thumbnailUrl, uploading: false, error: null });

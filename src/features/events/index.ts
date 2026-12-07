@@ -3,13 +3,11 @@ export { EventsListPageContent } from './components/public/EventsListPageContent
 export { EventDetailPageContent } from './components/public/EventDetailPageContent';
 export { EditorialHome } from './components/public/EditorialHome';
 
-export { CreateEventForm } from './components/dashboard/CreateEventForm';
 export { CreateEventPageContent } from './components/dashboard/CreateEventPageContent';
 export { EventsPageContent } from './components/dashboard/EventsPageContent';
 export { EventDashboardCard } from './components/dashboard/EventDashboardCard';
 export { TicketSection } from './components/dashboard/TicketSection';
 
-export { useCreateEventMutation } from './mutations/create-event.mutation';
 export { useGetEventQuery, useEventBySlugQuery, useListTicketProductsQuery, useServiceFeeRateQuery, useListEventPhotosQuery, eventKeys } from './queries/get-event';
 export { useMyEventsQuery, MY_EVENTS_KEY } from './queries/get-my-events';
 export { useListEventsQuery, useListEventsPageQuery, LIST_EVENTS_KEY, LIST_EVENTS_PAGE_KEY } from './queries/use-list-events';
