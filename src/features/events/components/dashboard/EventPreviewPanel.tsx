@@ -1,133 +1,90 @@
 'use client';
 
-import { useWatch } from 'react-hook-form';
-import type { Control } from 'react-hook-form';
+import { useWatch, type Control } from 'react-hook-form';
 import { useTranslations } from 'next-intl';
-import { Calendar, Clock, MapPin, Camera } from 'lucide-react';
-import type { CreateEventFormValues } from '../../schemas/create-event.schema';
+import { parsePrice, type CreateEventPageValues } from '../../schemas/create-event-page.schema';
 import type { OrganizationResponse } from '@/features/organizations/types/organization.types';
-import type { AddedTicket } from './TicketSection';
-import { formatDate, formatTime, formatDuration, formatPrice } from '../../utils/event-formatters';
-import eventStyles from '../public/EventDetailPageContent.module.scss';
+import { isTicketRowComplete, ticketAccessLabel } from '../../utils/ticket-rows';
+import { formatDateShort, formatPrice, formatTime } from '../../utils/event-formatters';
+import { publicOrigin, slugify } from '../../utils/slug';
 import styles from './EventPreviewPanel.module.scss';
 
 interface Props {
-  control: Control<CreateEventFormValues>;
+  control: Control<CreateEventPageValues>;
   orgs: OrganizationResponse[];
-  tickets: AddedTicket[];
+  coverUrl: string | null;
+  status: 'draft' | 'published';
 }
 
-function hasValidDate(value: string): boolean {
-  return !!value && !isNaN(new Date(value).getTime());
+function isValidDate(value: string | undefined): value is string {
+  return !!value && !Number.isNaN(new Date(value).getTime());
 }
 
-export function EventPreviewPanel({ control, orgs, tickets }: Props) {
-  const t = useTranslations('events.detail');
-  const tInfo = useTranslations('createEvent.info');
-  const tp = useTranslations('createEvent.preview');
+/** The public event page as the organizer fills the creation form, read straight from it. */
+export function EventPreviewPanel({ control, orgs, coverUrl, status }: Props) {
+  const t = useTranslations('createEventPage.preview');
+  const tPage = useTranslations('createEventPage');
+  const tTickets = useTranslations('createEventPage.tickets');
+  const tCategory = useTranslations('createEvent.info.categories');
 
-  const title = useWatch({ control, name: 'title' });
-  const description = useWatch({ control, name: 'description' });
-  const venue = useWatch({ control, name: 'venue' });
-  const city = useWatch({ control, name: 'city' });
-  const country = useWatch({ control, name: 'country' });
-  const startsAt = useWatch({ control, name: 'startsAt' });
-  const endsAt = useWatch({ control, name: 'endsAt' });
-  const camerasCountRaw = useWatch({ control, name: 'camerasCount' });
-  const organizationId = useWatch({ control, name: 'organizationId' });
+  const [title, category, startsAt, venue, description, tickets, organizationId] = useWatch({
+    control,
+    name: ['title', 'category', 'startsAt', 'venue', 'description', 'tickets', 'organizationId'],
+  });
 
-  const camerasCountNum = Number(camerasCountRaw);
-  const camerasCount = Number.isFinite(camerasCountNum) && camerasCountNum > 0 ? camerasCountNum : 1;
-  const org = orgs.find((o) => o.id === organizationId) ?? null;
-  const datesValid = hasValidDate(startsAt) && hasValidDate(endsAt);
-  const venueLine = [city, country].filter(Boolean).join(', ') || '—';
-
-  const metaItems = [
-    { icon: <Calendar size={12} />, label: t('date'), value: datesValid ? formatDate(startsAt) : '—' },
-    { icon: <Clock size={12} />, label: t('time'), value: datesValid ? `${formatTime(startsAt)} · ${formatDuration(startsAt, endsAt)}` : '—' },
-    { icon: <MapPin size={12} />, label: t('venue'), value: venueLine },
-    { icon: <Camera size={12} />, label: t('cameras'), value: t('angles', { count: camerasCount }) },
-  ];
+  const org = orgs.find((o) => o.id === organizationId);
+  const eyebrow = [org?.name, category && tCategory(category)].filter(Boolean).join(' · ');
+  const when = isValidDate(startsAt) ? `${formatDateShort(startsAt)} · ${formatTime(startsAt)}` : t('dateTbd');
+  const completeTickets = (tickets ?? []).filter(isTicketRowComplete);
+  const slug = slugify(title ?? '');
+  const address = `${publicOrigin().replace(/^https?:\/\//, '')}/events/${slug || 'titulo-do-evento'}`;
 
   return (
-    <div className={styles.wrap}>
-      <p className={styles.wrapLabel}>{tp('heading')}</p>
-
-      <div className={`${eventStyles.hero} ${styles.heroSm}`}>
-        <div className={eventStyles.heroPlaceholder} />
-        <div className={eventStyles.heroScrim} />
-        <div className={`${eventStyles.heroContent} ${styles.heroContentSm}`}>
-          <div className={eventStyles.heroBadges}>
-            <span className={eventStyles.badgeStatus}>{tp('badge')}</span>
-          </div>
-          <h1 className={`${eventStyles.heroTitle} ${styles.heroTitleSm}`}>
-            {title || tp('titlePlaceholder')}
-          </h1>
-          {venue && (
-            <div className={`${eventStyles.heroVenue} ${styles.heroVenueSm}`}>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ff5fb4" strokeWidth="2">
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                <circle cx="12" cy="10" r="2.6" />
-              </svg>
-              {venue}
-            </div>
-          )}
-        </div>
+    <aside className={styles.wrap} aria-label={t('label')}>
+      <div className={styles.labelRow}>
+        <span className={styles.label}>{t('label')}</span>
+        <span className={styles.live}>{t('live')}</span>
       </div>
 
-      <div className={`${eventStyles.metaGrid} ${styles.metaGridSm}`}>
-        {metaItems.map((item) => (
-          <div key={item.label} className={`${eventStyles.metaCard} ${styles.metaCardSm}`}>
-            <div className={`${eventStyles.metaLabel} ${styles.metaLabelSm}`}>
-              <span className={eventStyles.metaIcon}>{item.icon}</span>
-              {item.label}
-            </div>
-            <p className={`${eventStyles.metaValue} ${styles.metaValueSm}`}>{item.value}</p>
-          </div>
-        ))}
-      </div>
-
-      <div className={`${eventStyles.orgCard} ${styles.orgCardSm}`}>
-        <div className={`${eventStyles.orgAvatar} ${styles.orgAvatarSm}`}>
-          {org && org.logoUrl && (
-            <img src={org.logoUrl} alt={org.name} className={eventStyles.orgAvatarImg} />
-          )}
-        </div>
-        <div className={eventStyles.orgInfo}>
-          <span className={eventStyles.orgLabel}>{t('organization')}</span>
-          <span className={`${eventStyles.orgName} ${styles.orgNameSm}`}>
-            {org?.name ?? tp('noOrg')}
+      <div className={styles.card}>
+        <div className={`${styles.cover} ${coverUrl ? '' : styles.noCover}`}>
+          {coverUrl && <img src={coverUrl} alt={tPage('page.cover')} className={styles.coverImg} />}
+          <span className={`${styles.pill} ${status === 'published' ? styles.pillOk : ''}`}>
+            {status === 'published' ? tPage('statusPublished') : tPage('statusDraft')}
           </span>
         </div>
-      </div>
 
-      <div className={`${eventStyles.section} ${styles.sectionSm}`}>
-        <div className={eventStyles.sectionLabel}>{tp('aboutHeading')}</div>
-        <p className={`${eventStyles.description} ${styles.descriptionSm}`}>
-          {description || tInfo('descPlaceholder')}
-        </p>
-      </div>
+        <div className={styles.body}>
+          {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}
+          <h3 className={title ? styles.title : `${styles.title} ${styles.placeholder}`}>
+            {title || tPage('essential.title')}
+          </h3>
+          <span className={styles.meta}>{venue ? `${when} · ${venue}` : when}</span>
+          <p className={description ? styles.description : `${styles.description} ${styles.empty}`}>
+            {description || t('noDescription')}
+          </p>
 
-      <div className={`${eventStyles.section} ${styles.sectionSm}`}>
-        <div className={eventStyles.sectionLabel}>{tp('ticketsHeading')}</div>
-        {tickets.length === 0 ? (
-          <p className={styles.ticketsEmpty}>{tp('ticketsEmpty')}</p>
-        ) : (
-          <div className={styles.ticketList}>
-            {tickets.map((ticket) => (
-              <div key={ticket._key} className={styles.ticketItem}>
-                <div className={styles.ticketItemHeader}>
-                  <span className={styles.ticketName}>{ticket.name}</span>
-                  <span className={styles.ticketPrice}>{formatPrice(ticket.price, ticket.currency)}</span>
+          <span className={styles.label}>{tPage('sections.tickets')}</span>
+          {completeTickets.length === 0 ? (
+            <p className={styles.hint}>{t('noTickets')}</p>
+          ) : (
+            completeTickets.map((row) => {
+              const price = parsePrice(row.price);
+              return (
+                <div key={row.key} className={styles.ticket}>
+                  <span>
+                    <span className={styles.ticketName}>{row.name}</span>
+                    <span className={styles.hint}>{ticketAccessLabel(row.capabilities, tTickets)}</span>
+                  </span>
+                  <b>{price === 0 ? t('freeTag') : formatPrice(price)}</b>
                 </div>
-                {ticket.description && (
-                  <p className={styles.ticketDesc}>{ticket.description}</p>
-                )}
-              </div>
-            ))}
-          </div>
-        )}
+              );
+            })
+          )}
+        </div>
       </div>
-    </div>
+
+      <p className={styles.hint}>{t('address', { url: address })}</p>
+    </aside>
   );
 }
