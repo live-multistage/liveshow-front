@@ -67,6 +67,7 @@ export function CreateEventForm({
       <EventTicketsStep
         tickets={tickets}
         onTicketsChange={setTickets}
+        onDraftChange={wizard.setDraftTicket}
         ticketsError={ticketsError}
         mutationError={mutation.error?.message ?? null}
         format={format}
