@@ -829,6 +829,10 @@
       "nav": "Paginação",
       "prevAria": "Página anterior",
       "nextAria": "Próxima página"
+    },
+    "guard": {
+      "loadError": "Não foi possível carregar o painel.",
+      "retry": "Tentar de novo"
     }
   },
   "eventsPage": {

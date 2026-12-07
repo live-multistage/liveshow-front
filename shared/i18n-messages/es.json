@@ -829,6 +829,10 @@
       "nav": "Paginación",
       "prevAria": "Página anterior",
       "nextAria": "Página siguiente"
+    },
+    "guard": {
+      "loadError": "No se pudo cargar el panel.",
+      "retry": "Intentar de nuevo"
     }
   },
   "eventsPage": {

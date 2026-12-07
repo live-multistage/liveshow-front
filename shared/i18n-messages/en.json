@@ -829,6 +829,10 @@
       "nav": "Pagination",
       "prevAria": "Previous page",
       "nextAria": "Next page"
+    },
+    "guard": {
+      "loadError": "We couldn't load the dashboard.",
+      "retry": "Try again"
     }
   },
   "eventsPage": {
