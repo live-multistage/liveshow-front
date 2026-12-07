@@ -1168,7 +1168,7 @@
       "libras": "Falta a Janela de Libras e a aprovação de acessibilidade (NBR 15290).",
       "recommended": "Recomendado",
       "items": {
-        "title": "Título",
+        "title": "Título e categoria",
         "date": "Data",
         "ticket": "Ingresso",
         "description": "Descrição",

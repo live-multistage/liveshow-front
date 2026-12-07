@@ -11,7 +11,7 @@ const ROW: TicketRow = { key: 'k1', savedId: null, name: 'Pista', price: '0', ca
 const EMPTY_ROW: TicketRow = { ...ROW, name: '', price: '' };
 
 const EMPTY: PublishReadinessInput = {
-  values: { title: '', startsAt: '', endsAt: '', description: '', tickets: [EMPTY_ROW], publiclyFunded: false },
+  values: { title: '', category: undefined, startsAt: '', endsAt: '', description: '', tickets: [EMPTY_ROW], publiclyFunded: false },
   hasCover: false,
   streamReady: false,
   librasPublishable: false,
@@ -22,6 +22,7 @@ const COMPLETE: PublishReadinessInput = {
   ...EMPTY,
   values: {
     title: 'Noite de Jazz',
+    category: 'MUSIC',
     startsAt: '2027-01-20T20:00',
     endsAt: '2027-01-20T22:00',
     description: 'Uma noite de jazz no parque.',
@@ -34,6 +35,13 @@ const stateOf = (input: PublishReadinessInput, key: string) =>
   derivePublishReadiness(input).items.find((i) => i.key === key)?.state;
 
 describe('derivePublishReadiness', () => {
+  it('the title item also needs the category', () => {
+    const noCategory = { ...COMPLETE, values: { ...COMPLETE.values, category: undefined } };
+    expect(stateOf(noCategory, 'title')).toBe('todo');
+    expect(derivePublishReadiness(noCategory).canPublish).toBe(false);
+    expect(stateOf(COMPLETE, 'title')).toBe('done');
+  });
+
   it('reads the fresh form (the page defaults) without crashing', () => {
     const values = CREATE_EVENT_PAGE_DEFAULTS as PublishReadinessInput['values'];
     expect(derivePublishReadiness({ ...EMPTY, values }).missing).toEqual(['title', 'date', 'ticket', 'description']);

@@ -1168,7 +1168,7 @@
       "libras": "Faltan la ventana de lengua de señas y la aprobación de accesibilidad (NBR 15290).",
       "recommended": "Recomendado",
       "items": {
-        "title": "Título",
+        "title": "Título y categoría",
         "date": "Fecha",
         "ticket": "Entrada",
         "description": "Descripción",

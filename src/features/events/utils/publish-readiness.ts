@@ -7,7 +7,7 @@ import type {
 import { isTicketRowComplete } from './ticket-rows';
 
 export interface PublishReadinessInput {
-  values: Pick<CreateEventPageValues, 'title' | 'startsAt' | 'endsAt' | 'description' | 'tickets' | 'publiclyFunded'>;
+  values: Pick<CreateEventPageValues, 'title' | 'category' | 'startsAt' | 'endsAt' | 'description' | 'tickets' | 'publiclyFunded'>;
   hasCover: boolean;
   streamReady: boolean;
   librasPublishable: boolean;
@@ -32,7 +32,8 @@ export function derivePublishReadiness({
   showErrors,
 }: PublishReadinessInput): PublishReadiness {
   const requiredDone: [PublishItemKey, boolean][] = [
-    ['title', values.title.trim().length >= MIN_TITLE],
+    // The title item stands for the whole name block: title and category (both required to save).
+    ['title', values.title.trim().length >= MIN_TITLE && !!values.category],
     ['date', hasValidDates(values.startsAt, values.endsAt)],
     ['ticket', values.tickets.some(isTicketRowComplete)],
     ['description', values.description.trim().length >= MIN_DESCRIPTION],

@@ -1168,7 +1168,7 @@
       "libras": "The sign language window and accessibility approval (NBR 15290) are missing.",
       "recommended": "Recommended",
       "items": {
-        "title": "Title",
+        "title": "Title and category",
         "date": "Date",
         "ticket": "Ticket",
         "description": "Description",
