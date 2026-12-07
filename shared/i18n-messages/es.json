@@ -1186,7 +1186,8 @@
       "adsReplay": "Mostrar también en la grabación",
       "adsOn": "Activado: pueden aparecer anunciantes aprobados. Puedes cambiarlo después en el evento.",
       "adsOff": "Desactivado: no aparece ningún anuncio en este evento.",
-      "libras": "Agrega la cámara de la ventana de lengua de señas y pide la aprobación de accesibilidad. Puedes guardar el borrador mientras tanto."
+      "libras": "Agrega la cámara de la ventana de lengua de señas y pide la aprobación de accesibilidad. Puedes guardar el borrador mientras tanto.",
+      "openLibras": "Abrir Libras"
     },
     "publish": {
       "title": "Para publicar",

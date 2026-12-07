@@ -1186,7 +1186,8 @@
       "adsReplay": "Mostrar também na gravação",
       "adsOn": "Ligado: anunciantes aprovados podem aparecer. Dá para mudar depois no evento.",
       "adsOff": "Desligado: nenhum anúncio aparece neste evento.",
-      "libras": "Adicione a câmera da Janela de Libras e peça a aprovação de acessibilidade. Você pode salvar o rascunho enquanto isso."
+      "libras": "Adicione a câmera da Janela de Libras e peça a aprovação de acessibilidade. Você pode salvar o rascunho enquanto isso.",
+      "openLibras": "Abrir Libras"
     },
     "publish": {
       "title": "Para publicar",
