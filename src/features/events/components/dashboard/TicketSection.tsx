@@ -37,6 +37,19 @@ interface Props {
   showDraftErrors?: boolean;
 }
 
+// The first ticket is the main one: a live event's starts with "Ao vivo"
+// ticked, since that's what nearly every organizer sells first.
+function ticketDefaults(isVod: boolean): Partial<TicketFormInput> {
+  return {
+    currency: DEFAULT_CURRENCY,
+    liveView: !isVod,
+    replayView: isVod,
+    cameraView: false,
+    physicalEntry: false,
+    camerasLimit: undefined,
+  };
+}
+
 export function TicketSection({
   tickets, onChange, format, physicalTicketsEnabled = true, onDraftChange, showDraftErrors = false,
 }: Props) {
@@ -57,14 +70,7 @@ export function TicketSection({
     formState: { errors },
   } = useForm<TicketFormInput, unknown, TicketFormValues>({
     resolver: zodResolver(ticketSchema),
-    defaultValues: {
-      currency: DEFAULT_CURRENCY,
-      liveView: false,
-      replayView: isVod,
-      cameraView: false,
-      physicalEntry: false,
-      camerasLimit: undefined,
-    },
+    defaultValues: ticketDefaults(isVod),
   });
 
   const cameraView = useWatch({ control, name: 'cameraView' });
@@ -141,7 +147,7 @@ export function TicketSection({
 
   const onAdd = (values: TicketFormValues) => {
     onChange([...tickets, buildTicket(values)]);
-    reset();
+    reset(ticketDefaults(isVod));
   };
 
   const draftValues = useWatch({ control });
@@ -177,13 +183,15 @@ export function TicketSection({
         </button>
       </div>
 
-      {!isVod && !hasReplayOnly && (
+      {/* Suggested only once the main ticket exists: offering replay-only
+          first made it look like the primary ticket. */}
+      {!isVod && tickets.length > 0 && !hasReplayOnly && (
         <div className={styles.replayNudge}>
           <div className={styles.replayNudgeIcon}>
             <Sparkles size={16} />
           </div>
           <div className={styles.replayNudgeBody}>
-            <p className={styles.replayNudgeTitle}>Recomendado: ingresso “Somente reprise”</p>
+            <p className={styles.replayNudgeTitle}>Reprise</p>
             <p className={styles.replayNudgeText}>
               Dá acesso só à gravação — continua vendendo depois que o evento passa da data.
             </p>
@@ -199,7 +207,7 @@ export function TicketSection({
                 onChange={(e) => setReplayPrice(e.target.value)}
                 placeholder="0,00"
                 className={styles.replayNudgeInput}
-                aria-label="Preço do ingresso somente reprise"
+                aria-label="Preço do ingresso Reprise"
               />
             </div>
             <button
