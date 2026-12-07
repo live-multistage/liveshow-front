@@ -6,7 +6,9 @@ import type { CreateEventPageValues, TicketRow } from '../schemas/create-event-p
 import type { EventResponse } from '../types/event.types';
 import type { PublishReadiness } from '../components/dashboard/create-event/types';
 
-vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+// next-intl memoizes t; the mock does too, so callback stability is testable.
+const translate = vi.hoisted(() => (key: string) => key);
+vi.mock('next-intl', () => ({ useTranslations: () => translate }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('../services/events.service', () => ({
   eventsService: { publishEvent: vi.fn(), updateEvent: vi.fn(), getAccessibility: vi.fn() },
@@ -217,6 +219,15 @@ describe('useCreateEventPage', () => {
       await result.current.saveDraft();
     });
     expect(save.mock.calls[1][0].removedTicketIds).toEqual(['t-2']);
+  });
+
+  it('keeps the stream callbacks stable across renders and starts not ready', () => {
+    const { result, rerender } = setup();
+    const { persistLatency, setStreamReady } = result.current;
+    rerender();
+    expect(result.current.persistLatency).toBe(persistLatency);
+    expect(result.current.setStreamReady).toBe(setStreamReady);
+    expect(result.current.streamReady).toBe(false);
   });
 
   it('persistLatency only calls updateEvent after the first save', async () => {

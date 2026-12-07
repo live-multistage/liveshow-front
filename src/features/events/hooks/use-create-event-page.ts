@@ -301,14 +301,18 @@ export function useCreateEventPage(): UseCreateEventPage {
     );
   }
 
-  function persistLatency(mode: 'STANDARD' | 'LOW') {
-    const event = savedEventRef.current;
-    if (!event) return;
-    eventsService
-      .updateEvent(event.id, { latencyMode: mode })
-      .then(setSavedEvent)
-      .catch(() => toast.error(t('actions.saveFailed')));
-  }
+  // Stable: StreamSection keeps it in an effect's dependencies.
+  const persistLatency = useCallback(
+    (mode: 'STANDARD' | 'LOW') => {
+      const event = savedEventRef.current;
+      if (!event) return;
+      eventsService
+        .updateEvent(event.id, { latencyMode: mode })
+        .then(setSavedEvent)
+        .catch(() => toast.error(t('actions.saveFailed')));
+    },
+    [setSavedEvent, t],
+  );
 
   return {
     form,
