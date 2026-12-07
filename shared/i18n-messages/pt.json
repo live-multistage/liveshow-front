@@ -73,7 +73,7 @@
         "USER_BLOCKED": "Sua conta foi temporariamente suspensa. Entre em contato com o suporte.",
         "TOO_MANY_ATTEMPTS": "Muitas tentativas de login. Tente novamente em alguns minutos.",
         "GOOGLE_FAILED": "Não foi possível continuar com o Google. Tente novamente.",
-        "GENERIC": "Não foi possível entrar. Tente novamente.",
+        "GENERIC": "Não conseguimos entrar agora. Tente de novo em instantes.",
         "EMAIL_NOT_VERIFIED": "Confirme seu e-mail para entrar. Enviamos um link para sua caixa de entrada."
       },
       "resendVerification": "Reenviar e-mail de confirmação"
