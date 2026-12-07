@@ -50,21 +50,21 @@ export function EventPhotoUploader({ event, onDone, primaryAction }: Props) {
 
       <div className={styles.assets}>
         <AssetUpload
-          label="Banner"
+          label="Capa"
           hint="Imagem principal do evento (recomendado: 1920×600)"
           slot={banner}
           inputRef={bannerRef}
           onChange={(f) => handleAsset('banner', f)}
         />
         <AssetUpload
-          label="Thumbnail"
+          label="Miniatura"
           hint="Miniatura do card de evento (recomendado: 640×360)"
           slot={thumbnail}
           inputRef={thumbnailRef}
           onChange={(f) => handleAsset('thumbnail', f)}
         />
         <AssetUpload
-          label="Teaser"
+          label="Vídeo de divulgação"
           hint="Vídeo curto de divulgação (máx. 30s, 50MB, MP4)"
           slot={teaser}
           inputRef={teaserRef}

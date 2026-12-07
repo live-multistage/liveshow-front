@@ -1017,7 +1017,7 @@
       "publiclyFundedHint": "Requires a mandatory Libras (sign language) window (NBR 15290) and accessibility approval before publishing."
     },
     "location": {
-      "venueLabel": "Venue / Location Name",
+      "venueLabel": "Venue name",
       "venuePlaceholder": "e.g. Madison Square Garden",
       "cityLabel": "City",
       "cityPlaceholder": "e.g. New York",
@@ -1041,7 +1041,8 @@
       "titlePlaceholder": "Event title",
       "noOrg": "Select an organization",
       "ticketsHeading": "TICKETS",
-      "ticketsEmpty": "No tickets configured yet"
+      "ticketsEmpty": "No tickets configured yet",
+      "aboutHeading": "ABOUT THE EVENT"
     },
     "replayTicketDesc": "Access to the recording after the event",
     "schedule": {
