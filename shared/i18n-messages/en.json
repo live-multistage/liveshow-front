@@ -1193,7 +1193,7 @@
       "saveFailed": "Could not save. Your data is still here.",
       "retry": "Try again",
       "savedToast": "Draft saved. You can now create the stream.",
-      "errorsBanner": "{count} fields missing. The sections marked in red show what to fix."
+      "errorsBanner": "{count, plural, one {# field missing} other {# fields missing}}. The sections marked in red show what to fix."
     },
     "leave": {
       "title": "Leave without saving?",

@@ -1193,7 +1193,7 @@
       "saveFailed": "No se pudo guardar. Tus datos siguen aquí.",
       "retry": "Intentar de nuevo",
       "savedToast": "Borrador guardado. Ya puedes crear la transmisión.",
-      "errorsBanner": "Faltan {count} campos. Las secciones marcadas en rojo muestran qué corregir."
+      "errorsBanner": "{count, plural, one {Falta # campo} other {Faltan # campos}}. Las secciones marcadas en rojo muestran qué corregir."
     },
     "leave": {
       "title": "¿Salir sin guardar?",

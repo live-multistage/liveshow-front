@@ -1193,7 +1193,7 @@
       "saveFailed": "Não foi possível salvar. Seus dados continuam aqui.",
       "retry": "Tentar de novo",
       "savedToast": "Rascunho salvo. Agora dá para criar a transmissão.",
-      "errorsBanner": "Faltam {count} campos. As seções marcadas em vermelho mostram o que corrigir."
+      "errorsBanner": "{count, plural, one {Falta # campo} other {Faltam # campos}}. As seções marcadas em vermelho mostram o que corrigir."
     },
     "leave": {
       "title": "Sair sem salvar?",
