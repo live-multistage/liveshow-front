@@ -83,7 +83,7 @@ describe('DateTimePicker', () => {
   });
 
   it('disables calendar days before min', () => {
-    render(<DateTimePicker value="2026-09-21T00:00" onChange={vi.fn()} min="2026-09-10T00:00" />);
+    render(<DateTimePicker value="2026-09-21T00:00" onChange={vi.fn()} min="2026-09-10T00:00" allowPast />);
     fireEvent.click(screen.getByLabelText('Abrir calendário'));
     expect(screen.getByRole('button', { name: '5' })).toBeDisabled();
     expect(screen.getByRole('button', { name: '15' })).not.toBeDisabled();
