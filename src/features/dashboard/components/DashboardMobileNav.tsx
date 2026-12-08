@@ -40,6 +40,10 @@ export function DashboardMobileNav({ flags = DEFAULT_FEATURE_FLAGS }: { flags?: 
     .filter((item): item is NavItem => item != null)
     .filter(isEnabled);
   const moreItems = NAV_BY_ROLE[role].filter((item) => !barKeys.has(item.navKey) && isEnabled(item));
+  const isActive = (item: NavItem) =>
+    pathname === item.href || (item.href !== '/dashboard' && pathname.startsWith(item.href));
+  // A page reached through "more" lights "more", so the bar never shows no position.
+  const moreActive = !items.some(isActive) && moreItems.some(isActive);
 
   return (
     <>
@@ -57,14 +61,11 @@ export function DashboardMobileNav({ flags = DEFAULT_FEATURE_FLAGS }: { flags?: 
         <div className={styles.bottomNavInner}>
           {items.map((item) => {
             const Icon = item.icon;
-            const isActive =
-              pathname === item.href ||
-              (item.href !== '/dashboard' && pathname.startsWith(item.href));
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`${styles.navItem} ${isActive ? styles.active : ''}`}
+                className={`${styles.navItem} ${isActive(item) ? styles.active : ''}`}
               >
                 <Icon size={20} className={styles.navIcon} />
                 <span className={styles.navLabel}>
@@ -76,7 +77,7 @@ export function DashboardMobileNav({ flags = DEFAULT_FEATURE_FLAGS }: { flags?: 
           {moreItems.length > 0 && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button type="button" className={styles.navItem}>
+                <button type="button" className={`${styles.navItem} ${moreActive ? styles.active : ''}`}>
                   <MoreHorizontal size={20} className={styles.navIcon} />
                   <span className={styles.navLabel}>{tMobile('more')}</span>
                 </button>

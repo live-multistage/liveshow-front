@@ -155,7 +155,7 @@ export function CartPageContent({ initialCart, couponsEnabled = true }: Props) {
             {items.length === 0 ? (
               <div className={styles.empty}>
                 <p className={styles.emptyTitle}>Seu carrinho está vazio</p>
-                <p className={styles.emptySubtitle}>Explore a programação e adicione um show.</p>
+                <p className={styles.emptySubtitle}>Explore a programação e adicione um evento.</p>
                 <Link href="/events" className={styles.emptyCta}>Ver programação</Link>
               </div>
             ) : (

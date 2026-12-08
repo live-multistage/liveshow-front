@@ -144,7 +144,7 @@ export function RegisterForm({ callbackUrl, socialLoginEnabled = true }: Registe
           <h2 className={styles.formTitle}>{t('title')}</h2>
           <p className={styles.formSubtitle}>{t('subtitle')}</p>
 
-          <form method="post" onSubmit={handleSubmit(onSubmit)} className={styles.form}>
+          <form method="post" noValidate onSubmit={handleSubmit(onSubmit)} className={styles.form}>
             <div className={styles.field}>
               <Label htmlFor="email" className={styles.label}>{t('email')}</Label>
               <div className={styles.inputWrapper}>

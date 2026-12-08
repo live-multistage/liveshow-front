@@ -4,9 +4,6 @@
   position: sticky;
   bottom: 0;
   z-index: 12;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
 }
 
 .bar {
@@ -30,10 +27,22 @@
   gap: 8px;
   font-size: 12.5px;
   color: $text-muted;
+
+  // The missing-fields banner at the top already says this; the phone needs the room.
+  @media (max-width: $dashboard-mobile-max) {
+    display: none;
+  }
 }
 
 .failed {
   color: $error;
+}
+
+// Save feedback has nowhere else to show, so it stays on the phone.
+.keep {
+  @media (max-width: $dashboard-mobile-max) {
+    display: inline-flex;
+  }
 }
 
 .spacer {
@@ -42,4 +51,14 @@
 
 .preview {
   width: 100%;
+
+  @media (max-width: $dashboard-mobile-max) {
+    width: auto;
+  }
+}
+
+.previewLabel {
+  @media (max-width: $dashboard-mobile-max) {
+    display: none;
+  }
 }

@@ -227,37 +227,41 @@
   z-index: 2;
   left: 0;
   right: 0;
-  bottom: 50px;
+  // Offsets net out the dots' 20px/4px touch padding, so the bars sit where they did.
+  bottom: 30px;
   display: flex;
-  gap: 8px;
+  gap: 0;
   width: 100%;
   max-width: none;
   margin: 0 auto;
-  padding: 0 40px;
+  padding: 0 36px;
   box-sizing: border-box;
   pointer-events: none;
 
   > * { pointer-events: auto; }
 
   @media (max-width: $md - 1) {
-    bottom: 28px;
-    padding: 0 20px;
+    bottom: 8px;
+    padding: 0 16px;
   }
 }
 
 .heroV2Dot {
+  // The bar stays 22×3; the transparent padding gives a ~44px-tall touch target.
+  box-sizing: content-box;
   width: 22px;
   height: 3px;
   border: none;
   border-radius: 2px;
-  background: rgba(255, 255, 255, .2);
-  padding: 0;
+  background-color: rgba(255, 255, 255, .2);
+  background-clip: content-box;
+  padding: 20px 4px;
   cursor: pointer;
 
-  &:hover { background: rgba(255, 255, 255, .35); }
+  &:hover { background-color: rgba(255, 255, 255, .35); }
 }
 
 .heroV2DotActive {
-  background: $action;
+  background-color: $action;
 }
 

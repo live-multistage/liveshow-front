@@ -17,6 +17,11 @@
   display: flex;
   flex-direction: column;
   gap: 34px;
+
+  // The phone dashboard has no sidebar (DashboardMobileNav instead).
+  @media (max-width: $dashboard-mobile-max) {
+    display: none;
+  }
 }
 
 .logoRow {
@@ -51,7 +56,13 @@
 // ─── Main skeleton ────────────────────────────────────────────
 .main {
   flex: 1;
+  min-width: 0;
   padding: 40px 48px;
+
+  @media (max-width: $dashboard-mobile-max) {
+    padding: 24px 16px;
+  }
+
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -67,6 +78,10 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
+
+  @media (max-width: $dashboard-mobile-max) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .card {
