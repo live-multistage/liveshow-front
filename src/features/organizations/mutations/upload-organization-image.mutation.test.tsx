@@ -51,4 +51,20 @@ describe('useUploadOrganizationImageMutation', () => {
       expect(client.getQueryData<OrganizationResponse>(organizationKey(ORG_ID))?.bannerUrl).toBe(newBanner),
     );
   });
+
+  it('does not mark the single-organization query stale, so a cached pre-upload copy cannot refetch over the new image', async () => {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    client.setQueryData(organizationKey(ORG_ID), org('https://cdn.example.com/old.png'));
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <QueryClientProvider client={client}>{children}</QueryClientProvider>
+    );
+    uploadBanner.mockResolvedValueOnce(org('https://cdn.example.com/new.webp'));
+    const { result } = renderHook(() => useUploadOrganizationImageMutation(ORG_ID), { wrapper });
+
+    await act(async () => {
+      await result.current.mutateAsync({ kind: 'banner', file: new File(['x'], 'b.webp', { type: 'image/webp' }) });
+    });
+
+    expect(client.getQueryState(organizationKey(ORG_ID))?.isInvalidated).toBe(false);
+  });
 });
