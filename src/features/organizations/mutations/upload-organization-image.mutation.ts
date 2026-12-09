@@ -21,7 +21,11 @@ export function useUploadOrganizationImageMutation(orgId: string) {
         throw normalizeError(err);
       }
     },
-    onSuccess: () => {
+    // The response already carries the resolved image URLs. Writing it to the
+    // cache first avoids a stale in-flight refetch overwriting the new image.
+    onSuccess: async (updated) => {
+      await queryClient.cancelQueries({ queryKey: organizationKey(orgId) });
+      queryClient.setQueryData(organizationKey(orgId), updated);
       queryClient.invalidateQueries({ queryKey: organizationKey(orgId) });
       queryClient.invalidateQueries({ queryKey: ORGANIZATIONS_KEY });
     },
