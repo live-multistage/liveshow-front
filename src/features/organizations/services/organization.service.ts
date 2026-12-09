@@ -18,6 +18,13 @@ import type { SalesGranularity } from '@/features/analytics/types/sales.types';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+async function uploadOrganizationImage(path: string, file: File): Promise<OrganizationResponse> {
+  const form = new FormData();
+  form.append('file', file);
+  const { data } = await httpClient.post<OrganizationResponse>(path, form);
+  return data;
+}
+
 export const organizationService = {
   getMyOrganizations: async (): Promise<OrganizationResponse[]> => {
     const { data } = await httpClient.get<OrganizationResponse[]>('/organizations/mine');
@@ -60,6 +67,12 @@ export const organizationService = {
     const { data } = await httpClient.patch<OrganizationResponse>(`/organizations/${id}`, payload);
     return data;
   },
+
+  uploadLogo: (id: string, file: File): Promise<OrganizationResponse> =>
+    uploadOrganizationImage(`/organizations/${id}/logo`, file),
+
+  uploadBanner: (id: string, file: File): Promise<OrganizationResponse> =>
+    uploadOrganizationImage(`/organizations/${id}/banner`, file),
 
   getBySlug: async (slug: string): Promise<OrganizationResponse> => {
     const { data } = await httpClient.get<OrganizationResponse>(`/organizations/public/${slug}`);
