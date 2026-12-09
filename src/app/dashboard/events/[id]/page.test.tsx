@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { DEFAULT_FEATURE_FLAGS } from '@/features/feature-flags';
 
-const fetchFeatureFlags = vi.fn();
+const { fetchFeatureFlags } = vi.hoisted(() => ({ fetchFeatureFlags: vi.fn() }));
 vi.mock('@/features/feature-flags', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   fetchFeatureFlags,

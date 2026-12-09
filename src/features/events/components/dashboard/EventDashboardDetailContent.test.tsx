@@ -415,6 +415,20 @@ describe('EventDashboardDetailContent finished-event editing', () => {
     expect(payload.endsAt).toBeDefined();
     expect(payload.latencyMode).toBe('STANDARD');
   });
+
+  // QA 2026-12-05: the form showed UTC wall-clock digits and the submit parsed
+  // them as local time, so every save in BRT pushed the event +3h.
+  it('keeps the same instant on an unchanged save outside UTC', async () => {
+    const originalTz = process.env.TZ;
+    process.env.TZ = 'America/Sao_Paulo';
+    try {
+      const payload = await editAndSave('PUBLISHED');
+      expect(payload.startsAt).toBe(new Date(EVENT.startsAt).toISOString());
+      expect(payload.endsAt).toBe(new Date(EVENT.endsAt).toISOString());
+    } finally {
+      process.env.TZ = originalTz;
+    }
+  });
 });
 
 // ── Friendly URL (slug) ────────────────────────────────────────────
@@ -506,5 +520,36 @@ describe('EventDashboardDetailContent friendly URL', () => {
 
     expect(screen.getByText('slugTaken')).toBeInTheDocument();
     expect(screen.queryByText('Request failed')).toBeNull();
+  });
+});
+
+describe('EventDashboardDetailContent publish checklist', () => {
+  beforeEach(() => mockOrgs([makeOrg('org-owner', 'OWNER')]));
+
+  it('rascunho mostra "Para publicar" antes de Descrição', () => {
+    vi.mocked(useGetEventQuery).mockReturnValue({
+      data: { ...EVENT, status: 'DRAFT' },
+      isLoading: false,
+      isError: false,
+    } as unknown as ReturnType<typeof useGetEventQuery>);
+
+    renderPage();
+
+    const checklist = screen.getByText('checklistTitle');
+    const description = screen.getByText('description');
+    expect(checklist.compareDocumentPosition(description) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(checklist.closest('aside')).toBeNull();
+  });
+
+  it('evento publicado não mostra o checklist', () => {
+    vi.mocked(useGetEventQuery).mockReturnValue({
+      data: { ...EVENT, status: 'PUBLISHED' },
+      isLoading: false,
+      isError: false,
+    } as unknown as ReturnType<typeof useGetEventQuery>);
+
+    renderPage();
+
+    expect(screen.queryByText('checklistTitle')).not.toBeInTheDocument();
   });
 });

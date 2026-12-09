@@ -30,6 +30,7 @@ import { EventSchedule } from '../public/EventSchedule';
 import { VodUploadCard } from '../VodUploadCard/VodUploadCard';
 import { EventMetadataSection } from '@/features/metadata';
 import { formatDate, formatTime, formatDuration } from '../../utils/event-formatters';
+import { toDateTimeLocal } from '@/shared/components/DateTimePicker/date-time-input.utils';
 import { eventHref, publicOrigin } from '../../utils/slug';
 import type { EventResponse } from '../../types/event.types';
 import styles from './EventDashboardDetailContent.module.scss';
@@ -38,10 +39,6 @@ const STATUS_MOD: Record<string, string> = {
   DRAFT: styles.statusDraft, PUBLISHED: styles.statusPublished, SCHEDULED: styles.statusPublished,
   LIVE: styles.statusLive, FINISHED: styles.statusFinished, CANCELLED: styles.statusCancelled,
 };
-
-function toDatetimeLocal(iso: string) {
-  return new Date(iso).toISOString().slice(0, 16);
-}
 
 interface Props {
   id: string;
@@ -99,8 +96,8 @@ export function EventDashboardDetailContent({
       slug: event.slug,
       title: event.title,
       description: event.description,
-      startsAt: toDatetimeLocal(event.startsAt),
-      endsAt: toDatetimeLocal(event.endsAt),
+      startsAt: toDateTimeLocal(new Date(event.startsAt)),
+      endsAt: toDateTimeLocal(new Date(event.endsAt)),
       latencyMode: event.latencyMode ?? 'STANDARD',
       publiclyFunded: event.publiclyFunded ?? false,
     });
@@ -228,6 +225,18 @@ export function EventDashboardDetailContent({
         </div>
       </div>
 
+      {/* What's left to publish sits right under the header while it matters, next to Publicar. */}
+      {event.status === 'DRAFT' && (
+        <div className={styles.checklist}>
+          <div className={styles.checklistHead}>{t('checklistTitle')}</div>
+          <ul className={styles.checklistItems}>
+            <ChecklistItem done label={t('checklistDate')} step={1} />
+            <ChecklistItem done={tickets.length > 0} label={t('checklistTicket')} step={2} />
+            <ChecklistItem done={!!event.description} label={t('checklistDescription')} step={3} />
+          </ul>
+        </div>
+      )}
+
       {event.publiclyFunded && <LibrasAccessibilityPanel eventId={id} />}
       {event.format === 'VOD' && vodUploadEnabled && <VodUploadCard eventId={id} />}
 
@@ -283,15 +292,6 @@ export function EventDashboardDetailContent({
             </div>
 
             {overlayPanel}
-
-            <div className={styles.checklist}>
-              <div className={styles.checklistHead}>{t('checklistTitle')}</div>
-              <ul className={styles.checklistItems}>
-                <ChecklistItem done label={t('checklistDate')} step={1} />
-                <ChecklistItem done={tickets.length > 0} label={t('checklistTicket')} step={2} />
-                <ChecklistItem done={!!event.description} label={t('checklistDescription')} step={3} />
-              </ul>
-            </div>
           </aside>
         </div>
       )}

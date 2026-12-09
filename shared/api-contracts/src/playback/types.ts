@@ -21,7 +21,8 @@ export interface ReplaySegmentCoverage {
 
 export interface LiveCamera {
   cameraId: string;
-  name: string;
+  // null = never named; show the localized default from the position.
+  name: string | null;
   slug: string;
   priority: number;
   // e.g. '/origin/<pkg>/master.m3u8' (relative to API base). Null while the
@@ -54,7 +55,8 @@ export interface LiveCamera {
 
 export interface LiveStage {
   stageId: string;
-  name: string;
+  // null = never named; show the localized default from the position.
+  name: string | null;
   slug: string;
   position: number;
   cameras: LiveCamera[];
@@ -63,7 +65,8 @@ export interface LiveStage {
 // One transmission of the event, as this viewer may see it (granted only).
 export interface LivePlaybackStream {
   id: string;
-  title: string;
+  // null = never named; show the localized default from the position.
+  title: string | null;
   position: number;
   // At least one of its cameras is transcoding; false = shown as offline.
   live: boolean;
@@ -78,7 +81,8 @@ export interface LivePlaybackStream {
 // 2026-10-18). Never playable: no cameras, stages, paths or token entry.
 export interface LockedStreamOffer {
   id: string;
-  title: string;
+  // null = never named; show the localized default from the position.
+  title: string | null;
   position: number;
   // Live: at least one of its cameras is transcoding. Always false on replay.
   live: boolean;
@@ -111,7 +115,8 @@ export interface LivePlaybackResponse {
 
 export interface ReplayCameraPlayback {
   cameraId: string;
-  name: string;
+  // null = never named; show the localized default from the position.
+  name: string | null;
   slug: string;
   priority: number;
   // e.g. '/packages/<packageId>/replay/master.m3u8' (relative to API base).
@@ -142,7 +147,8 @@ export interface ReplayEventTimeline {
 
 export interface ReplayStagePlayback {
   stageId: string;
-  name: string;
+  // null = never named; show the localized default from the position.
+  name: string | null;
   slug: string;
   position: number;
   cameras: ReplayCameraPlayback[];
@@ -150,7 +156,8 @@ export interface ReplayStagePlayback {
 
 export interface ReplayPlaybackStream {
   id: string;
-  title: string;
+  // null = never named; show the localized default from the position.
+  title: string | null;
   position: number;
   stages: ReplayStagePlayback[];
   cameras: ReplayCameraPlayback[];

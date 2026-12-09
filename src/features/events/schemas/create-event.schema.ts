@@ -57,31 +57,3 @@ export const EVENT_CATEGORY_VALUES = [
 export const LOW_LATENCY_SUGGESTED_CATEGORIES: readonly string[] = [
   'SPORTS', 'FOOTBALL', 'MOTORSPORT',
 ];
-
-export const createEventSchema = z
-  .object({
-    organizationId: z.string().uuid('Selecione uma organização'),
-    title: z.string().min(3, 'Mínimo 3 caracteres').max(255),
-    description: z.string().min(10, 'Mínimo 10 caracteres'),
-    category: z.enum(EVENT_CATEGORY_VALUES, {
-      required_error: 'Selecione uma categoria',
-      invalid_type_error: 'Selecione uma categoria',
-    }),
-    tags: z.array(z.string().min(1).max(80)).max(20).default([]),
-    startsAt: z.string().min(1, 'Obrigatório'),
-    endsAt: z.string().min(1, 'Obrigatório'),
-    venue: z.string().max(255).optional(),
-    city: z.string().max(100).optional(),
-    country: z.string().max(100).optional(),
-    camerasCount: z.coerce.number().int().min(1).max(32).default(1),
-    format: z.enum(['LIVE', 'VOD']).default('LIVE'),
-    latencyMode: z.enum(['STANDARD', 'LOW']).default('STANDARD'),
-    // Financiado com dinheiro público → exige Janela de Libras (NBR 15290).
-    publiclyFunded: z.boolean().default(false),
-  })
-  .refine((d) => new Date(d.endsAt) > new Date(d.startsAt), {
-    message: 'Fim deve ser após o início',
-    path: ['endsAt'],
-  });
-
-export type CreateEventFormValues = z.infer<typeof createEventSchema>;

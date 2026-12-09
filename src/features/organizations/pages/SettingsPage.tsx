@@ -7,12 +7,9 @@ import { X } from 'lucide-react';
 import { useAuth } from '@/features/account';
 import { OrganizationHeader } from '../components/OrganizationHeader';
 import { OrganizationForm } from '../components/OrganizationForm';
-import { OrganizationLogoUploader } from '../components/OrganizationLogoUploader';
-import { OrganizationBannerUploader } from '../components/OrganizationBannerUploader';
 import { StripeConnectSection } from '../components/StripeConnectSection';
 import { LedgerBalanceSection } from '../components/LedgerBalanceSection';
 import { useOrganization } from '../hooks/use-organizations';
-import { useOrganizationSettings } from '../hooks/use-organization-settings';
 import { useUpdateOrganization } from '../hooks/use-update-organization';
 import type { CreateOrganizationValues } from '../schemas/create-organization.schema';
 import styles from './SettingsPage.module.scss';
@@ -31,7 +28,6 @@ export function SettingsPage({ organizationId }: Props) {
   const { user } = useAuth();
 
   const { data: org, isLoading: orgLoading, isError: orgError } = useOrganization(organizationId);
-  const { data: settings } = useOrganizationSettings(organizationId);
   const updateMutation = useUpdateOrganization(organizationId);
 
   const [stripeBanner, setStripeBanner] = useState<StripeBannerState>(null);
@@ -85,36 +81,6 @@ export function SettingsPage({ organizationId }: Props) {
           </div>
         </section>
 
-        <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>{t('sectionVisual')}</h2>
-          <div className={styles.sectionBody}>
-            <div className={styles.brandingGrid}>
-              <OrganizationLogoUploader
-                currentUrl={settings?.logoUrl ?? org.logoUrl}
-                onUpload={() => {}}
-              />
-              <OrganizationBannerUploader
-                currentUrl={settings?.bannerUrl ?? org.bannerUrl}
-                onUpload={() => {}}
-              />
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>{t('sectionContact')}</h2>
-          <div className={styles.sectionBody}>
-            <ContactSettingsForm settings={settings} orgId={organizationId} />
-          </div>
-        </section>
-
-        <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>{t('sectionIdentity')}</h2>
-          <div className={styles.sectionBody}>
-            <IdentitySettingsForm settings={settings} orgId={organizationId} />
-          </div>
-        </section>
-
         {isOwner && (
           <section className={styles.section}>
             <h2 className={styles.sectionTitle}>{t('sectionPayouts')}</h2>
@@ -148,59 +114,3 @@ export function SettingsPage({ organizationId }: Props) {
   );
 }
 
-function ContactSettingsForm({
-  settings,
-}: {
-  settings?: ReturnType<typeof useOrganizationSettings>['data'];
-  orgId: string;
-}) {
-  const t = useTranslations('organizations');
-  return (
-    <div className={styles.fieldGrid}>
-      <Field label={t('fieldEmail')} name="email" defaultValue={settings?.email} />
-      <Field label={t('fieldSupportEmail')} name="supportEmail" defaultValue={settings?.supportEmail} />
-      <Field label={t('fieldPhone')} name="phone" defaultValue={settings?.phone} />
-    </div>
-  );
-}
-
-function IdentitySettingsForm({
-  settings,
-}: {
-  settings?: ReturnType<typeof useOrganizationSettings>['data'];
-  orgId: string;
-}) {
-  const t = useTranslations('organizations');
-  return (
-    <div className={styles.fieldGrid}>
-      <Field label={t('fieldLegalName')} name="legalName" defaultValue={settings?.legalName} />
-      <Field label={t('fieldDocument')} name="documentNumber" defaultValue={settings?.documentNumber} />
-      <Field label={t('fieldCountry')} name="country" defaultValue={settings?.country} />
-      <Field label={t('fieldState')} name="state" defaultValue={settings?.state} />
-      <Field label={t('fieldCity')} name="city" defaultValue={settings?.city} />
-      <Field label={t('fieldTimezone')} name="timezone" defaultValue={settings?.timezone} />
-    </div>
-  );
-}
-
-function Field({
-  label,
-  name,
-  defaultValue,
-}: {
-  label: string;
-  name: string;
-  defaultValue?: string;
-}) {
-  return (
-    <div className={styles.field}>
-      <label className={styles.fieldLabel}>{label}</label>
-      <input
-        className={styles.fieldInput}
-        name={name}
-        defaultValue={defaultValue ?? ''}
-        placeholder={label}
-      />
-    </div>
-  );
-}

@@ -26,7 +26,7 @@ describe('flagMeta', () => {
     });
   });
 
-  it('catalogs exactly the 19 backend keys', () => {
+  it('catalogs exactly the 20 backend keys', () => {
     expect(Object.keys(FLAG_CATALOG).sort()).toEqual(
       [
         'chat',
@@ -48,6 +48,7 @@ describe('flagMeta', () => {
         'event_collaborations',
         'fiscal_emission',
         'mailing',
+        'edge_ladder',
       ].sort(),
     );
   });

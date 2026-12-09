@@ -83,9 +83,33 @@ describe('DateTimePicker', () => {
   });
 
   it('disables calendar days before min', () => {
-    render(<DateTimePicker value="2026-09-21T00:00" onChange={vi.fn()} min="2026-09-10T00:00" />);
+    render(<DateTimePicker value="2026-09-21T00:00" onChange={vi.fn()} min="2026-09-10T00:00" allowPast />);
     fireEvent.click(screen.getByLabelText('Abrir calendário'));
     expect(screen.getByRole('button', { name: '5' })).toBeDisabled();
     expect(screen.getByRole('button', { name: '15' })).not.toBeDisabled();
+  });
+
+  it('chama onChange ao completar data e hora, sem esperar o blur', () => {
+    const onChange = vi.fn();
+    render(<DateTimePicker value="" onChange={onChange} />);
+    fireEvent.change(getFieldTimeInput(), { target: { value: '2000' } });
+    fireEvent.change(getDateInput(), { target: { value: '21092026' } });
+    expect(onChange).toHaveBeenLastCalledWith('2026-09-21T20:00');
+  });
+
+  it('não emite com o ano pela metade', () => {
+    const onChange = vi.fn();
+    render(<DateTimePicker value="" onChange={onChange} />);
+    fireEvent.change(getFieldTimeInput(), { target: { value: '2000' } });
+    fireEvent.change(getDateInput(), { target: { value: '210920' } });
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('emite ao completar a hora com a data já escolhida', () => {
+    const onChange = vi.fn();
+    render(<DateTimePicker value="" onChange={onChange} />);
+    fireEvent.change(getDateInput(), { target: { value: '21092026' } });
+    fireEvent.change(getFieldTimeInput(), { target: { value: '1930' } });
+    expect(onChange).toHaveBeenLastCalledWith('2026-09-21T19:30');
   });
 });

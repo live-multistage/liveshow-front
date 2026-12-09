@@ -24,6 +24,8 @@ export type { QualityLevel } from '../hooks/use-hls-player';
 
 interface VideoPanelProps {
   camera: LiveCamera;
+  // Display name (default resolved against the stage's cameras by the caller).
+  label: string;
   // The event actually on screen — required for low_latency_fallback
   // analytics (fires from any panel, not just the primary one).
   eventId?: string;
@@ -31,7 +33,7 @@ interface VideoPanelProps {
   onSelect?: () => void;
   isFocused?: boolean;
   showLabel?: boolean;
-  selectedLevel?: number;
+  selectedHeight?: number;
   onLevelsReady?: (levels: QualityLevel[]) => void;
   // Camera whose audio track should play through this panel's hls instance
   // (live AND replay — both use hls.js; only Safari's native HLS path, which
@@ -40,10 +42,10 @@ interface VideoPanelProps {
   selectedAudioCameraId?: string;
   // Language track of the selected audio camera (see usePlayerAudio).
   selectedAudioTrackIndex?: number;
-  // Pin this panel to the smallest rendition, overriding selectedLevel. Used
+  // Pin this panel to the smallest rendition, overriding selectedHeight. Used
   // for background/thumbnail panels (hidden, PIP, rail, strip previews) that
   // stay decoding for instant switching but don't need full quality — cuts
-  // their CPU/bandwidth. Cleared (→ auto/selectedLevel) the moment the panel
+  // their CPU/bandwidth. Cleared (→ auto/selectedHeight) the moment the panel
   // becomes the main view, which upshifts over a segment or two, no reload.
   lowQuality?: boolean;
   // Controlled from LivePlayer's toolbar — one mute switch for every tile,
@@ -118,12 +120,13 @@ interface VideoPanelProps {
 
 export function VideoPanel({
   camera,
+  label,
   eventId,
   isActive = false,
   onSelect,
   isFocused = false,
   showLabel = true,
-  selectedLevel,
+  selectedHeight,
   onLevelsReady,
   selectedAudioCameraId,
   selectedAudioTrackIndex,
@@ -149,6 +152,7 @@ export function VideoPanel({
   onBuffered,
 }: VideoPanelProps) {
   const t = useTranslations('player');
+  const cameraName = label;
   const analytics = useAnalytics();
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -162,7 +166,7 @@ export function VideoPanel({
     isFocused,
     dvrActive,
     paused,
-    selectedLevel,
+    selectedHeight,
     lowQuality,
     selectedAudioCameraId,
     selectedAudioTrackIndex,
@@ -175,7 +179,7 @@ export function VideoPanel({
       console.warn(`[ll-fallback] camera=${camera.cameraId} reason=${reason} detail=${detail ?? '-'}`);
     },
     onFatalError: () => {
-      toast.error(t('signalLostTitle', { name: camera.name }), {
+      toast.error(t('signalLostTitle', { name: cameraName }), {
         id: `stream-error-${camera.cameraId}`,
         description: t('signalLostDesc'),
       });
@@ -285,7 +289,7 @@ export function VideoPanel({
                 LIVE
               </span>
             )}
-            <span className={styles.cameraLabel}>{camera.name}</span>
+            <span className={styles.cameraLabel}>{cameraName}</span>
           </div>
         )}
         {showMuteButton && mode === 'live' && (

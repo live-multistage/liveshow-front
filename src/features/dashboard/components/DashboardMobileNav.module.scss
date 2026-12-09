@@ -1,12 +1,10 @@
 @use '../../../styles/_variables' as *;
 
-$mobile-max: 820px;
-
 // ─── Top bar (sticky) ─────────────────────────────────────────────
 .topBar {
   display: none;
 
-  @media (max-width: $mobile-max) {
+  @media (max-width: $dashboard-mobile-max) {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -56,7 +54,7 @@ $mobile-max: 820px;
 .bottomNav {
   display: none;
 
-  @media (max-width: $mobile-max) {
+  @media (max-width: $dashboard-mobile-max) {
     display: block;
     position: fixed;
     bottom: 0;
@@ -81,6 +79,11 @@ $mobile-max: 820px;
 }
 
 .navItem {
+  // Also styles the "more" <button>.
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -111,4 +114,18 @@ $mobile-max: 820px;
   background: linear-gradient(180deg, rgba(255, 46, 158, 0.18), rgba(255, 46, 158, 0.06));
 
   .navIcon { stroke: #ff2e9e; color: #ff2e9e; }
+}
+
+// ─── "More" menu (items the bottom bar cuts) ──────────────────────
+.moreMenu {
+  min-width: 220px;
+  max-height: min(70vh, var(--radix-dropdown-menu-content-available-height, 70vh));
+  overflow-y: auto;
+}
+
+.moreItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
 }

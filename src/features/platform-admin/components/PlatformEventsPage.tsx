@@ -7,6 +7,7 @@ import type { PlatformEventRow } from '../types/platform-admin.types';
 import { PlatformPageShell } from './PlatformPageShell';
 import { EventDetailDrawer } from './EventDetailDrawer';
 import table from './PlatformTable.module.scss';
+import styles from './PlatformEventsPage.module.scss';
 
 // Filter chips (mirrors the organization directory). Each maps to a status or
 // a moderation-seal filter; TODOS clears both.
@@ -21,7 +22,6 @@ const FILTERS: { key: string; label: string; status?: string; moderation?: strin
   { key: 'REJECTED', label: 'Rejeitados', moderation: 'REJECTED' },
   { key: 'REPORTED', label: '', moderation: 'REPORTED' }, // label resolved via i18n at render
 ];
-const COLS = '1.8fr 1.1fr 0.7fr 0.8fr 1.05fr 0.85fr auto';
 
 function statusBadge(s: string): string {
   if (s === 'LIVE') return table.badgeRed;
@@ -93,7 +93,7 @@ export function PlatformEventsPage() {
 
       <div className={table.card}>
         <div className={table.scroll}>
-          <div className={table.head} style={{ gridTemplateColumns: COLS }}>
+          <div className={`${table.head} ${styles.cols} ${styles.head}`}>
             <span>Evento</span><span>Organização</span><span>Status</span><span>Data</span><span>Acessibilidade</span><span>Moderação</span><span className={table.right}>Ações</span>
           </div>
           {isLoading && <div className={table.empty}>Carregando…</div>}
@@ -144,7 +144,7 @@ function ModerationSeal({ e }: { e: PlatformEventRow }) {
 function EventRow({ e, onOpen }: { e: PlatformEventRow; onOpen: () => void }) {
   const t = useTranslations('platformAdmin');
   return (
-    <div className={table.row} style={{ gridTemplateColumns: COLS }}>
+    <div className={`${table.row} ${styles.cols}`}>
       <span className={table.primary}>
         <button className={table.primaryLink} onClick={onOpen}>{e.title}</button>
         {e.openReportsCount > 0 && (
@@ -158,7 +158,7 @@ function EventRow({ e, onOpen }: { e: PlatformEventRow; onOpen: () => void }) {
       <span className={table.mono}>{fmtDate(e.startsAt)}</span>
       <span><AccessibilityCell e={e} /></span>
       <span><ModerationSeal e={e} /></span>
-      <span className={table.actions}>
+      <span className={`${table.actions} ${styles.actions}`}>
         <button className={table.actionBtn} onClick={onOpen}>Detalhes</button>
       </span>
     </div>

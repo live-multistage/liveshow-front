@@ -3,11 +3,20 @@
 import { useQuery, useQueries } from '@tanstack/react-query';
 import { streamsService } from '../services/streams.service';
 import type { StageResponse, CameraResponse, FeedResponse } from '../types/stream.types';
+import { useStreamLabels } from '../utils/stream-labels';
 
 export interface CameraWithContext extends CameraResponse {
-  stageName: string;
+  // Raw stage name (null = default label) and its position, to label it.
+  stageName: string | null;
+  stagePosition: number;
   stageSlug: string;
-  feedName: string;
+  feedName: string | null;
+}
+
+// Camera and stage display labels (default names follow the siblings rule).
+export interface LabeledCamera extends CameraWithContext {
+  label: string;
+  stageLabel: string;
 }
 
 export const STREAM_KEYS = {
@@ -132,9 +141,10 @@ export function useEventStagesQuery(eventId: string | null): {
 // ── Full camera list for an event (streams → stages → feeds → cameras) ───────
 
 export function useEventCamerasQuery(eventId: string | null): {
-  cameras: CameraWithContext[];
+  cameras: LabeledCamera[];
   isLoading: boolean;
 } {
+  const labels = useStreamLabels();
   const streamsQuery = useEventStreamsQuery(eventId);
   const streamIds = streamsQuery.data?.map((s) => s.id) ?? [];
 
@@ -172,6 +182,7 @@ export function useEventCamerasQuery(eventId: string | null): {
         return cams.map((c) => ({
           ...c,
           stageName: stage.name,
+          stagePosition: stage.position,
           stageSlug: stage.slug,
           feedName: feed.name,
         }));
@@ -180,8 +191,14 @@ export function useEventCamerasQuery(eventId: string | null): {
     })),
   });
 
-  const cameras = cameraQueries
-    .flatMap((q) => q.data ?? [])
+  // Labels are applied here, not cached: they depend on the viewer's locale
+  // and on the siblings (stages of the stream, cameras of the feed).
+  const cameras: LabeledCamera[] = cameraQueries
+    .flatMap((q, i) => {
+      const { stage } = feedsWithStage[i];
+      const stageLabel = labels.stage(stage, stages.filter((s) => s.streamId === stage.streamId));
+      return (q.data ?? []).map((c) => ({ ...c, label: labels.camera(c, q.data!), stageLabel }));
+    })
     .sort((a, b) => a.priority - b.priority);
 
   const isLoading =
@@ -191,4 +208,13 @@ export function useEventCamerasQuery(eventId: string | null): {
     cameraQueries.some((q) => q.isLoading);
 
   return { cameras, isLoading };
+}
+
+// Display title of one stream: its siblings (the event's streams) come from
+// the cached event list, so the default reads "Transmissão principal" only
+// when it is the event's only stream.
+export function useStreamTitle(stream: { id: string; eventId?: string | null; title: string | null; position: number }): string {
+  const labels = useStreamLabels();
+  const { data } = useEventStreamsQuery(stream.eventId ?? null);
+  return labels.stream(stream, data ?? [stream]);
 }

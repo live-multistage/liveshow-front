@@ -26,6 +26,7 @@ const ALL_KEYS: FeatureFlagKey[] = [
   'page_builder_v2',
   'advertiser_platform',
   'tracking',
+  'edge_ladder',
 ];
 
 test('DEFAULT_FEATURE_FLAGS covers every FeatureFlagKey', () => {

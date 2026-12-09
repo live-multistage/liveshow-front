@@ -284,12 +284,12 @@ export function CouponsDashboard() {
                   <span className={styles.codeChip}>{coupon.code}</span>
                 </div>
 
-                <div className={styles.scopeCell}>
+                <div className={styles.scopeCell} data-label="ESCOPO">
                   {scope.kind === 'event' ? <Calendar size={13} /> : <Building2 size={13} />}
                   {scope.label}
                 </div>
 
-                <div>
+                <div data-label="DESCONTO">
                   <div className={styles.discountValue}>
                     {coupon.discountType === 'PERCENTAGE' ? `${coupon.discountValue}%` : brl(coupon.discountValue)}
                   </div>
@@ -298,7 +298,7 @@ export function CouponsDashboard() {
                   </div>
                 </div>
 
-                <div>
+                <div data-label="USOS">
                   <div className={styles.usesValue}>
                     {coupon.usesCount}
                     {coupon.maxUses != null && <span> / {coupon.maxUses}</span>}
@@ -310,11 +310,14 @@ export function CouponsDashboard() {
                   )}
                 </div>
 
-                <div className={`${styles.minOrder} ${coupon.minOrderAmount == null ? styles.minEmpty : ''}`}>
+                <div
+                  className={`${styles.minOrder} ${coupon.minOrderAmount == null ? styles.minEmpty : ''}`}
+                  data-label="PEDIDO MÍN."
+                >
                   {coupon.minOrderAmount != null ? brl(coupon.minOrderAmount) : '—'}
                 </div>
 
-                <div>
+                <div data-label="VALIDADE">
                   <div className={styles.expiryDate}>
                     {coupon.expiresAt
                       ? new Date(coupon.expiresAt).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' })

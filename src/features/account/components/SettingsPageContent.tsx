@@ -256,11 +256,11 @@ export function SettingsPageContent({ twoFactorEnabled }: Props) {
             </div>
             <div className={styles.field}>
               <label className={styles.fieldLabel}>Telefone</label>
-              <input className={styles.input} placeholder="+55 11 90000-0000" {...profileForm.register('phone')} />
+              <input className={styles.input} type="tel" autoComplete="tel" placeholder="+55 11 90000-0000" {...profileForm.register('phone')} />
             </div>
             <div className={styles.field}>
               <label className={styles.fieldLabel}>CPF</label>
-              <input className={styles.input} placeholder="000.000.000-00" {...profileForm.register('taxDocument')} />
+              <input className={styles.input} inputMode="numeric" placeholder="000.000.000-00" {...profileForm.register('taxDocument')} />
               {profileForm.formState.errors.taxDocument && (
                 <span className={styles.fieldError}>{profileForm.formState.errors.taxDocument.message}</span>
               )}
@@ -392,7 +392,7 @@ export function SettingsPageContent({ twoFactorEnabled }: Props) {
               </div>
               {changePassword.error && (
                 <p className={styles.errorBanner}>
-                  {changePassword.error.message === 'WRONG_CURRENT_PASSWORD' ? 'Senha atual incorreta.' : 'Não foi possível alterar a senha.'}
+                  {changePassword.error.message === 'WRONG_CURRENT_PASSWORD' ? t('password.errorWrongCurrent') : t('password.errorGeneric')}
                 </p>
               )}
               <button type="submit" className={styles.btnPrimary} disabled={changePassword.isPending}>

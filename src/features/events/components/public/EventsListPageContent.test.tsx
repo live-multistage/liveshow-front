@@ -16,6 +16,7 @@ vi.mock('next/navigation', () => ({
 vi.mock('next-intl', () => ({
   useTranslations: () => (key: string, values?: Record<string, unknown>) =>
     values ? `${key}:${JSON.stringify(values)}` : key,
+  useLocale: () => 'pt',
 }));
 
 vi.mock('@/features/advertisements', () => ({
@@ -175,7 +176,7 @@ describe('EventsListPageContent pagination', () => {
     render(<EventsListPageContent initialPage={initialPage} pageSize={24} />);
 
     expect(screen.getByText('error')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /tentar novamente/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'retry' }));
     expect(refetch).toHaveBeenCalledTimes(1);
   });
 
@@ -200,7 +201,7 @@ describe('EventsListPageContent pagination', () => {
 
     render(<EventsListPageContent initialPage={initialPage} pageSize={24} />);
 
-    const liveChip = screen.getByRole('button', { name: /AO VIVO/ });
+    const liveChip = screen.getByRole('button', { name: /chips\.live/ });
     expect(liveChip.className).toMatch(/chipActive/);
   });
 
@@ -256,38 +257,38 @@ describe('EventsListPageContent server-side chips', () => {
 
   it('renders badge counts from the counts hook, not the page length', () => {
     setup();
-    expect(screen.getByRole('button', { name: /TODOS/ })).toHaveTextContent('480');
-    expect(screen.getByRole('button', { name: /COM REPRISE/ })).toHaveTextContent('17');
-    expect(screen.getByRole('button', { name: /GRATUITOS/ })).toHaveTextContent('99');
+    expect(screen.getByRole('button', { name: /chips\.all/ })).toHaveTextContent('480');
+    expect(screen.getByRole('button', { name: /chips\.replay/ })).toHaveTextContent('17');
+    expect(screen.getByRole('button', { name: /chips\.free/ })).toHaveTextContent('99');
   });
 
   it('shows a dash while counts are loading', () => {
     eventCountsQueryMock.mockReturnValue({ data: undefined });
     setup();
-    expect(screen.getByRole('button', { name: /HOJE/ })).toHaveTextContent('—');
+    expect(screen.getByRole('button', { name: /chips\.today/ })).toHaveTextContent('—');
   });
 
   it('pushes filter=live when AO VIVO is clicked', () => {
     setup();
-    fireEvent.click(screen.getByRole('button', { name: /AO VIVO/ }));
+    fireEvent.click(screen.getByRole('button', { name: /chips\.live/ }));
     expect(push).toHaveBeenCalledWith('/events?filter=live', { scroll: false });
   });
 
   it('drops the page param and keeps category when HOJE is clicked', () => {
     setup('category=MUSIC&page=3', 240);
-    fireEvent.click(screen.getByRole('button', { name: /HOJE/ }));
+    fireEvent.click(screen.getByRole('button', { name: /chips\.today/ }));
     expect(push).toHaveBeenCalledWith('/events?category=MUSIC&when=today', { scroll: false });
   });
 
   it('derives the active chip from the URL', () => {
     setup('when=weekend');
-    expect(screen.getByRole('button', { name: /FIM DE SEMANA/ }).className).toMatch(/chipActive/);
-    expect(screen.getByRole('button', { name: /TODOS/ }).className).not.toMatch(/chipActive/);
+    expect(screen.getByRole('button', { name: /chips\.weekend/ }).className).toMatch(/chipActive/);
+    expect(screen.getByRole('button', { name: /chips\.all/ }).className).not.toMatch(/chipActive/);
   });
 
   it('shows the server total in the count label', () => {
     setup('', 48);
-    expect(screen.getByRole('heading', { name: /EVENTOS ENCONTRADOS/ })).toHaveTextContent('48');
+    expect(screen.getByRole('heading', { name: /found/ })).toHaveTextContent('48');
   });
 });
 
@@ -305,7 +306,7 @@ describe('EventsListPageContent tracking', () => {
     listEventsPageQueryMock.mockReturnValue({ data: initialPage, isError: false, refetch: vi.fn() });
 
     render(<EventsListPageContent initialPage={initialPage} pageSize={24} />);
-    fireEvent.click(screen.getByRole('button', { name: /AO VIVO/ }));
+    fireEvent.click(screen.getByRole('button', { name: /chips\.live/ }));
 
     expect(trackMock).toHaveBeenCalledWith('events_filtered', { filter: 'chip', value: 'live', resultCount: 33 });
   });
@@ -315,8 +316,8 @@ describe('EventsListPageContent tracking', () => {
     listEventsPageQueryMock.mockReturnValue({ data: initialPage, isError: false, refetch: vi.fn() });
 
     render(<EventsListPageContent initialPage={initialPage} pageSize={24} />);
-    await userEvent.click(screen.getByRole('combobox', { name: 'Ordenar' }));
-    await userEvent.click(screen.getByRole('option', { name: 'NOME (A → Z)' }));
+    await userEvent.click(screen.getByRole('combobox', { name: 'sortAria' }));
+    await userEvent.click(screen.getByRole('option', { name: 'sort.nameAsc' }));
 
     expect(trackMock).toHaveBeenCalledWith('events_filtered', { filter: 'sort', value: 'name-asc', resultCount: 2 });
   });
@@ -378,7 +379,7 @@ describe('EventsListPageContent server-side search', () => {
   it('removes q from the URL when the input is cleared', () => {
     renderPage('q=rock', makePage({ total: 2 }));
 
-    fireEvent.click(screen.getByRole('button', { name: 'Limpar busca' }));
+    fireEvent.click(screen.getByRole('button', { name: 'clearSearch' }));
     act(() => vi.advanceTimersByTime(300));
 
     expect(replace).toHaveBeenCalledWith('/events', { scroll: false });
@@ -395,7 +396,7 @@ describe('EventsListPageContent server-side search', () => {
   it('shows the server total and every returned item, without filtering them again', () => {
     renderPage('q=recife', makePage({ total: 137 }));
 
-    expect(screen.getByRole('heading', { name: /137 EVENTOS ENCONTRADOS/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /137 found/ })).toBeInTheDocument();
     expect(screen.getByText('Show 1')).toBeInTheDocument();
     expect(screen.getByText('Show 2')).toBeInTheDocument();
   });

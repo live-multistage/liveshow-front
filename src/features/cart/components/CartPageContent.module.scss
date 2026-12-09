@@ -74,8 +74,10 @@
   gap: 28px;
   align-items: start;
 
+  // minmax(0, …): a bare 1fr has an auto minimum, so long item titles widened
+  // the track past the viewport on phones.
   @media (max-width: 960px) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -263,6 +265,7 @@
 }
 
 .itemKind {
+  overflow-wrap: anywhere;
   font-family: var(--font-space-mono), 'Space Mono', monospace;
   font-size: 11px;
   color: #8f8f97;

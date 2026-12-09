@@ -87,7 +87,7 @@ export function LoginForm({ callbackUrl, oauthError, socialLoginEnabled = true }
     })[code] ?? undefined;
 
   const isEmailNotVerified = error?.code === 'EMAIL_NOT_VERIFIED';
-  const errorMessage = error ? (getErrorMessage(error.code ?? '') ?? error.message) : null;
+  const errorMessage = error ? (getErrorMessage(error.code ?? '') ?? t('errors.GENERIC')) : null;
   const oauthErrorMessage = oauthError ? t('errors.GOOGLE_FAILED') : null;
 
   return (
@@ -99,7 +99,7 @@ export function LoginForm({ callbackUrl, oauthError, socialLoginEnabled = true }
           <h2 className={styles.formTitle}>{t('title')}</h2>
           <p className={styles.formSubtitle}>{t('subtitle')}</p>
 
-          <form method="post" onSubmit={handleSubmit(onSubmit)} className={styles.form}>
+          <form method="post" noValidate onSubmit={handleSubmit(onSubmit)} className={styles.form}>
             <div className={styles.field}>
               <Label htmlFor="email" className={styles.label}>{t('email')}</Label>
               <div className={styles.inputWrapper}>

@@ -7,6 +7,7 @@ import { streamsService } from '@/features/streams/services/streams.service';
 import styles from './Dock.module.scss';
 import { CameraRow } from './CameraRow';
 import { CameraCreateForm } from './CameraCreateForm';
+import { useStreamLabels } from '@/features/streams/utils/stream-labels';
 
 type CallVendorRequest = (requestType: string, requestData?: Record<string, unknown>) => Promise<Record<string, unknown>>;
 
@@ -20,6 +21,7 @@ interface FeedRowProps {
 
 export function FeedRow({ feedId, feedName, canDelete, onDelete, callVendorRequest }: FeedRowProps) {
   const [expanded, setExpanded] = useState(false);
+  const labels = useStreamLabels();
   const camerasQuery = useFeedCamerasQuery(expanded ? feedId : null);
 
   async function handleDeleteFeed() {
@@ -65,7 +67,7 @@ export function FeedRow({ feedId, feedName, canDelete, onDelete, callVendorReque
             <CameraRow
               key={camera.id}
               cameraId={camera.id}
-              cameraName={camera.name}
+              cameraName={labels.camera(camera, camerasQuery.data)}
               callVendorRequest={callVendorRequest}
             />
           ))}

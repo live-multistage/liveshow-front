@@ -1,5 +1,6 @@
 'use client';
 
+import { playerStageName } from '../utils/player-labels';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { ReplayCameraPlayback, ReplayChapter, ReplayEventTimeline, ReplayStagePlayback, ReplayPlaybackStream, LiveCamera, LockedStreamOffer } from '../types/live.types';
@@ -15,6 +16,7 @@ import { formatClock } from '../utils/chapter-track';
 import { ChaptersDrawer } from './chapters/ChaptersDrawer';
 import { Player, Transport } from './player';
 import styles from './Player.module.scss';
+import { useStreamLabels } from '@/features/streams/utils/stream-labels';
 
 interface ReplayPlayerProps {
   cameras: ReplayCameraPlayback[];
@@ -81,6 +83,7 @@ const clampToWindow = (ms: number, w: ReplayEventTimeline) => Math.min(Math.max(
 // later.
 export function ReplayPlayer({ cameras: rawCameras, stages: rawStages, primaryCameraId = null, librasCameraId = null, title, eventId, timeline: eventTimeline, adsEnabled = true, chapters, streams: rawStreams, defaultStreamId, lockedStreams, startAtSeconds = null }: ReplayPlayerProps) {
   const t = useTranslations('player');
+  const labels = useStreamLabels();
 
   const cameras = useMemo(() => rawCameras.map(toLiveCamera), [rawCameras]);
   const stages = useMemo<PlayerStageLike<LiveCamera>[] | undefined>(
@@ -152,8 +155,8 @@ export function ReplayPlayer({ cameras: rawCameras, stages: rawStages, primaryCa
     if (!chaptersAvailable) setChaptersOpen(false);
   }, [chaptersAvailable, setChaptersOpen]);
   const stageNames = useMemo(
-    () => (shell.stages.length > 1 ? Object.fromEntries(shell.stages.map((s) => [s.stageId, s.name])) : null),
-    [shell.stages],
+    () => (shell.stages.length > 1 ? Object.fromEntries(shell.stages.map((s) => [s.stageId, playerStageName(labels, s, shell.stages)])) : null),
+    [shell.stages, labels],
   );
 
   // The absolute instant (ms, event timeline) playback is currently at — NOT

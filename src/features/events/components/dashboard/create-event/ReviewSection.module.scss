@@ -1,0 +1,82 @@
+@use '../../../../../styles/_variables' as *;
+
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ads {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid $border;
+  border-radius: 14px;
+  background: $surface-dark;
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: $action-bg;
+  color: $action;
+}
+
+.adsBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: $text-primary;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.secondary {
+  color: $text-secondary;
+}
+
+.text {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: $text-secondary;
+}
+
+.hint {
+  margin: 0;
+  font-size: 12px;
+  color: $text-muted;
+}
+
+// Same off track as OverlayAdsPanel, so the switch doesn't melt into the card.
+.switch[data-state='unchecked'] {
+  background-color: $border;
+}
+
+.libras {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  border-radius: 12px;
+  background: rgba(251, 191, 36, 0.1);
+  font-size: 13px;
+  color: #fde68a;
+}

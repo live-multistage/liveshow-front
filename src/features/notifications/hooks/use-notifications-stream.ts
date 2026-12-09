@@ -5,6 +5,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { config } from '@/config';
 import { tokenStore } from '@/lib/auth/token-store';
+import { refreshAccessToken as sharedRefreshAccessToken } from '@/lib/auth/refresh-access-token';
 import { useAuth } from '@/features/account/hooks/use-auth';
 import { notificationKeys } from '../queries/get-notifications';
 import type { NotificationResponse } from '../types/notification.types';
@@ -22,16 +23,9 @@ const livePlayIcon = createElement(
   createElement('path', { d: 'M8 5v14l11-7z' }),
 );
 
-async function refreshAccessToken(): Promise<string | null> {
-  try {
-    const res = await fetch('/api/auth/refresh', { method: 'POST' });
-    if (!res.ok) return null;
-    const data = await res.json() as { accessToken: string };
-    tokenStore.set(data.accessToken);
-    return data.accessToken;
-  } catch {
-    return null;
-  }
+// Shared single-flight refresher; null means "could not refresh now".
+function refreshAccessToken(): Promise<string | null> {
+  return sharedRefreshAccessToken().catch(() => null);
 }
 
 export function useNotificationsStream() {

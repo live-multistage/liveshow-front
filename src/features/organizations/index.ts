@@ -25,8 +25,6 @@ export { InviteMemberModal } from './components/InviteMemberModal';
 export { MemberRoleSelector } from './components/MemberRoleSelector';
 export { RemoveMemberDialog } from './components/RemoveMemberDialog';
 export { PendingInvitations } from './components/PendingInvitations';
-export { OrganizationLogoUploader } from './components/OrganizationLogoUploader';
-export { OrganizationBannerUploader } from './components/OrganizationBannerUploader';
 export { OrganizationsGuard } from './components/OrganizationsGuard';
 
 // Hooks
@@ -39,7 +37,6 @@ export {
   ORGANIZATIONS_KEY,
 } from './hooks/use-organizations';
 export { useOrganizationMembers } from './hooks/use-organization-members';
-export { useOrganizationSettings } from './hooks/use-organization-settings';
 export { useOrganizationAnalytics, organizationAnalyticsKey } from './hooks/use-organization-analytics';
 export { useCreateOrganization } from './hooks/use-create-organization';
 export { useUpdateOrganization } from './hooks/use-update-organization';
@@ -63,13 +60,11 @@ export type { InviteMemberValues } from './schemas/invite-member.schema';
 export type {
   OrganizationResponse,
   OrganizationMemberResponse,
-  OrganizationSettings,
   OrganizationRole,
   CreateOrganizationRequest,
   UpdateOrganizationRequest,
   InviteMemberRequest,
   UpdateMemberRoleRequest,
-  UpdateOrganizationSettingsRequest,
   OrganizationInvitationResponse,
   OrganizationInvitationStatus,
   AcceptOrganizationInvitationResponse,

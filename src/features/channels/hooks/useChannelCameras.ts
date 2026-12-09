@@ -31,8 +31,8 @@ export function useChannelCameras(broadcastEventId: string): {
 
   const withContext = cameras.map((camera) => ({
     id: camera.id,
-    name: camera.name,
-    stageName: camera.stageName,
+    name: camera.label,
+    stageName: camera.stageLabel,
     live: liveIds.has(camera.id),
   }));
 

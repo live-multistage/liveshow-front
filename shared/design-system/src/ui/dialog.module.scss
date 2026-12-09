@@ -55,6 +55,44 @@
   to   { opacity: 0; transform: translate(-50%, -50%) scale(0.96); }
 }
 
+.sideContent {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  width: 560px;
+  max-width: 100%;
+  border-left: 1px solid $border;
+  background-color: $surface;
+  color: $text-primary;
+  box-shadow: -30px 0 60px -30px rgba(0, 0, 0, 0.8);
+
+  @media (max-width: $sm) {
+    width: 100%;
+    border-left: 0;
+  }
+
+  &[data-state='open'] { animation: sideIn 0.2s ease; }
+  &[data-state='closed'] { animation: sideOut 0.15s ease; }
+}
+
+@keyframes sideIn {
+  from { transform: translateX(24px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes sideOut {
+  from { transform: translateX(0); opacity: 1; }
+  to   { transform: translateX(24px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sideContent[data-state] { animation: none; }
+}
+
 .close {
   position: absolute;
   top: 1rem;

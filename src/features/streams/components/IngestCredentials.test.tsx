@@ -1,6 +1,13 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render as rtlRender, screen, fireEvent, waitFor } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import type { ReactElement } from 'react';
+import pt from '../../../../shared/i18n-messages/pt.json';
+import en from '../../../../shared/i18n-messages/en.json';
 import { IngestCredentials } from './IngestCredentials';
+
+const render = (ui: ReactElement, locale: 'pt' | 'en' = 'pt') =>
+  rtlRender(<NextIntlClientProvider locale={locale} messages={locale === 'pt' ? pt : en}>{ui}</NextIntlClientProvider>);
 
 const LONG_URL =
   'srt://192.168.18.155:8891?streamid=publish:cam_64622481ca6c26e008832c8440353aeb&latency=200&mode=caller' +
@@ -22,8 +29,9 @@ vi.mock('../queries/ingest.queries', () => ({
   }),
 }));
 
+const regenerate = vi.fn();
 vi.mock('../mutations/ingest.mutations', () => ({
-  useRegenerateCameraKeyMutation: () => ({ mutate: vi.fn(), isPending: false }),
+  useRegenerateCameraKeyMutation: () => ({ mutate: regenerate, isPending: false }),
 }));
 
 describe('IngestCredentials', () => {
@@ -31,6 +39,7 @@ describe('IngestCredentials', () => {
 
   beforeEach(() => {
     ingestUrl = LONG_URL;
+    regenerate.mockReset();
   });
 
   afterEach(() => {
@@ -67,5 +76,41 @@ describe('IngestCredentials', () => {
 
     fireEvent.click(screen.getAllByTitle('Copiar')[0]);
     expect(writeText).toHaveBeenCalledWith(R1_URL);
+  });
+  it('shows the credentials without the toggle click when defaultOpen', () => {
+    render(<IngestCredentials cameraId="cam-1" defaultOpen />);
+
+    expect(screen.getByText('Chave de transmissão')).toBeDefined();
+    expect(screen.getByText('Ocultar credenciais')).toBeDefined();
+  });
+
+  it('speaks the organizer\'s language', () => {
+    render(<IngestCredentials cameraId="cam-1" defaultOpen />, 'en');
+
+    expect(screen.getByText('Hide credentials')).toBeDefined();
+    expect(screen.getByText('Stream key')).toBeDefined();
+    expect(screen.getByText('Latency: 200ms')).toBeDefined();
+    expect(screen.getByRole('button', { name: 'Change key' })).toBeDefined();
+    expect(screen.queryByText(/Ocultar|Latência|Rotacionar/)).toBeNull();
+  });
+
+  it('asks in a dialog before changing the key, never with window.confirm', async () => {
+    const nativeConfirm = vi.spyOn(window, 'confirm');
+    render(<IngestCredentials cameraId="cam-1" defaultOpen />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Trocar chave' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Trocar a chave?' });
+    expect(dialog.textContent).toMatch(/antiga para de funcionar/);
+    expect(dialog.textContent).toMatch(/encoder/);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Voltar' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(regenerate).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Trocar chave' }));
+    const again = await screen.findByRole('dialog');
+    fireEvent.click(Array.from(again.querySelectorAll('button')).find((b) => b.textContent?.includes('Trocar chave'))!);
+    expect(regenerate).toHaveBeenCalledTimes(1);
+    expect(nativeConfirm).not.toHaveBeenCalled();
   });
 });

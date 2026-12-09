@@ -65,7 +65,7 @@ test('legal ui labels exist in every locale', () => {
 test('dateTimeInput keys exist', () => {
   expect(messages.pt.dateTimeInput.weekdays).toHaveLength(7);
   expect(messages.pt.dateTimeInput.invalidDate).toContain('dd/mm/aaaa');
-  expect(messages.pt.createEvent.location.startsAtLabel).toBe('Início');
+  expect(messages.pt.createEventPage.essential.starts).toBe('Começa');
 });
 
 test('chat mentions and username keys exist', () => {

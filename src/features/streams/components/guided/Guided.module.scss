@@ -1,0 +1,1023 @@
+@use '../../../../styles/_variables' as *;
+
+$mono: 'Space Mono', ui-monospace, monospace;
+$warn-bg: rgba(251, 191, 36, 0.1);
+$info: #60a5fa;
+$info-bg: rgba(59, 130, 246, 0.12);
+$popover-bg: #141417;
+
+// ── Page ──────────────────────────────────────────────────────────
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px 32px 40px;
+
+  @media (max-width: $dashboard-mobile-max) {
+    padding: 18px 14px 120px;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.crumb {
+  font-family: $mono;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #ff7ec2;
+  margin-bottom: 8px;
+}
+
+.h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: #f4f4f5;
+
+  @media (max-width: $dashboard-mobile-max) {
+    font-size: 26px;
+  }
+}
+
+.lbl {
+  font-family: $mono;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: $text-muted;
+  text-transform: uppercase;
+}
+
+.note {
+  font-size: 12px;
+  color: $text-muted;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+
+  @media (max-width: $dashboard-mobile-max) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.card {
+  background: $surface;
+  border: 1px solid $border-hairline;
+  border-radius: $card-radius;
+}
+
+.workspace {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.noEvent {
+  padding: 48px 24px;
+  text-align: center;
+  color: $text-secondary;
+}
+
+// ── Event picker ──────────────────────────────────────────────────
+.evWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  @media (max-width: $dashboard-mobile-max) {
+    width: 100%;
+  }
+}
+
+.evTrigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 320px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid $border;
+  border-radius: 10px;
+  background: $surface;
+  color: $text-primary;
+  font-size: 13.5px;
+  cursor: pointer;
+
+  &:disabled { opacity: 0.6; cursor: default; }
+
+  @media (max-width: $dashboard-mobile-max) {
+    min-width: 0;
+    flex: 1;
+  }
+}
+
+.evTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.evMeta {
+  margin-left: auto;
+  font-family: $mono;
+  font-size: 10.5px;
+  color: $text-muted;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.evPlaceholder { color: $text-muted; }
+
+.dotPink {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $action;
+  flex: none;
+}
+
+.evPop {
+  width: 340px;
+  max-width: calc(100vw - 28px);
+  padding: 8px;
+  background: $popover-bg;
+  border: 1px solid $border;
+  border-radius: 14px;
+}
+
+.evSearch {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid $border;
+  border-radius: 8px;
+  background: $surface-dark;
+  color: $text-primary;
+  font: inherit;
+  font-size: 13px;
+
+  &:focus { outline: none; border-color: $action; box-shadow: 0 0 0 3px $action-dim; }
+}
+
+.evList {
+  max-height: 320px;
+  overflow: auto;
+  margin-top: 6px;
+}
+
+.evGroupLabel {
+  padding: 8px 8px 4px;
+}
+
+.evItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 13px;
+  color: #c7c7cd;
+  background: none;
+  border: 0;
+  cursor: pointer;
+
+  &:hover, &:focus-visible { background: $bg-hover; color: $text-primary; }
+  &[aria-current='true'] { color: $text-primary; background: $action-bg; }
+}
+
+.evEmpty {
+  padding: 16px 8px;
+  text-align: center;
+  font-size: 12.5px;
+  color: $text-muted;
+}
+
+// ── Sidebar ───────────────────────────────────────────────────────
+.sidebar { padding: 16px; }
+
+.sbHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sbTitle {
+  font-family: $mono;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: $text-muted;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sCard {
+  width: 100%;
+  text-align: left;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid $border-hairline;
+  background: $surface-dark;
+  color: $text-primary;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+
+  &[aria-current='true'] {
+    border-color: rgba(255, 46, 158, 0.55);
+    background: linear-gradient(90deg, rgba(255, 46, 158, 0.14), rgba(152, 16, 250, 0.06));
+  }
+}
+
+.sCardTitle {
+  font-size: 13.5px;
+  font-weight: 600;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.emptyNote {
+  padding: 24px 6px 10px;
+  text-align: center;
+  font-family: $mono;
+  font-size: 11.5px;
+  color: $text-muted;
+}
+
+.skel {
+  height: 14px;
+  flex: 1;
+  border-radius: 6px;
+  background: $bg-hover;
+}
+
+// ── Pills ─────────────────────────────────────────────────────────
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: $mono;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.pDraft { background: rgba(113, 113, 122, 0.15); color: $text-muted; border-color: rgba(113, 113, 122, 0.3); }
+.pReady { background: $info-bg; color: $info; border-color: rgba(59, 130, 246, 0.3); }
+.pLive { background: $action-bg; color: $action; border-color: rgba(255, 46, 158, 0.35); }
+.pOk { background: $success-bg; color: $success-light; border-color: rgba(74, 222, 128, 0.3); }
+.pWarn { background: $warn-bg; color: $warning; border-color: rgba(251, 191, 36, 0.3); }
+
+.pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.35; }
+}
+
+.spin {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-top-color: $action;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex: none;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse, .spin { animation: none; }
+}
+
+// ── Buttons ───────────────────────────────────────────────────────
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  cursor: pointer;
+
+  &:disabled { opacity: 0.8; cursor: default; }
+}
+
+.btnP { background: $action; color: $ink; &:hover:not(:disabled) { background: #ff4aab; } }
+.btnG { border-color: $border; background: $surface-dark; color: #c7c7cd; &:hover:not(:disabled) { background: $bg-hover; } }
+.btnT { background: none; color: $accent-text; height: auto; padding: 4px 2px; font-size: 12.5px; }
+.btnLg { height: 46px; padding: 0 20px; font-size: 14.5px; border-radius: 12px; }
+.btnSm { height: 30px; padding: 0 10px; font-size: 12px; border-radius: 8px; }
+.btnDanger { background: $danger; color: #fff; }
+.wFull { width: 100%; }
+
+.iconB {
+  width: 32px;
+  height: 32px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 1px solid $border-hairline;
+  background: $surface-dark;
+  color: $text-secondary;
+  flex: none;
+  cursor: pointer;
+
+  &:hover { color: $text-primary; background: $bg-hover; }
+}
+
+.splitBtn {
+  display: inline-flex;
+
+  > .btn:first-child { border-radius: 12px 0 0 12px; }
+  > .btn:last-child { border-radius: 0 12px 12px 0; border-left: 1px solid rgba(0, 0, 0, 0.25); padding: 0 12px; }
+}
+
+// ── Empty state / quick create ────────────────────────────────────
+.empty {
+  padding: 44px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -40% 10% auto;
+    height: 340px;
+    background: radial-gradient(closest-side, rgba(255, 46, 158, 0.18), rgba(152, 16, 250, 0.08), transparent);
+    pointer-events: none;
+  }
+
+  > * { position: relative; }
+
+  @media (max-width: $dashboard-mobile-max) {
+    padding: 32px 18px;
+  }
+}
+
+.emptyIcon {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: $action-bg;
+  color: $action;
+  border: 1px solid rgba(255, 46, 158, 0.3);
+}
+
+.emptyTitle {
+  margin: 4px 0 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.emptyText {
+  margin: 0;
+  max-width: 460px;
+  color: $text-secondary;
+  font-size: 14px;
+}
+
+.hint {
+  font-family: $mono;
+  font-size: 11px;
+  color: $text-muted;
+  letter-spacing: 0.04em;
+}
+
+.pop {
+  width: 270px;
+  padding: 14px;
+  border-radius: 14px;
+  background: $popover-bg;
+  border: 1px solid $border;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.popRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.counter {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid $border;
+  border-radius: 10px;
+  background: $surface-dark;
+
+  button {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    color: $text-secondary;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    &:disabled { opacity: 0.35; cursor: default; }
+  }
+
+  output {
+    min-width: 34px;
+    text-align: center;
+    font-weight: 700;
+  }
+}
+
+// ── Alerts ────────────────────────────────────────────────────────
+.alert {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  text-align: left;
+
+  svg { flex: none; margin-top: 1px; }
+}
+
+.aErr { background: $danger-bg; border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; }
+.aWarn { background: $warn-bg; border: 1px solid rgba(251, 191, 36, 0.3); color: #fde68a; }
+.aOk { background: $success-bg; border: 1px solid rgba(74, 222, 128, 0.3); color: #bbf7d0; }
+
+// ── Editor ────────────────────────────────────────────────────────
+.wsHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 22px;
+  border-bottom: 1px solid $border;
+
+  @media (max-width: $dashboard-mobile-max) {
+    padding: 16px;
+  }
+}
+
+.wsTitleRow { margin-top: 8px; }
+
+.wsTitle {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.wsSub {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: $text-muted;
+}
+
+.wsActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.wsBody {
+  padding: 18px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  @media (max-width: $dashboard-mobile-max) {
+    padding: 14px;
+  }
+}
+
+.footRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.helpLink {
+  font-family: $mono;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: $text-muted;
+  text-transform: uppercase;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  background: none;
+  border: 0;
+  cursor: pointer;
+
+  &:hover { color: $text-primary; }
+}
+
+.stageGrp {
+  border: 1px solid $border;
+  border-radius: 12px;
+  background: $surface-dark;
+}
+
+.stageHd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.count {
+  margin-left: auto;
+  font-family: $mono;
+  font-size: 10.5px;
+  color: $text-muted;
+}
+
+.angleHd {
+  padding: 9px 14px;
+  font-size: 12.5px;
+  color: $text-secondary;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.camRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+  @media (max-width: $dashboard-mobile-max) {
+    flex-wrap: wrap;
+    margin: 8px;
+    border: 1px solid $border-hairline;
+    border-radius: 12px;
+    background: $surface;
+  }
+}
+
+.camDisabled { opacity: 0.6; }
+
+.camDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #52525b;
+  flex: none;
+}
+
+.camDotOn {
+  background: $success-light;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.15);
+}
+
+.camGrow {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.camActs {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+
+  @media (max-width: $dashboard-mobile-max) {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+.addRow {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px;
+  flex-wrap: wrap;
+}
+
+.addBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: $mono;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $text-secondary;
+  padding: 6px 10px;
+  border: 1px dashed $border;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+
+  &:hover:not(:disabled) { color: $text-primary; border-color: $text-muted; }
+  &:disabled { opacity: 0.5; cursor: default; }
+}
+
+// Name edited in place: looks like text until hovered/focused.
+.nameEdit {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 3px 6px;
+  margin-left: -7px;
+  color: $text-primary;
+  font: inherit;
+  font-weight: 600;
+  font-size: 13.5px;
+  min-width: 0;
+  max-width: 100%;
+
+  &:hover:not(:disabled) { border-color: $border; }
+  &:focus { border-color: $action; outline: none; background: $bg; box-shadow: 0 0 0 3px $action-dim; }
+  &::placeholder { color: $text-primary; opacity: 1; }
+  &:focus::placeholder { color: $text-muted; }
+}
+
+.stageName {
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.titleName {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+// ── Readiness strip ───────────────────────────────────────────────
+.rdy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 46, 158, 0.3);
+  background: linear-gradient(90deg, rgba(255, 46, 158, 0.08), rgba(152, 16, 250, 0.03));
+}
+
+.rdyOk {
+  border-color: rgba(74, 222, 128, 0.35);
+  background: linear-gradient(90deg, rgba(22, 163, 74, 0.12), transparent);
+}
+
+.rdySteps {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rdyEnd {
+  margin-left: auto;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.rdyOkText {
+  color: $success-light;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rdySep { color: $text-muted; opacity: 0.6; padding: 0 2px; }
+
+.rdyStep {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px 5px 5px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12.5px;
+  color: $text-secondary;
+  border: 1px solid transparent;
+  background: none;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover { background: $bg-hover; }
+  &[aria-expanded='true'] { border-color: $border; background: $surface-dark; }
+}
+
+.mk {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid $border;
+  font-family: $mono;
+  font-size: 10px;
+  color: $text-muted;
+  flex: none;
+}
+
+.stepDone { color: #c7c7cd; .mk { background: $success; border-color: $success; color: #fff; } }
+.stepCur { color: $text-primary; font-weight: 600; .mk { border-color: $action; color: $action; background: $action-bg; } }
+.stepSoft .mk { border-style: dashed; }
+
+.ct {
+  font-family: $mono;
+  font-size: 10.5px;
+  color: $text-muted;
+  font-weight: 400;
+}
+
+.rdyHint {
+  margin: -6px 0 0 4px;
+  font-size: 12px;
+  color: $text-muted;
+}
+
+.rdyPanel {
+  border: 1px solid $border;
+  border-radius: 12px;
+  background: $surface-dark;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.rdyPanelTitle {
+  margin: 0;
+  font-size: 13.5px;
+}
+
+.ckCamList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-self: stretch;
+}
+
+.ckCam {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: $surface;
+  font-size: 13px;
+
+  > span:nth-child(2) { flex: 1; }
+}
+
+// Mobile strip: "Passo k de 4" + bar, expands to the 4 steps.
+.rdyM {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.rdyTop {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.rdyTopText {
+  flex: 1;
+
+  b { display: block; font-size: 14px; margin-top: 2px; }
+}
+
+.bar {
+  height: 4px;
+  border-radius: 999px;
+  background: $border;
+  overflow: hidden;
+
+  > i { display: block; height: 100%; background: $action; border-radius: inherit; }
+}
+
+.barOk > i { background: $success-light; }
+
+.rdyList {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 4px 0 0;
+  margin: 0;
+  list-style: none;
+}
+
+// The Desfazer toast opens together with the send panel (and, on mobile, the
+// next-step dock), so it is lifted above their actions instead of covering
+// "Pronto, configurei" or the fixed button + bottom nav. Sonner pins each
+// toast with `bottom: 0` inside its offset list; only this toast moves.
+.undoToast[data-sonner-toast][data-y-position='bottom'] {
+  // Panel footer (~67px) plus breathing room.
+  bottom: 72px;
+
+  @media (max-width: $dashboard-mobile-max) {
+    // Dock (84px nav + ~70px button) plus breathing room.
+    bottom: calc(144px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  // Sits above the dashboard bottom nav.
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  z-index: 12;
+  padding: 14px 14px 12px;
+  background: linear-gradient(180deg, transparent, $bg 28%);
+}
+
+// ── Preview ───────────────────────────────────────────────────────
+.preview {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid $border-hairline;
+  border-radius: 12px;
+  background: $surface-dark;
+  align-self: stretch;
+
+  @media (max-width: $dashboard-mobile-max) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.thumb {
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: #050406;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-family: $mono;
+  font-size: 10.5px;
+  color: $text-muted;
+  letter-spacing: 0.08em;
+
+  video { width: 100%; height: 100%; object-fit: cover; }
+}
+
+.thumbOff { border: 1px dashed $border; }
+
+.thumbWait { display: flex; gap: 8px; align-items: center; }
+
+.previewTitle {
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+// ── Drawer ────────────────────────────────────────────────────────
+.dHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid $border;
+}
+
+.dHeadText { flex: 1; min-width: 0; }
+
+.dTitle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.dSub {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: $text-muted;
+}
+
+.dBack {
+  display: none;
+
+  @media (max-width: $sm) { display: inline-grid; }
+}
+
+.dClose {
+  @media (max-width: $sm) { display: none; }
+}
+
+.dBody {
+  flex: 1;
+  overflow: auto;
+  padding: 18px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dFoot {
+  padding: 14px 20px;
+  border-top: 1px solid $border;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.confirmActions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

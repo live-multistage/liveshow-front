@@ -1,5 +1,6 @@
 'use client';
 
+import { playerCameraName } from '../../utils/player-labels';
 import type { ReactNode } from 'react';
 import { Settings, Headphones, PictureInPicture, Maximize, Minimize } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
@@ -13,6 +14,7 @@ import controls from '../transport/transport-controls.module.scss';
 import { useAnalytics } from '@/lib/analytics/tracking';
 import { AUTO_LEVEL, qualityAnalyticsLabel } from '../../hooks/use-quality-levels';
 import { usePlayer } from './PlayerContext';
+import { useStreamLabels } from '@/features/streams/utils/stream-labels';
 import styles from './Transport.module.scss';
 
 // <LiveBadge/> or <ReplayBadge/> — the bar doesn't know which mode it serves.
@@ -80,13 +82,14 @@ function Volume() {
 function AudioCamera() {
   const { shell } = usePlayer();
   const t = useTranslations('player');
+  const labels = useStreamLabels();
   const { stageCameras, audio } = shell;
 
   if (stageCameras.length <= 1) return null;
 
   return (
     <PlayerMenu
-      items={stageCameras.map((camera) => ({ id: camera.cameraId, label: camera.name }))}
+      items={stageCameras.map((camera) => ({ id: camera.cameraId, label: playerCameraName(labels, camera, stageCameras) }))}
       activeId={audio.effectiveAudioCameraId}
       onSelect={audio.handleAudioCameraChange}
       trigger={<Settings size={16} />}
@@ -152,16 +155,16 @@ function Quality() {
   const { shell, playbackEventId } = usePlayer();
   const t = useTranslations('player');
   const analytics = useAnalytics();
-  const { levels, currentLevel, qualityLabel, onSelectLevel } = shell.quality;
+  const { levels, currentHeight, qualityLabel, onSelectLevel } = shell.quality;
 
   if (levels.length === 0) return null;
 
   const handleSelect = (id: string) => {
     const next = Number(id);
-    if (next !== currentLevel) {
+    if (next !== currentHeight) {
       analytics.track('quality_changed', {
         eventId: playbackEventId,
-        from: qualityAnalyticsLabel(currentLevel, levels),
+        from: qualityAnalyticsLabel(currentHeight, levels),
         to: qualityAnalyticsLabel(next, levels),
         auto: next === AUTO_LEVEL,
       });
@@ -173,9 +176,9 @@ function Quality() {
     <PlayerMenu
       items={[
         { id: String(AUTO_LEVEL), label: t('qualityAuto') },
-        ...levels.map(({ index, height }) => ({ id: String(index), label: `${height}p` })),
+        ...levels.map(({ height }) => ({ id: String(height), label: `${height}p` })),
       ]}
-      activeId={String(currentLevel)}
+      activeId={String(currentHeight)}
       onSelect={handleSelect}
       trigger={qualityLabel}
       triggerClassName={controls.qualityBtn}

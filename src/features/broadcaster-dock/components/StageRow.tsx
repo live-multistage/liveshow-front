@@ -8,6 +8,7 @@ import type { StageResponse } from '@/features/streams/types/stream.types';
 import { Button, Card, Input } from '@live-show/design-system';
 import styles from './Dock.module.scss';
 import { FeedRow } from './FeedRow';
+import { useStreamLabels } from '@/features/streams/utils/stream-labels';
 
 type CallVendorRequest = (requestType: string, requestData?: Record<string, unknown>) => Promise<Record<string, unknown>>;
 
@@ -64,13 +65,16 @@ function InlineCreateRow({ placeholder, isPending, error, onCreate }: InlineCrea
 
 interface StageRowProps {
   stage: StageResponse;
+  // The stream's stages, to name an unnamed one ("Palco principal" / "Palco n").
+  siblings: StageResponse[];
   canCreate: boolean;
   canDelete: boolean;
   onDeleteStage: (id: string) => void;
   callVendorRequest: CallVendorRequest;
 }
 
-export function StageRow({ stage, canCreate, canDelete, onDeleteStage, callVendorRequest }: StageRowProps) {
+export function StageRow({ stage, siblings, canCreate, canDelete, onDeleteStage, callVendorRequest }: StageRowProps) {
+  const labels = useStreamLabels();
   const [expanded, setExpanded] = useState(false);
   const feedsQuery = useStageFeedsQuery(expanded ? stage.id : null);
   const createFeed = useCreateFeedMutation(stage.id);
@@ -85,7 +89,7 @@ export function StageRow({ stage, canCreate, canDelete, onDeleteStage, callVendo
           onClick={() => setExpanded((v) => !v)}
         >
           <ChevronRight className={`${styles.chevron} ${expanded ? styles.chevronOpen : ''}`} />
-          <span className={styles.cardTitle}>{stage.name}</span>
+          <span className={styles.cardTitle}>{labels.stage(stage, siblings)}</span>
         </button>
         {canDelete && (
           <button
@@ -107,7 +111,7 @@ export function StageRow({ stage, canCreate, canDelete, onDeleteStage, callVendo
             <FeedRow
               key={feed.id}
               feedId={feed.id}
-              feedName={feed.name}
+              feedName={labels.feed(feed, feedsQuery.data)}
               canDelete={canDelete}
               onDelete={(id) => deleteFeed.mutate(id)}
               callVendorRequest={callVendorRequest}

@@ -2,8 +2,8 @@
 
 import { Building2, Calendar } from 'lucide-react';
 import { OrganizationHeader } from '../components/OrganizationHeader';
-import { useOrganization } from '../hooks/use-organizations';
-import { useOrganizationSettings } from '../hooks/use-organization-settings';
+import { useOrganization, useOrganizationEvents } from '../hooks/use-organizations';
+import { OrganizationPublicEventCard } from '../components/OrganizationPublicEventCard';
 import styles from './PublicPreviewPage.module.scss';
 
 interface Props {
@@ -12,15 +12,16 @@ interface Props {
 
 export function PublicPreviewPage({ organizationId }: Props) {
   const { data: org, isLoading, isError } = useOrganization(organizationId);
-  const { data: settings } = useOrganizationSettings(organizationId);
+  // Same source as the real public page (/o/:slug) "upcoming" tab.
+  const { data: upcomingEvents = [], isLoading: eventsLoading } = useOrganizationEvents(organizationId, 'upcoming');
 
   if (isLoading) return <p className={styles.state}>Carregando...</p>;
   if (isError || !org) {
     return <p className={`${styles.state} ${styles.stateError}`}>Organização não encontrada.</p>;
   }
 
-  const bannerUrl = settings?.bannerUrl ?? org.bannerUrl;
-  const logoUrl = settings?.logoUrl ?? org.logoUrl;
+  const bannerUrl = org.bannerUrl;
+  const logoUrl = org.logoUrl;
 
   return (
     <div className={styles.page}>
@@ -60,7 +61,14 @@ export function PublicPreviewPage({ organizationId }: Props) {
               <Calendar size={14} />
               Próximos Eventos
             </h3>
-            <p className={styles.eventsEmpty}>Nenhum evento programado.</p>
+            {eventsLoading && <p className={styles.eventsEmpty}>Carregando...</p>}
+            {!eventsLoading && upcomingEvents.length === 0 && (
+              <p className={styles.eventsEmpty}>Nenhum evento programado.</p>
+            )}
+            {/* No `list`: a preview is not a listing, so no impression/click tracking. */}
+            {upcomingEvents.map((event) => (
+              <OrganizationPublicEventCard key={event.id} event={event} />
+            ))}
           </div>
         </div>
       </div>

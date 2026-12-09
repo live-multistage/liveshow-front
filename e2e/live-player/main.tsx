@@ -23,7 +23,7 @@ function Live({data}:{data:any}){
       <span data-badge><LiveBadge atLive={atLive} onBackToLive={()=>dvr&&handleSeek(dvr.edge)}/></span>
     </div>
     <div style={{position:'absolute',inset:'40px 0 0 0'}}>
-    {shell.activeStage&&<CameraGrid key={shell.activeStage.stageId} eventId="e" cameras={shell.stageCameras} selectedLevel={quality.currentLevel} onLevelsReady={quality.onLevelsReady}
+    {shell.activeStage&&<CameraGrid key={shell.activeStage.stageId} eventId="e" cameras={shell.stageCameras} selectedHeight={quality.currentHeight} onLevelsReady={quality.onLevelsReady}
       globalMuted={audio.globalMuted} onGlobalMutedChange={audio.setGlobalMuted} audioCameraId={audio.effectiveAudioCameraId} audioTrackIndex={audio.effectiveAudioTrackIndex} onAudioCameraChange={audio.handleAudioCameraChange}
       volume={audio.volume} paused={shell.paused} viewMode={shell.effectiveViewMode} onViewModeChange={shell.setViewMode} mainCameraId={shell.effectiveMainCameraId} onMainCameraChange={shell.handleMainCameraChange}
       activeCameraIds={shell.activeCameraIds} librasCameraId={shell.librasInStage} pickerOpen={shell.cameraStripOpen} onToggleCamera={shell.toggleCamera} onClosePicker={()=>shell.setCameraStripOpen(false)} mode="live"

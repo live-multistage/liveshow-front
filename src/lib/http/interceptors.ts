@@ -1,6 +1,7 @@
 import type { AxiosInstance, InternalAxiosRequestConfig } from 'axios';
 import { isLocale } from '@live-show/i18n-messages';
 import { tokenStore } from '@/lib/auth/token-store';
+import { refreshAccessToken, RefreshFailedError } from '@/lib/auth/refresh-access-token';
 import { useImpersonationStore } from '@/features/platform-admin/impersonation/impersonation.store';
 import { getAttribution } from '@/lib/analytics/attribution';
 import { getAnalyticsConsent } from '@/lib/analytics/consent';
@@ -15,16 +16,8 @@ export function getUiLocale(): string | undefined {
   return isLocale(lang) ? lang : undefined;
 }
 
-// Thrown when the silent refresh itself fails (bad/expired refresh cookie,
-// network error, non-2xx from /api/auth/refresh). Exported so callers that
-// need to recognize "session is unrecoverably dead" — distinct from a
-// same-request 401/403 — can key on the class instead of a string literal.
-export class RefreshFailedError extends Error {
-  constructor() {
-    super('refresh_failed');
-    this.name = 'RefreshFailedError';
-  }
-}
+// Re-exported: callers recognize "session is unrecoverably dead" by this class.
+export { RefreshFailedError };
 
 // Reached when a 401 could not be refreshed — the session died mid-flow, so
 // carry where the user was and let login put them back. Auth pages are
@@ -44,17 +37,6 @@ function clearSession() {
     fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
     window.location.href = loginUrlPreservingLocation();
   }
-}
-
-let isRefreshing = false;
-let pendingQueue: Array<{
-  resolve: (token: string) => void;
-  reject: (err: unknown) => void;
-}> = [];
-
-function processQueue(error: unknown, token: string | null) {
-  pendingQueue.forEach((p) => (error ? p.reject(error) : p.resolve(token!)));
-  pendingQueue = [];
 }
 
 export function applyInterceptors(client: AxiosInstance) {
@@ -111,36 +93,18 @@ export function applyInterceptors(client: AxiosInstance) {
         return Promise.reject(error);
       }
 
-      if (isRefreshing) {
-        return new Promise((resolve, reject) => {
-          pendingQueue.push({
-            resolve: (token) => {
-              original.headers.set('Authorization', `Bearer ${token}`);
-              resolve(client(original));
-            },
-            reject,
-          });
-        });
-      }
-
       original._retry = true;
-      isRefreshing = true;
 
+      // Concurrent 401s all await the same shared refresh (single-flight).
       try {
-        const res = await fetch('/api/auth/refresh', { method: 'POST' });
-        if (!res.ok) throw new RefreshFailedError();
-
-        const data = await res.json() as { accessToken: string };
-        tokenStore.set(data.accessToken);
-        processQueue(null, data.accessToken);
-        original.headers.set('Authorization', `Bearer ${data.accessToken}`);
+        const token = await refreshAccessToken();
+        original.headers.set('Authorization', `Bearer ${token}`);
         return client(original);
       } catch (refreshError) {
-        processQueue(refreshError, null);
-        clearSession();
+        // Only a rejected refresh token ends the session; a 5xx or network
+        // blip surfaces as this request's error and the session survives.
+        if (!(refreshError instanceof RefreshFailedError) || refreshError.sessionExpired) clearSession();
         return Promise.reject(refreshError);
-      } finally {
-        isRefreshing = false;
       }
     },
   );

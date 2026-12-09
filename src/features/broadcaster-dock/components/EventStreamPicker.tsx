@@ -12,6 +12,7 @@ import styles from './Dock.module.scss';
 import { EventStreamCard } from './EventStreamCard';
 import { StreamCreateForm } from './StreamCreateForm';
 import { StageFeedManager } from './StageFeedManager';
+import { useStreamLabels } from '@/features/streams/utils/stream-labels';
 
 export interface ActiveStreamSelection {
   eventId: string;
@@ -27,6 +28,7 @@ interface EventStreamPickerProps {
 type Phase = 'stream-list' | 'create-stream' | 'stage-feed';
 
 export function EventStreamPicker({ callVendorRequest, onSelected, userId }: EventStreamPickerProps) {
+  const labels = useStreamLabels();
   const [eventId, setEventId] = useState<string | null>(null);
   const [phase, setPhase] = useState<Phase>('stream-list');
   const [selectedStream, setSelectedStream] = useState<StreamResponse | null>(null);
@@ -147,7 +149,7 @@ export function EventStreamPicker({ callVendorRequest, onSelected, userId }: Eve
       {streamsQuery.data?.map((stream) => (
         <EventStreamCard
           key={stream.id}
-          title={stream.title}
+          title={labels.stream(stream, streamsQuery.data)}
           statusBadge={
             stream.status === 'LIVE'
               ? { label: 'AO VIVO', variant: 'live' }

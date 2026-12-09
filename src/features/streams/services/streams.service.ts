@@ -4,7 +4,8 @@ import type {
   StreamResponse, StageResponse, FeedResponse, CameraResponse,
   CreateStreamRequest, CreateStageRequest, CreateFeedRequest, CreateCameraRequest,
   CameraIngestResponse, FeedIngestResponse, TranscodeJobResponse, UpdateStreamRequest,
-  StreamStatsResponse,
+  StreamStatsResponse, UpdateCameraRequest, ObsMultitrackConfig, ObsMultitrackEncoder,
+  QuickCreateStreamRequest, QuickCreateStreamResponse,
 } from '../types/stream.types';
 
 export const streamsService = {
@@ -50,6 +51,20 @@ export const streamsService = {
     await httpClient.delete(`/streams/${streamId}`);
   },
 
+  // ── Guided creation ───────────────────────────────────────────
+  // One transaction: stream › stages › one feed each › cameras, every name
+  // null. A failure leaves nothing behind.
+  quickCreate: async (eventId: string, payload: QuickCreateStreamRequest): Promise<QuickCreateStreamResponse> => {
+    const { data } = await httpClient.post<QuickCreateStreamResponse>(`/events/${eventId}/streams/quick`, payload);
+    return data;
+  },
+
+  // Removes the stream only while it is DRAFT and no camera ever sent a
+  // signal; otherwise 409 UNDO_NOT_ALLOWED.
+  undoCreate: async (streamId: string): Promise<void> => {
+    await httpClient.delete(`/streams/${streamId}`, { params: { undo: true } });
+  },
+
   // ── Lifecycle ─────────────────────────────────────────────────
   prepare: async (streamId: string): Promise<StreamResponse> => {
     const { data } = await httpClient.post<StreamResponse>(`/streams/${streamId}/prepare`);
@@ -87,6 +102,12 @@ export const streamsService = {
     return data;
   },
 
+  // name null = back to the localized default label.
+  renameStage: async (stageId: string, name: string | null): Promise<StageResponse> => {
+    const { data } = await httpClient.put<StageResponse>(`/stages/${stageId}`, { name });
+    return data;
+  },
+
   deleteStage: async (stageId: string): Promise<void> => {
     await httpClient.delete(`/stages/${stageId}`);
   },
@@ -99,6 +120,11 @@ export const streamsService = {
 
   createFeed: async (stageId: string, payload: CreateFeedRequest): Promise<FeedResponse> => {
     const { data } = await httpClient.post<FeedResponse>(`/stages/${stageId}/feeds`, payload);
+    return data;
+  },
+
+  renameFeed: async (feedId: string, name: string | null): Promise<FeedResponse> => {
+    const { data } = await httpClient.put<FeedResponse>(`/feeds/${feedId}`, { name });
     return data;
   },
 
@@ -136,8 +162,9 @@ export const streamsService = {
   },
 
   // thumbnailUrl: null clears it, reverting to the platform default poster.
-  updateCamera: async (cameraId: string, payload: { thumbnailUrl: string | null }): Promise<CameraResponse> => {
-    const { data } = await httpClient.patch<CameraResponse>(`/cameras/${cameraId}`, payload);
+  // The API route is PUT (partial body); PATCH has no handler.
+  updateCamera: async (cameraId: string, payload: UpdateCameraRequest): Promise<CameraResponse> => {
+    const { data } = await httpClient.put<CameraResponse>(`/cameras/${cameraId}`, payload);
     return data;
   },
 
@@ -150,6 +177,14 @@ export const streamsService = {
   // ── Ingest credentials (admin) ─────────────────────────────────
   getCameraIngest: async (cameraId: string): Promise<CameraIngestResponse> => {
     const { data } = await httpClient.get<CameraIngestResponse>(`/cameras/${cameraId}/ingest`);
+    return data;
+  },
+
+  // OBS "Multitrack video" JSON for a ladder-ready RTMPS publish.
+  getObsMultitrackConfig: async (cameraId: string, encoder: ObsMultitrackEncoder): Promise<ObsMultitrackConfig> => {
+    const { data } = await httpClient.get<ObsMultitrackConfig>(`/cameras/${cameraId}/ingest/obs-multitrack`, {
+      params: { encoder },
+    });
     return data;
   },
 

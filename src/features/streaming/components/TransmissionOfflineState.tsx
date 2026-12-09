@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import styles from './TransmissionOfflineState.module.scss';
 
 // Full-stage state for a granted transmission that is not on air yet.
+// `title` is already the display title (default name resolved by the caller).
 export function TransmissionOfflineState({ title }: { title: string }) {
   const t = useTranslations('player');
   return (

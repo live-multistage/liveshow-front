@@ -1,11 +1,12 @@
 'use client';
 
 import type { StreamResponse, StreamStatus } from '../types/stream.types';
+import { useStreamTitle } from '../queries/streams.queries';
 import styles from './StreamCard.module.scss';
 
 export const STATUS_LABEL: Record<StreamStatus, string> = {
   DRAFT:     'RASCUNHO',
-  READY:     'PRONTO',
+  READY:     'PREPARADA',
   LIVE:      'AO VIVO',
   ENDED:     'ENCERRADO',
   CANCELLED: 'CANCELADO',
@@ -19,6 +20,7 @@ interface Props {
 
 export function StreamCard({ stream, active, onClick }: Props) {
   const isLive = stream.status === 'LIVE';
+  const streamTitle = useStreamTitle(stream);
 
   return (
     <button
@@ -29,7 +31,7 @@ export function StreamCard({ stream, active, onClick }: Props) {
       {active && <div className={styles.glow} />}
 
       <div className={styles.top}>
-        <span className={styles.title}>{stream.title}</span>
+        <span className={styles.title}>{streamTitle}</span>
         {isLive ? (
           <span className={styles.liveBadge}>
             <span className={styles.liveDot} />

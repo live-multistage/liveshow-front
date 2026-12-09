@@ -56,6 +56,9 @@
 .heroBanner {
   position: relative;
   height: 440px;
+  // The blurred avatar backdrop is scaled 1.25x; unclipped it paints over the
+  // actions row below and swallows clicks on "Seguir".
+  overflow: hidden;
   background:
     radial-gradient(130% 120% at 78% 12%, rgba(152, 16, 250, .62), transparent 58%),
     radial-gradient(100% 120% at 8% 88%, rgba(255, 46, 158, .42), transparent 60%),

@@ -11,6 +11,7 @@ import { EventDashboardCard } from '@/features/events';
 import { useMyOrganizationsQuery } from '@/features/organizations/queries/get-my-organizations';
 import { canManageOrg } from '@/features/organizations/types/organization.types';
 import { useDashboardStats } from '../hooks/use-dashboard-stats';
+import { useRevenueSummary, formatRevenue } from '../hooks/use-revenue-summary';
 import { DashboardCharts } from './DashboardCharts';
 import { UpdatedIndicator } from './UpdatedIndicator';
 import { MonetizationCard } from './MonetizationCard';
@@ -25,6 +26,7 @@ export function OrganizerDashboard({ revenueShareEnabled = true }: Props) {
   const navigate = useNavigate();
   const { totalEvents, liveNow, upcoming, drafts, finished, events, recentEvents, isLoading, dataUpdatedAt, isFetching, refetch } =
     useDashboardStats();
+  const revenue = useRevenueSummary();
 
   // Ad partnerships are requested per-org — same "first org I can manage"
   // pick CouponsDashboard uses, since this overview isn't scoped to one org.
@@ -87,7 +89,9 @@ export function OrganizerDashboard({ revenueShareEnabled = true }: Props) {
         </div>
 
         <div className={styles.card}>
-          <p className={styles.cardValue}>—</p>
+          {revenue.isLoading
+            ? <Skeleton className={styles.valueSkeleton} />
+            : <p className={styles.cardValue}>{formatRevenue(revenue.total, revenue.currency)}</p>}
           <p className={styles.cardLabel}>{t('revenue')}</p>
           <p className={styles.cardHint}>{t('organizer.revenueHint')}</p>
         </div>

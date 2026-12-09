@@ -1,0 +1,20 @@
+@use '../../../styles/_variables' as *;
+
+// Seven columns don't fit a phone: the `fr` tracks collapsed to 0 and the
+// event title vanished. Below $sm each row stacks into a card instead.
+.cols {
+  grid-template-columns: 1.8fr 1.1fr .7fr .8fr 1.05fr .85fr auto;
+
+  @media (max-width: $sm) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+}
+
+.head {
+  @media (max-width: $sm) { display: none; }
+}
+
+.actions {
+  @media (max-width: $sm) { justify-content: flex-start; }
+}
