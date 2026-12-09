@@ -47,10 +47,13 @@ describe('organizationService image upload', () => {
     await expect(organizationService.uploadLogo('org-1', file)).resolves.toEqual(org);
 
     expect(post).toHaveBeenCalledTimes(1);
-    const [url, body] = post.mock.calls[0] as [string, FormData];
+    const [url, body, config] = post.mock.calls[0] as [string, FormData, { headers: Record<string, string> }];
     expect(url).toBe('/organizations/org-1/logo');
     expect(body).toBeInstanceOf(FormData);
     expect(body.get('file')).toBe(file);
+    // The client default is application/json; without this override the multer
+    // route sees no multipart body and answers "File is required".
+    expect(config.headers['Content-Type']).toBe('multipart/form-data');
   });
 
   it('uploadBanner posts to the banner route', async () => {

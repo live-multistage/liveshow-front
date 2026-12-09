@@ -21,7 +21,9 @@ const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 async function uploadOrganizationImage(path: string, file: File): Promise<OrganizationResponse> {
   const form = new FormData();
   form.append('file', file);
-  const { data } = await httpClient.post<OrganizationResponse>(path, form);
+  const { data } = await httpClient.post<OrganizationResponse>(path, form, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
   return data;
 }
 
