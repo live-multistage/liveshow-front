@@ -1875,7 +1875,16 @@
       "serverErrorConflict": "Esta organización ya tiene una cuenta Asaas conectada.",
       "serverErrorUnavailable": "Pix y tarjeta BR aún no están habilitados en esta plataforma.",
       "serverErrorGeneric": "No se pudo enviar el registro. Intenta de nuevo."
-    }
+    },
+    "bannerLabel": "Banner",
+    "logoLabel": "Foto de perfil",
+    "changeBanner": "Cambiar banner",
+    "changeLogo": "Cambiar foto",
+    "imageEmpty": "No hay imagen subida",
+    "uploadingImage": "Subiendo...",
+    "imageTypeInvalid": "Sube una imagen JPEG, PNG, WebP o GIF.",
+    "imageTooBig": "La imagen debe tener como máximo 5 MB.",
+    "imageUploadFailed": "No se pudo subir la imagen. Inténtalo de nuevo."
   },
   "platformAdmin": {
     "tabPending": "Pendientes",
