@@ -78,9 +78,9 @@ const nextConfig: NextConfig = {
         hostname: 'picsum.photos',
       },
       {
+        // Any port: scripts/agent-env serves each branch's API on its own 41nn port.
         protocol: 'http',
         hostname: 'localhost',
-        port: '8080',
         pathname: '/uploads/**',
       },
       // Windows lab MinIO: uploads served to dev.showon.io point straight at it.

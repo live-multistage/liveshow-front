@@ -1,6 +1,11 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
+const { imagesSection, members } = vi.hoisted(() => ({
+  imagesSection: vi.fn(),
+  members: { current: [] as Array<{ userId: string; role: string }> },
+}));
+
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ replace: vi.fn() }),
@@ -12,6 +17,15 @@ vi.mock('../components/OrganizationHeader', () => ({ OrganizationHeader: () => n
 vi.mock('../components/OrganizationForm', () => ({ OrganizationForm: () => <form aria-label="general" /> }));
 vi.mock('../components/StripeConnectSection', () => ({ StripeConnectSection: () => null }));
 vi.mock('../components/LedgerBalanceSection', () => ({ LedgerBalanceSection: () => null }));
+vi.mock('../components/OrganizationImagesSection', () => ({
+  OrganizationImagesSection: (props: { canManage: boolean }) => {
+    imagesSection(props);
+    return <div aria-label="images" />;
+  },
+}));
+vi.mock('../hooks/use-organization-members', () => ({
+  useOrganizationMembers: () => ({ data: members.current }),
+}));
 vi.mock('../hooks/use-update-organization', () => ({
   useUpdateOrganization: () => ({ mutate: vi.fn(), isPending: false, error: null }),
 }));
@@ -25,10 +39,12 @@ vi.mock('../hooks/use-organizations', () => ({
 
 import { SettingsPage } from './SettingsPage';
 
-// Owner decision (QA 2026-12-05, option a): until the API has an org settings
-// contract, only the sections that actually save are shown.
+// Owner decision (QA 2026-12-05, option a): only sections that actually save are
+// shown. The visual identity section saves now (logo/banner upload), so it is back;
+// contact and identity still have no save contract and stay hidden.
 describe('SettingsPage', () => {
   it('keeps the general form and payouts', () => {
+    members.current = [{ userId: 'owner-1', role: 'OWNER' }];
     render(<SettingsPage organizationId="org-1" />);
 
     expect(screen.getByText('sectionGeneral')).toBeInTheDocument();
@@ -36,10 +52,33 @@ describe('SettingsPage', () => {
     expect(screen.getByText('sectionPayouts')).toBeInTheDocument();
   });
 
-  it('hides the logo/banner, contact and identity sections that saved nothing', () => {
+  it('shows the visual identity section with the image uploader', () => {
+    members.current = [{ userId: 'owner-1', role: 'OWNER' }];
     render(<SettingsPage organizationId="org-1" />);
 
-    expect(screen.queryByText('sectionVisual')).not.toBeInTheDocument();
+    expect(screen.getByText('sectionVisual')).toBeInTheDocument();
+    expect(screen.getByLabelText('images')).toBeInTheDocument();
+  });
+
+  it('lets an owner or admin manage images', () => {
+    members.current = [{ userId: 'owner-1', role: 'ADMIN' }];
+    render(<SettingsPage organizationId="org-1" />);
+
+    expect(imagesSection).toHaveBeenLastCalledWith(expect.objectContaining({ canManage: true }));
+  });
+
+  it('shows the images read-only to a member who is not OWNER or ADMIN', () => {
+    members.current = [{ userId: 'owner-1', role: 'VIEWER' }];
+    render(<SettingsPage organizationId="org-1" />);
+
+    expect(screen.getByLabelText('images')).toBeInTheDocument();
+    expect(imagesSection).toHaveBeenLastCalledWith(expect.objectContaining({ canManage: false }));
+  });
+
+  it('still hides the contact and identity sections that saved nothing', () => {
+    members.current = [{ userId: 'owner-1', role: 'OWNER' }];
+    render(<SettingsPage organizationId="org-1" />);
+
     expect(screen.queryByText('sectionContact')).not.toBeInTheDocument();
     expect(screen.queryByText('sectionIdentity')).not.toBeInTheDocument();
   });

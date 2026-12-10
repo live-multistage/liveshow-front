@@ -1875,7 +1875,16 @@
       "serverErrorConflict": "This organization already has an Asaas account connected.",
       "serverErrorUnavailable": "Pix and BR card are not enabled on this platform yet.",
       "serverErrorGeneric": "Couldn't submit the registration. Please try again."
-    }
+    },
+    "bannerLabel": "Banner",
+    "logoLabel": "Profile photo",
+    "changeBanner": "Change banner",
+    "changeLogo": "Change photo",
+    "imageEmpty": "No image uploaded",
+    "uploadingImage": "Uploading...",
+    "imageTypeInvalid": "Upload a JPEG, PNG, WebP or GIF image.",
+    "imageTooBig": "The image must be 5 MB or smaller.",
+    "imageUploadFailed": "Could not upload the image. Try again."
   },
   "platformAdmin": {
     "tabPending": "Pending",

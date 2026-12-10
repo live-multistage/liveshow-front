@@ -9,8 +9,11 @@ import { OrganizationHeader } from '../components/OrganizationHeader';
 import { OrganizationForm } from '../components/OrganizationForm';
 import { StripeConnectSection } from '../components/StripeConnectSection';
 import { LedgerBalanceSection } from '../components/LedgerBalanceSection';
+import { OrganizationImagesSection } from '../components/OrganizationImagesSection';
 import { useOrganization } from '../hooks/use-organizations';
+import { useOrganizationMembers } from '../hooks/use-organization-members';
 import { useUpdateOrganization } from '../hooks/use-update-organization';
+import { canManageOrg } from '../types/organization.types';
 import type { CreateOrganizationValues } from '../schemas/create-organization.schema';
 import styles from './SettingsPage.module.scss';
 
@@ -29,6 +32,7 @@ export function SettingsPage({ organizationId }: Props) {
 
   const { data: org, isLoading: orgLoading, isError: orgError } = useOrganization(organizationId);
   const updateMutation = useUpdateOrganization(organizationId);
+  const { data: members = [] } = useOrganizationMembers(organizationId);
 
   const [stripeBanner, setStripeBanner] = useState<StripeBannerState>(null);
   const bannerClearedRef = useRef(false);
@@ -56,6 +60,7 @@ export function SettingsPage({ organizationId }: Props) {
   }
 
   const isOwner = user?.id === org.ownerId;
+  const canManageImages = members.some((m) => m.userId === user?.id && canManageOrg(m.role));
 
   return (
     <div className={styles.page}>
@@ -78,6 +83,13 @@ export function SettingsPage({ organizationId }: Props) {
               organizationId={organizationId}
               initialSlug={org.slug}
             />
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>{t('sectionVisual')}</h2>
+          <div className={styles.sectionBody}>
+            <OrganizationImagesSection organization={org} canManage={canManageImages} />
           </div>
         </section>
 
