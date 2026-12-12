@@ -632,7 +632,7 @@
       "EVENT_NOT_PURCHASABLE": "Um dos eventos não está mais disponível para compra.",
       "ALREADY_OWNED": "Você já tem ingresso para este evento. Ele está em Meus ingressos.",
       "ORDER_REQUEST_IN_PROGRESS": "Já estamos abrindo seu pagamento. Aguarde um instante — não recarregue a página.",
-      "PENDING_PAYMENT_IN_PROGRESS": "Você já tem um pagamento em andamento. Se acabou de pagar, aguarde alguns instantes: o ingresso aparece em Meus ingressos assim que a confirmação chegar.",
+      "PENDING_PAYMENT_IN_PROGRESS": "Já existe um pagamento em andamento para este carrinho. Conclua-o ou aguarde alguns minutos.",
       "GENERIC": "Não foi possível iniciar o pagamento. Tente novamente.",
       "MOBILE_CHECKOUT_DISABLED": "A compra pelo app não está disponível na sua região. Finalize pelo site.",
       "SHEET_FAILED": "Não foi possível abrir o pagamento. Tente novamente.",
@@ -641,9 +641,10 @@
       "PURCHASE_NOT_VALID": "Não foi possível validar essa compra. Fale com o suporte pela Central de Ajuda.",
       "PLAY_BILLING_DISABLED": "O pagamento pelo Google Play não está disponível aqui. Use o cartão.",
       "PLAY_UNAVAILABLE": "Não foi possível abrir o Google Play. Tente de novo ou use o cartão.",
-      "TAX_DOCUMENT_REQUIRED": "Informe seu CPF para pagar com Pix ou cartão.",
-      "ASAAS_NOT_AVAILABLE": "Pix e cartão não estão disponíveis para este pedido. Escolha outra forma de pagamento.",
-      "PAYMENT_GATEWAY_ERROR": "Não conseguimos iniciar o pagamento. Tente novamente em instantes."
+      "TAX_DOCUMENT_REQUIRED": "Informe seu CPF para pagar com Pix ou cartão nacional.",
+      "ASAAS_NOT_AVAILABLE": "Pix e cartão nacional estão indisponíveis para este pedido. Você pode pagar com cartão internacional.",
+      "ASAAS_MARGIN_TOO_LOW": "Este pedido não pode ser pago com Pix ou cartão nacional. Você pode pagar com cartão internacional.",
+      "PAYMENT_GATEWAY_ERROR": "Não conseguimos falar com o meio de pagamento. Tente de novo em instantes."
     },
     "buyerDocument": {
       "label": "CPF ou CNPJ (opcional)",

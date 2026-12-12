@@ -634,16 +634,17 @@
       "EVENT_NOT_PURCHASABLE": "One of the events is no longer available for purchase.",
       "ALREADY_OWNED": "You already have a ticket for this event. It's in My tickets.",
       "ORDER_REQUEST_IN_PROGRESS": "We're already opening your payment. Hold on a moment — don't reload the page.",
-      "PENDING_PAYMENT_IN_PROGRESS": "You already have a payment in progress. If you just paid, wait a moment — the ticket shows up in My tickets as soon as it is confirmed.",
+      "PENDING_PAYMENT_IN_PROGRESS": "A payment is already in progress for this cart. Complete it or wait a few minutes.",
       "GENERIC": "Could not start the payment. Please try again.",
       "PURCHASE_TOKEN_MISMATCH": "We couldn't match that purchase to your order. Please contact support through the Help Centre.",
       "PURCHASE_PENDING": "Google is still processing your purchase. We'll unlock your ticket as soon as it clears.",
       "PURCHASE_NOT_VALID": "We couldn't validate that purchase. Please contact support through the Help Centre.",
       "PLAY_BILLING_DISABLED": "Google Play payment isn't available here. Please pay by card.",
       "PLAY_UNAVAILABLE": "We couldn't open Google Play. Try again or pay by card.",
-      "TAX_DOCUMENT_REQUIRED": "Enter your CPF to pay with Pix or card.",
-      "ASAAS_NOT_AVAILABLE": "Pix and card are not available for this order. Choose another payment method.",
-      "PAYMENT_GATEWAY_ERROR": "We couldn't start the payment. Please try again shortly."
+      "TAX_DOCUMENT_REQUIRED": "Enter your CPF to pay with Pix or a national card.",
+      "ASAAS_NOT_AVAILABLE": "Pix and national cards are unavailable for this order. You can pay with an international card.",
+      "ASAAS_MARGIN_TOO_LOW": "This order cannot be paid with Pix or a national card. You can pay with an international card.",
+      "PAYMENT_GATEWAY_ERROR": "We couldn't reach the payment provider. Try again in a moment."
     },
     "buyerDocument": {
       "label": "CPF or CNPJ (optional)",

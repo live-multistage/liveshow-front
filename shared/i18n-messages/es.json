@@ -634,16 +634,17 @@
       "EVENT_NOT_PURCHASABLE": "Uno de los eventos ya no está disponible para la compra.",
       "ALREADY_OWNED": "Ya tienes una entrada para este evento. Está en Mis entradas.",
       "ORDER_REQUEST_IN_PROGRESS": "Ya estamos abriendo tu pago. Espera un momento — no recargues la página.",
-      "PENDING_PAYMENT_IN_PROGRESS": "Ya tienes un pago en curso. Si acabas de pagar, espera unos instantes: la entrada aparece en Mis entradas en cuanto se confirme.",
+      "PENDING_PAYMENT_IN_PROGRESS": "Ya hay un pago en curso para este carrito. Complétalo o espera unos minutos.",
       "GENERIC": "No se pudo iniciar el pago. Inténtalo de nuevo.",
       "PURCHASE_TOKEN_MISMATCH": "No pudimos vincular esa compra con tu pedido. Contacta al soporte desde el Centro de Ayuda.",
       "PURCHASE_PENDING": "Google todavía está procesando tu compra. Liberaremos tu entrada en cuanto se confirme.",
       "PURCHASE_NOT_VALID": "No pudimos validar esa compra. Contacta al soporte desde el Centro de Ayuda.",
       "PLAY_BILLING_DISABLED": "El pago con Google Play no está disponible aquí. Paga con tarjeta.",
       "PLAY_UNAVAILABLE": "No pudimos abrir Google Play. Inténtalo de nuevo o paga con tarjeta.",
-      "TAX_DOCUMENT_REQUIRED": "Ingresa tu CPF para pagar con Pix o tarjeta.",
-      "ASAAS_NOT_AVAILABLE": "Pix y tarjeta no están disponibles para este pedido. Elige otro método de pago.",
-      "PAYMENT_GATEWAY_ERROR": "No pudimos iniciar el pago. Inténtalo de nuevo en unos instantes."
+      "TAX_DOCUMENT_REQUIRED": "Ingresa tu CPF para pagar con Pix o tarjeta nacional.",
+      "ASAAS_NOT_AVAILABLE": "Pix y tarjeta nacional no están disponibles para este pedido. Puedes pagar con tarjeta internacional.",
+      "ASAAS_MARGIN_TOO_LOW": "Este pedido no se puede pagar con Pix ni tarjeta nacional. Puedes pagar con tarjeta internacional.",
+      "PAYMENT_GATEWAY_ERROR": "No pudimos comunicarnos con el medio de pago. Inténtalo de nuevo en unos instantes."
     },
     "buyerDocument": {
       "label": "CPF o CNPJ (opcional)",
