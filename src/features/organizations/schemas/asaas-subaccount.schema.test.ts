@@ -66,10 +66,22 @@ describe('toCreateAsaasSubaccountRequest', () => {
     expect(body).toEqual(expect.objectContaining({ cpfCnpj: '11222333000181', mobilePhone: '11999990000', postalCode: '01000000' }));
   });
 
-  it('leaves out the company type for a CPF holder', () => {
-    const body = toCreateAsaasSubaccountRequest({ ...cnpj, cpfCnpj: '52998224725', companyType: undefined, birthDate: '1990-05-16' });
+  it('leaves out the company type for a CPF holder, even one left over from a CNPJ', () => {
+    const body = toCreateAsaasSubaccountRequest({
+      ...cnpj,
+      cpfCnpj: '52998224725',
+      companyType: 'MEI',
+      birthDate: '1990-05-16',
+    } as AsaasSubaccountForm);
 
     expect(body.companyType).toBeUndefined();
     expect(body.birthDate).toBe('1990-05-16');
+  });
+
+  it('leaves out the birth date for a CNPJ holder, even one left over from a CPF', () => {
+    const body = toCreateAsaasSubaccountRequest({ ...cnpj, birthDate: '1990-05-16' } as AsaasSubaccountForm);
+
+    expect(body.birthDate).toBeUndefined();
+    expect(body.companyType).toBe('LIMITED');
   });
 });

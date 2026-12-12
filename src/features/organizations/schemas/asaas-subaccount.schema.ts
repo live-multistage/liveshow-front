@@ -54,12 +54,15 @@ export type AsaasSubaccountForm = z.input<typeof asaasSubaccountSchema>;
 // digits-only rules in one place, whatever the form handed over.
 export function toCreateAsaasSubaccountRequest(input: AsaasSubaccountForm): CreateAsaasSubaccountRequest {
   const v = asaasSubaccountSchema.parse(input);
+  // The form keeps both fields when the document switches kind, so only the one that
+  // belongs to this document is sent: company type for CNPJ, birth date for CPF.
+  const isCnpj = v.cpfCnpj.length === 14;
   return {
     name: v.name,
     email: v.email,
     cpfCnpj: v.cpfCnpj,
-    companyType: v.companyType,
-    birthDate: v.birthDate,
+    companyType: isCnpj ? v.companyType : undefined,
+    birthDate: isCnpj ? undefined : v.birthDate,
     mobilePhone: v.mobilePhone,
     address: v.address,
     addressNumber: v.addressNumber,
