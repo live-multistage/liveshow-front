@@ -604,6 +604,8 @@
     "payButtonNeutral": "Complete purchase",
     "pay": "Pay {amount}",
     "payPix": "Generate Pix · {amount}",
+    "payInternational": "Pay with international card",
+    "cardRedirectNotice": "You'll complete the payment on Asaas' secure page.",
     "paying": "Processing…",
     "payWith": "Secure payment via Stripe",
     "play": {

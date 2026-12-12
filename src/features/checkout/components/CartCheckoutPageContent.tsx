@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useQueryClient } from '@tanstack/react-query';
-import { Shield, AlertCircle } from 'lucide-react';
+import { Shield, AlertCircle, AlertTriangle, Globe } from 'lucide-react';
 import { formatPrice } from '@/features/events/utils/event-formatters';
 import { useAuth, useUpdateProfileMutation } from '@/features/account';
 import { useCartQuery } from '@/features/cart';
@@ -14,6 +14,7 @@ import { checkoutService } from '../services/checkout.service';
 import { cartIdempotencyKey } from '../utils/idempotency-key';
 import type { PlaceOrderRequest } from '../types/checkout.types';
 import { paymentChoiceOf, visiblePaymentMethods } from '../utils/payment-choice';
+import { ASAAS_ORDER_ERROR_KEYS, canFallbackToStripe } from '../utils/order-error';
 import {
   usePaymentMethodsQuery,
   usePaymentOptionsQuery,
@@ -36,6 +37,7 @@ const PAY_ERROR_KEYS: Record<string, string> = {
   ORDER_REQUEST_IN_PROGRESS: 'errors.ORDER_REQUEST_IN_PROGRESS',
   EVENT_NOT_PURCHASABLE: 'errors.EVENT_NOT_PURCHASABLE',
   TICKET_SOLD_OUT: 'errors.EVENT_NOT_PURCHASABLE',
+  ...ASAAS_ORDER_ERROR_KEYS,
 };
 
 // The tracking plan's payment_method_selected/payment_submitted only cover the
@@ -98,7 +100,10 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
   }, [cart, items.length, totalAmount, track, isLoggedIn]);
 
   const [selectedMethodId, setSelectedMethodId] = useState<string | null>(null);
-  const [payErrorMsg, setPayErrorMsg] = useState<string | null>(null);
+  const [payError, setPayError] = useState<{ message: string; code: string | null } | null>(null);
+  // TAX_DOCUMENT_REQUIRED is shown on the CPF field itself, not in the banner.
+  const [documentRejected, setDocumentRejected] = useState(false);
+  const documentInputRef = useRef<HTMLInputElement>(null);
   const [coupon, setCoupon] = useState<{ code: string; discountAmount: number } | null>(null);
   const [doc, setDoc] = useState({ value: user?.taxDocument ?? '', valid: true });
 
@@ -161,14 +166,14 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
   const handlePay = async () => {
     if (!selectedMethod || !choice || items.length === 0 || submitting || submittingRef.current) return;
     submittingRef.current = true;
-    setPayErrorMsg(null);
+    setPayError(null);
 
     if (showDocument && doc.value && doc.value !== user?.taxDocument) {
       try {
         await updateProfile.mutateAsync({ taxDocument: doc.value });
       } catch {
         submittingRef.current = false;
-        setPayErrorMsg(t('buyerDocument.saveError'));
+        setPayError({ message: t('buyerDocument.saveError'), code: null });
         return;
       }
     }
@@ -223,12 +228,32 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
           // pending is correct — the order exists, unpaid.
           router.push(`/checkout/pending?orderId=${order.id}&method=${selectedMethod.type}`);
         },
-        onError: (e) => setPayErrorMsg(payErrorMessage(normalizeError(e), t)),
+        onError: (e) => {
+          const error = normalizeError(e);
+          if (error.code === 'TAX_DOCUMENT_REQUIRED') {
+            setDocumentRejected(true);
+            documentInputRef.current?.focus();
+            return;
+          }
+          setPayError({ message: payErrorMessage(error, t), code: error.code ?? null });
+        },
         onSettled: () => {
           submittingRef.current = false;
         },
       },
     );
+  };
+
+  const internationalCard = methods.find((m) => m.provider === 'STRIPE' && m.type === 'CREDIT_CARD');
+
+  const selectMethod = (id: string) => {
+    setSelectedMethodId(id);
+    setPayError(null);
+    setDocumentRejected(false);
+    const method = methods.find((m) => m.id === id);
+    if (method && isTrackedPaymentMethod(method.type)) {
+      track('payment_method_selected', { method: method.type });
+    }
   };
 
   const isLoading = authLoading || cartLoading || paymentMethods.isLoading || paymentOptions.isLoading;
@@ -292,32 +317,50 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
           <section className={styles.main}>
             <h1 className={styles.title}>{t('paymentTitle')}</h1>
 
-            {payErrorMsg && (
-              <div className={styles.error} role="alert">
-                <AlertCircle size={20} />
-                <p>{payErrorMsg}</p>
-              </div>
-            )}
+            {payError &&
+              (canFallbackToStripe(payError.code) ? (
+                <div className={styles.warning} role="alert">
+                  <div className={styles.warningRow}>
+                    <AlertTriangle size={20} aria-hidden />
+                    <p>{payError.message}</p>
+                  </div>
+                  {internationalCard && (
+                    <button type="button" className={styles.ghostButton} onClick={() => selectMethod(internationalCard.id)}>
+                      <Globe size={16} aria-hidden />
+                      {t('payInternational')}
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <div className={styles.error} role="alert">
+                  <AlertCircle size={20} />
+                  <p>{payError.message}</p>
+                </div>
+              ))}
 
             <PaymentMethodSelector
               methods={methods}
               selected={selectedMethodId}
-              onChange={(id) => {
-                setSelectedMethodId(id);
-                const method = methods.find((m) => m.id === id);
-                if (method && isTrackedPaymentMethod(method.type)) {
-                  track('payment_method_selected', { method: method.type });
-                }
-              }}
+              onChange={selectMethod}
               isLoading={paymentMethods.isLoading || paymentOptions.isLoading}
             />
+
+            {choice?.provider === 'ASAAS' && choice.method === 'CREDIT_CARD' && (
+              <p className={styles.noteRow}>
+                <Shield size={16} aria-hidden />
+                {t('cardRedirectNotice')}
+              </p>
+            )}
 
             {showDocument && (
               <section className={styles.buyerSection}>
                 <p className={styles.label}>{t('buyerSection')}</p>
                 <BuyerDocumentField
                   value={doc.value}
-                  onChange={setDoc}
+                  onChange={(next) => {
+                    setDoc(next);
+                    setDocumentRejected(false);
+                  }}
                   labels={
                     documentRequired
                       ? {
@@ -331,7 +374,8 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
                           invalid: t('buyerDocument.invalid'),
                         }
                   }
-                  error={documentMissing ? t('errors.TAX_DOCUMENT_REQUIRED') : undefined}
+                  error={documentMissing || documentRejected ? t('errors.TAX_DOCUMENT_REQUIRED') : undefined}
+                  inputRef={documentInputRef}
                 />
               </section>
             )}

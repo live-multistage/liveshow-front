@@ -254,6 +254,68 @@ $mobile-max: 820px;
   color: $error;
 }
 
+.warning {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid rgba(251, 191, 36, .35);
+  border-radius: 14px;
+  background: rgba(251, 191, 36, .08);
+  color: #fde68a;
+  font-size: 14px;
+
+  p {
+    margin: 0;
+  }
+}
+
+.warningRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  svg {
+    flex-shrink: 0;
+    color: $warning;
+  }
+}
+
+.ghostButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 12px;
+  background: transparent;
+  color: $text-primary;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $action;
+    outline-offset: 2px;
+  }
+}
+
+.noteRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: $text-muted;
+  font-size: 13px;
+
+  svg {
+    flex-shrink: 0;
+    color: $accent-text;
+  }
+}
+
 @keyframes shimmer {
   0%   { background-position: 100% 0; }
   100% { background-position: -100% 0; }

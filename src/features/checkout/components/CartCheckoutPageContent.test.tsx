@@ -700,6 +700,122 @@ describe('CartCheckoutPageContent — CPF for Asaas methods', () => {
   });
 });
 
+describe('CartCheckoutPageContent — Asaas errors', () => {
+  const ASAAS_NOT_AVAILABLE_COPY =
+    'Pix e cartão nacional estão indisponíveis para este pedido. Você pode pagar com cartão internacional.';
+  const MARGIN_TOO_LOW_COPY =
+    'Este pedido não pode ser pago com Pix ou cartão nacional. Você pode pagar com cartão internacional.';
+
+  function rejectOrder(status: number, code: string) {
+    stubPlaceOrder(async () => {
+      throw new AxiosError('order rejected', undefined, undefined, undefined, {
+        status,
+        data: { code, message: 'order rejected' },
+      } as never);
+    });
+  }
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    track.mockClear();
+    sessionStorage.clear();
+    mockedAuth.mockReturnValue({
+      isLoggedIn: true,
+      isLoading: false,
+      user: { taxDocument: '52998224725' },
+    } as unknown as ReturnType<typeof useAuth>);
+    mockedCart.mockReturnValue({ data: cart, isLoading: false } as ReturnType<typeof useCartQuery>);
+    mockedUpdateProfile.mockReturnValue({
+      mutateAsync: vi.fn().mockResolvedValue(undefined),
+      isPending: false,
+    } as unknown as ReturnType<typeof useUpdateProfileMutation>);
+    mockedPlaceOrder.mockReturnValue({
+      mutate: vi.fn(),
+      isPending: false,
+    } as unknown as ReturnType<typeof usePlaceOrderMutation>);
+    mockedPaymentMethods.mockReturnValue({
+      data: [stripeIntl, asaasPix, asaasCard],
+      isLoading: false,
+    } as ReturnType<typeof usePaymentMethodsQuery>);
+    mockedPaymentOptions.mockReturnValue({
+      data: optionsWith({ pix: true, card: true }),
+      isLoading: false,
+      isError: false,
+    } as unknown as ReturnType<typeof usePaymentOptionsQuery>);
+    Object.defineProperty(window, 'location', { value: { href: '', assign: vi.fn() }, writable: true });
+  });
+
+  it.each([
+    ['ASAAS_NOT_AVAILABLE', 409, ASAAS_NOT_AVAILABLE_COPY],
+    ['ASAAS_MARGIN_TOO_LOW', 422, MARGIN_TOO_LOW_COPY],
+  ])('shows one message and moves to the international card on %s', async (code, status, copy) => {
+    rejectOrder(status, code);
+
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /Pix/ }));
+    await userEvent.click(screen.getByRole('button', { name: /^Gerar Pix/ }));
+    expect(await screen.findByText(copy)).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Pagar com cartão internacional' }));
+
+    expect(screen.getByRole('radio', { name: /^Cartão internacional/ })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.queryByText(copy)).not.toBeInTheDocument();
+  });
+
+  it('shows the in-progress message without the international card switch', async () => {
+    rejectOrder(409, 'PENDING_PAYMENT_IN_PROGRESS');
+
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /Pix/ }));
+    await userEvent.click(screen.getByRole('button', { name: /^Gerar Pix/ }));
+
+    expect(
+      await screen.findByText('Já existe um pagamento em andamento para este carrinho. Conclua-o ou aguarde alguns minutos.'),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Pagar com cartão internacional' })).not.toBeInTheDocument();
+  });
+
+  it('focuses the CPF with its message when the API asks for a tax document', async () => {
+    rejectOrder(422, 'TAX_DOCUMENT_REQUIRED');
+
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /Pix/ }));
+    await userEvent.click(screen.getByRole('button', { name: /^Gerar Pix/ }));
+
+    await vi.waitFor(() => expect(screen.getByLabelText('CPF do comprador')).toHaveFocus());
+    expect(screen.getByText('Informe seu CPF para pagar com Pix ou cartão nacional.')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('offers no international card switch when the Stripe card is not on the list', async () => {
+    rejectOrder(409, 'ASAAS_NOT_AVAILABLE');
+    mockedPaymentMethods.mockReturnValue({
+      data: [asaasPix],
+      isLoading: false,
+    } as ReturnType<typeof usePaymentMethodsQuery>);
+
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /Pix/ }));
+    await userEvent.click(screen.getByRole('button', { name: /^Gerar Pix/ }));
+
+    expect(await screen.findByText(ASAAS_NOT_AVAILABLE_COPY)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Pagar com cartão internacional' })).not.toBeInTheDocument();
+  });
+
+  it('tells the buyer the Asaas card continues on the Asaas page', async () => {
+    renderPage();
+
+    expect(screen.queryByText('Você vai concluir o pagamento na página segura do Asaas.')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('radio', { name: /^Cartão de crédito/ }));
+
+    expect(screen.getByText('Você vai concluir o pagamento na página segura do Asaas.')).toBeInTheDocument();
+  });
+});
+
 describe('web order provider schema', () => {
   // The browser has no Play Billing and no way to complete a PLAY_BILLING
   // action. Widening the contract for the app must not make it POSSIBLE for
