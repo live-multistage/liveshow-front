@@ -678,6 +678,7 @@
       "generating": "Generating Pix code…",
       "errorTitle": "We couldn't load the Pix code.",
       "errorDesc": "Check your connection and try again. Your order is still reserved.",
+      "unavailable": "We could not find the Pix for this order. Check its status in My tickets.",
       "retryButton": "Try again",
       "regenerate": "Generate new Pix"
     },

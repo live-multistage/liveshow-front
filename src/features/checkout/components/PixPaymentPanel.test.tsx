@@ -121,7 +121,7 @@ describe('PixPaymentPanel', () => {
 
   it('explains a payment already in progress without offering a retry', () => {
     renderPanel({
-      kind: 'blocked',
+      kind: 'unavailable',
       message: 'Já existe um pagamento em andamento para este carrinho. Conclua-o ou aguarde alguns minutos.',
     });
 

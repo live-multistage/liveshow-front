@@ -8,11 +8,11 @@ import { useCountdown } from '../hooks/use-countdown';
 import type { PixQrAction } from '../types/checkout.types';
 import styles from './PixPaymentPanel.module.scss';
 
-// `blocked` is the 409 "a payment is already in progress": the buyer must wait, a retry cannot help.
+// `unavailable` is a state a retry cannot fix: a payment already in progress (409), or a QR that is gone (404).
 export type PixPanelState =
   | { kind: 'loading' }
   | { kind: 'error' }
-  | { kind: 'blocked'; message: string }
+  | { kind: 'unavailable'; message: string }
   | { kind: 'ready'; action: PixQrAction };
 
 interface Props {
@@ -44,7 +44,7 @@ export function PixPaymentPanel({ state, amountLabel, orderCode, orderExpiresAt,
           </button>
         </PixMessage>
       )}
-      {state.kind === 'blocked' && <PixMessage title={state.message} tone="warning" />}
+      {state.kind === 'unavailable' && <PixMessage title={state.message} tone="warning" />}
       {state.kind === 'ready' && <PixReady action={state.action} orderExpiresAt={orderExpiresAt} />}
 
       <Link href="/checkout" className={styles.backLink}>

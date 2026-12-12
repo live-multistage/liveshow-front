@@ -678,6 +678,7 @@
       "generating": "Generando código Pix…",
       "errorTitle": "No pudimos cargar el código Pix.",
       "errorDesc": "Revisa tu conexión e inténtalo de nuevo. Tu pedido sigue reservado.",
+      "unavailable": "No encontramos el Pix de este pedido. Consulta su estado en Mis entradas.",
       "retryButton": "Intentar de nuevo",
       "regenerate": "Generar nuevo Pix"
     },

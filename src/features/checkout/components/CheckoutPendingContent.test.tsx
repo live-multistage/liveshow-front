@@ -66,6 +66,7 @@ function renderWithOrder(order: OrderView | undefined, method?: string) {
   mockedOrderQuery.mockReturnValue({
     data: order,
     pollingExpired: false,
+    refetch: vi.fn(),
   } as unknown as ReturnType<typeof useOrderQuery>);
   render(<CheckoutPendingContent orderId="order-1" method={method} />);
 }
@@ -203,6 +204,41 @@ describe('CheckoutPendingContent', () => {
       expect(
         screen.getByText('Já existe um pagamento em andamento para este carrinho. Conclua-o ou aguarde alguns minutos.'),
       ).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Tentar de novo' })).not.toBeInTheDocument();
+    });
+
+    it('a missing QR (404) asks the order again, so its status decides where the buyer goes', () => {
+      const refetchOrder = vi.fn();
+      mockedOrderQuery.mockReturnValue({
+        data: pixOrder,
+        pollingExpired: false,
+        refetch: refetchOrder,
+      } as unknown as ReturnType<typeof useOrderQuery>);
+      mockedActionQuery.mockReturnValue({
+        data: undefined,
+        isFetching: false,
+        isError: true,
+        error: new AxiosError('gone', undefined, undefined, undefined, { status: 404, data: {} } as never),
+        refetch: vi.fn(),
+      } as unknown as ReturnType<typeof usePaymentActionQuery>);
+
+      render(<CheckoutPendingContent orderId="order-1" />);
+
+      expect(refetchOrder).toHaveBeenCalledTimes(1);
+    });
+
+    it('a missing QR on a still-pending order explains it, with no useless retry', () => {
+      mockedActionQuery.mockReturnValue({
+        data: undefined,
+        isFetching: false,
+        isError: true,
+        error: new AxiosError('gone', undefined, undefined, undefined, { status: 404, data: {} } as never),
+        refetch: vi.fn(),
+      } as unknown as ReturnType<typeof usePaymentActionQuery>);
+
+      renderWithOrder(pixOrder);
+
+      expect(screen.getByText('Não encontramos o Pix deste pedido. Confira o status em Meus ingressos.')).toBeInTheDocument();
       expect(screen.queryByRole('button', { name: 'Tentar de novo' })).not.toBeInTheDocument();
     });
 

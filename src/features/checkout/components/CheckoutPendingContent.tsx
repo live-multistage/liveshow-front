@@ -33,6 +33,13 @@ export function CheckoutPendingContent({ orderId, method }: Props) {
   const isPixOrder = order?.status === 'PENDING' && order.provider === 'ASAAS' && order.method === 'PIX';
   const pixQuery = usePaymentActionQuery(orderId ?? null, { enabled: !!isPixOrder });
 
+  // A missing QR (404) may mean the order moved on: read the order again and let its status decide.
+  const pixMissing = pixQuery.isError && normalizeError(pixQuery.error).status === 404;
+  const refetchOrder = orderQuery.refetch;
+  useEffect(() => {
+    if (pixMissing) refetchOrder();
+  }, [pixMissing, refetchOrder]);
+
   const trackedPendingView = useRef(false);
   useEffect(() => {
     if (trackedPendingView.current || !orderId) return;
@@ -121,8 +128,9 @@ function pixPanelState(
   if (query.isError) {
     const error = normalizeError(query.error);
     if (error.code === 'PENDING_PAYMENT_IN_PROGRESS') {
-      return { kind: 'blocked', message: t('errors.PENDING_PAYMENT_IN_PROGRESS') };
+      return { kind: 'unavailable', message: t('errors.PENDING_PAYMENT_IN_PROGRESS') };
     }
+    if (error.status === 404) return { kind: 'unavailable', message: t('pix.unavailable') };
     return { kind: 'error' };
   }
   if (!query.data) return { kind: 'loading' };
