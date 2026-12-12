@@ -6,9 +6,15 @@ $summary-width: 460px;
 $mobile-max: 820px;
 
 .page {
-  min-height: 100vh;
   background: $bg;
   color: $text-primary;
+
+  // Desktop: the page fills the viewport so the summary poster runs down to the footer.
+  @media (min-width: $mobile-max + 1) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
 
   @media (max-width: $mobile-max) {
     padding-bottom: 140px; // room for the fixed pay bar
@@ -17,12 +23,15 @@ $mobile-max: 820px;
 
 .grid {
   display: grid;
-  grid-template-columns: $summary-width 1fr;
-  min-height: 760px;
+  // minmax(0, …) keeps a long unbroken child from widening the track past the viewport.
+  grid-template-columns: $summary-width minmax(0, 1fr);
+
+  @media (min-width: $mobile-max + 1) {
+    flex: 1;
+  }
 
   @media (max-width: $mobile-max) {
-    grid-template-columns: 1fr;
-    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
