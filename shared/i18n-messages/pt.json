@@ -233,7 +233,25 @@
     "couponRemove": "Remover cupom",
     "itemCount": "{count, plural, one {# ingresso} other {# ingressos}}",
     "unavailableCurrency": "Este carrinho está em {currency}. A compra pelo app só está disponível em reais.",
-    "couponsDisabledCleared": "O cupom foi removido porque cupons estão temporariamente desativados."
+    "couponsDisabledCleared": "O cupom foi removido porque cupons estão temporariamente desativados.",
+    "heading": "Seu carrinho",
+    "emptyHint": "Explore a programação e adicione um evento.",
+    "emptyCta": "Explorar eventos",
+    "orderEyebrow": "Seu pedido",
+    "steps": {
+      "cart": "Carrinho",
+      "payment": "Pagamento"
+    },
+    "itemsLabel": "Itens do pedido",
+    "subtotalLabel": "Subtotal",
+    "barTotalLabel": "Total",
+    "goToPayment": "Ir para o pagamento",
+    "secureNotice": "Pagamento seguro e criptografado",
+    "benefits": {
+      "instant": "Acesso imediato após a compra",
+      "replay": "Reprise disponível por 30 dias",
+      "refund": "Reembolso até 24h antes"
+    }
   },
   "events": {
     "list": {
@@ -653,6 +671,19 @@
       "errorTitle": "Não foi possível carregar o código Pix.",
       "errorDesc": "Verifique sua conexão e tente novamente.",
       "retryButton": "Tentar de novo"
+    },
+    "paymentTitle": "Como você quer pagar?",
+    "paymentEyebrow": "Forma de pagamento",
+    "paymentGroupLabel": "Forma de pagamento",
+    "instantPill": "Na hora",
+    "chooseMethod": "Escolha a forma de pagamento",
+    "buyerSection": "Seus dados",
+    "secureNotice": "Pagamento seguro — seus dados são protegidos",
+    "methodHints": {
+      "pix": "Aprovação na hora",
+      "credit": "Visa, Master, Elo",
+      "debit": "Débito à vista",
+      "wallet": "Carteira digital"
     }
   },
   "carousel": {

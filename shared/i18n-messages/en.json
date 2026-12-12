@@ -233,7 +233,25 @@
     "couponRemove": "Remove coupon",
     "itemCount": "{count, plural, one {# ticket} other {# tickets}}",
     "unavailableCurrency": "This cart is in {currency}. In-app purchase is only available in Brazilian reais.",
-    "couponsDisabledCleared": "Your coupon was removed because coupons are temporarily disabled."
+    "couponsDisabledCleared": "Your coupon was removed because coupons are temporarily disabled.",
+    "heading": "Your cart",
+    "emptyHint": "Browse the schedule and add an event.",
+    "emptyCta": "Browse events",
+    "orderEyebrow": "Your order",
+    "steps": {
+      "cart": "Cart",
+      "payment": "Payment"
+    },
+    "itemsLabel": "Order items",
+    "subtotalLabel": "Subtotal",
+    "barTotalLabel": "Total",
+    "goToPayment": "Go to payment",
+    "secureNotice": "Secure, encrypted payment",
+    "benefits": {
+      "instant": "Instant access after purchase",
+      "replay": "Replay available for 30 days",
+      "refund": "Refund up to 24h before"
+    }
   },
   "events": {
     "list": {
@@ -653,6 +671,19 @@
       "errorTitle": "We couldn't load the Pix code.",
       "errorDesc": "Check your connection and try again.",
       "retryButton": "Try again"
+    },
+    "paymentTitle": "How do you want to pay?",
+    "paymentEyebrow": "Payment method",
+    "paymentGroupLabel": "Payment method",
+    "instantPill": "Instant",
+    "chooseMethod": "Choose a payment method",
+    "buyerSection": "Your details",
+    "secureNotice": "Secure payment — your data is protected",
+    "methodHints": {
+      "pix": "Approved instantly",
+      "credit": "Visa, Mastercard, Elo",
+      "debit": "Debit, paid upfront",
+      "wallet": "Digital wallet"
     }
   },
   "carousel": {
