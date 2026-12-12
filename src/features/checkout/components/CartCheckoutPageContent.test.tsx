@@ -541,6 +541,48 @@ describe('CartCheckoutPageContent — Asaas methods', () => {
     expect(screen.getByRole('radio', { name: /^Cartão internacional/ })).toBeInTheDocument();
   });
 
+  it.each([
+    ['still loading', { data: undefined, isLoading: true, isError: false }],
+    ['unavailable', { data: undefined, isLoading: false, isError: true }],
+  ])('keeps the Stripe checkout usable while payment-options is %s', async (_state, options) => {
+    mockedPaymentOptions.mockReturnValue(options as unknown as ReturnType<typeof usePaymentOptionsQuery>);
+
+    renderPage();
+
+    expect(screen.queryByRole('radio', { name: /Pix/ })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('radio', { name: /^Cartão internacional/ }));
+    expect(screen.getByRole('button', { name: /Pagar/i })).toBeEnabled();
+  });
+
+  it('asks payment-options under the coupon that was re-validated for this cart', async () => {
+    sessionStorage.setItem('cart:coupon', JSON.stringify({ code: 'SAVE10' }));
+    vi.mocked(checkoutService.previewCartCoupon).mockResolvedValue({ discountAmount: 10 } as never);
+
+    renderPage();
+
+    await vi.waitFor(() => expect(mockedPaymentOptions).toHaveBeenLastCalledWith('SAVE10'));
+    sessionStorage.removeItem('cart:coupon');
+  });
+
+  it('drops a selected method that payment-options no longer offers, so Pagar cannot fire', async () => {
+    const view = renderPage();
+    await userEvent.click(screen.getByRole('radio', { name: /Pix/ }));
+
+    mockedPaymentOptions.mockReturnValue({
+      data: optionsWith({ pix: false, card: true }),
+      isLoading: false,
+      isError: false,
+    } as unknown as ReturnType<typeof usePaymentOptionsQuery>);
+    view.rerender(
+      <QueryClientProvider client={new QueryClient()}>
+        <CartCheckoutPageContent />
+      </QueryClientProvider>,
+    );
+
+    expect(screen.queryByRole('radio', { name: /Pix/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Escolh/i })).toBeDisabled();
+  });
+
   it('sends the Asaas provider and the Pix method for the Pix tile', async () => {
     let sent: PlaceOrderRequest | undefined;
     stubPlaceOrder(async (variables) => {

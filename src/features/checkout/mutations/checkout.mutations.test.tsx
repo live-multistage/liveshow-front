@@ -82,6 +82,19 @@ describe('usePaymentOptionsQuery', () => {
     const { result } = renderHook(() => usePaymentOptionsQuery(), { wrapper });
     await waitFor(() => expect(result.current.data).toEqual(options));
   });
+
+  it('asks for eligibility under the applied coupon, and again when the coupon changes', async () => {
+    vi.mocked(checkoutService.getPaymentOptions).mockClear();
+    vi.mocked(checkoutService.getPaymentOptions).mockResolvedValue({ stripe: true, play: null, asaas: { pix: true, card: true } });
+    const { rerender } = renderHook(({ code }: { code?: string }) => usePaymentOptionsQuery(code), {
+      wrapper,
+      initialProps: { code: undefined },
+    });
+    await waitFor(() => expect(checkoutService.getPaymentOptions).toHaveBeenCalledWith(undefined));
+
+    rerender({ code: 'SAVE10' });
+    await waitFor(() => expect(checkoutService.getPaymentOptions).toHaveBeenCalledWith('SAVE10'));
+  });
 });
 
 describe('usePaymentActionQuery', () => {

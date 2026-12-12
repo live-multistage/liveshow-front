@@ -131,6 +131,12 @@ describe('checkoutService Asaas endpoints', () => {
     expect(get).toHaveBeenCalledWith('/orders/payment-options');
   });
 
+  it('getPaymentOptions sends the applied coupon, so the Asaas margin check sees the discount', async () => {
+    const get = vi.spyOn(httpClient, 'get').mockResolvedValue({ data: {} });
+    await checkoutService.getPaymentOptions('SAVE10');
+    expect(get).toHaveBeenCalledWith('/orders/payment-options?couponCode=SAVE10');
+  });
+
   it('getPaymentAction GETs the order payment action', async () => {
     const get = vi.spyOn(httpClient, 'get').mockResolvedValue({ data: { type: 'QR_CODE' } });
     await checkoutService.getPaymentAction('o1');

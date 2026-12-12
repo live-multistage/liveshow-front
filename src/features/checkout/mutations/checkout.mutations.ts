@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query';
 import { checkoutService } from '../services/checkout.service';
 import type { OrderView, PlaceOrderRequest } from '../types/checkout.types';
 
@@ -18,12 +18,17 @@ export function usePlaceOrderMutation() {
   });
 }
 
-// Eligibility depends on the cart, so it is read again each time checkout mounts.
-export function usePaymentOptionsQuery() {
+// Eligibility depends on the cart and on the coupon applied to it, so it is read
+// again when either changes. The previous answer stays on screen while a new one
+// loads, so applying a coupon does not drop the method the buyer already picked.
+// No retries: a down payment-options must not hold the Stripe checkout for seconds.
+export function usePaymentOptionsQuery(couponCode?: string) {
   return useQuery({
-    queryKey: ['orders', 'payment-options'],
-    queryFn: checkoutService.getPaymentOptions,
+    queryKey: ['orders', 'payment-options', couponCode ?? null],
+    queryFn: () => checkoutService.getPaymentOptions(couponCode),
     staleTime: 0,
+    retry: false,
+    placeholderData: keepPreviousData,
   });
 }
 

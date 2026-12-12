@@ -109,7 +109,7 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
   const [doc, setDoc] = useState({ value: user?.taxDocument ?? '', valid: true });
 
   const paymentMethods = usePaymentMethodsQuery();
-  const paymentOptions = usePaymentOptionsQuery();
+  const paymentOptions = usePaymentOptionsQuery(coupon?.code);
   const placeOrder = usePlaceOrderMutation();
   const updateProfile = useUpdateProfileMutation();
   const queryClient = useQueryClient();
@@ -152,6 +152,12 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
   }, [items.length, couponsEnabled]);
 
   const selectedMethod = methods.find((m) => m.id === selectedMethodId);
+
+  // payment-options can drop the method under the buyer (coupon, cart change). A choice that
+  // is no longer on the list is cleared, so the label and Pagar agree that nothing is picked.
+  useEffect(() => {
+    if (selectedMethodId && !selectedMethod) setSelectedMethodId(null);
+  }, [selectedMethodId, selectedMethod]);
   const choice = selectedMethod ? paymentChoiceOf(selectedMethod) : undefined;
   // Asaas needs the buyer's CPF for Pix and the national card, whatever the fiscal flag says.
   const documentRequired = choice?.provider === 'ASAAS';
@@ -257,7 +263,8 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
     }
   };
 
-  const isLoading = authLoading || cartLoading || paymentMethods.isLoading || paymentOptions.isLoading;
+  // payment-options is not waited for: the Stripe tiles render at once and Asaas ones join when it answers.
+  const isLoading = authLoading || cartLoading || paymentMethods.isLoading;
 
   // The redirect-to-login branch renders outside TrackFeature: it's not a
   // real view of the checkout screen, so it must not fire feature_viewed.
@@ -276,7 +283,7 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
           ? t('payPix', { amount: formatPrice(payableTotal, currency) })
           : t('pay', { amount: formatPrice(payableTotal, currency) });
   const payDisabled =
-    !selectedMethodId || submitting || items.length === 0 || documentMissing || (showDocument && !doc.valid);
+    !selectedMethod || submitting || items.length === 0 || documentMissing || (showDocument && !doc.valid);
 
   // TrackFeature wraps the whole conditional tree below at a stable top
   // level so loading → loaded doesn't unmount/remount it (that produced a
@@ -343,7 +350,7 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
               methods={methods}
               selected={selectedMethodId}
               onChange={selectMethod}
-              isLoading={paymentMethods.isLoading || paymentOptions.isLoading}
+              isLoading={paymentMethods.isLoading}
             />
 
             {choice?.provider === 'ASAAS' && choice.method === 'CREDIT_CARD' && (

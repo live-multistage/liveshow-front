@@ -31,8 +31,10 @@ export const checkoutService = {
     return data;
   },
 
-  getPaymentOptions: async (): Promise<PaymentOptionsResponse> => {
-    const { data } = await httpClient.get<PaymentOptionsResponse>('/orders/payment-options');
+  // The coupon is part of the answer: the Asaas margin check runs on the discounted total.
+  getPaymentOptions: async (couponCode?: string): Promise<PaymentOptionsResponse> => {
+    const query = couponCode ? `?${new URLSearchParams({ couponCode })}` : '';
+    const { data } = await httpClient.get<PaymentOptionsResponse>(`/orders/payment-options${query}`);
     return data;
   },
 
