@@ -26,6 +26,8 @@ function order(status: OrderStatus): OrderView {
     feeAmount: 0,
     totalAmount: 50,
     couponCode: null,
+    provider: null,
+    method: null,
     paymentId: 'pay-1',
     createdAt: '2026-10-16T12:00:00.000Z',
     expiresAt: null,

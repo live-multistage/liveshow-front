@@ -22,6 +22,8 @@ const order: OrderView = {
   feeAmount: 0,
   totalAmount: 15000,
   couponCode: null,
+  provider: null,
+  method: null,
   paymentId: 'pay-1',
   createdAt: '2026-08-01T00:00:00.000Z',
   expiresAt: null,
