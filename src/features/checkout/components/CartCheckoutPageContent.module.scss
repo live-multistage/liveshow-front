@@ -1,51 +1,6 @@
 @use '../../../styles/_variables' as *;
 
-// Layout from the approved checkout prototype (docs/pages/checkout-layouts): the summary
-// poster on the left (460px, same as the cart), payment on the right, one column ≤820px.
-$summary-width: 460px;
 $mobile-max: 820px;
-
-.page {
-  background: $bg;
-  color: $text-primary;
-
-  // Desktop: the page fills the viewport below the navbar so the summary poster reaches the fold.
-  @media (min-width: $mobile-max + 1) {
-    display: flex;
-    flex-direction: column;
-    min-height: calc(100dvh - 70px); // viewport minus the 70px navbar: the footer starts below the fold
-  }
-
-  @media (max-width: $mobile-max) {
-    padding-bottom: 140px; // room for the fixed pay bar
-  }
-}
-
-.grid {
-  display: grid;
-  // minmax(0, …) keeps a long unbroken child from widening the track past the viewport.
-  grid-template-columns: $summary-width minmax(0, 1fr);
-
-  @media (min-width: $mobile-max + 1) {
-    flex: 1;
-  }
-
-  @media (max-width: $mobile-max) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.main {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  padding: 44px 56px;
-
-  @media (max-width: $mobile-max) {
-    padding: 20px 18px;
-    gap: 22px;
-  }
-}
 
 .title {
   margin: 0;

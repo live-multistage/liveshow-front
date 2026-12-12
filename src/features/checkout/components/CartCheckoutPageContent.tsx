@@ -23,6 +23,7 @@ import {
 } from '../mutations/checkout.mutations';
 import { normalizeError, type AppError } from '@/lib/http/errors';
 import { PaymentMethodSelector } from './PaymentMethodSelector';
+import { CheckoutPageFrame, CheckoutSplitLayout } from './CheckoutSplitLayout';
 import { BuyerDocumentField } from './BuyerDocumentField';
 import { AdBanner } from '@/features/advertisements';
 import { useAnalytics } from '@/lib/analytics/tracking';
@@ -284,14 +285,14 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
 
   if (isLoading) {
     content = (
-      <div className={styles.page}>
+      <CheckoutPageFrame>
         <div className={styles.skeleton} />
         <div className={styles.skeleton} style={{ height: 120 }} />
-      </div>
+      </CheckoutPageFrame>
     );
   } else if (items.length === 0) {
     content = (
-      <div className={styles.page}>
+      <CheckoutPageFrame>
         <div className={styles.error}>
           <AlertCircle size={32} />
           <p>{t('emptyCart')}</p>
@@ -299,12 +300,12 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
             Explorar eventos
           </Link>
         </div>
-      </div>
+      </CheckoutPageFrame>
     );
   } else {
     content = (
-      <div className={styles.page}>
-        <div className={styles.grid}>
+      <CheckoutSplitLayout
+        summary={
           <OrderSummaryPanel
             items={items}
             subtotal={cart?.totals.subtotal ?? 0}
@@ -313,8 +314,8 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
             total={payableTotal}
             activeStep="payment"
           />
-
-          <section className={styles.main}>
+        }
+      >
             <h1 className={styles.title}>{t('paymentTitle')}</h1>
 
             {payError &&
@@ -400,9 +401,7 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
             </div>
 
             <AdBanner placement="CHECKOUT" />
-          </section>
-        </div>
-      </div>
+      </CheckoutSplitLayout>
     );
   }
 
