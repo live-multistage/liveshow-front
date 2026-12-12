@@ -603,6 +603,7 @@
     "couponPlaceholder": "Código do cupom",
     "payButtonNeutral": "Finalizar compra",
     "pay": "Pagar {amount}",
+    "payPix": "Gerar Pix · {amount}",
     "paying": "Processando…",
     "payWith": "Pagamento seguro via Stripe",
     "play": {

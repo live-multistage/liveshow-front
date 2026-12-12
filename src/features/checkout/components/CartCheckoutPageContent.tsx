@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { useQueryClient } from '@tanstack/react-query';
 import { Shield, AlertCircle } from 'lucide-react';
 import { formatPrice } from '@/features/events/utils/event-formatters';
 import { useAuth, useUpdateProfileMutation } from '@/features/account';
@@ -11,7 +12,14 @@ import { useCartQuery } from '@/features/cart';
 import { OrderSummaryPanel } from '@/features/cart/components/OrderSummaryPanel';
 import { checkoutService } from '../services/checkout.service';
 import { cartIdempotencyKey } from '../utils/idempotency-key';
-import { usePaymentMethodsQuery, usePlaceOrderMutation } from '../mutations/checkout.mutations';
+import type { PlaceOrderRequest } from '../types/checkout.types';
+import { paymentChoiceOf, visiblePaymentMethods } from '../utils/payment-choice';
+import {
+  usePaymentMethodsQuery,
+  usePaymentOptionsQuery,
+  usePlaceOrderMutation,
+  paymentActionKey,
+} from '../mutations/checkout.mutations';
 import { normalizeError, type AppError } from '@/lib/http/errors';
 import { PaymentMethodSelector } from './PaymentMethodSelector';
 import { BuyerDocumentField } from './BuyerDocumentField';
@@ -95,8 +103,13 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
   const [doc, setDoc] = useState({ value: user?.taxDocument ?? '', valid: true });
 
   const paymentMethods = usePaymentMethodsQuery();
+  const paymentOptions = usePaymentOptionsQuery();
   const placeOrder = usePlaceOrderMutation();
   const updateProfile = useUpdateProfileMutation();
+  const queryClient = useQueryClient();
+
+  // Without payment-options the Asaas tiles stay hidden: the checkout is the Stripe-only one.
+  const methods = visiblePaymentMethods(paymentMethods.data ?? [], paymentOptions.data);
 
   // `user` hydrates asynchronously after first render; seed the field from it
   // exactly once so it doesn't clobber whatever the buyer has already typed.
@@ -132,7 +145,8 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items.length, couponsEnabled]);
 
-  const selectedMethod = paymentMethods.data?.find((m) => m.id === selectedMethodId);
+  const selectedMethod = methods.find((m) => m.id === selectedMethodId);
+  const choice = selectedMethod ? paymentChoiceOf(selectedMethod) : undefined;
   const submitting = updateProfile.isPending || placeOrder.isPending;
 
   // `submitting` (mutation isPending) only flips true after the first `await`
@@ -141,7 +155,7 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
   const submittingRef = useRef(false);
 
   const handlePay = async () => {
-    if (!selectedMethod || items.length === 0 || submitting || submittingRef.current) return;
+    if (!selectedMethod || !choice || items.length === 0 || submitting || submittingRef.current) return;
     submittingRef.current = true;
     setPayErrorMsg(null);
 
@@ -161,7 +175,8 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
     const idempotencyKey = await cartIdempotencyKey({
       ticketProductIds: items.map((i) => i.ticketProductId),
       couponCode: coupon?.code,
-      provider: 'STRIPE',
+      provider: choice.provider,
+      method: choice.provider === 'ASAAS' ? choice.method : undefined,
     });
 
     if (isTrackedPaymentMethod(selectedMethod.type)) {
@@ -173,26 +188,36 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
       });
     }
 
+    // The web never sends PLAY_BILLING: a browser cannot complete it, and the
+    // backend's Play gate refuses anything that is not the Android app anyway.
+    const payload: PlaceOrderRequest =
+      choice.provider === 'ASAAS'
+        ? { provider: 'ASAAS', method: choice.method, couponCode: coupon?.code }
+        : { provider: 'STRIPE', couponCode: coupon?.code };
+
     placeOrder.mutate(
-      // PlaceOrderRequest.provider is now 'STRIPE' | 'GOOGLE_PLAY'. The web
-      // stays on STRIPE unconditionally: a browser cannot complete a
-      // PLAY_BILLING action, and the backend's Play gate refuses anything that
-      // is not the Android app anyway. The selected payment method still
-      // decides how Stripe collects (card, PIX…).
-      { payload: { provider: 'STRIPE', couponCode: coupon?.code }, idempotencyKey },
+      { payload, idempotencyKey },
       {
         onSuccess: ({ order, payment }) => {
           sessionStorage.removeItem('cart:coupon');
-          if (payment.action.type === 'REDIRECT') {
-            window.location.href = payment.action.url;
-          } else if (payment.action.type === 'COMPLETED') {
-            router.push(`/checkout/success?orderId=${order.id}`);
-          } else {
-            // PAYMENT_INTENT is the in-app sheet: the web never asks for it
-            // (it sends no `flow`), and a browser cannot present it. Falling
-            // through to pending is correct — the order exists, unpaid.
-            router.push(`/checkout/pending?orderId=${order.id}&method=${selectedMethod.type}`);
+          const { action } = payment;
+          if (action.type === 'REDIRECT') {
+            window.location.assign(action.url);
+            return;
           }
+          if (action.type === 'COMPLETED') {
+            router.push(`/checkout/success?orderId=${order.id}`);
+            return;
+          }
+          // The QR was just issued: seed it so the pending page shows it without
+          // asking the API again.
+          if (action.type === 'QR_CODE') {
+            queryClient.setQueryData(paymentActionKey(order.id), action);
+          }
+          // PAYMENT_INTENT is the in-app sheet: the web never asks for it (it
+          // sends no `flow`), and a browser cannot present it. Falling through to
+          // pending is correct — the order exists, unpaid.
+          router.push(`/checkout/pending?orderId=${order.id}&method=${selectedMethod.type}`);
         },
         onError: (e) => setPayErrorMsg(payErrorMessage(normalizeError(e), t)),
         onSettled: () => {
@@ -202,7 +227,7 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
     );
   };
 
-  const isLoading = authLoading || cartLoading || paymentMethods.isLoading;
+  const isLoading = authLoading || cartLoading || paymentMethods.isLoading || paymentOptions.isLoading;
 
   // The redirect-to-login branch renders outside TrackFeature: it's not a
   // real view of the checkout screen, so it must not fire feature_viewed.
@@ -213,9 +238,11 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
   const payableTotal = Math.max(0, totalAmount - (coupon?.discountAmount ?? 0));
   const payLabel = submitting
     ? t('paying')
-    : selectedMethod
-      ? t('pay', { amount: formatPrice(payableTotal, currency) })
-      : t('chooseMethod');
+    : !selectedMethod
+      ? t('chooseMethod')
+      : choice?.provider === 'ASAAS' && choice.method === 'PIX'
+        ? t('payPix', { amount: formatPrice(payableTotal, currency) })
+        : t('pay', { amount: formatPrice(payableTotal, currency) });
   const payDisabled =
     !selectedMethodId || submitting || items.length === 0 || (fiscalEnabled && !doc.valid);
 
@@ -267,16 +294,16 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
             )}
 
             <PaymentMethodSelector
-              methods={paymentMethods.data ?? []}
+              methods={methods}
               selected={selectedMethodId}
               onChange={(id) => {
                 setSelectedMethodId(id);
-                const method = paymentMethods.data?.find((m) => m.id === id);
+                const method = methods.find((m) => m.id === id);
                 if (method && isTrackedPaymentMethod(method.type)) {
                   track('payment_method_selected', { method: method.type });
                 }
               }}
-              isLoading={paymentMethods.isLoading}
+              isLoading={paymentMethods.isLoading || paymentOptions.isLoading}
             />
 
             {fiscalEnabled && (
