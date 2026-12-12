@@ -4,6 +4,7 @@ const { get, post } = vi.hoisted(() => ({ get: vi.fn(), post: vi.fn() }));
 vi.mock('@/lib/http/client', () => ({ httpClient: { get, post } }));
 
 import { organizationService } from './organization.service';
+import type { AsaasSubaccountResponse, CreateAsaasSubaccountRequest } from '@live-show/api-contracts';
 
 describe('organizationService my organizations', () => {
   beforeEach(() => vi.clearAllMocks());
@@ -63,5 +64,50 @@ describe('organizationService image upload', () => {
     await organizationService.uploadBanner('org-1', file);
 
     expect(post.mock.calls[0][0]).toBe('/organizations/org-1/banner');
+  });
+});
+
+describe('organizationService Asaas subaccount', () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  const response: AsaasSubaccountResponse = {
+    status: 'ACTIVE',
+    walletIdMasked: '••••9f3a',
+    createdAt: '2026-09-19T00:00:00.000Z',
+  };
+
+  it('getAsaasSubaccount returns the data on success', async () => {
+    get.mockResolvedValueOnce({ data: response });
+    await expect(organizationService.getAsaasSubaccount('org-1')).resolves.toBe(response);
+    expect(get).toHaveBeenCalledWith('/organizations/org-1/asaas/subaccount');
+  });
+
+  it('getAsaasSubaccount resolves null on a 404 (no subaccount yet)', async () => {
+    get.mockRejectedValueOnce({ isAxiosError: true, response: { status: 404 } });
+    await expect(organizationService.getAsaasSubaccount('org-1')).resolves.toBeNull();
+  });
+
+  it('getAsaasSubaccount rethrows any other error', async () => {
+    const err = { isAxiosError: true, response: { status: 500 } };
+    get.mockRejectedValueOnce(err);
+    await expect(organizationService.getAsaasSubaccount('org-1')).rejects.toBe(err);
+  });
+
+  it('createAsaasSubaccount posts the body to the org subaccount endpoint', async () => {
+    const body: CreateAsaasSubaccountRequest = {
+      name: 'Produtora X',
+      email: 'fin@x.io',
+      cpfCnpj: '12345678000195',
+      companyType: 'LIMITED',
+      mobilePhone: '11999999999',
+      address: 'Rua A',
+      addressNumber: '10',
+      province: 'Centro',
+      postalCode: '01000000',
+      incomeValue: 50000,
+    };
+    post.mockResolvedValueOnce({ data: { ...response, status: 'PENDING_APPROVAL' } });
+    await organizationService.createAsaasSubaccount('org-1', body);
+    expect(post).toHaveBeenCalledWith('/organizations/org-1/asaas/subaccount', body);
   });
 });
