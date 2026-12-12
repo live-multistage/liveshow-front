@@ -23,8 +23,16 @@ function mockClipboard(writeText: (text: string) => Promise<void>) {
   Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
 }
 
-function renderPanel(state: PixPanelState, onRetry = vi.fn()) {
-  render(<PixPaymentPanel state={state} amountLabel="R$ 100,00" orderCode="A7F3" onRetry={onRetry} />);
+function renderPanel(state: PixPanelState, onRetry = vi.fn(), orderExpiresAt: string | null = null) {
+  render(
+    <PixPaymentPanel
+      state={state}
+      amountLabel="R$ 100,00"
+      orderCode="A7F3"
+      orderExpiresAt={orderExpiresAt}
+      onRetry={onRetry}
+    />,
+  );
   return { onRetry };
 }
 
@@ -54,6 +62,22 @@ describe('PixPaymentPanel', () => {
     expect(screen.getByText('Abra o app do seu banco')).toBeInTheDocument();
   });
 
+  it('counts down to the order expiry when it comes before the QR expiry', () => {
+    renderPanel(
+      { kind: 'ready', action: actionExpiringIn(60 * 60_000) },
+      vi.fn(),
+      new Date(Date.now() + 5 * 60_000).toISOString(),
+    );
+
+    expect(screen.getByRole('timer')).toHaveTextContent('05:00');
+  });
+
+  it('shows hours once the time left passes an hour', () => {
+    renderPanel({ kind: 'ready', action: actionExpiringIn(90 * 60_000) });
+
+    expect(screen.getByRole('timer')).toHaveTextContent('01:30:00');
+  });
+
   it('copies the copy-paste code and confirms it, hiding the steps', async () => {
     renderPanel({ kind: 'ready', action: actionExpiringIn(10 * 60_000) });
 
@@ -74,15 +98,15 @@ describe('PixPaymentPanel', () => {
     expect(screen.getByRole('button', { name: 'Copiar código Pix' })).toBeInTheDocument();
   });
 
-  it('shows the expired state and asks for a new code', async () => {
+  it('shows the expired state and links back to checkout to place a new order', async () => {
     const { onRetry } = renderPanel({ kind: 'ready', action: actionExpiringIn(-60_000) });
 
     expect(screen.getByText('O código Pix expirou')).toBeInTheDocument();
     expect(screen.getByText('Código expirado')).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Gerar novo Pix' }));
-
-    expect(onRetry).toHaveBeenCalledTimes(1);
+    // A new QR only comes from a new order: re-reading this one returns the same expired code.
+    expect(screen.getByRole('link', { name: 'Gerar novo Pix' })).toHaveAttribute('href', '/checkout');
+    expect(onRetry).not.toHaveBeenCalled();
   });
 
   it('offers a retry when the code could not be loaded', async () => {

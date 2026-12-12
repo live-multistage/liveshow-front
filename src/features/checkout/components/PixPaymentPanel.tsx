@@ -19,10 +19,11 @@ interface Props {
   state: PixPanelState;
   amountLabel: string;
   orderCode: string;
+  orderExpiresAt: string | null;
   onRetry: () => void;
 }
 
-export function PixPaymentPanel({ state, amountLabel, orderCode, onRetry }: Props) {
+export function PixPaymentPanel({ state, amountLabel, orderCode, orderExpiresAt, onRetry }: Props) {
   const t = useTranslations('checkout');
 
   return (
@@ -44,7 +45,7 @@ export function PixPaymentPanel({ state, amountLabel, orderCode, onRetry }: Prop
         </PixMessage>
       )}
       {state.kind === 'blocked' && <PixMessage title={state.message} tone="warning" />}
-      {state.kind === 'ready' && <PixReady action={state.action} onRetry={onRetry} />}
+      {state.kind === 'ready' && <PixReady action={state.action} orderExpiresAt={orderExpiresAt} />}
 
       <Link href="/checkout" className={styles.backLink}>
         <ArrowLeft size={14} aria-hidden />
@@ -68,9 +69,15 @@ function PixLoading() {
   );
 }
 
-function PixReady({ action, onRetry }: { action: PixQrAction; onRetry: () => void }) {
+// The buyer can pay only while both the QR and the order are alive.
+function payableUntil(action: PixQrAction, orderExpiresAt: string | null): string {
+  if (!orderExpiresAt) return action.expiresAt;
+  return new Date(Math.min(Date.parse(action.expiresAt), Date.parse(orderExpiresAt))).toISOString();
+}
+
+function PixReady({ action, orderExpiresAt }: { action: PixQrAction; orderExpiresAt: string | null }) {
   const t = useTranslations('checkout');
-  const { label, isExpired } = useCountdown(action.expiresAt);
+  const { label, isExpired } = useCountdown(payableUntil(action, orderExpiresAt));
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
 
@@ -85,10 +92,11 @@ function PixReady({ action, onRetry }: { action: PixQrAction; onRetry: () => voi
         </div>
         <h2 className={styles.expiredTitle}>{t('pix.expiredTitle')}</h2>
         <p className={styles.expiredDesc}>{t('pix.expiredDesc')}</p>
-        <button type="button" className={styles.primaryButton} onClick={onRetry}>
+        {/* A new QR only comes from a new order: re-reading this one returns the same expired code. */}
+        <Link href="/checkout" className={styles.primaryButton}>
           <RefreshCw size={16} aria-hidden />
           {t('pix.regenerate')}
-        </button>
+        </Link>
       </>
     );
   }

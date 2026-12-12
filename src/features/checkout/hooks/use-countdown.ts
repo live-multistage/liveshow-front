@@ -12,9 +12,12 @@ function computeState(expiresAt: string | undefined) {
   const remainingMs = new Date(expiresAt).getTime() - Date.now();
   const isExpired = remainingMs <= 0;
   const totalSeconds = Math.max(0, Math.ceil(remainingMs / 1000));
-  const minutes = Math.floor(totalSeconds / 60);
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
-  return { label: `${pad2(minutes)}:${pad2(seconds)}`, isExpired };
+  // Only spell out hours when they exist: "10:00" reads better than "00:10:00".
+  const label = hours > 0 ? `${pad2(hours)}:${pad2(minutes)}:${pad2(seconds)}` : `${pad2(minutes)}:${pad2(seconds)}`;
+  return { label, isExpired };
 }
 
 /**

@@ -27,6 +27,11 @@ describe('useCountdown', () => {
     expect(result.current.isExpired).toBe(true);
   });
 
+  it('formats the time left as hh:mm:ss once it passes an hour', () => {
+    const { result } = renderHook(() => useCountdown('2026-09-19T17:05:00.000Z'));
+    expect(result.current.label).toBe('02:05:00');
+  });
+
   it('is a no-op, never-expired placeholder when there is no target yet', () => {
     const { result } = renderHook(() => useCountdown(undefined));
     expect(result.current).toEqual({ label: '00:00', isExpired: false });

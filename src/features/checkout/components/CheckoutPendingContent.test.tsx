@@ -138,7 +138,7 @@ describe('CheckoutPendingContent', () => {
       expect(mockedOrderQuery).toHaveBeenCalledWith('order-1');
     });
 
-    it('asks for a new QR when the buyer generates one after expiry', async () => {
+    it('sends an expired Pix to checkout for a new order, not a re-read of the old QR', () => {
       const refetch = vi.fn();
       mockedActionQuery.mockReturnValue({
         data: { ...qrAction(), expiresAt: new Date(Date.now() - 60_000).toISOString() },
@@ -149,9 +149,25 @@ describe('CheckoutPendingContent', () => {
       } as unknown as ReturnType<typeof usePaymentActionQuery>);
 
       renderWithOrder(pixOrder);
-      await userEvent.click(screen.getByRole('button', { name: 'Gerar novo Pix' }));
 
-      expect(refetch).toHaveBeenCalledTimes(1);
+      expect(screen.getByRole('link', { name: 'Gerar novo Pix' })).toHaveAttribute('href', '/checkout');
+      expect(refetch).not.toHaveBeenCalled();
+    });
+
+    it('counts down to the order expiry when the QR lasts longer', () => {
+      mockedActionQuery.mockReturnValue({
+        data: qrAction(),
+        isFetching: false,
+        isError: false,
+        error: null,
+        refetch: vi.fn(),
+      } as unknown as ReturnType<typeof usePaymentActionQuery>);
+
+      renderWithOrder(
+        orderView({ provider: 'ASAAS', method: 'PIX', expiresAt: new Date(Date.now() + 5 * 60_000).toISOString() }),
+      );
+
+      expect(screen.getByRole('timer')).toHaveTextContent('05:00');
     });
 
     it('offers a retry when the QR request fails', async () => {

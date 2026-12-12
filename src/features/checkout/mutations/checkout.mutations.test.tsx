@@ -10,7 +10,6 @@ import type { ReactNode } from 'react';
 import { checkoutService } from '../services/checkout.service';
 import {
   ORDER_POLL_INTERVAL_MS,
-  ORDER_POLL_WINDOW_MS,
   usePaymentActionQuery,
   usePaymentOptionsQuery,
   useOrderQuery,
@@ -33,21 +32,37 @@ describe('useOrderQuery', () => {
   });
   afterEach(() => vi.useRealTimers());
 
-  it('polls a PENDING order, then stops and says so once the window closes', async () => {
-    getOrder.mockResolvedValue({ id: 'o1', status: 'PENDING' } as OrderView);
+  // The back sweeps a PENDING order at its expiresAt (30 min), so a Pix can still be paid well past 15 min.
+  const ORDER_TTL_MS = 30 * 60_000;
+
+  it('keeps polling a PENDING order until it expires, then stops and says so', async () => {
+    getOrder.mockResolvedValue({
+      id: 'o1',
+      status: 'PENDING',
+      expiresAt: new Date(Date.now() + ORDER_TTL_MS).toISOString(),
+    } as OrderView);
     const { result } = renderHook(() => useOrderQuery('o1'), { wrapper });
 
     await tick(0);
-    await tick(ORDER_POLL_INTERVAL_MS);
-    expect(getOrder.mock.calls.length).toBeGreaterThanOrEqual(2);
+    await tick(16 * 60_000);
     expect(result.current.pollingExpired).toBe(false);
+    expect(getOrder.mock.calls.length).toBeGreaterThan(2);
 
-    await tick(ORDER_POLL_WINDOW_MS);
+    await tick(ORDER_TTL_MS - 16 * 60_000);
     expect(result.current.pollingExpired).toBe(true);
     const callsAtExpiry = getOrder.mock.calls.length;
 
     await tick(ORDER_POLL_INTERVAL_MS * 10);
     expect(getOrder.mock.calls.length).toBe(callsAtExpiry);
+  });
+
+  it('does not poll a PENDING order that has no expiry', async () => {
+    getOrder.mockResolvedValue({ id: 'o1', status: 'PENDING', expiresAt: null } as OrderView);
+    renderHook(() => useOrderQuery('o1'), { wrapper });
+
+    await tick(0);
+    await tick(ORDER_POLL_INTERVAL_MS * 5);
+    expect(getOrder).toHaveBeenCalledTimes(1);
   });
 
   it('stops polling as soon as the order leaves PENDING', async () => {

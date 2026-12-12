@@ -72,6 +72,7 @@ export function CheckoutPendingContent({ orderId, method }: Props) {
           state={pixPanelState(pixQuery, t)}
           amountLabel={formatPrice(order.totalAmount, order.currency)}
           orderCode={order.code}
+          orderExpiresAt={order.expiresAt}
           onRetry={() => pixQuery.refetch()}
         />
       </CheckoutSplitLayout>
