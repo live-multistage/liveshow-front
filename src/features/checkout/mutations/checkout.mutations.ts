@@ -18,6 +18,28 @@ export function usePlaceOrderMutation() {
   });
 }
 
+// Eligibility depends on the cart, so it is read again each time checkout mounts.
+export function usePaymentOptionsQuery() {
+  return useQuery({
+    queryKey: ['orders', 'payment-options'],
+    queryFn: checkoutService.getPaymentOptions,
+    staleTime: 0,
+  });
+}
+
+export const paymentActionKey = (orderId: string | null) => ['orders', orderId, 'payment-action'] as const;
+
+// Seeded by the checkout right after POST /orders; fetched only after a reload.
+export function usePaymentActionQuery(orderId: string | null, { enabled }: { enabled: boolean }) {
+  return useQuery({
+    queryKey: paymentActionKey(orderId),
+    queryFn: () => checkoutService.getPaymentAction(orderId!),
+    enabled: !!orderId && enabled,
+    staleTime: Infinity,
+    retry: false,
+  });
+}
+
 export const ORDER_POLL_INTERVAL_MS = 3000;
 // A tab left open on a PENDING order must not poll forever; past this window
 // the screen tells the buyer to come back later instead.

@@ -1,14 +1,20 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 vi.mock('../services/checkout.service', () => ({
-  checkoutService: { getOrder: vi.fn() },
+  checkoutService: { getOrder: vi.fn(), getPaymentOptions: vi.fn(), getPaymentAction: vi.fn() },
 }));
 
-import { act, renderHook } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { checkoutService } from '../services/checkout.service';
-import { ORDER_POLL_INTERVAL_MS, ORDER_POLL_WINDOW_MS, useOrderQuery } from './checkout.mutations';
+import {
+  ORDER_POLL_INTERVAL_MS,
+  ORDER_POLL_WINDOW_MS,
+  usePaymentActionQuery,
+  usePaymentOptionsQuery,
+  useOrderQuery,
+} from './checkout.mutations';
 import type { OrderView } from '../types/checkout.types';
 
 const getOrder = vi.mocked(checkoutService.getOrder);
@@ -51,5 +57,30 @@ describe('useOrderQuery', () => {
     await tick(0);
     await tick(ORDER_POLL_INTERVAL_MS * 5);
     expect(getOrder).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('usePaymentOptionsQuery', () => {
+  it('loads the cart eligibility from the payment-options endpoint', async () => {
+    const options = { stripe: true, play: null, asaas: { pix: true, card: true } };
+    vi.mocked(checkoutService.getPaymentOptions).mockResolvedValueOnce(options);
+    const { result } = renderHook(() => usePaymentOptionsQuery(), { wrapper });
+    await waitFor(() => expect(result.current.data).toEqual(options));
+  });
+});
+
+describe('usePaymentActionQuery', () => {
+  it('does not fetch while disabled', () => {
+    vi.mocked(checkoutService.getPaymentAction).mockClear();
+    renderHook(() => usePaymentActionQuery('o1', { enabled: false }), { wrapper });
+    expect(checkoutService.getPaymentAction).not.toHaveBeenCalled();
+  });
+
+  it('fetches the Pix action for the order when enabled', async () => {
+    const action = { type: 'QR_CODE', qrCodeImage: 'x', copyPaste: 'y', expiresAt: 'z', externalReference: 'r' } as const;
+    vi.mocked(checkoutService.getPaymentAction).mockResolvedValueOnce(action);
+    const { result } = renderHook(() => usePaymentActionQuery('o1', { enabled: true }), { wrapper });
+    await waitFor(() => expect(result.current.data).toEqual(action));
+    expect(checkoutService.getPaymentAction).toHaveBeenCalledWith('o1');
   });
 });

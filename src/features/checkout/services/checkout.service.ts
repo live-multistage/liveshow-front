@@ -2,12 +2,14 @@ import { httpClient } from '@/lib/http/client';
 import type {
   PaymentMethod,
   PaymentMethodsResponse,
+  PaymentOptionsResponse,
   OrderView,
   PlaceOrderRequest,
   PlaceOrderResponse,
   ClaimFreeTicketResponse,
   CartCouponPreviewRequest,
   CartCouponPreviewResult,
+  PixQrAction,
 } from '../types/checkout.types';
 
 export const checkoutService = {
@@ -26,6 +28,16 @@ export const checkoutService = {
     const { data } = await httpClient.post<PlaceOrderResponse>('/orders', payload, {
       headers: { 'Idempotency-Key': idempotencyKey },
     });
+    return data;
+  },
+
+  getPaymentOptions: async (): Promise<PaymentOptionsResponse> => {
+    const { data } = await httpClient.get<PaymentOptionsResponse>('/orders/payment-options');
+    return data;
+  },
+
+  getPaymentAction: async (orderId: string): Promise<PixQrAction> => {
+    const { data } = await httpClient.get<PixQrAction>(`/orders/${orderId}/payment-action`);
     return data;
   },
 

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import type { AxiosAdapter } from 'axios';
 import { httpClient } from '@/lib/http/client';
 import { checkoutService } from './checkout.service';
@@ -118,5 +118,22 @@ describe('checkoutService.listPaymentMethods', () => {
     })) as AxiosAdapter;
 
     await expect(checkoutService.listPaymentMethods()).resolves.toEqual(methods);
+  });
+});
+
+describe('checkoutService Asaas endpoints', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('getPaymentOptions GETs /orders/payment-options and returns the body', async () => {
+    const body = { stripe: false, play: null, asaas: { pix: true, card: false } };
+    const get = vi.spyOn(httpClient, 'get').mockResolvedValue({ data: body });
+    await expect(checkoutService.getPaymentOptions()).resolves.toEqual(body);
+    expect(get).toHaveBeenCalledWith('/orders/payment-options');
+  });
+
+  it('getPaymentAction GETs the order payment action', async () => {
+    const get = vi.spyOn(httpClient, 'get').mockResolvedValue({ data: { type: 'QR_CODE' } });
+    await checkoutService.getPaymentAction('o1');
+    expect(get).toHaveBeenCalledWith('/orders/o1/payment-action');
   });
 });
