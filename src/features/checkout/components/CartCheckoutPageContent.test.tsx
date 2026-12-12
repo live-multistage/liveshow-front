@@ -1,4 +1,7 @@
-vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+vi.mock('next-intl', async () => {
+  const { useTranslationsPt } = await import('@/shared/test-utils/next-intl-pt');
+  return { useTranslations: useTranslationsPt };
+});
 
 const mockRouter = { replace: vi.fn(), push: vi.fn() };
 vi.mock('next/navigation', () => ({ useRouter: () => mockRouter }));
@@ -71,12 +74,20 @@ const method: PaymentMethod = {
   provider: 'STRIPE',
 };
 
+const pix: PaymentMethod = {
+  id: 'pm-pix',
+  displayName: 'Pix',
+  type: 'PIX',
+  provider: 'STRIPE',
+};
+
 const cart: CartView = {
   items: [
     {
       eventId: 'evt-1',
       eventTitle: 'Show BRL',
       eventImage: null,
+      eventStartsAt: '2030-03-20T23:00:00.000Z',
       ticketProductId: 'tp-1',
       ticketName: 'Pista',
       price: 100,
@@ -106,6 +117,9 @@ function stubPlaceOrder(mutationFn: (payload: unknown) => Promise<PlaceOrderResp
     () => useMutation({ mutationFn }) as unknown as ReturnType<typeof usePlaceOrderMutation>,
   );
 }
+
+// The first render of a cold worker also loads jsdom and the pt-BR messages; that can exceed the 5s default.
+vi.setConfig({ testTimeout: 20_000 });
 
 describe('CartCheckoutPageContent', () => {
   beforeEach(() => {
@@ -165,7 +179,7 @@ describe('CartCheckoutPageContent', () => {
     await userEvent.click(screen.getByRole('radio', { name: /Cartão/i }));
     await userEvent.click(screen.getByRole('button', { name: /Pagar/i }));
 
-    expect(await screen.findByText('couponInvalid')).toBeInTheDocument();
+    expect(await screen.findByText('Cupom inválido ou expirado')).toBeInTheDocument();
   });
 
   it('sends the STRIPE provider unconditionally, under an Idempotency-Key derived from the cart', async () => {
@@ -204,9 +218,9 @@ describe('CartCheckoutPageContent', () => {
     renderPage({ fiscalEnabled: true });
 
     await userEvent.click(screen.getByRole('radio', { name: /Cartão/i }));
-    expect(screen.getByLabelText('buyerDocument.label')).toBeInTheDocument();
+    expect(screen.getByLabelText('CPF ou CNPJ (opcional)')).toBeInTheDocument();
 
-    await userEvent.type(screen.getByLabelText('buyerDocument.label'), '111');
+    await userEvent.type(screen.getByLabelText('CPF ou CNPJ (opcional)'), '111');
     expect(screen.getByRole('button', { name: /Pagar/i })).toBeDisabled();
   });
 
@@ -230,10 +244,10 @@ describe('CartCheckoutPageContent', () => {
     renderPage({ fiscalEnabled: true });
 
     await userEvent.click(screen.getByRole('radio', { name: /Cartão/i }));
-    await userEvent.type(screen.getByLabelText('buyerDocument.label'), '52998224725');
+    await userEvent.type(screen.getByLabelText('CPF ou CNPJ (opcional)'), '52998224725');
     await userEvent.click(screen.getByRole('button', { name: /Pagar/i }));
 
-    expect(await screen.findByText('buyerDocument.saveError')).toBeInTheDocument();
+    expect(await screen.findByText('Não foi possível salvar o documento.')).toBeInTheDocument();
     expect(mutateAsync).toHaveBeenCalledWith({ taxDocument: '52998224725' });
     expect(placeOrderMutate).not.toHaveBeenCalled();
   });
@@ -251,6 +265,50 @@ describe('CartCheckoutPageContent', () => {
     renderPage({ fiscalEnabled: true });
 
     expect(screen.getByRole('button', { name: /Processando/i })).toBeDisabled();
+  });
+});
+
+describe('CartCheckoutPageContent — payment layout', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    track.mockClear();
+    sessionStorage.clear();
+    mockedAuth.mockReturnValue({ isLoggedIn: true, isLoading: false, user: null } as ReturnType<typeof useAuth>);
+    mockedCart.mockReturnValue({ data: cart, isLoading: false } as ReturnType<typeof useCartQuery>);
+    mockedUpdateProfile.mockReturnValue({
+      mutateAsync: vi.fn().mockResolvedValue(undefined),
+    } as unknown as ReturnType<typeof useUpdateProfileMutation>);
+    mockedPaymentMethods.mockReturnValue({
+      data: [method, pix],
+      isLoading: false,
+    } as ReturnType<typeof usePaymentMethodsQuery>);
+  });
+
+  it('lists the order in the summary with the subtotal counting its items', () => {
+    renderPage();
+
+    expect(screen.getByRole('list', { name: 'Itens do pedido' }).children).toHaveLength(1);
+    expect(screen.getByRole('heading', { level: 2, name: 'Show BRL' })).toBeInTheDocument();
+    expect(screen.getByText('(1 item)')).toBeInTheDocument();
+  });
+
+  it('keeps the pay button disabled until a payment method is chosen', async () => {
+    renderPage();
+
+    expect(screen.getByRole('button', { name: 'Escolha a forma de pagamento' })).toBeDisabled();
+
+    await userEvent.click(screen.getByRole('radio', { name: /Cartão/i }));
+
+    expect(screen.getByRole('button', { name: /^Pagar R\$\s100,00$/ })).toBeEnabled();
+  });
+
+  it('puts Pix first with the "Na hora" pill instead of a radio', () => {
+    renderPage();
+
+    const options = screen.getAllByRole('radio');
+    expect(options[0]).toHaveTextContent('Pix');
+    expect(screen.getByText('Na hora')).toBeInTheDocument();
+    expect(options[0].querySelector('span[aria-hidden]')).toBeNull();
   });
 });
 
