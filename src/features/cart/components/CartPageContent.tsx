@@ -177,7 +177,7 @@ export function CartPageContent({ initialCart, couponsEnabled = true }: Props) {
     return (
       <TrackFeature name="cart">
         <div className={styles.page}>
-          <div className={styles.container}>
+          <div className={`${styles.container} ${styles.main}`}>
             <h1 className={styles.heading}>{t('heading')}</h1>
             <div className={styles.empty}>
               <span className={styles.emptyIcon}>
