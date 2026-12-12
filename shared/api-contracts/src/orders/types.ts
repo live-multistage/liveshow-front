@@ -40,6 +40,8 @@ export interface OrderView {
   totalAmount: number;
   couponCode: string | null;
   paymentId: string | null;
+  provider: 'STRIPE' | 'GOOGLE_PLAY' | 'ASAAS' | null;
+  method: 'PIX' | 'CREDIT_CARD' | null;
   createdAt: string;
   expiresAt: string | null;
   lines: OrderLineView[];
@@ -58,6 +60,8 @@ export interface PlaceOrderRequest {
   // user-choice dialog hands the app when the buyer picks our processor. The
   // backend owes Google a report of that transaction within 24h.
   playExternalTransactionToken?: string;
+  /** Required when provider is ASAAS, forbidden otherwise. */
+  method?: 'PIX' | 'CREDIT_CARD';
 }
 
 export interface PlaceOrderResponse {
