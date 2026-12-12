@@ -23,6 +23,11 @@ function NavigationEventsInner() {
   // Intercept anchor clicks to start loading
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
+      // A control nested in a link (the wishlist heart on event cards) cancels the
+      // navigation with preventDefault. React handles events on document too, so its
+      // stopPropagation doesn't keep the click from reaching this listener.
+      if (e.defaultPrevented) return;
+
       const target = (e.target as Element).closest('a');
       if (!target) return;
 
