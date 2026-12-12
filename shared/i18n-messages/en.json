@@ -1758,7 +1758,7 @@
     "sectionVisual": "Visual Identity",
     "sectionContact": "Contact Information",
     "sectionIdentity": "Identity Information",
-    "sectionPayouts": "Payouts (Stripe)",
+    "sectionPayouts": "Payouts",
     "saveChanges": "Save Changes",
     "close": "Close",
     "stripeConnected": "Stripe account connected successfully!",
@@ -1912,11 +1912,12 @@
       "fieldComplement": "COMPLEMENT",
       "fieldOptionalHint": "(optional)",
       "cancelButton": "Cancel",
-      "submitButton": "Submit registration",
+      "submitButton": "Create Asaas account",
       "submitting": "Submitting…",
       "serverErrorConflict": "This organization already has an Asaas account connected.",
       "serverErrorUnavailable": "Pix and BR card are not enabled on this platform yet.",
-      "serverErrorGeneric": "Couldn't submit the registration. Please try again."
+      "serverErrorGeneric": "Couldn't submit the registration. Please try again.",
+      "contactSupport": "Contact support"
     },
     "bannerLabel": "Banner",
     "logoLabel": "Profile photo",

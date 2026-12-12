@@ -1758,7 +1758,7 @@
     "sectionVisual": "Identidad Visual",
     "sectionContact": "Información de Contacto",
     "sectionIdentity": "Información de Identidad",
-    "sectionPayouts": "Cobros (Stripe)",
+    "sectionPayouts": "Cobros",
     "saveChanges": "Guardar Cambios",
     "close": "Cerrar",
     "stripeConnected": "¡Cuenta de Stripe conectada con éxito!",
@@ -1912,11 +1912,12 @@
       "fieldComplement": "COMPLEMENTO",
       "fieldOptionalHint": "(opcional)",
       "cancelButton": "Cancelar",
-      "submitButton": "Enviar registro",
+      "submitButton": "Crear cuenta Asaas",
       "submitting": "Enviando…",
       "serverErrorConflict": "Esta organización ya tiene una cuenta Asaas conectada.",
       "serverErrorUnavailable": "Pix y tarjeta BR aún no están habilitados en esta plataforma.",
-      "serverErrorGeneric": "No se pudo enviar el registro. Intenta de nuevo."
+      "serverErrorGeneric": "No se pudo enviar el registro. Intenta de nuevo.",
+      "contactSupport": "Contactar con soporte"
     },
     "bannerLabel": "Banner",
     "logoLabel": "Foto de perfil",

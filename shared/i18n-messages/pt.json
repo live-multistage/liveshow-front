@@ -1758,7 +1758,7 @@
     "sectionVisual": "Identidade Visual",
     "sectionContact": "Informações de Contato",
     "sectionIdentity": "Informações de Identidade",
-    "sectionPayouts": "Recebimentos (Stripe)",
+    "sectionPayouts": "Recebimentos",
     "saveChanges": "Salvar Alterações",
     "close": "Fechar",
     "stripeConnected": "Conta Stripe conectada com sucesso!",
@@ -1912,11 +1912,12 @@
       "fieldComplement": "COMPLEMENTO",
       "fieldOptionalHint": "(opcional)",
       "cancelButton": "Cancelar",
-      "submitButton": "Enviar cadastro",
+      "submitButton": "Criar conta Asaas",
       "submitting": "Enviando…",
       "serverErrorConflict": "Esta organização já tem uma conta Asaas conectada.",
       "serverErrorUnavailable": "Pix e cartão BR ainda não estão habilitados nesta plataforma.",
-      "serverErrorGeneric": "Não foi possível enviar o cadastro. Tente novamente."
+      "serverErrorGeneric": "Não foi possível enviar o cadastro. Tente novamente.",
+      "contactSupport": "Falar com o suporte"
     },
     "bannerLabel": "Banner",
     "logoLabel": "Foto de perfil",

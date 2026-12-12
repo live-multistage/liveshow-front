@@ -1,5 +1,9 @@
 import { z } from 'zod';
-import { isCpfOrCnpj, normalizeTaxDocument } from '@live-show/api-contracts';
+import {
+  isCpfOrCnpj,
+  normalizeTaxDocument,
+  type CreateAsaasSubaccountRequest,
+} from '@live-show/api-contracts';
 
 const digits = (v: string) => v.replace(/\D/g, '');
 
@@ -45,3 +49,23 @@ export const asaasSubaccountSchema = z
   });
 
 export type AsaasSubaccountForm = z.input<typeof asaasSubaccountSchema>;
+
+// The body POST /organizations/:id/asaas/subaccount expects. Parsing again keeps the
+// digits-only rules in one place, whatever the form handed over.
+export function toCreateAsaasSubaccountRequest(input: AsaasSubaccountForm): CreateAsaasSubaccountRequest {
+  const v = asaasSubaccountSchema.parse(input);
+  return {
+    name: v.name,
+    email: v.email,
+    cpfCnpj: v.cpfCnpj,
+    companyType: v.companyType,
+    birthDate: v.birthDate,
+    mobilePhone: v.mobilePhone,
+    address: v.address,
+    addressNumber: v.addressNumber,
+    complement: v.complement,
+    province: v.province,
+    postalCode: v.postalCode,
+    incomeValue: v.incomeValue,
+  };
+}

@@ -7,6 +7,7 @@ import { X } from 'lucide-react';
 import { useAuth } from '@/features/account';
 import { OrganizationHeader } from '../components/OrganizationHeader';
 import { OrganizationForm } from '../components/OrganizationForm';
+import { AsaasAccountSection } from '../components/AsaasAccountSection';
 import { StripeConnectSection } from '../components/StripeConnectSection';
 import { LedgerBalanceSection } from '../components/LedgerBalanceSection';
 import { OrganizationImagesSection } from '../components/OrganizationImagesSection';
@@ -116,6 +117,7 @@ export function SettingsPage({ organizationId }: Props) {
               </div>
             )}
             <div className={styles.sectionBody}>
+              <AsaasAccountSection orgId={organizationId} />
               <StripeConnectSection orgId={organizationId} />
               <LedgerBalanceSection orgId={organizationId} />
             </div>

@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import type { z } from 'zod';
-import { asaasSubaccountSchema } from './asaas-subaccount.schema';
+import {
+  asaasSubaccountSchema,
+  toCreateAsaasSubaccountRequest,
+  type AsaasSubaccountForm,
+} from './asaas-subaccount.schema';
 import type { CreateAsaasSubaccountRequest } from '@live-show/api-contracts';
 
 // Compile-time contract pin (see the comment in asaas-subaccount.schema.ts
@@ -47,5 +51,25 @@ describe('asaasSubaccountSchema', () => {
 
   it('rejects a bad checksum despite the right length', () => {
     expect(asaasSubaccountSchema.safeParse({ ...cnpj, cpfCnpj: '11111111111111' }).success).toBe(false);
+  });
+});
+
+describe('toCreateAsaasSubaccountRequest', () => {
+  it('sends the digits of the tax document, phone and postal code', () => {
+    const body = toCreateAsaasSubaccountRequest({
+      ...cnpj,
+      cpfCnpj: '11.222.333/0001-81',
+      mobilePhone: '(11) 99999-0000',
+      postalCode: '01000-000',
+    } as AsaasSubaccountForm);
+
+    expect(body).toEqual(expect.objectContaining({ cpfCnpj: '11222333000181', mobilePhone: '11999990000', postalCode: '01000000' }));
+  });
+
+  it('leaves out the company type for a CPF holder', () => {
+    const body = toCreateAsaasSubaccountRequest({ ...cnpj, cpfCnpj: '52998224725', companyType: undefined, birthDate: '1990-05-16' });
+
+    expect(body.companyType).toBeUndefined();
+    expect(body.birthDate).toBe('1990-05-16');
   });
 });

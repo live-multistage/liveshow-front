@@ -15,6 +15,9 @@ vi.mock('next/navigation', () => ({
 vi.mock('@/features/account', () => ({ useAuth: () => ({ user: { id: 'owner-1' } }) }));
 vi.mock('../components/OrganizationHeader', () => ({ OrganizationHeader: () => null }));
 vi.mock('../components/OrganizationForm', () => ({ OrganizationForm: () => <form aria-label="general" /> }));
+vi.mock('../components/AsaasAccountSection', () => ({
+  AsaasAccountSection: ({ orgId }: { orgId: string }) => <div aria-label={`asaas-${orgId}`} />,
+}));
 vi.mock('../components/StripeConnectSection', () => ({ StripeConnectSection: () => null }));
 vi.mock('../components/LedgerBalanceSection', () => ({ LedgerBalanceSection: () => null }));
 vi.mock('../components/OrganizationImagesSection', () => ({
@@ -50,6 +53,13 @@ describe('SettingsPage', () => {
     expect(screen.getByText('sectionGeneral')).toBeInTheDocument();
     expect(screen.getByRole('form', { name: 'general' })).toBeInTheDocument();
     expect(screen.getByText('sectionPayouts')).toBeInTheDocument();
+  });
+
+  it('puts the Asaas account onboarding in the payouts section', () => {
+    members.current = [{ userId: 'owner-1', role: 'OWNER' }];
+    render(<SettingsPage organizationId="org-1" />);
+
+    expect(screen.getByLabelText('asaas-org-1')).toBeInTheDocument();
   });
 
   it('shows the visual identity section with the image uploader', () => {
