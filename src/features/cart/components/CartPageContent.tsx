@@ -323,15 +323,17 @@ function CartRow({
           </div>
         )}
       </div>
-      <span className={styles.rowPrice}>{formatPrice(item.price, item.currency ?? 'BRL')}</span>
-      <button
-        className={styles.removeBtn}
-        onClick={onRemove}
-        disabled={isRemoving}
-        aria-label={t('removeItem', { title: item.eventTitle })}
-      >
-        <Trash2 size={15} aria-hidden />
-      </button>
+      <div className={styles.rowAside}>
+        <span className={styles.rowPrice}>{formatPrice(item.price, item.currency ?? 'BRL')}</span>
+        <button
+          className={styles.removeBtn}
+          onClick={onRemove}
+          disabled={isRemoving}
+          aria-label={t('removeItem', { title: item.eventTitle })}
+        >
+          <Trash2 size={15} aria-hidden />
+        </button>
+      </div>
     </li>
   );
 }

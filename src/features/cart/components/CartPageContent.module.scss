@@ -21,12 +21,11 @@ $mobile-max: 820px;
 
 .grid {
   display: grid;
-  grid-template-columns: $summary-width 1fr;
-  min-height: 760px;
+  // minmax(0, …) keeps a long unbroken child from widening the track past the viewport.
+  grid-template-columns: $summary-width minmax(0, 1fr);
 
   @media (max-width: $mobile-max) {
-    grid-template-columns: 1fr;
-    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -136,7 +135,7 @@ $mobile-max: 820px;
   font-size: 16.5px;
   font-weight: 700;
   color: $text-primary;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .rowMeta {
@@ -147,12 +146,15 @@ $mobile-max: 820px;
 
 .tags {
   display: flex;
+  flex-wrap: nowrap;
   gap: 6px;
   margin-top: 10px;
 }
 
 .tagLive,
 .tagReplay {
+  flex: none;
+  white-space: nowrap;
   padding: 5px 9px;
   border-radius: 7px;
   font-family: var(--font-space-mono), 'Space Mono', monospace;
@@ -171,6 +173,13 @@ $mobile-max: 820px;
   color: $accent-text;
   border: 1px solid $action-bg;
   background: rgba(255, 46, 158, .10);
+}
+
+.rowAside {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 16px;
 }
 
 .rowPrice {
@@ -358,6 +367,23 @@ $mobile-max: 820px;
 @media (max-width: $mobile-max) {
   .secure {
     display: none;
+  }
+
+  // Thumb and text share the first line; price and trash drop to a full-width line below.
+  .row {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 12px 14px;
+    align-items: start;
+  }
+
+  .rowBody {
+    grid-column: 2;
+  }
+
+  .rowAside {
+    grid-column: 1 / -1;
+    justify-content: space-between;
   }
 
   // Mobile: the summary keeps coupon + total, and the CTA moves into a fixed bottom bar.
