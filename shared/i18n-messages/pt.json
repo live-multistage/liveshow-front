@@ -659,6 +659,7 @@
     },
     "pix": {
       "payWithPix": "Pague com Pix",
+      "orderCode": "Pedido #{code}",
       "totalLabel": "Total a pagar",
       "qrAlt": "QR Code Pix",
       "copyButton": "Copiar código Pix",
@@ -670,13 +671,15 @@
       "step2": "Escolha pagar com Pix",
       "step3": "Leia o QR Code ou cole o código",
       "backToCheckout": "Voltar ao checkout",
+      "backToMethods": "Escolher outra forma de pagamento",
       "expiredTitle": "O código Pix expirou",
-      "expiredDesc": "Volte ao checkout para gerar um novo pedido.",
+      "expiredDesc": "Gere um novo código para continuar. O valor não muda.",
       "expiredBadge": "Código expirado",
       "generating": "Gerando código Pix…",
       "errorTitle": "Não foi possível carregar o código Pix.",
-      "errorDesc": "Verifique sua conexão e tente novamente.",
-      "retryButton": "Tentar de novo"
+      "errorDesc": "Verifique sua conexão e tente novamente. Seu pedido continua reservado.",
+      "retryButton": "Tentar de novo",
+      "regenerate": "Gerar novo Pix"
     },
     "paymentTitle": "Como você quer pagar?",
     "paymentEyebrow": "Forma de pagamento",
