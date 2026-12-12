@@ -104,6 +104,8 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
   const [payError, setPayError] = useState<{ message: string; code: string | null } | null>(null);
   // TAX_DOCUMENT_REQUIRED is shown on the CPF field itself, not in the banner.
   const [documentRejected, setDocumentRejected] = useState(false);
+  // The missing-CPF message waits until the buyer has left the field; the disabled CTA already guides them.
+  const [documentTouched, setDocumentTouched] = useState(false);
   const documentInputRef = useRef<HTMLInputElement>(null);
   const [coupon, setCoupon] = useState<{ code: string; discountAmount: number } | null>(null);
   const [doc, setDoc] = useState({ value: user?.taxDocument ?? '', valid: true });
@@ -369,6 +371,7 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
                     setDoc(next);
                     setDocumentRejected(false);
                   }}
+                  onBlur={() => setDocumentTouched(true)}
                   labels={
                     documentRequired
                       ? {
@@ -382,7 +385,7 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
                           invalid: t('buyerDocument.invalid'),
                         }
                   }
-                  error={documentMissing || documentRejected ? t('errors.TAX_DOCUMENT_REQUIRED') : undefined}
+                  error={(documentMissing && documentTouched) || documentRejected ? t('errors.TAX_DOCUMENT_REQUIRED') : undefined}
                   inputRef={documentInputRef}
                 />
               </section>

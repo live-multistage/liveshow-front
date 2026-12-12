@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { CreditCard, QrCode, Smartphone, Wallet } from 'lucide-react';
 import type { PaymentMethod, PaymentMethodType } from '../types/checkout.types';
@@ -58,8 +58,22 @@ function sortByLayout(methods: PaymentMethod[]): PaymentMethod[] {
   return [...methods].sort((a, b) => SLOT_ORDER.indexOf(methodSlot(a)) - SLOT_ORDER.indexOf(methodSlot(b)));
 }
 
+function pillId(groupId: string, methodId: string) {
+  return `${groupId}-${methodId}-pill`;
+}
+
+function hintId(groupId: string, methodId: string) {
+  return `${groupId}-${methodId}-hint`;
+}
+
+function describedBy(groupId: string, methodId: string, isInstant: boolean, hintKey: string | undefined) {
+  const ids = [isInstant ? pillId(groupId, methodId) : null, hintKey ? hintId(groupId, methodId) : null];
+  return ids.filter(Boolean).join(' ') || undefined;
+}
+
 export function PaymentMethodSelector({ methods, selected, onChange, isLoading }: Props) {
   const t = useTranslations('checkout');
+  const groupId = useId();
 
   if (isLoading) {
     return (
@@ -83,6 +97,9 @@ export function PaymentMethodSelector({ methods, selected, onChange, isLoading }
               key={method.id}
               type="button"
               role="radio"
+              // The name is the method alone; the pill and the hint are read as its description.
+              aria-label={method.displayName}
+              aria-describedby={describedBy(groupId, method.id, isInstant, hintKey)}
               aria-checked={isSelected}
               onClick={() => onChange(method.id)}
               className={`${styles.tile} ${isSelected ? styles.tileSelected : ''}`}
@@ -92,14 +109,20 @@ export function PaymentMethodSelector({ methods, selected, onChange, isLoading }
                   {METHOD_ICONS[method.type]}
                 </span>
                 {isInstant ? (
-                  <span className={styles.instantPill}>{t('instantPill')}</span>
+                  <span id={pillId(groupId, method.id)} className={styles.instantPill}>
+                    {t('instantPill')}
+                  </span>
                 ) : (
                   <span className={`${styles.radio} ${isSelected ? styles.radioActive : ''}`} aria-hidden />
                 )}
               </span>
               <span className={styles.text}>
                 <strong className={styles.name}>{method.displayName}</strong>
-                {hintKey && <small className={styles.hint}>{t(hintKey)}</small>}
+                {hintKey && (
+                  <small id={hintId(groupId, method.id)} className={styles.hint}>
+                    {t(hintKey)}
+                  </small>
+                )}
               </span>
             </button>
           );

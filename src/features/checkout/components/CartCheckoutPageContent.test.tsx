@@ -706,12 +706,34 @@ describe('CartCheckoutPageContent — CPF for Asaas methods', () => {
     await userEvent.click(screen.getByRole('radio', { name: /Pix/ }));
 
     expect(screen.getByLabelText('CPF do comprador')).toBeInTheDocument();
-    expect(screen.getByText('Informe seu CPF para pagar com Pix ou cartão nacional.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Informe o CPF para continuar' })).toBeDisabled();
 
     await userEvent.type(screen.getByLabelText('CPF do comprador'), '52998224725');
 
     expect(screen.getByRole('button', { name: /^Gerar Pix/ })).toBeEnabled();
+  });
+
+  it('does not flag the empty CPF as an error until the field is left', async () => {
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /Pix/ }));
+    expect(screen.queryByText('Informe seu CPF para pagar com Pix ou cartão nacional.')).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByLabelText('CPF do comprador'));
+    await userEvent.tab();
+
+    expect(screen.getByText('Informe seu CPF para pagar com Pix ou cartão nacional.')).toBeInTheDocument();
+  });
+
+  it('masks the typed CPF and saves only its digits', async () => {
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /Pix/ }));
+    await userEvent.type(screen.getByLabelText('CPF do comprador'), '52998224725');
+
+    expect(screen.getByLabelText('CPF do comprador')).toHaveValue('529.982.247-25');
+    await userEvent.click(screen.getByRole('button', { name: /^Gerar Pix/ }));
+    await vi.waitFor(() => expect(mutateAsync).toHaveBeenCalledWith({ taxDocument: '52998224725' }));
   });
 
   it('requires the CPF for the Asaas card too', async () => {
