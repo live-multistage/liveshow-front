@@ -9,11 +9,11 @@ $mobile-max: 820px;
   background: $bg;
   color: $text-primary;
 
-  // Desktop: the page fills the viewport so the summary poster runs down to the footer.
+  // Desktop: the page fills the viewport below the navbar so the summary poster reaches the fold.
   @media (min-width: $mobile-max + 1) {
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
+    min-height: calc(100dvh - 70px); // viewport minus the 70px navbar: the footer starts below the fold
   }
 }
 
