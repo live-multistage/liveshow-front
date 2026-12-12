@@ -682,6 +682,7 @@
     "methodHints": {
       "pix": "Approved instantly",
       "credit": "Visa, Mastercard, Elo",
+      "international": "Issued outside Brazil",
       "debit": "Debit, paid upfront",
       "wallet": "Digital wallet"
     }

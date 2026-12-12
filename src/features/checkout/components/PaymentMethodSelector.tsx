@@ -13,13 +13,37 @@ const METHOD_ICONS: Record<PaymentMethodType, ReactNode> = {
   STRIPE: <Wallet size={19} aria-hidden />,
 };
 
-const HINT_KEYS: Partial<Record<PaymentMethodType, string>> = {
-  PIX: 'methodHints.pix',
-  CREDIT_CARD: 'methodHints.credit',
-  DEBIT_CARD: 'methodHints.debit',
-  GOOGLE_PAY: 'methodHints.wallet',
-  APPLE_PAY: 'methodHints.wallet',
+// Two CREDIT_CARD methods exist: the Stripe card is the international one and the
+// Asaas card is the BR one, so the slot is decided by provider as well as type.
+type MethodSlot = 'pix' | 'credit' | 'debit' | 'international' | 'googlePay' | 'applePay' | 'other';
+
+const SLOT_ORDER: MethodSlot[] = ['pix', 'credit', 'debit', 'international', 'googlePay', 'applePay', 'other'];
+
+const SLOT_HINT_KEYS: Partial<Record<MethodSlot, string>> = {
+  pix: 'methodHints.pix',
+  credit: 'methodHints.credit',
+  debit: 'methodHints.debit',
+  international: 'methodHints.international',
+  googlePay: 'methodHints.wallet',
+  applePay: 'methodHints.wallet',
 };
+
+function methodSlot(method: PaymentMethod): MethodSlot {
+  switch (method.type) {
+    case 'PIX':
+      return 'pix';
+    case 'DEBIT_CARD':
+      return 'debit';
+    case 'CREDIT_CARD':
+      return method.provider === 'STRIPE' ? 'international' : 'credit';
+    case 'GOOGLE_PAY':
+      return 'googlePay';
+    case 'APPLE_PAY':
+      return 'applePay';
+    default:
+      return 'other';
+  }
+}
 
 interface Props {
   methods: PaymentMethod[];
@@ -28,9 +52,10 @@ interface Props {
   isLoading?: boolean;
 }
 
-// Pix leads the grid: it is the instant option, so it gets the "Na hora" pill instead of a radio.
-function pixFirst(methods: PaymentMethod[]): PaymentMethod[] {
-  return [...methods].sort((a, b) => Number(b.type === 'PIX') - Number(a.type === 'PIX'));
+// Fixed grid order regardless of how the API lists methods. Pix is the instant option,
+// so it gets the "Na hora" pill instead of a radio.
+function sortByLayout(methods: PaymentMethod[]): PaymentMethod[] {
+  return [...methods].sort((a, b) => SLOT_ORDER.indexOf(methodSlot(a)) - SLOT_ORDER.indexOf(methodSlot(b)));
 }
 
 export function PaymentMethodSelector({ methods, selected, onChange, isLoading }: Props) {
@@ -49,10 +74,10 @@ export function PaymentMethodSelector({ methods, selected, onChange, isLoading }
     <div className={styles.wrap}>
       <p className={styles.label}>{t('paymentEyebrow')}</p>
       <div className={styles.grid} role="radiogroup" aria-label={t('paymentGroupLabel')}>
-        {pixFirst(methods).map((method) => {
+        {sortByLayout(methods).map((method) => {
           const isSelected = selected === method.id;
           const isInstant = method.type === 'PIX';
-          const hintKey = HINT_KEYS[method.type];
+          const hintKey = SLOT_HINT_KEYS[methodSlot(method)];
           return (
             <button
               key={method.id}

@@ -682,6 +682,7 @@
     "methodHints": {
       "pix": "Aprovação na hora",
       "credit": "Visa, Master, Elo",
+      "international": "Emitido fora do Brasil",
       "debit": "Débito à vista",
       "wallet": "Carteira digital"
     }
