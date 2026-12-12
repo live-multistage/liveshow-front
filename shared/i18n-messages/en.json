@@ -649,7 +649,9 @@
     },
     "buyerDocument": {
       "label": "CPF or CNPJ (optional)",
+      "requiredLabel": "Buyer's CPF",
       "hint": "Used in the invoice for the service fee.",
+      "requiredHint": "Required for Pix and Brazilian cards. Used on the invoice.",
       "invalid": "Invalid CPF or CNPJ.",
       "saveError": "Could not save the document."
     },
@@ -679,6 +681,7 @@
     "paymentGroupLabel": "Payment method",
     "instantPill": "Instant",
     "chooseMethod": "Choose a payment method",
+    "documentRequiredCta": "Enter your CPF to continue",
     "buyerSection": "Your details",
     "secureNotice": "Secure payment — your data is protected",
     "methodHints": {

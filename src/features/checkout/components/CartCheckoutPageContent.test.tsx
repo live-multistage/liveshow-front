@@ -629,6 +629,77 @@ describe('CartCheckoutPageContent — Asaas methods', () => {
   });
 });
 
+describe('CartCheckoutPageContent — CPF for Asaas methods', () => {
+  const mutateAsync = vi.fn();
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    track.mockClear();
+    sessionStorage.clear();
+    mutateAsync.mockReset().mockResolvedValue(undefined);
+    mockedAuth.mockReturnValue({ isLoggedIn: true, isLoading: false, user: null } as unknown as ReturnType<typeof useAuth>);
+    mockedCart.mockReturnValue({ data: cart, isLoading: false } as ReturnType<typeof useCartQuery>);
+    mockedUpdateProfile.mockReturnValue({
+      mutateAsync,
+      isPending: false,
+    } as unknown as ReturnType<typeof useUpdateProfileMutation>);
+    mockedPlaceOrder.mockReturnValue({
+      mutate: vi.fn(),
+      isPending: false,
+    } as unknown as ReturnType<typeof usePlaceOrderMutation>);
+    mockedPaymentMethods.mockReturnValue({
+      data: [stripeIntl, asaasPix, asaasCard],
+      isLoading: false,
+    } as ReturnType<typeof usePaymentMethodsQuery>);
+    mockedPaymentOptions.mockReturnValue({
+      data: optionsWith({ pix: true, card: true }),
+      isLoading: false,
+      isError: false,
+    } as unknown as ReturnType<typeof usePaymentOptionsQuery>);
+  });
+
+  it('requires the CPF for Pix even when the fiscal flag is off', async () => {
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /Pix/ }));
+
+    expect(screen.getByLabelText('CPF do comprador')).toBeInTheDocument();
+    expect(screen.getByText('Informe seu CPF para pagar com Pix ou cartão nacional.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Informe o CPF para continuar' })).toBeDisabled();
+
+    await userEvent.type(screen.getByLabelText('CPF do comprador'), '52998224725');
+
+    expect(screen.getByRole('button', { name: /^Gerar Pix/ })).toBeEnabled();
+  });
+
+  it('requires the CPF for the Asaas card too', async () => {
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /^Cartão de crédito/ }));
+
+    expect(screen.getByRole('button', { name: 'Informe o CPF para continuar' })).toBeDisabled();
+  });
+
+  it('asks for no CPF on the international card when the fiscal flag is off', async () => {
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /^Cartão internacional/ }));
+
+    expect(screen.queryByLabelText(/CPF/)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Pagar/ })).toBeEnabled();
+  });
+
+  it('saves the typed CPF before generating the Pix', async () => {
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /Pix/ }));
+    await userEvent.type(screen.getByLabelText('CPF do comprador'), '52998224725');
+    await userEvent.click(screen.getByRole('button', { name: /^Gerar Pix/ }));
+
+    await vi.waitFor(() => expect(mutateAsync).toHaveBeenCalledWith({ taxDocument: '52998224725' }));
+  });
+});
+
 describe('web order provider schema', () => {
   // The browser has no Play Billing and no way to complete a PLAY_BILLING
   // action. Widening the contract for the app must not make it POSSIBLE for

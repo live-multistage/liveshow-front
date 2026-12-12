@@ -147,6 +147,10 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
 
   const selectedMethod = methods.find((m) => m.id === selectedMethodId);
   const choice = selectedMethod ? paymentChoiceOf(selectedMethod) : undefined;
+  // Asaas needs the buyer's CPF for Pix and the national card, whatever the fiscal flag says.
+  const documentRequired = choice?.provider === 'ASAAS';
+  const showDocument = fiscalEnabled || documentRequired;
+  const documentMissing = documentRequired && doc.value === '';
   const submitting = updateProfile.isPending || placeOrder.isPending;
 
   // `submitting` (mutation isPending) only flips true after the first `await`
@@ -159,7 +163,7 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
     submittingRef.current = true;
     setPayErrorMsg(null);
 
-    if (fiscalEnabled && doc.value && doc.value !== user?.taxDocument) {
+    if (showDocument && doc.value && doc.value !== user?.taxDocument) {
       try {
         await updateProfile.mutateAsync({ taxDocument: doc.value });
       } catch {
@@ -240,11 +244,13 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
     ? t('paying')
     : !selectedMethod
       ? t('chooseMethod')
-      : choice?.provider === 'ASAAS' && choice.method === 'PIX'
-        ? t('payPix', { amount: formatPrice(payableTotal, currency) })
-        : t('pay', { amount: formatPrice(payableTotal, currency) });
+      : documentMissing
+        ? t('documentRequiredCta')
+        : choice?.provider === 'ASAAS' && choice.method === 'PIX'
+          ? t('payPix', { amount: formatPrice(payableTotal, currency) })
+          : t('pay', { amount: formatPrice(payableTotal, currency) });
   const payDisabled =
-    !selectedMethodId || submitting || items.length === 0 || (fiscalEnabled && !doc.valid);
+    !selectedMethodId || submitting || items.length === 0 || documentMissing || (showDocument && !doc.valid);
 
   // TrackFeature wraps the whole conditional tree below at a stable top
   // level so loading → loaded doesn't unmount/remount it (that produced a
@@ -306,17 +312,26 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
               isLoading={paymentMethods.isLoading || paymentOptions.isLoading}
             />
 
-            {fiscalEnabled && (
+            {showDocument && (
               <section className={styles.buyerSection}>
                 <p className={styles.label}>{t('buyerSection')}</p>
                 <BuyerDocumentField
                   value={doc.value}
                   onChange={setDoc}
-                  labels={{
-                    label: t('buyerDocument.label'),
-                    hint: t('buyerDocument.hint'),
-                    invalid: t('buyerDocument.invalid'),
-                  }}
+                  labels={
+                    documentRequired
+                      ? {
+                          label: t('buyerDocument.requiredLabel'),
+                          hint: t('buyerDocument.requiredHint'),
+                          invalid: t('buyerDocument.invalid'),
+                        }
+                      : {
+                          label: t('buyerDocument.label'),
+                          hint: t('buyerDocument.hint'),
+                          invalid: t('buyerDocument.invalid'),
+                        }
+                  }
+                  error={documentMissing ? t('errors.TAX_DOCUMENT_REQUIRED') : undefined}
                 />
               </section>
             )}

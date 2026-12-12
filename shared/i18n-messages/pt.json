@@ -649,7 +649,9 @@
     },
     "buyerDocument": {
       "label": "CPF ou CNPJ (opcional)",
+      "requiredLabel": "CPF do comprador",
       "hint": "Usado na nota fiscal da taxa de serviço.",
+      "requiredHint": "Obrigatório para Pix e cartão nacional. Usado na nota fiscal.",
       "invalid": "CPF ou CNPJ inválido.",
       "saveError": "Não foi possível salvar o documento."
     },
@@ -679,6 +681,7 @@
     "paymentGroupLabel": "Forma de pagamento",
     "instantPill": "Na hora",
     "chooseMethod": "Escolha a forma de pagamento",
+    "documentRequiredCta": "Informe o CPF para continuar",
     "buyerSection": "Seus dados",
     "secureNotice": "Pagamento seguro — seus dados são protegidos",
     "methodHints": {
