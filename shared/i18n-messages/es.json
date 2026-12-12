@@ -233,7 +233,25 @@
     "couponRemove": "Quitar cupón",
     "itemCount": "{count, plural, one {# entrada} other {# entradas}}",
     "unavailableCurrency": "Este carrito está en {currency}. La compra desde la app solo está disponible en reales.",
-    "couponsDisabledCleared": "Tu cupón fue eliminado porque los cupones están temporalmente desactivados."
+    "couponsDisabledCleared": "Tu cupón fue eliminado porque los cupones están temporalmente desactivados.",
+    "heading": "Tu carrito",
+    "emptyHint": "Explora la programación y agrega un evento.",
+    "emptyCta": "Explorar eventos",
+    "orderEyebrow": "Tu pedido",
+    "steps": {
+      "cart": "Carrito",
+      "payment": "Pago"
+    },
+    "itemsLabel": "Artículos del pedido",
+    "subtotalLabel": "Subtotal",
+    "barTotalLabel": "Total",
+    "goToPayment": "Ir al pago",
+    "secureNotice": "Pago seguro y cifrado",
+    "benefits": {
+      "instant": "Acceso inmediato tras la compra",
+      "replay": "Reprise disponible por 30 días",
+      "refund": "Reembolso hasta 24 h antes"
+    }
   },
   "events": {
     "list": {
@@ -653,6 +671,20 @@
       "errorTitle": "No pudimos cargar el código Pix.",
       "errorDesc": "Verifica tu conexión e inténtalo de nuevo.",
       "retryButton": "Intentar de nuevo"
+    },
+    "paymentTitle": "¿Cómo quieres pagar?",
+    "paymentEyebrow": "Forma de pago",
+    "paymentGroupLabel": "Forma de pago",
+    "instantPill": "Al instante",
+    "chooseMethod": "Elige una forma de pago",
+    "buyerSection": "Tus datos",
+    "secureNotice": "Pago seguro — tus datos están protegidos",
+    "methodHints": {
+      "pix": "Aprobación al instante",
+      "credit": "Visa, Master, Elo",
+      "international": "Emitida fuera de Brasil",
+      "debit": "Débito al contado",
+      "wallet": "Billetera digital"
     }
   },
   "carousel": {

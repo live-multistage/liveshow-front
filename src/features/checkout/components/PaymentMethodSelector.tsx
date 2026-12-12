@@ -1,15 +1,49 @@
-import { CreditCard, QrCode, Wallet, Smartphone } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { useTranslations } from 'next-intl';
+import { CreditCard, QrCode, Smartphone, Wallet } from 'lucide-react';
 import type { PaymentMethod, PaymentMethodType } from '../types/checkout.types';
 import styles from './PaymentMethodSelector.module.scss';
 
-const METHOD_ICONS: Record<PaymentMethodType, React.ReactNode> = {
-  PIX: <QrCode size={19} />,
-  CREDIT_CARD: <CreditCard size={19} />,
-  DEBIT_CARD: <CreditCard size={19} />,
-  GOOGLE_PAY: <Smartphone size={19} />,
-  APPLE_PAY: <Smartphone size={19} />,
-  STRIPE: <Wallet size={19} />,
+const METHOD_ICONS: Record<PaymentMethodType, ReactNode> = {
+  PIX: <QrCode size={19} aria-hidden />,
+  CREDIT_CARD: <CreditCard size={19} aria-hidden />,
+  DEBIT_CARD: <CreditCard size={19} aria-hidden />,
+  GOOGLE_PAY: <Smartphone size={19} aria-hidden />,
+  APPLE_PAY: <Smartphone size={19} aria-hidden />,
+  STRIPE: <Wallet size={19} aria-hidden />,
 };
+
+// Two CREDIT_CARD methods exist: the Stripe card is the international one and the
+// Asaas card is the BR one, so the slot is decided by provider as well as type.
+type MethodSlot = 'pix' | 'credit' | 'debit' | 'international' | 'googlePay' | 'applePay' | 'other';
+
+const SLOT_ORDER: MethodSlot[] = ['pix', 'credit', 'debit', 'international', 'googlePay', 'applePay', 'other'];
+
+const SLOT_HINT_KEYS: Partial<Record<MethodSlot, string>> = {
+  pix: 'methodHints.pix',
+  credit: 'methodHints.credit',
+  debit: 'methodHints.debit',
+  international: 'methodHints.international',
+  googlePay: 'methodHints.wallet',
+  applePay: 'methodHints.wallet',
+};
+
+function methodSlot(method: PaymentMethod): MethodSlot {
+  switch (method.type) {
+    case 'PIX':
+      return 'pix';
+    case 'DEBIT_CARD':
+      return 'debit';
+    case 'CREDIT_CARD':
+      return method.provider === 'STRIPE' ? 'international' : 'credit';
+    case 'GOOGLE_PAY':
+      return 'googlePay';
+    case 'APPLE_PAY':
+      return 'applePay';
+    default:
+      return 'other';
+  }
+}
 
 interface Props {
   methods: PaymentMethod[];
@@ -18,11 +52,19 @@ interface Props {
   isLoading?: boolean;
 }
 
+// Fixed grid order regardless of how the API lists methods. Pix is the instant option,
+// so it gets the "Na hora" pill instead of a radio.
+function sortByLayout(methods: PaymentMethod[]): PaymentMethod[] {
+  return [...methods].sort((a, b) => SLOT_ORDER.indexOf(methodSlot(a)) - SLOT_ORDER.indexOf(methodSlot(b)));
+}
+
 export function PaymentMethodSelector({ methods, selected, onChange, isLoading }: Props) {
+  const t = useTranslations('checkout');
+
   if (isLoading) {
     return (
       <div className={styles.wrap}>
-        <p className={styles.label}>Forma de Pagamento</p>
+        <p className={styles.label}>{t('paymentEyebrow')}</p>
         <div className={styles.skeleton} />
       </div>
     );
@@ -30,26 +72,35 @@ export function PaymentMethodSelector({ methods, selected, onChange, isLoading }
 
   return (
     <div className={styles.wrap}>
-      <p className={styles.label}>Forma de Pagamento</p>
-      <div className={styles.list} role="radiogroup" aria-label="Forma de pagamento">
-        {methods.map((method) => {
+      <p className={styles.label}>{t('paymentEyebrow')}</p>
+      <div className={styles.grid} role="radiogroup" aria-label={t('paymentGroupLabel')}>
+        {sortByLayout(methods).map((method) => {
           const isSelected = selected === method.id;
+          const isInstant = method.type === 'PIX';
+          const hintKey = SLOT_HINT_KEYS[methodSlot(method)];
           return (
             <button
               key={method.id}
+              type="button"
               role="radio"
               aria-checked={isSelected}
               onClick={() => onChange(method.id)}
-              className={`${styles.method} ${isSelected ? styles.methodSelected : ''}`}
+              className={`${styles.tile} ${isSelected ? styles.tileSelected : ''}`}
             >
-              {isSelected && <span className={styles.selectedGlow} aria-hidden />}
-              <span className={`${styles.methodIcon} ${isSelected ? styles.methodIconSelected : ''}`}>
-                {METHOD_ICONS[method.type]}
+              <span className={styles.top}>
+                <span className={`${styles.icon} ${isSelected ? styles.iconSelected : ''}`}>
+                  {METHOD_ICONS[method.type]}
+                </span>
+                {isInstant ? (
+                  <span className={styles.instantPill}>{t('instantPill')}</span>
+                ) : (
+                  <span className={`${styles.radio} ${isSelected ? styles.radioActive : ''}`} aria-hidden />
+                )}
               </span>
-              <span className={`${styles.methodName} ${isSelected ? styles.methodNameSelected : ''}`}>
-                {method.displayName}
+              <span className={styles.text}>
+                <strong className={styles.name}>{method.displayName}</strong>
+                {hintKey && <small className={styles.hint}>{t(hintKey)}</small>}
               </span>
-              <span className={`${styles.radio} ${isSelected ? styles.radioActive : ''}`} />
             </button>
           );
         })}

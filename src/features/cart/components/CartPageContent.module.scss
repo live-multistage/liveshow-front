@@ -1,41 +1,65 @@
 @use '../../../styles/_variables' as *;
 
-@keyframes lsPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%       { opacity: .35; transform: scale(.7); }
-}
+// Layout from the approved cart prototype (docs/pages/cart-layouts, layout B):
+// order summary poster on the left (460px), items on the right, one column ≤820px.
+$summary-width: 460px;
+$mobile-max: 820px;
 
 .page {
-  min-height: 100vh;
   background: $bg;
   color: $text-primary;
-}
 
-.container {
-  max-width: none;
-  margin: 0 auto;
-  padding: 44px 40px 64px;
-
-  @media (max-width: 900px) {
-    padding: 32px 20px 48px;
+  // Desktop: the page fills the viewport below the navbar so the summary poster reaches the fold.
+  @media (min-width: $mobile-max + 1) {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100dvh - 70px); // viewport minus the 70px navbar: the footer starts below the fold
   }
 }
 
-// ─── Page header ──────────────────────────────────────────────
-.eyebrow {
-  font-family: var(--font-space-mono), 'Space Mono', monospace;
-  font-size: 11px;
-  letter-spacing: .16em;
-  color: #ff7ec2;
-  margin-bottom: 10px;
+.container {
+  margin: 0 auto;
+
+  @media (min-width: $mobile-max + 1) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  @media (max-width: $mobile-max) {
+    padding-bottom: 140px; // room for the fixed pay bar
+  }
 }
 
-.pageHeader {
+.grid {
+  display: grid;
+  // minmax(0, …) keeps a long unbroken child from widening the track past the viewport.
+  grid-template-columns: $summary-width minmax(0, 1fr);
+
+  @media (min-width: $mobile-max + 1) {
+    flex: 1;
+  }
+
+  @media (max-width: $mobile-max) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.main {
+  padding: 44px 56px;
+
+  @media (max-width: $mobile-max) {
+    padding: 20px 18px;
+  }
+}
+
+.headRow {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
-  margin-bottom: 34px;
+  margin-bottom: 28px;
 
   @media (max-width: 600px) {
     flex-direction: column;
@@ -45,622 +69,415 @@
 
 .heading {
   margin: 0;
-  font-size: 40px;
-  font-weight: 800;
-  letter-spacing: -.025em;
   font-family: var(--font-archivo), 'Archivo', sans-serif;
-}
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1;
 
-.continueLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-space-mono), 'Space Mono', monospace;
-  font-size: 12px;
-  letter-spacing: .06em;
-  color: #9a9aa2;
-  text-decoration: none;
-  padding-bottom: 8px;
-  transition: color 0.15s;
-  flex-shrink: 0;
-
-  &:hover { color: $text-primary; }
-}
-
-// ─── Two-column grid ──────────────────────────────────────────
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 408px;
-  gap: 28px;
-  align-items: start;
-
-  // minmax(0, …): a bare 1fr has an auto minimum, so long item titles widened
-  // the track past the viewport on phones.
-  @media (max-width: 960px) {
-    grid-template-columns: minmax(0, 1fr);
+  @media (max-width: $mobile-max) {
+    font-size: 28px;
   }
 }
 
-// ─── Items column ─────────────────────────────────────────────
-.colHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
-}
-
-.colTitle {
-  font-family: var(--font-space-mono), 'Space Mono', monospace;
-  font-size: 12px;
-  letter-spacing: .14em;
-  color: $text-primary;
-  font-weight: 700;
-}
-
-.colCount {
-  font-family: var(--font-space-mono), 'Space Mono', monospace;
-  font-size: 12px;
-  color: #7d7d85;
-}
-
-.itemsList {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-// ─── Org sections ─────────────────────────────────────────────
-.orgSection {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-
-  & + & { margin-top: 8px; }
-}
-
-.orgHeader {
-  display: flex;
+.backLink {
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   font-family: var(--font-space-mono), 'Space Mono', monospace;
   font-size: 11px;
-  letter-spacing: .1em;
-  color: #9a9aa2;
-  font-weight: 700;
-  padding: 6px 4px 4px;
-  border-bottom: 1px solid rgba(255,255,255,.06);
-  margin-bottom: 4px;
+  letter-spacing: .14em;
+  color: $text-secondary;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.orgDiscountBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: rgba(127,224,160,.12);
-  color: #7fe0a0;
-  border: 1px solid rgba(127,224,160,.25);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .06em;
-  padding: 3px 8px;
-  border-radius: 20px;
-  margin-left: auto;
+.orgSection {
+  margin-bottom: 18px;
 }
 
-.orgItems {
+.orgName {
+  margin: 0 0 10px;
+  font-family: var(--font-space-mono), 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: $text-muted;
+  text-transform: uppercase;
+}
+
+.rows {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-}
-
-// ─── Item card ────────────────────────────────────────────────
-.itemCard {
-  position: relative;
-  display: flex;
-  gap: 18px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+  border: 1px solid rgba(255, 255, 255, .07);
+  border-radius: $card-radius;
   background: $surface;
-  border: 1px solid rgba(255,255,255,.07);
-  border-radius: 18px;
-  padding: 18px;
-  overflow: hidden;
-  transition: border-color 0.15s;
-
-  &:hover { border-color: rgba(255,46,158,.28); }
 }
 
-.itemGlow {
-  position: absolute;
-  top: -60px;
-  right: -50px;
-  width: 170px;
-  height: 170px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255,46,158,.10), transparent 70%);
-  pointer-events: none;
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+
+  & + & {
+    border-top: 1px solid rgba(255, 255, 255, .07);
+  }
 }
 
-// ─── Thumb ────────────────────────────────────────────────────
-.thumbWrap {
-  position: relative;
-  width: 150px;
-  height: 150px;
-  border-radius: 14px;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.thumbArt {
-  position: absolute;
-  inset: 0;
+.thumb {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: map-get($radius, md);
   background-size: cover;
   background-position: center;
 }
 
-.thumbArtPlaceholder {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(120% 110% at 40% 22%, rgba(155,123,255,.5), transparent 56%),
-              linear-gradient(160deg, #140e24, #201736);
+.thumbFallback {
+  background: radial-gradient(110% 90% at 30% 100%, rgba(80, 140, 255, .5), transparent 60%),
+    radial-gradient(80% 70% at 90% 10%, rgba(155, 123, 255, .4), transparent 60%),
+    #04050a;
 }
 
-.thumbScrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(5,4,6,.55), transparent 55%);
+.rowBody {
+  flex: 1;
+  min-width: 0;
 }
 
-.liveBadge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: #ff2e9e;
-  color: #0a0a0b;
+.rowTitle {
+  margin: 0 0 3px;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: $text-primary;
+  overflow-wrap: break-word;
+}
+
+.rowMeta {
+  margin: 0;
+  font-size: 13px;
+  color: #9a9aa2;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tagLive,
+.tagReplay {
+  flex: none;
+  white-space: nowrap;
+  padding: 5px 9px;
+  border-radius: 7px;
   font-family: var(--font-space-mono), 'Space Mono', monospace;
   font-size: 10px;
   font-weight: 700;
-  padding: 4px 8px;
-  border-radius: 6px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
 }
 
-.liveDot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #0a0a0b;
-  animation: lsPulse 1.4s infinite;
+.tagLive {
+  background: $action;
+  color: $ink;
 }
 
-// ─── Item body ────────────────────────────────────────────────
-.itemBody {
-  position: relative;
-  flex: 1;
-  min-width: 0;
+.tagReplay {
+  color: $accent-text;
+  border: 1px solid $action-bg;
+  background: rgba(255, 46, 158, .10);
+}
+
+.rowAside {
   display: flex;
-  flex-direction: column;
+  flex: none;
+  align-items: center;
+  gap: 16px;
 }
 
-.itemTopRow {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
-}
-
-.itemMeta {
-  min-width: 0;
-}
-
-.itemTitle {
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -.01em;
-  line-height: 1.2;
-  margin-bottom: 5px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.itemKind {
-  overflow-wrap: anywhere;
+.rowPrice {
   font-family: var(--font-space-mono), 'Space Mono', monospace;
-  font-size: 11px;
-  color: #8f8f97;
-  letter-spacing: .04em;
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: $text-primary;
 }
 
 .removeBtn {
-  flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  background: rgba(255,255,255,.04);
-  border: 1px solid rgba(255,255,255,.1);
-  color: #9a9aa2;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: map-get($radius, md);
+  background: rgba(255, 255, 255, .03);
+  color: $text-muted;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
 
-  &:hover {
-    background: rgba(255,46,158,.12);
-    border-color: rgba(255,46,158,.4);
-    color: #ff5fb4;
+  &:hover:not(:disabled) {
+    color: $error;
+    border-color: rgba(248, 113, 113, .4);
   }
 
-  &:focus-visible { outline: 2px solid $action; outline-offset: 2px; }
-
-  &:disabled { opacity: .5; cursor: not-allowed; }
-
-  // ≥44px tap target on touch (visual size stays 32px on pointer devices).
-  @media (pointer: coarse) { width: 44px; height: 44px; }
-}
-
-// ─── Chips ────────────────────────────────────────────────────
-.chips {
-  display: flex;
-  gap: 7px;
-  margin-top: 12px;
-}
-
-.chipLive {
-  font-family: var(--font-space-mono), 'Space Mono', monospace;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  color: #0a0a0b;
-  background: #ff2e9e;
-  padding: 5px 9px;
-  border-radius: 6px;
-}
-
-.chipReprise {
-  font-family: var(--font-space-mono), 'Space Mono', monospace;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  color: #ff8ec9;
-  background: rgba(255,46,158,.1);
-  border: 1px solid rgba(255,46,158,.3);
-  padding: 5px 9px;
-  border-radius: 6px;
-}
-
-// ─── Item footer ──────────────────────────────────────────────
-.itemFooter {
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  margin-top: auto;
-  padding-top: 16px;
-}
-
-.priceBlock {
-  text-align: right;
-}
-
-.linePrice {
-  font-family: var(--font-space-mono), 'Space Mono', monospace;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: .01em;
-  color: $text-primary;
-}
-
-// ─── Reassurance strip ────────────────────────────────────────
-.reassurance {
-  display: flex;
-  gap: 26px;
-  margin-top: 22px;
-  padding: 18px 20px;
-  background: rgba(255,255,255,.02);
-  border: 1px solid rgba(255,255,255,.06);
-  border-radius: 14px;
-
-  @media (max-width: 700px) {
-    flex-direction: column;
-    gap: 14px;
+  &:disabled {
+    opacity: .5;
+    cursor: not-allowed;
   }
 }
 
-.reassItem {
+.benefits {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12.5px;
-  color: #b9b9c0;
-}
-
-.reassIcon {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: rgba(255,46,158,.12);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-// ─── Summary card ─────────────────────────────────────────────
-.summary {
-  position: sticky;
-  top: 96px;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  margin: 0;
+  padding: 18px 22px;
+  list-style: none;
+  border: 1px solid rgba(255, 255, 255, .07);
+  border-radius: 16px;
   background: $surface;
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: 20px;
-  padding: 24px;
-  overflow: hidden;
-}
+  font-size: 13.5px;
+  color: $text-secondary;
 
-.summaryGlow {
-  position: absolute;
-  top: -60px;
-  right: -50px;
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255,46,158,.18), transparent 70%);
-  pointer-events: none;
-}
-
-.summaryInner {
-  position: relative;
-}
-
-.summaryTitle {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -.01em;
-  margin-bottom: 18px;
-}
-
-// ─── Promo ────────────────────────────────────────────────────
-.promoWrap {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: #0b0b0d;
-  border: 1px solid rgba(255,255,255,.1);
-  border-radius: 12px;
-  padding: 0 14px;
-  margin-bottom: 10px;
-  transition: border-color 0.15s;
-
-  &:focus-within { border-color: rgba(255,46,158,.5); }
-}
-
-.promoInput {
-  flex: 1;
-  background: transparent;
-  border: none;
-  outline: none;
-  color: $text-primary;
-  font-family: var(--font-space-mono), 'Space Mono', monospace;
-  font-size: 13px;
-  padding: 14px 0;
-
-  // #6f6f77 measured ~3.8:1 on the input bg — below AA. Bump to ~6:1.
-  &::placeholder { color: #8f8f97; }
-}
-
-.promoApply {
-  font-family: var(--font-space-mono), 'Space Mono', monospace;
-  font-size: 11px;
-  letter-spacing: .06em;
-  font-weight: 700;
-  color: #ff2e9e;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  flex-shrink: 0;
-  padding: 0;
-
-  &:focus-visible { outline: 2px solid $action; outline-offset: 3px; border-radius: 4px; }
-
-  // The wrap is only ~48px tall; give the tap zone real height on touch.
-  @media (pointer: coarse) { padding: 12px 4px; }
-}
-
-.promoFeedback {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--font-space-mono), 'Space Mono', monospace;
-  font-size: 11px;
-  margin-bottom: 18px;
-}
-
-.promoSuccess { color: #7fe0a0; }
-.promoError   { color: #ff5f5f; }
-.promoSpacer  { height: 18px; }
-
-.promoRemove {
-  background: none;
-  border: none;
-  color: inherit;
-  cursor: pointer;
-  font-size: 14px;
-  line-height: 1;
-  opacity: 0.7;
-  margin-left: auto;
-  padding: 0 2px;
-  &:hover { opacity: 1; }
-  &:focus-visible { outline: 2px solid $action; outline-offset: 2px; border-radius: 4px; opacity: 1; }
-
-  @media (pointer: coarse) { min-width: 44px; min-height: 44px; }
-}
-
-// ─── Summary lines ────────────────────────────────────────────
-.summaryLines {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-.summaryLine {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.summaryLineLabel {
-  font-size: 14px;
-  color: #b9b9c0;
-}
-
-.summaryLineMuted {
-  color: #7d7d85;
-}
-
-.summaryLineValue {
-  font-family: var(--font-space-mono), 'Space Mono', monospace;
-  font-size: 14px;
-  color: $text-primary;
-}
-
-.summaryLineDiscount { color: #7fe0a0; }
-
-.summaryDivider {
-  height: 1px;
-  background: rgba(255,255,255,.1);
-  margin-bottom: 18px;
-}
-
-// ─── Total row ────────────────────────────────────────────────
-.totalRow {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  margin-bottom: 22px;
-}
-
-.totalLabel {
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.totalAmountBlock {
-  text-align: right;
-}
-
-.totalCurrency {
-  font-family: var(--font-space-mono), 'Space Mono', monospace;
-  font-size: 11px;
-  color: #7d7d85;
-}
-
-.totalValue {
-  font-family: var(--font-space-mono), 'Space Mono', monospace;
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -.01em;
-  color: #ff2e9e;
-  line-height: 1;
-}
-
-// ─── CTA buttons ──────────────────────────────────────────────
-.checkoutBtn {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  background: #ff2e9e;
-  color: #0a0a0b;
-  font-weight: 700;
-  font-size: 15px;
-  border: none;
-  padding: 16px;
-  border-radius: 14px;
-  cursor: pointer;
-  margin-bottom: 11px;
-  text-decoration: none;
-  transition: filter 0.15s;
-
-  &:hover { filter: brightness(1.08); }
-  &:focus-visible { outline: 2px solid $action; outline-offset: 3px; }
-}
-
-.continueBtn {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  color: $text-primary;
-  font-weight: 600;
-  font-size: 14px;
-  border: 1px solid rgba(255,255,255,.18);
-  padding: 14px;
-  border-radius: 14px;
-  cursor: pointer;
-  text-decoration: none;
-  transition: border-color 0.15s, color 0.15s;
-
-  &:hover {
-    border-color: #ff2e9e;
-    color: #ff5fb4;
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
-  &:focus-visible { outline: 2px solid $action; outline-offset: 3px; }
 }
 
-.securePayment {
+.benefitIcon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: $action-dim;
+  color: $accent-text;
+}
+
+// ── Order summary footer (coupon + pay CTA) ─────────────────────
+.coupon {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0 4px;
+}
+
+.couponInput {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px dashed rgba(255, 255, 255, .18);
+  border-radius: 10px;
+  background: transparent;
+  color: $text-primary;
+  font-family: var(--font-space-mono), 'Space Mono', monospace;
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+
+.couponApply {
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .06);
+  color: $text-primary;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+}
+
+.couponApplied {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 4px;
+  padding: 10px 12px;
+  border: 1px solid rgba(74, 222, 128, .25);
+  border-radius: 10px;
+  background: $success-bg;
+  font-family: var(--font-space-mono), 'Space Mono', monospace;
+  font-size: 12px;
+  letter-spacing: .06em;
+  color: $success-light;
+}
+
+.couponRemove {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.couponError {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: $error;
+}
+
+.payBar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.barTotal {
+  display: none;
+}
+
+.checkoutBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 56px;
+  border: 0;
+  border-radius: 16px;
+  background: $action;
+  color: $ink;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(255, 46, 158, .25);
+
+  &:disabled {
+    background: #2a2a30;
+    color: $text-muted;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $action;
+    outline-offset: 2px;
+  }
+}
+
+.secure {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin-top: 18px;
+  margin: 14px 0 0;
   font-family: var(--font-space-mono), 'Space Mono', monospace;
   font-size: 10.5px;
-  letter-spacing: .06em;
-  color: #8f8f97; // was #6f6f77 (~3.8:1); AA at this size needs ~4.5:1
+  letter-spacing: .12em;
+  color: #8f8f97;
 }
 
-// ─── Empty state ──────────────────────────────────────────────
+@media (max-width: $mobile-max) {
+  .secure {
+    display: none;
+  }
+
+  // Thumb and text share the first line; price and trash drop to a full-width line below.
+  .row {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 12px 14px;
+    align-items: start;
+  }
+
+  .rowBody {
+    grid-column: 2;
+  }
+
+  .rowAside {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+  }
+
+  // Mobile: the summary keeps coupon + total, and the CTA moves into a fixed bottom bar.
+  .payBar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    margin: 0;
+    padding: 14px 18px 22px;
+    border-top: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(11, 11, 13, .94);
+    backdrop-filter: blur(12px);
+  }
+
+  .barTotal {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 2px;
+
+    span {
+      font-family: var(--font-space-mono), 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: .12em;
+      color: #8f8f97;
+    }
+
+    strong {
+      font-size: 20px;
+    }
+  }
+
+  .checkoutBtn {
+    height: 50px;
+    font-size: 15px;
+  }
+}
+
+// ── Empty cart ─────────────────────────────────────────────────
 .empty {
-  padding: 60px;
+  padding: 70px 20px;
   text-align: center;
-  border: 1px dashed rgba(255,255,255,.12);
-  border-radius: 18px;
+}
+
+.emptyIcon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 18px;
+  border-radius: 22px;
+  background: $action-dim;
+  color: $accent-text;
 }
 
 .emptyTitle {
-  font-size: 18px;
-  font-weight: 700;
-  margin-bottom: 8px;
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 800;
 }
 
 .emptySubtitle {
-  font-family: var(--font-space-mono), 'Space Mono', monospace;
-  font-size: 13px;
-  color: #8f8f97;
-  margin-bottom: 20px;
+  margin: 0 0 22px;
+  color: $text-muted;
 }
 
 .emptyCta {
-  background: #ff2e9e;
-  color: #0a0a0b;
-  font-weight: 700;
-  font-size: 14px;
-  border: none;
-  padding: 12px 22px;
-  border-radius: 999px;
-  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding: 0 28px;
+  border-radius: 16px;
+  background: $action;
+  color: $ink;
+  font-weight: 800;
   text-decoration: none;
-  display: inline-block;
-  transition: filter 0.15s;
-
-  &:hover { filter: brightness(1.08); }
-  &:focus-visible { outline: 2px solid $action; outline-offset: 3px; }
-}
-
-// Freeze the live-dot pulse for users who ask for reduced motion.
-@media (prefers-reduced-motion: reduce) {
-  .liveDot { animation: none; }
 }

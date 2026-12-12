@@ -4,7 +4,8 @@ export type PaymentProvider =
   | 'MERCADO_PAGO'
   | 'PIX'
   | 'INTERNAL'
-  | 'GOOGLE_PLAY';
+  | 'GOOGLE_PLAY'
+  | 'ASAAS';
 
 export type PaymentActionType =
   | 'REDIRECT'

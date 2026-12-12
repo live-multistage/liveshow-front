@@ -13,3 +13,5 @@ export type {
   CartTotals,
   CartTotalLine,
 } from './services/cart.service';
+export { OrderSummaryPanel } from './components/OrderSummaryPanel';
+export type { OrderSummaryDiscount, OrderSummaryStep } from './components/OrderSummaryPanel';

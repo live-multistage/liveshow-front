@@ -4,10 +4,11 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Shield, AlertCircle, Check, Ticket } from 'lucide-react';
-import { formatPrice } from '@/features/events';
+import { Shield, AlertCircle } from 'lucide-react';
+import { formatPrice } from '@/features/events/utils/event-formatters';
 import { useAuth, useUpdateProfileMutation } from '@/features/account';
-import { useCartQuery, CAPABILITY_LABELS, type CartLineView } from '@/features/cart';
+import { useCartQuery } from '@/features/cart';
+import { OrderSummaryPanel } from '@/features/cart/components/OrderSummaryPanel';
 import { checkoutService } from '../services/checkout.service';
 import { cartIdempotencyKey } from '../utils/idempotency-key';
 import { usePaymentMethodsQuery, usePlaceOrderMutation } from '../mutations/checkout.mutations';
@@ -17,8 +18,7 @@ import { BuyerDocumentField } from './BuyerDocumentField';
 import { AdBanner } from '@/features/advertisements';
 import { useAnalytics } from '@/lib/analytics/tracking';
 import { TrackFeature } from '@live-show/analytics-sdk/react';
-import styles from './CheckoutPageContent.module.scss';
-import cartStyles from './CartCheckoutPageContent.module.scss';
+import styles from './CartCheckoutPageContent.module.scss';
 
 // Three different 409s now reach this screen, and "this event is not
 // purchasable" is the wrong sentence for two of them — so the machine-readable
@@ -210,6 +210,15 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
     return null;
   }
 
+  const payableTotal = Math.max(0, totalAmount - (coupon?.discountAmount ?? 0));
+  const payLabel = submitting
+    ? t('paying')
+    : selectedMethod
+      ? t('pay', { amount: formatPrice(payableTotal, currency) })
+      : t('chooseMethod');
+  const payDisabled =
+    !selectedMethodId || submitting || items.length === 0 || (fiscalEnabled && !doc.valid);
+
   // TrackFeature wraps the whole conditional tree below at a stable top
   // level so loading → loaded doesn't unmount/remount it (that produced a
   // duplicate feature_viewed + a spurious near-0ms feature_time).
@@ -218,10 +227,8 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
   if (isLoading) {
     content = (
       <div className={styles.page}>
-        <div className={styles.container}>
-          <div className={styles.skeleton} />
-          <div className={styles.skeleton} style={{ height: 120 }} />
-        </div>
+        <div className={styles.skeleton} />
+        <div className={styles.skeleton} style={{ height: 120 }} />
       </div>
     );
   } else if (items.length === 0) {
@@ -238,29 +245,25 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
     );
   } else {
     content = (
-    <div className={styles.page}>
-      <div className={styles.inner}>
-        <h1 className={styles.title}>Finalizar compra</h1>
+      <div className={styles.page}>
+        <div className={styles.grid}>
+          <OrderSummaryPanel
+            items={items}
+            subtotal={cart?.totals.subtotal ?? 0}
+            lines={cart?.totals.lines ?? []}
+            discount={coupon ? { code: coupon.code, amount: coupon.discountAmount } : null}
+            total={payableTotal}
+            activeStep="payment"
+          />
 
-        {payErrorMsg && (
-          <div className={styles.error} style={{ marginBottom: '1rem' }} role="alert">
-            <AlertCircle size={20} />
-            <p>{payErrorMsg}</p>
-          </div>
-        )}
+          <section className={styles.main}>
+            <h1 className={styles.title}>{t('paymentTitle')}</h1>
 
-        <div className={styles.layout}>
-          <div className={styles.left}>
-            {fiscalEnabled && (
-              <BuyerDocumentField
-                value={doc.value}
-                onChange={setDoc}
-                labels={{
-                  label: t('buyerDocument.label'),
-                  hint: t('buyerDocument.hint'),
-                  invalid: t('buyerDocument.invalid'),
-                }}
-              />
+            {payErrorMsg && (
+              <div className={styles.error} role="alert">
+                <AlertCircle size={20} />
+                <p>{payErrorMsg}</p>
+              </div>
             )}
 
             <PaymentMethodSelector
@@ -276,92 +279,46 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
               isLoading={paymentMethods.isLoading}
             />
 
-            <button
-              className={styles.payBtn}
-              onClick={handlePay}
-              disabled={
-                !selectedMethodId ||
-                submitting ||
-                items.length === 0 ||
-                (fiscalEnabled && !doc.valid)
-              }
-              aria-busy={submitting}
-            >
-              {submitting
-                ? 'Processando…'
-                : `Pagar ${formatPrice(Math.max(0, totalAmount - (coupon?.discountAmount ?? 0)), currency)}`}
-            </button>
+            {fiscalEnabled && (
+              <section className={styles.buyerSection}>
+                <p className={styles.label}>{t('buyerSection')}</p>
+                <BuyerDocumentField
+                  value={doc.value}
+                  onChange={setDoc}
+                  labels={{
+                    label: t('buyerDocument.label'),
+                    hint: t('buyerDocument.hint'),
+                    invalid: t('buyerDocument.invalid'),
+                  }}
+                />
+              </section>
+            )}
 
-            <div className={styles.secure}>
-              <Shield size={13} />
-              Pagamento seguro — seus dados são protegidos
+            <div className={styles.payBar}>
+              <div className={styles.barTotal}>
+                <span>{t('total')}</span>
+                <strong>{formatPrice(payableTotal, currency)}</strong>
+              </div>
+              <button
+                className={styles.payBtn}
+                onClick={handlePay}
+                disabled={payDisabled}
+                aria-busy={submitting}
+              >
+                {payLabel}
+              </button>
+              <p className={styles.secure}>
+                <Shield size={13} aria-hidden />
+                {t('secureNotice')}
+              </p>
             </div>
-          </div>
-
-          <aside className={styles.right}>
-            {items.map((item) => (
-              <CartItemCard key={item.eventId} item={item} />
-            ))}
 
             <AdBanner placement="CHECKOUT" />
-
-            <div className={cartStyles.totals}>
-              {(cart?.totals.lines ?? []).map((line) => (
-                <div key={line.key} className={cartStyles.totalRow}>
-                  <span>{line.label}</span>
-                  <span>{formatPrice(line.amount, currency)}</span>
-                </div>
-              ))}
-              {coupon && (
-                <div className={cartStyles.totalRow}>
-                  <span>Cupom {coupon.code}</span>
-                  <span>−{formatPrice(coupon.discountAmount, currency)}</span>
-                </div>
-              )}
-              <div className={cartStyles.totalRow}>
-                <span>Total</span>
-                <span className={cartStyles.totalValue}>
-                  {formatPrice(Math.max(0, totalAmount - (coupon?.discountAmount ?? 0)), currency)}
-                </span>
-              </div>
-            </div>
-          </aside>
+          </section>
         </div>
       </div>
-    </div>
     );
   }
 
   return <TrackFeature name="checkout">{content}</TrackFeature>;
-}
-
-function CartItemCard({ item }: { item: CartLineView }) {
-  return (
-    <div className={cartStyles.itemCard}>
-      <div className={cartStyles.itemHeader}>
-        <Ticket size={14} className={cartStyles.itemIcon} />
-        <p className={cartStyles.itemEvent}>{item.eventTitle}</p>
-      </div>
-      <div className={cartStyles.itemBody}>
-        <p className={cartStyles.itemTicket}>{item.ticketName}</p>
-        <span className={cartStyles.itemPrice}>{formatPrice(item.price, item.currency)}</span>
-      </div>
-      {item.capabilities.length > 0 && (
-        <ul className={cartStyles.itemCaps}>
-          {item.capabilities.map((c) => (
-            <li key={c} className={cartStyles.itemCap}>
-              <Check size={11} />
-              {CAPABILITY_LABELS[c]}
-            </li>
-          ))}
-          {item.camerasLimit != null && (
-            <li className={cartStyles.itemCap}>
-              <Check size={11} />
-              {item.camerasLimit} câmeras
-            </li>
-          )}
-        </ul>
-      )}
-    </div>
-  );
 }

@@ -1,94 +1,219 @@
 @use '../../../styles/_variables' as *;
 
-.itemCard {
-  background: $surface;
-  border: 1px solid $border;
-  border-radius: 12px;
-  padding: 1rem;
-}
+// Layout from the approved checkout prototype (docs/pages/checkout-layouts): the summary
+// poster on the left (460px, same as the cart), payment on the right, one column ≤820px.
+$summary-width: 460px;
+$mobile-max: 820px;
 
-.itemHeader {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-bottom: 0.5rem;
-}
-
-.itemIcon {
-  color: $text-muted;
-  flex-shrink: 0;
-}
-
-.itemEvent {
-  font-size: 0.8rem;
-  color: $text-muted;
-  line-height: 1.3;
-}
-
-.itemBody {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.5rem;
-}
-
-.itemTicket {
-  font-size: 0.9rem;
-  font-weight: 500;
+.page {
+  background: $bg;
   color: $text-primary;
+
+  // Desktop: the page fills the viewport below the navbar so the summary poster reaches the fold.
+  @media (min-width: $mobile-max + 1) {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100dvh - 70px); // viewport minus the 70px navbar: the footer starts below the fold
+  }
+
+  @media (max-width: $mobile-max) {
+    padding-bottom: 140px; // room for the fixed pay bar
+  }
 }
 
-.itemPrice {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: $text-primary;
-  white-space: nowrap;
+.grid {
+  display: grid;
+  // minmax(0, …) keeps a long unbroken child from widening the track past the viewport.
+  grid-template-columns: $summary-width minmax(0, 1fr);
+
+  @media (min-width: $mobile-max + 1) {
+    flex: 1;
+  }
+
+  @media (max-width: $mobile-max) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-.itemCaps {
-  list-style: none;
-  padding: 0;
-  margin: 0.5rem 0 0;
+.main {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 28px;
+  padding: 44px 56px;
+
+  @media (max-width: $mobile-max) {
+    padding: 20px 18px;
+    gap: 22px;
+  }
 }
 
-.itemCap {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.78rem;
-  color: $text-secondary;
+.title {
+  margin: 0;
+  font-family: var(--font-archivo), 'Archivo', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1;
 
-  svg { flex-shrink: 0; color: $action; }
+  @media (max-width: $mobile-max) {
+    font-size: 28px;
+  }
 }
 
-.totals {
-  background: $surface;
-  border: 1px solid $border;
-  border-radius: 12px;
-  padding: 1rem;
-}
-
-.totalRow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.95rem;
+.label {
+  margin: 0 0 14px;
+  font-family: var(--font-space-mono), 'Space Mono', monospace;
+  font-size: 11px;
   font-weight: 700;
-  color: $text-primary;
+  letter-spacing: .16em;
+  color: $accent-text;
+  text-transform: uppercase;
 }
 
-.totalValue {
-  font-size: 1.1rem;
+.buyerSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid rgba(248, 113, 113, .35);
+  border-radius: 14px;
+  background: $error-bg;
+  color: #fecaca;
+  font-size: 14px;
+
+  svg {
+    flex-shrink: 0;
+    color: $error;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.payBar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.barTotal {
+  display: none;
+}
+
+.payBtn {
+  width: 100%;
+  height: 56px;
+  border: 0;
+  border-radius: 16px;
+  background: $action;
+  color: $ink;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(255, 46, 158, .25);
+
+  &:disabled {
+    background: #2a2a30;
+    color: $text-muted;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $action;
+    outline-offset: 2px;
+  }
+}
+
+.secure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-space-mono), 'Space Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  color: #8f8f97;
+}
+
+@media (max-width: $mobile-max) {
+  .secure {
+    display: none;
+  }
+
+  // Mobile: the CTA lives in a fixed bottom bar with the total, as in the prototype.
+  .payBar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px 22px;
+    border-top: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(11, 11, 13, .94);
+    backdrop-filter: blur(12px);
+  }
+
+  .barTotal {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 2px;
+
+    span {
+      font-family: var(--font-space-mono), 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: .12em;
+      color: #8f8f97;
+    }
+
+    strong {
+      font-size: 20px;
+    }
+  }
+
+  .payBtn {
+    height: 50px;
+    font-size: 15px;
+  }
+}
+
+.skeleton {
+  height: 200px;
+  margin: 44px 56px 0;
+  border-radius: 16px;
+  background: linear-gradient(90deg, $surface 25%, rgba(255, 46, 158, .08) 50%, $surface 75%);
+  background-size: 400% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background: $action;
+  color: $ink;
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .buyerDoc {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  margin-bottom: 1.5rem;
 }
 
 .buyerDocLabel {
@@ -123,4 +248,9 @@
 .buyerDocError {
   font-size: 0.78rem;
   color: $error;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
 }

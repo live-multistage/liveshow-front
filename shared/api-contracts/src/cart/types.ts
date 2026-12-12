@@ -4,6 +4,8 @@ export interface CartItemView {
   eventId: string;
   eventTitle: string;
   eventImage: string | null;
+  // ISO 8601 instant the event starts; the cart shows its date in pt-BR.
+  eventStartsAt: string;
   ticketProductId: string;
   ticketName: string;
   price: number;
