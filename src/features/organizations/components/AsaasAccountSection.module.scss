@@ -1,0 +1,140 @@
+@use '../../../styles/_variables' as *;
+
+// Card from the approved prototype (docs/pages/asaas-checkout, screen "Organização · Asaas").
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 24px;
+  border: 1px solid $border-hairline;
+  border-radius: $card-radius;
+  background: $surface;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid;
+  border-radius: 999px;
+  font-family: var(--font-space-mono), 'Space Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+
+  &[data-status='none'] {
+    border-color: rgba(255, 255, 255, .15);
+    color: $text-muted;
+  }
+
+  &[data-status='pend'] {
+    border-color: rgba($warning, .4);
+    background: rgba($warning, .08);
+    color: #fde68a;
+  }
+
+  &[data-status='ok'] {
+    border-color: rgba(52, 211, 153, .4);
+    background: rgba(52, 211, 153, .08);
+    color: #6ee7b7;
+  }
+
+  &[data-status='bad'] {
+    border-color: rgba($error, .4);
+    background: $error-bg;
+    color: #fecaca;
+  }
+}
+
+.description {
+  margin: 0;
+  max-width: 620px;
+  color: $text-secondary;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.facts {
+  display: flex;
+  gap: 36px;
+  margin: 0;
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  dt {
+    font-family: var(--font-space-mono), 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .12em;
+    color: #8f8f97;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 14px;
+  }
+}
+
+.primary,
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $action;
+    outline-offset: 2px;
+  }
+}
+
+.primary {
+  border: 0;
+  background: $action;
+  color: $ink;
+  box-shadow: 0 10px 30px rgba(255, 46, 158, .25);
+}
+
+.ghost {
+  border: 1px solid rgba(255, 255, 255, .16);
+  background: transparent;
+  color: $text-primary;
+}
+
+.state {
+  margin: 0;
+  color: $text-secondary;
+  font-size: 14px;
+}
+
+.stateError {
+  color: $error;
+}

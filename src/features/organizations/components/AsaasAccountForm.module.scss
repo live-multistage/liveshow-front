@@ -1,0 +1,138 @@
+@use '../../../styles/_variables' as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.subtitle {
+  margin: 0;
+  color: $text-secondary;
+  font-size: 14px;
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid rgba($error, .35);
+  border-radius: 12px;
+  background: $error-bg;
+  color: #fecaca;
+  font-size: 14px;
+
+  svg {
+    flex-shrink: 0;
+    color: $error;
+  }
+}
+
+.section {
+  margin: 10px 0 0;
+  font-family: var(--font-space-mono), 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  color: #8f8f97;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.span {
+  grid-column: 1 / -1;
+}
+
+.label {
+  font-family: var(--font-space-mono), 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .12em;
+  color: #8f8f97;
+  text-transform: uppercase;
+}
+
+.input {
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 12px;
+  background: #0b0b0d;
+  color: $text-primary;
+  font-size: 15px;
+
+  &:focus-visible {
+    outline: 2px solid $action;
+    outline-offset: 2px;
+  }
+}
+
+.inputInvalid {
+  border-color: rgba($error, .7);
+}
+
+.hint {
+  margin: 0;
+  color: $text-muted;
+  font-size: 12px;
+}
+
+.error {
+  margin: 0;
+  color: #fca5a5;
+  font-size: 12px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.ghost,
+.primary {
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: .6;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $action;
+    outline-offset: 2px;
+  }
+}
+
+.ghost {
+  border: 1px solid rgba(255, 255, 255, .16);
+  background: transparent;
+  color: $text-primary;
+}
+
+.primary {
+  border: 0;
+  background: $action;
+  color: $ink;
+}

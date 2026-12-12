@@ -40,6 +40,13 @@ describe('PaymentMethodSelector', () => {
     ]);
   });
 
+  it('names each tile by its method, so the "Na hora" pill is not read first', () => {
+    renderSelector();
+
+    const pix = screen.getByRole('radio', { name: 'Pix' });
+    expect(pix).toHaveAccessibleDescription(expect.stringContaining('Na hora'));
+  });
+
   it('hints the Stripe card as issued abroad and the Asaas card as Visa, Master, Elo', () => {
     renderSelector();
 

@@ -2,12 +2,14 @@ import { httpClient } from '@/lib/http/client';
 import type {
   PaymentMethod,
   PaymentMethodsResponse,
+  PaymentOptionsResponse,
   OrderView,
   PlaceOrderRequest,
   PlaceOrderResponse,
   ClaimFreeTicketResponse,
   CartCouponPreviewRequest,
   CartCouponPreviewResult,
+  PixQrAction,
 } from '../types/checkout.types';
 
 export const checkoutService = {
@@ -26,6 +28,18 @@ export const checkoutService = {
     const { data } = await httpClient.post<PlaceOrderResponse>('/orders', payload, {
       headers: { 'Idempotency-Key': idempotencyKey },
     });
+    return data;
+  },
+
+  // The coupon is part of the answer: the Asaas margin check runs on the discounted total.
+  getPaymentOptions: async (couponCode?: string): Promise<PaymentOptionsResponse> => {
+    const query = couponCode ? `?${new URLSearchParams({ couponCode })}` : '';
+    const { data } = await httpClient.get<PaymentOptionsResponse>(`/orders/payment-options${query}`);
+    return data;
+  },
+
+  getPaymentAction: async (orderId: string): Promise<PixQrAction> => {
+    const { data } = await httpClient.get<PixQrAction>(`/orders/${orderId}/payment-action`);
     return data;
   },
 

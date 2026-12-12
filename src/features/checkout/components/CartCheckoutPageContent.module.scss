@@ -1,51 +1,6 @@
 @use '../../../styles/_variables' as *;
 
-// Layout from the approved checkout prototype (docs/pages/checkout-layouts): the summary
-// poster on the left (460px, same as the cart), payment on the right, one column ≤820px.
-$summary-width: 460px;
 $mobile-max: 820px;
-
-.page {
-  background: $bg;
-  color: $text-primary;
-
-  // Desktop: the page fills the viewport below the navbar so the summary poster reaches the fold.
-  @media (min-width: $mobile-max + 1) {
-    display: flex;
-    flex-direction: column;
-    min-height: calc(100dvh - 70px); // viewport minus the 70px navbar: the footer starts below the fold
-  }
-
-  @media (max-width: $mobile-max) {
-    padding-bottom: 140px; // room for the fixed pay bar
-  }
-}
-
-.grid {
-  display: grid;
-  // minmax(0, …) keeps a long unbroken child from widening the track past the viewport.
-  grid-template-columns: $summary-width minmax(0, 1fr);
-
-  @media (min-width: $mobile-max + 1) {
-    flex: 1;
-  }
-
-  @media (max-width: $mobile-max) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.main {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  padding: 44px 56px;
-
-  @media (max-width: $mobile-max) {
-    padding: 20px 18px;
-    gap: 22px;
-  }
-}
 
 .title {
   margin: 0;
@@ -240,6 +195,10 @@ $mobile-max: 820px;
   }
 }
 
+.buyerDocInputInvalid {
+  border-color: rgba(248, 113, 113, .7);
+}
+
 .buyerDocHint {
   font-size: 0.78rem;
   color: $text-muted;
@@ -248,6 +207,68 @@ $mobile-max: 820px;
 .buyerDocError {
   font-size: 0.78rem;
   color: $error;
+}
+
+.warning {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid rgba(251, 191, 36, .35);
+  border-radius: 14px;
+  background: rgba(251, 191, 36, .08);
+  color: #fde68a;
+  font-size: 14px;
+
+  p {
+    margin: 0;
+  }
+}
+
+.warningRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  svg {
+    flex-shrink: 0;
+    color: $warning;
+  }
+}
+
+.ghostButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 12px;
+  background: transparent;
+  color: $text-primary;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $action;
+    outline-offset: 2px;
+  }
+}
+
+.noteRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: $text-muted;
+  font-size: 13px;
+
+  svg {
+    flex-shrink: 0;
+    color: $accent-text;
+  }
 }
 
 @keyframes shimmer {

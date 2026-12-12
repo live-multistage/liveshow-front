@@ -4,16 +4,26 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Shield, AlertCircle } from 'lucide-react';
+import { useQueryClient } from '@tanstack/react-query';
+import { Shield, AlertCircle, AlertTriangle, Globe } from 'lucide-react';
 import { formatPrice } from '@/features/events/utils/event-formatters';
 import { useAuth, useUpdateProfileMutation } from '@/features/account';
 import { useCartQuery } from '@/features/cart';
 import { OrderSummaryPanel } from '@/features/cart/components/OrderSummaryPanel';
 import { checkoutService } from '../services/checkout.service';
 import { cartIdempotencyKey } from '../utils/idempotency-key';
-import { usePaymentMethodsQuery, usePlaceOrderMutation } from '../mutations/checkout.mutations';
+import type { PlaceOrderRequest } from '../types/checkout.types';
+import { paymentChoiceOf, visiblePaymentMethods } from '../utils/payment-choice';
+import { ASAAS_ORDER_ERROR_KEYS, canFallbackToStripe } from '../utils/order-error';
+import {
+  usePaymentMethodsQuery,
+  usePaymentOptionsQuery,
+  usePlaceOrderMutation,
+  paymentActionKey,
+} from '../mutations/checkout.mutations';
 import { normalizeError, type AppError } from '@/lib/http/errors';
 import { PaymentMethodSelector } from './PaymentMethodSelector';
+import { CheckoutPageFrame, CheckoutSplitLayout } from './CheckoutSplitLayout';
 import { BuyerDocumentField } from './BuyerDocumentField';
 import { AdBanner } from '@/features/advertisements';
 import { useAnalytics } from '@/lib/analytics/tracking';
@@ -28,6 +38,7 @@ const PAY_ERROR_KEYS: Record<string, string> = {
   ORDER_REQUEST_IN_PROGRESS: 'errors.ORDER_REQUEST_IN_PROGRESS',
   EVENT_NOT_PURCHASABLE: 'errors.EVENT_NOT_PURCHASABLE',
   TICKET_SOLD_OUT: 'errors.EVENT_NOT_PURCHASABLE',
+  ...ASAAS_ORDER_ERROR_KEYS,
 };
 
 // The tracking plan's payment_method_selected/payment_submitted only cover the
@@ -90,13 +101,23 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
   }, [cart, items.length, totalAmount, track, isLoggedIn]);
 
   const [selectedMethodId, setSelectedMethodId] = useState<string | null>(null);
-  const [payErrorMsg, setPayErrorMsg] = useState<string | null>(null);
+  const [payError, setPayError] = useState<{ message: string; code: string | null } | null>(null);
+  // TAX_DOCUMENT_REQUIRED is shown on the CPF field itself, not in the banner.
+  const [documentRejected, setDocumentRejected] = useState(false);
+  // The missing-CPF message waits until the buyer has left the field; the disabled CTA already guides them.
+  const [documentTouched, setDocumentTouched] = useState(false);
+  const documentInputRef = useRef<HTMLInputElement>(null);
   const [coupon, setCoupon] = useState<{ code: string; discountAmount: number } | null>(null);
   const [doc, setDoc] = useState({ value: user?.taxDocument ?? '', valid: true });
 
   const paymentMethods = usePaymentMethodsQuery();
+  const paymentOptions = usePaymentOptionsQuery(coupon?.code);
   const placeOrder = usePlaceOrderMutation();
   const updateProfile = useUpdateProfileMutation();
+  const queryClient = useQueryClient();
+
+  // Without payment-options the Asaas tiles stay hidden: the checkout is the Stripe-only one.
+  const methods = visiblePaymentMethods(paymentMethods.data ?? [], paymentOptions.data);
 
   // `user` hydrates asynchronously after first render; seed the field from it
   // exactly once so it doesn't clobber whatever the buyer has already typed.
@@ -132,7 +153,18 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items.length, couponsEnabled]);
 
-  const selectedMethod = paymentMethods.data?.find((m) => m.id === selectedMethodId);
+  const selectedMethod = methods.find((m) => m.id === selectedMethodId);
+
+  // payment-options can drop the method under the buyer (coupon, cart change). A choice that
+  // is no longer on the list is cleared, so the label and Pagar agree that nothing is picked.
+  useEffect(() => {
+    if (selectedMethodId && !selectedMethod) setSelectedMethodId(null);
+  }, [selectedMethodId, selectedMethod]);
+  const choice = selectedMethod ? paymentChoiceOf(selectedMethod) : undefined;
+  // Asaas needs the buyer's CPF for Pix and the national card, whatever the fiscal flag says.
+  const documentRequired = choice?.provider === 'ASAAS';
+  const showDocument = fiscalEnabled || documentRequired;
+  const documentMissing = documentRequired && doc.value === '';
   const submitting = updateProfile.isPending || placeOrder.isPending;
 
   // `submitting` (mutation isPending) only flips true after the first `await`
@@ -141,16 +173,16 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
   const submittingRef = useRef(false);
 
   const handlePay = async () => {
-    if (!selectedMethod || items.length === 0 || submitting || submittingRef.current) return;
+    if (!selectedMethod || !choice || items.length === 0 || submitting || submittingRef.current) return;
     submittingRef.current = true;
-    setPayErrorMsg(null);
+    setPayError(null);
 
-    if (fiscalEnabled && doc.value && doc.value !== user?.taxDocument) {
+    if (showDocument && doc.value && doc.value !== user?.taxDocument) {
       try {
         await updateProfile.mutateAsync({ taxDocument: doc.value });
       } catch {
         submittingRef.current = false;
-        setPayErrorMsg(t('buyerDocument.saveError'));
+        setPayError({ message: t('buyerDocument.saveError'), code: null });
         return;
       }
     }
@@ -161,7 +193,8 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
     const idempotencyKey = await cartIdempotencyKey({
       ticketProductIds: items.map((i) => i.ticketProductId),
       couponCode: coupon?.code,
-      provider: 'STRIPE',
+      provider: choice.provider,
+      method: choice.provider === 'ASAAS' ? choice.method : undefined,
     });
 
     if (isTrackedPaymentMethod(selectedMethod.type)) {
@@ -173,28 +206,46 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
       });
     }
 
+    // The web never sends PLAY_BILLING: a browser cannot complete it, and the
+    // backend's Play gate refuses anything that is not the Android app anyway.
+    const payload: PlaceOrderRequest =
+      choice.provider === 'ASAAS'
+        ? { provider: 'ASAAS', method: choice.method, couponCode: coupon?.code }
+        : { provider: 'STRIPE', couponCode: coupon?.code };
+
     placeOrder.mutate(
-      // PlaceOrderRequest.provider is now 'STRIPE' | 'GOOGLE_PLAY'. The web
-      // stays on STRIPE unconditionally: a browser cannot complete a
-      // PLAY_BILLING action, and the backend's Play gate refuses anything that
-      // is not the Android app anyway. The selected payment method still
-      // decides how Stripe collects (card, PIX…).
-      { payload: { provider: 'STRIPE', couponCode: coupon?.code }, idempotencyKey },
+      { payload, idempotencyKey },
       {
         onSuccess: ({ order, payment }) => {
           sessionStorage.removeItem('cart:coupon');
-          if (payment.action.type === 'REDIRECT') {
-            window.location.href = payment.action.url;
-          } else if (payment.action.type === 'COMPLETED') {
-            router.push(`/checkout/success?orderId=${order.id}`);
-          } else {
-            // PAYMENT_INTENT is the in-app sheet: the web never asks for it
-            // (it sends no `flow`), and a browser cannot present it. Falling
-            // through to pending is correct — the order exists, unpaid.
-            router.push(`/checkout/pending?orderId=${order.id}&method=${selectedMethod.type}`);
+          const { action } = payment;
+          if (action.type === 'REDIRECT') {
+            window.location.assign(action.url);
+            return;
           }
+          if (action.type === 'COMPLETED') {
+            router.push(`/checkout/success?orderId=${order.id}`);
+            return;
+          }
+          // The QR was just issued: seed it so the pending page shows it without
+          // asking the API again.
+          if (action.type === 'QR_CODE') {
+            queryClient.setQueryData(paymentActionKey(order.id), action);
+          }
+          // PAYMENT_INTENT is the in-app sheet: the web never asks for it (it
+          // sends no `flow`), and a browser cannot present it. Falling through to
+          // pending is correct — the order exists, unpaid.
+          router.push(`/checkout/pending?orderId=${order.id}&method=${selectedMethod.type}`);
         },
-        onError: (e) => setPayErrorMsg(payErrorMessage(normalizeError(e), t)),
+        onError: (e) => {
+          const error = normalizeError(e);
+          if (error.code === 'TAX_DOCUMENT_REQUIRED') {
+            setDocumentRejected(true);
+            documentInputRef.current?.focus();
+            return;
+          }
+          setPayError({ message: payErrorMessage(error, t), code: error.code ?? null });
+        },
         onSettled: () => {
           submittingRef.current = false;
         },
@@ -202,6 +253,19 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
     );
   };
 
+  const internationalCard = methods.find((m) => m.provider === 'STRIPE' && m.type === 'CREDIT_CARD');
+
+  const selectMethod = (id: string) => {
+    setSelectedMethodId(id);
+    setPayError(null);
+    setDocumentRejected(false);
+    const method = methods.find((m) => m.id === id);
+    if (method && isTrackedPaymentMethod(method.type)) {
+      track('payment_method_selected', { method: method.type });
+    }
+  };
+
+  // payment-options is not waited for: the Stripe tiles render at once and Asaas ones join when it answers.
   const isLoading = authLoading || cartLoading || paymentMethods.isLoading;
 
   // The redirect-to-login branch renders outside TrackFeature: it's not a
@@ -213,11 +277,15 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
   const payableTotal = Math.max(0, totalAmount - (coupon?.discountAmount ?? 0));
   const payLabel = submitting
     ? t('paying')
-    : selectedMethod
-      ? t('pay', { amount: formatPrice(payableTotal, currency) })
-      : t('chooseMethod');
+    : !selectedMethod
+      ? t('chooseMethod')
+      : documentMissing
+        ? t('documentRequiredCta')
+        : choice?.provider === 'ASAAS' && choice.method === 'PIX'
+          ? t('payPix', { amount: formatPrice(payableTotal, currency) })
+          : t('pay', { amount: formatPrice(payableTotal, currency) });
   const payDisabled =
-    !selectedMethodId || submitting || items.length === 0 || (fiscalEnabled && !doc.valid);
+    !selectedMethod || submitting || items.length === 0 || documentMissing || (showDocument && !doc.valid);
 
   // TrackFeature wraps the whole conditional tree below at a stable top
   // level so loading → loaded doesn't unmount/remount it (that produced a
@@ -226,14 +294,14 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
 
   if (isLoading) {
     content = (
-      <div className={styles.page}>
+      <CheckoutPageFrame>
         <div className={styles.skeleton} />
         <div className={styles.skeleton} style={{ height: 120 }} />
-      </div>
+      </CheckoutPageFrame>
     );
   } else if (items.length === 0) {
     content = (
-      <div className={styles.page}>
+      <CheckoutPageFrame>
         <div className={styles.error}>
           <AlertCircle size={32} />
           <p>{t('emptyCart')}</p>
@@ -241,12 +309,12 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
             Explorar eventos
           </Link>
         </div>
-      </div>
+      </CheckoutPageFrame>
     );
   } else {
     content = (
-      <div className={styles.page}>
-        <div className={styles.grid}>
+      <CheckoutSplitLayout
+        summary={
           <OrderSummaryPanel
             items={items}
             subtotal={cart?.totals.subtotal ?? 0}
@@ -255,41 +323,70 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
             total={payableTotal}
             activeStep="payment"
           />
-
-          <section className={styles.main}>
+        }
+      >
             <h1 className={styles.title}>{t('paymentTitle')}</h1>
 
-            {payErrorMsg && (
-              <div className={styles.error} role="alert">
-                <AlertCircle size={20} />
-                <p>{payErrorMsg}</p>
-              </div>
-            )}
+            {payError &&
+              (canFallbackToStripe(payError.code) ? (
+                <div className={styles.warning} role="alert">
+                  <div className={styles.warningRow}>
+                    <AlertTriangle size={20} aria-hidden />
+                    <p>{payError.message}</p>
+                  </div>
+                  {internationalCard && (
+                    <button type="button" className={styles.ghostButton} onClick={() => selectMethod(internationalCard.id)}>
+                      <Globe size={16} aria-hidden />
+                      {t('payInternational')}
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <div className={styles.error} role="alert">
+                  <AlertCircle size={20} />
+                  <p>{payError.message}</p>
+                </div>
+              ))}
 
             <PaymentMethodSelector
-              methods={paymentMethods.data ?? []}
+              methods={methods}
               selected={selectedMethodId}
-              onChange={(id) => {
-                setSelectedMethodId(id);
-                const method = paymentMethods.data?.find((m) => m.id === id);
-                if (method && isTrackedPaymentMethod(method.type)) {
-                  track('payment_method_selected', { method: method.type });
-                }
-              }}
+              onChange={selectMethod}
               isLoading={paymentMethods.isLoading}
             />
 
-            {fiscalEnabled && (
+            {choice?.provider === 'ASAAS' && choice.method === 'CREDIT_CARD' && (
+              <p className={styles.noteRow}>
+                <Shield size={16} aria-hidden />
+                {t('cardRedirectNotice')}
+              </p>
+            )}
+
+            {showDocument && (
               <section className={styles.buyerSection}>
                 <p className={styles.label}>{t('buyerSection')}</p>
                 <BuyerDocumentField
                   value={doc.value}
-                  onChange={setDoc}
-                  labels={{
-                    label: t('buyerDocument.label'),
-                    hint: t('buyerDocument.hint'),
-                    invalid: t('buyerDocument.invalid'),
+                  onChange={(next) => {
+                    setDoc(next);
+                    setDocumentRejected(false);
                   }}
+                  onBlur={() => setDocumentTouched(true)}
+                  labels={
+                    documentRequired
+                      ? {
+                          label: t('buyerDocument.requiredLabel'),
+                          hint: t('buyerDocument.requiredHint'),
+                          invalid: t('buyerDocument.invalid'),
+                        }
+                      : {
+                          label: t('buyerDocument.label'),
+                          hint: t('buyerDocument.hint'),
+                          invalid: t('buyerDocument.invalid'),
+                        }
+                  }
+                  error={(documentMissing && documentTouched) || documentRejected ? t('errors.TAX_DOCUMENT_REQUIRED') : undefined}
+                  inputRef={documentInputRef}
                 />
               </section>
             )}
@@ -314,9 +411,7 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
             </div>
 
             <AdBanner placement="CHECKOUT" />
-          </section>
-        </div>
-      </div>
+      </CheckoutSplitLayout>
     );
   }
 

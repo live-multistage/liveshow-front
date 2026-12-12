@@ -31,4 +31,18 @@ describe('cartIdempotencyKey', () => {
   it('is a hex digest the API will accept', async () => {
     expect(await cartIdempotencyKey(base)).toMatch(/^[0-9a-f]{64}$/);
   });
+
+  it('differs between Pix and card for the same Asaas cart', async () => {
+    const asaasBase = { ticketProductIds: ['t1'], provider: 'ASAAS' };
+    expect(await cartIdempotencyKey({ ...asaasBase, method: 'PIX' })).not.toBe(
+      await cartIdempotencyKey({ ...asaasBase, method: 'CREDIT_CARD' }),
+    );
+  });
+
+  it('differs between Stripe and Asaas for the same cart', async () => {
+    const cart = { ticketProductIds: ['t1'] };
+    expect(await cartIdempotencyKey({ ...cart, provider: 'STRIPE' })).not.toBe(
+      await cartIdempotencyKey({ ...cart, provider: 'ASAAS', method: 'PIX' }),
+    );
+  });
 });

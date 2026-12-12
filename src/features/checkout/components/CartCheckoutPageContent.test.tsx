@@ -33,11 +33,11 @@ import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { CartCheckoutPageContent } from './CartCheckoutPageContent';
 import { checkoutService } from '../services/checkout.service';
-import { usePaymentMethodsQuery, usePlaceOrderMutation } from '../mutations/checkout.mutations';
+import { usePaymentMethodsQuery, usePaymentOptionsQuery, usePlaceOrderMutation } from '../mutations/checkout.mutations';
 import { useAuth, useUpdateProfileMutation } from '@/features/account';
 import { useCartQuery } from '@/features/cart';
-import type { PaymentMethod } from '../types/checkout.types';
-import type { PlaceOrderResponse } from '@live-show/api-contracts';
+import type { PaymentMethod, PaymentOptionsResponse } from '../types/checkout.types';
+import type { PlaceOrderRequest, PlaceOrderResponse } from '@live-show/api-contracts';
 import type { CartView } from '@/features/cart';
 import { useMutation } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
@@ -51,7 +51,9 @@ vi.mock('../services/checkout.service', () => ({
 }));
 vi.mock('../mutations/checkout.mutations', () => ({
   usePaymentMethodsQuery: vi.fn(),
+  usePaymentOptionsQuery: vi.fn(),
   usePlaceOrderMutation: vi.fn(),
+  paymentActionKey: (orderId: string | null) => ['orders', orderId, 'payment-action'],
 }));
 vi.mock('@/features/account', () => ({ useAuth: vi.fn(), useUpdateProfileMutation: vi.fn() }));
 vi.mock('@/features/cart', () => ({
@@ -62,6 +64,7 @@ vi.mock('@/features/advertisements', () => ({ AdBanner: () => null }));
 
 const mockedService = vi.mocked(checkoutService);
 const mockedPaymentMethods = vi.mocked(usePaymentMethodsQuery);
+const mockedPaymentOptions = vi.mocked(usePaymentOptionsQuery);
 const mockedPlaceOrder = vi.mocked(usePlaceOrderMutation);
 const mockedAuth = vi.mocked(useAuth);
 const mockedCart = vi.mocked(useCartQuery);
@@ -101,6 +104,15 @@ const cart: CartView = {
   totals: { subtotal: 100, lines: [], total: 100 },
 };
 
+// Without payment-options (the default here) the checkout is the Stripe-only one of today.
+beforeEach(() => {
+  mockedPaymentOptions.mockReturnValue({
+    data: undefined,
+    isLoading: false,
+    isError: true,
+  } as unknown as ReturnType<typeof usePaymentOptionsQuery>);
+});
+
 function renderPage(props: { fiscalEnabled?: boolean } = {}) {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
@@ -135,7 +147,7 @@ describe('CartCheckoutPageContent', () => {
     mockedUpdateProfile.mockReturnValue({
       mutateAsync: vi.fn().mockResolvedValue(undefined),
     } as unknown as ReturnType<typeof useUpdateProfileMutation>);
-    Object.defineProperty(window, 'location', { value: { href: '' }, writable: true });
+    Object.defineProperty(window, 'location', { value: { href: '', assign: vi.fn() }, writable: true });
   });
 
   it('redirects to the Stripe URL when the payment action is REDIRECT', async () => {
@@ -149,7 +161,7 @@ describe('CartCheckoutPageContent', () => {
     await userEvent.click(screen.getByRole('radio', { name: /Cartão/i }));
     await userEvent.click(screen.getByRole('button', { name: /Pagar/i }));
 
-    await vi.waitFor(() => expect(window.location.href).toBe('https://stripe.test/session'));
+    await vi.waitFor(() => expect(window.location.assign).toHaveBeenCalledWith('https://stripe.test/session'));
   });
 
   it('routes to the success page with the order id when the payment action is COMPLETED', async () => {
@@ -326,7 +338,7 @@ describe('CartCheckoutPageContent — tracking', () => {
     mockedUpdateProfile.mockReturnValue({
       mutateAsync: vi.fn().mockResolvedValue(undefined),
     } as unknown as ReturnType<typeof useUpdateProfileMutation>);
-    Object.defineProperty(window, 'location', { value: { href: '' }, writable: true });
+    Object.defineProperty(window, 'location', { value: { href: '', assign: vi.fn() }, writable: true });
   });
 
   it('mounts TrackFeature once when the page moves from loading to loaded', () => {
@@ -442,6 +454,429 @@ describe('CartCheckoutPageContent — tracking', () => {
 
     await vi.waitFor(() => expect(mutationFn).toHaveBeenCalledTimes(1));
     expect(track.mock.calls.filter(([name]) => name === 'payment_submitted')).toHaveLength(1);
+  });
+});
+
+const stripeIntl: PaymentMethod = {
+  id: 'pm-intl',
+  displayName: 'Cartão internacional',
+  type: 'CREDIT_CARD',
+  provider: 'STRIPE',
+};
+const asaasPix: PaymentMethod = { id: 'ASAAS_PIX', displayName: 'Pix', type: 'PIX', provider: 'ASAAS' };
+const asaasCard: PaymentMethod = {
+  id: 'ASAAS_CREDIT_CARD',
+  displayName: 'Cartão de crédito',
+  type: 'CREDIT_CARD',
+  provider: 'ASAAS',
+};
+
+function optionsWith(asaas: PaymentOptionsResponse['asaas']): PaymentOptionsResponse {
+  return { stripe: true, play: null, asaas };
+}
+
+function completedOrder(orderId: string): Promise<PlaceOrderResponse> {
+  return Promise.resolve({
+    order: { id: orderId } as PlaceOrderResponse['order'],
+    payment: { id: 'pay-1', action: { type: 'COMPLETED', externalReference: 'ref' } },
+  });
+}
+
+describe('CartCheckoutPageContent — Asaas methods', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    track.mockClear();
+    sessionStorage.clear();
+    mockedPlaceOrder.mockReturnValue({
+      mutate: vi.fn(),
+      isPending: false,
+    } as unknown as ReturnType<typeof usePlaceOrderMutation>);
+    mockedAuth.mockReturnValue({
+      isLoggedIn: true,
+      isLoading: false,
+      user: { taxDocument: '52998224725' },
+    } as unknown as ReturnType<typeof useAuth>);
+    mockedCart.mockReturnValue({ data: cart, isLoading: false } as ReturnType<typeof useCartQuery>);
+    mockedUpdateProfile.mockReturnValue({
+      mutateAsync: vi.fn().mockResolvedValue(undefined),
+      isPending: false,
+    } as unknown as ReturnType<typeof useUpdateProfileMutation>);
+    mockedPaymentMethods.mockReturnValue({
+      data: [stripeIntl, asaasPix, asaasCard],
+      isLoading: false,
+    } as ReturnType<typeof usePaymentMethodsQuery>);
+    mockedPaymentOptions.mockReturnValue({
+      data: optionsWith({ pix: true, card: true }),
+      isLoading: false,
+      isError: false,
+    } as unknown as ReturnType<typeof usePaymentOptionsQuery>);
+    Object.defineProperty(window, 'location', { value: { href: '', assign: vi.fn() }, writable: true });
+  });
+
+  it('lists only the Asaas tiles that payment-options marks as available', () => {
+    mockedPaymentOptions.mockReturnValue({
+      data: optionsWith({ pix: true, card: false }),
+      isLoading: false,
+      isError: false,
+    } as unknown as ReturnType<typeof usePaymentOptionsQuery>);
+
+    renderPage();
+
+    expect(screen.getByRole('radio', { name: /Pix/ })).toBeInTheDocument();
+    expect(screen.queryByRole('radio', { name: /^Cartão de crédito/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: /^Cartão internacional/ })).toBeInTheDocument();
+  });
+
+  it('shows only the Stripe tiles while payment-options is unavailable', () => {
+    mockedPaymentOptions.mockReturnValue({
+      data: undefined,
+      isLoading: false,
+      isError: true,
+    } as unknown as ReturnType<typeof usePaymentOptionsQuery>);
+
+    renderPage();
+
+    expect(screen.queryByRole('radio', { name: /Pix/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('radio', { name: /^Cartão de crédito/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: /^Cartão internacional/ })).toBeInTheDocument();
+  });
+
+  it.each([
+    ['still loading', { data: undefined, isLoading: true, isError: false }],
+    ['unavailable', { data: undefined, isLoading: false, isError: true }],
+  ])('keeps the Stripe checkout usable while payment-options is %s', async (_state, options) => {
+    mockedPaymentOptions.mockReturnValue(options as unknown as ReturnType<typeof usePaymentOptionsQuery>);
+
+    renderPage();
+
+    expect(screen.queryByRole('radio', { name: /Pix/ })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('radio', { name: /^Cartão internacional/ }));
+    expect(screen.getByRole('button', { name: /Pagar/i })).toBeEnabled();
+  });
+
+  it('asks payment-options under the coupon that was re-validated for this cart', async () => {
+    sessionStorage.setItem('cart:coupon', JSON.stringify({ code: 'SAVE10' }));
+    vi.mocked(checkoutService.previewCartCoupon).mockResolvedValue({ discountAmount: 10 } as never);
+
+    renderPage();
+
+    await vi.waitFor(() => expect(mockedPaymentOptions).toHaveBeenLastCalledWith('SAVE10'));
+    sessionStorage.removeItem('cart:coupon');
+  });
+
+  it('drops a selected method that payment-options no longer offers, so Pagar cannot fire', async () => {
+    const view = renderPage();
+    await userEvent.click(screen.getByRole('radio', { name: /Pix/ }));
+
+    mockedPaymentOptions.mockReturnValue({
+      data: optionsWith({ pix: false, card: true }),
+      isLoading: false,
+      isError: false,
+    } as unknown as ReturnType<typeof usePaymentOptionsQuery>);
+    view.rerender(
+      <QueryClientProvider client={new QueryClient()}>
+        <CartCheckoutPageContent />
+      </QueryClientProvider>,
+    );
+
+    expect(screen.queryByRole('radio', { name: /Pix/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Escolh/i })).toBeDisabled();
+  });
+
+  it('sends the Asaas provider and the Pix method for the Pix tile', async () => {
+    let sent: PlaceOrderRequest | undefined;
+    stubPlaceOrder(async (variables) => {
+      sent = (variables as { payload: PlaceOrderRequest }).payload;
+      return completedOrder('order-1');
+    });
+
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /Pix/ }));
+    await userEvent.click(screen.getByRole('button', { name: /^Gerar Pix/ }));
+
+    await vi.waitFor(() => expect(sent).toEqual({ provider: 'ASAAS', method: 'PIX' }));
+  });
+
+  it('sends the Stripe provider with no method for the international card', async () => {
+    let sent: PlaceOrderRequest | undefined;
+    stubPlaceOrder(async (variables) => {
+      sent = (variables as { payload: PlaceOrderRequest }).payload;
+      return completedOrder('order-2');
+    });
+
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /^Cartão internacional/ }));
+    await userEvent.click(screen.getByRole('button', { name: /^Pagar/ }));
+
+    await vi.waitFor(() => expect(sent).toEqual({ provider: 'STRIPE' }));
+  });
+
+  it('sends the Asaas card as provider ASAAS with method CREDIT_CARD', async () => {
+    let sent: PlaceOrderRequest | undefined;
+    stubPlaceOrder(async (variables) => {
+      sent = (variables as { payload: PlaceOrderRequest }).payload;
+      return {
+        order: { id: 'order-3' } as PlaceOrderResponse['order'],
+        payment: { id: 'pay-1', action: { type: 'REDIRECT', url: 'https://asaas.test/invoice' } },
+      };
+    });
+
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /^Cartão de crédito/ }));
+    await userEvent.click(screen.getByRole('button', { name: /^Pagar/ }));
+
+    await vi.waitFor(() => expect(sent).toEqual({ provider: 'ASAAS', method: 'CREDIT_CARD' }));
+  });
+
+  it('sends the user to the Asaas hosted page on REDIRECT', async () => {
+    stubPlaceOrder(async () => ({
+      order: { id: 'order-3' } as PlaceOrderResponse['order'],
+      payment: { id: 'pay-1', action: { type: 'REDIRECT', url: 'https://asaas.test/invoice' } },
+    }));
+
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /^Cartão de crédito/ }));
+    await userEvent.click(screen.getByRole('button', { name: /^Pagar/ }));
+
+    await vi.waitFor(() => expect(window.location.assign).toHaveBeenCalledWith('https://asaas.test/invoice'));
+  });
+
+  it('opens the pending page with the order on QR_CODE', async () => {
+    stubPlaceOrder(async () => ({
+      order: { id: 'order-7' } as PlaceOrderResponse['order'],
+      payment: {
+        id: 'pay-1',
+        action: {
+          type: 'QR_CODE',
+          qrCodeImage: 'aGVsbG8=',
+          copyPaste: '00020126',
+          expiresAt: '2030-01-01T00:30:00.000Z',
+          externalReference: 'ext-7',
+        },
+      },
+    }));
+
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /Pix/ }));
+    await userEvent.click(screen.getByRole('button', { name: /^Gerar Pix/ }));
+
+    await vi.waitFor(() =>
+      expect(mockRouter.push).toHaveBeenCalledWith('/checkout/pending?orderId=order-7&method=PIX'),
+    );
+  });
+});
+
+describe('CartCheckoutPageContent — CPF for Asaas methods', () => {
+  const mutateAsync = vi.fn();
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    track.mockClear();
+    sessionStorage.clear();
+    mutateAsync.mockReset().mockResolvedValue(undefined);
+    mockedAuth.mockReturnValue({ isLoggedIn: true, isLoading: false, user: null } as unknown as ReturnType<typeof useAuth>);
+    mockedCart.mockReturnValue({ data: cart, isLoading: false } as ReturnType<typeof useCartQuery>);
+    mockedUpdateProfile.mockReturnValue({
+      mutateAsync,
+      isPending: false,
+    } as unknown as ReturnType<typeof useUpdateProfileMutation>);
+    mockedPlaceOrder.mockReturnValue({
+      mutate: vi.fn(),
+      isPending: false,
+    } as unknown as ReturnType<typeof usePlaceOrderMutation>);
+    mockedPaymentMethods.mockReturnValue({
+      data: [stripeIntl, asaasPix, asaasCard],
+      isLoading: false,
+    } as ReturnType<typeof usePaymentMethodsQuery>);
+    mockedPaymentOptions.mockReturnValue({
+      data: optionsWith({ pix: true, card: true }),
+      isLoading: false,
+      isError: false,
+    } as unknown as ReturnType<typeof usePaymentOptionsQuery>);
+  });
+
+  it('requires the CPF for Pix even when the fiscal flag is off', async () => {
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /Pix/ }));
+
+    expect(screen.getByLabelText('CPF do comprador')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Informe o CPF para continuar' })).toBeDisabled();
+
+    await userEvent.type(screen.getByLabelText('CPF do comprador'), '52998224725');
+
+    expect(screen.getByRole('button', { name: /^Gerar Pix/ })).toBeEnabled();
+  });
+
+  it('does not flag the empty CPF as an error until the field is left', async () => {
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /Pix/ }));
+    expect(screen.queryByText('Informe seu CPF para pagar com Pix ou cartão nacional.')).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByLabelText('CPF do comprador'));
+    await userEvent.tab();
+
+    expect(screen.getByText('Informe seu CPF para pagar com Pix ou cartão nacional.')).toBeInTheDocument();
+  });
+
+  it('masks the typed CPF and saves only its digits', async () => {
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /Pix/ }));
+    await userEvent.type(screen.getByLabelText('CPF do comprador'), '52998224725');
+
+    expect(screen.getByLabelText('CPF do comprador')).toHaveValue('529.982.247-25');
+    await userEvent.click(screen.getByRole('button', { name: /^Gerar Pix/ }));
+    await vi.waitFor(() => expect(mutateAsync).toHaveBeenCalledWith({ taxDocument: '52998224725' }));
+  });
+
+  it('requires the CPF for the Asaas card too', async () => {
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /^Cartão de crédito/ }));
+
+    expect(screen.getByRole('button', { name: 'Informe o CPF para continuar' })).toBeDisabled();
+  });
+
+  it('asks for no CPF on the international card when the fiscal flag is off', async () => {
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /^Cartão internacional/ }));
+
+    expect(screen.queryByLabelText(/CPF/)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Pagar/ })).toBeEnabled();
+  });
+
+  it('saves the typed CPF before generating the Pix', async () => {
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /Pix/ }));
+    await userEvent.type(screen.getByLabelText('CPF do comprador'), '52998224725');
+    await userEvent.click(screen.getByRole('button', { name: /^Gerar Pix/ }));
+
+    await vi.waitFor(() => expect(mutateAsync).toHaveBeenCalledWith({ taxDocument: '52998224725' }));
+  });
+});
+
+describe('CartCheckoutPageContent — Asaas errors', () => {
+  const ASAAS_NOT_AVAILABLE_COPY =
+    'Pix e cartão nacional estão indisponíveis para este pedido. Você pode pagar com cartão internacional.';
+  const MARGIN_TOO_LOW_COPY =
+    'Este pedido não pode ser pago com Pix ou cartão nacional. Você pode pagar com cartão internacional.';
+
+  function rejectOrder(status: number, code: string) {
+    stubPlaceOrder(async () => {
+      throw new AxiosError('order rejected', undefined, undefined, undefined, {
+        status,
+        data: { code, message: 'order rejected' },
+      } as never);
+    });
+  }
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    track.mockClear();
+    sessionStorage.clear();
+    mockedAuth.mockReturnValue({
+      isLoggedIn: true,
+      isLoading: false,
+      user: { taxDocument: '52998224725' },
+    } as unknown as ReturnType<typeof useAuth>);
+    mockedCart.mockReturnValue({ data: cart, isLoading: false } as ReturnType<typeof useCartQuery>);
+    mockedUpdateProfile.mockReturnValue({
+      mutateAsync: vi.fn().mockResolvedValue(undefined),
+      isPending: false,
+    } as unknown as ReturnType<typeof useUpdateProfileMutation>);
+    mockedPlaceOrder.mockReturnValue({
+      mutate: vi.fn(),
+      isPending: false,
+    } as unknown as ReturnType<typeof usePlaceOrderMutation>);
+    mockedPaymentMethods.mockReturnValue({
+      data: [stripeIntl, asaasPix, asaasCard],
+      isLoading: false,
+    } as ReturnType<typeof usePaymentMethodsQuery>);
+    mockedPaymentOptions.mockReturnValue({
+      data: optionsWith({ pix: true, card: true }),
+      isLoading: false,
+      isError: false,
+    } as unknown as ReturnType<typeof usePaymentOptionsQuery>);
+    Object.defineProperty(window, 'location', { value: { href: '', assign: vi.fn() }, writable: true });
+  });
+
+  it.each([
+    ['ASAAS_NOT_AVAILABLE', 409, ASAAS_NOT_AVAILABLE_COPY],
+    ['ASAAS_MARGIN_TOO_LOW', 422, MARGIN_TOO_LOW_COPY],
+  ])('shows one message and moves to the international card on %s', async (code, status, copy) => {
+    rejectOrder(status, code);
+
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /Pix/ }));
+    await userEvent.click(screen.getByRole('button', { name: /^Gerar Pix/ }));
+    expect(await screen.findByText(copy)).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Pagar com cartão internacional' }));
+
+    expect(screen.getByRole('radio', { name: /^Cartão internacional/ })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.queryByText(copy)).not.toBeInTheDocument();
+  });
+
+  it('shows the in-progress message without the international card switch', async () => {
+    rejectOrder(409, 'PENDING_PAYMENT_IN_PROGRESS');
+
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /Pix/ }));
+    await userEvent.click(screen.getByRole('button', { name: /^Gerar Pix/ }));
+
+    expect(
+      await screen.findByText('Já existe um pagamento em andamento para este carrinho. Conclua-o ou aguarde alguns minutos.'),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Pagar com cartão internacional' })).not.toBeInTheDocument();
+  });
+
+  it('focuses the CPF with its message when the API asks for a tax document', async () => {
+    rejectOrder(422, 'TAX_DOCUMENT_REQUIRED');
+
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /Pix/ }));
+    await userEvent.click(screen.getByRole('button', { name: /^Gerar Pix/ }));
+
+    await vi.waitFor(() => expect(screen.getByLabelText('CPF do comprador')).toHaveFocus());
+    expect(screen.getByText('Informe seu CPF para pagar com Pix ou cartão nacional.')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('offers no international card switch when the Stripe card is not on the list', async () => {
+    rejectOrder(409, 'ASAAS_NOT_AVAILABLE');
+    mockedPaymentMethods.mockReturnValue({
+      data: [asaasPix],
+      isLoading: false,
+    } as ReturnType<typeof usePaymentMethodsQuery>);
+
+    renderPage();
+
+    await userEvent.click(screen.getByRole('radio', { name: /Pix/ }));
+    await userEvent.click(screen.getByRole('button', { name: /^Gerar Pix/ }));
+
+    expect(await screen.findByText(ASAAS_NOT_AVAILABLE_COPY)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Pagar com cartão internacional' })).not.toBeInTheDocument();
+  });
+
+  it('tells the buyer the Asaas card continues on the Asaas page', async () => {
+    renderPage();
+
+    expect(screen.queryByText('Você vai concluir o pagamento na página segura do Asaas.')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('radio', { name: /^Cartão de crédito/ }));
+
+    expect(screen.getByText('Você vai concluir o pagamento na página segura do Asaas.')).toBeInTheDocument();
   });
 });
 
