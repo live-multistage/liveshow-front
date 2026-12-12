@@ -1,5 +1,9 @@
-vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
-vi.mock('@/shared/hooks/use-navigate', () => ({ useNavigate: () => ({ push: vi.fn() }) }));
+vi.mock('next-intl', async () => {
+  const { useTranslationsPt } = await import('@/shared/test-utils/next-intl-pt');
+  return { useTranslations: useTranslationsPt };
+});
+const { navigatePush } = vi.hoisted(() => ({ navigatePush: vi.fn() }));
+vi.mock('@/shared/hooks/use-navigate', () => ({ useNavigate: () => ({ push: navigatePush }) }));
 // useCartQuery (via cart.queries.ts) reads useAuth internally, even though the
 // component itself no longer does.
 vi.mock('@/features/account/hooks/use-auth', () => ({ useAuth: () => ({ isLoggedIn: false, isLoading: false }) }));
@@ -35,6 +39,7 @@ const cart: CartView = {
       eventId: 'evt-1',
       eventTitle: 'Show BRL',
       eventImage: null,
+      eventStartsAt: '2030-03-20T23:00:00.000Z',
       ticketProductId: 'tp-1',
       ticketName: 'Pista',
       price: 100,
@@ -48,14 +53,33 @@ const cart: CartView = {
   totals: { subtotal: 100, lines: [], total: 100 },
 };
 
-function renderPage(couponsEnabled?: boolean) {
+const twoItemCart: CartView = {
+  items: [
+    ...cart.items,
+    {
+      ...cart.items[0],
+      eventId: 'evt-2',
+      eventTitle: 'Festival',
+      ticketProductId: 'tp-2',
+      ticketName: 'VIP',
+      price: 50,
+      eventStartsAt: '2030-04-03T19:00:00.000Z',
+    },
+  ],
+  totals: { subtotal: 150, lines: [], total: 150 },
+};
+
+function renderPage(couponsEnabled?: boolean, initial: CartView = cart) {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={queryClient}>
-      <CartPageContent initialCart={cart} couponsEnabled={couponsEnabled} />
+      <CartPageContent initialCart={initial} couponsEnabled={couponsEnabled} />
     </QueryClientProvider>,
   );
 }
+
+// The first render of a cold worker also loads jsdom and the pt-BR messages; that can exceed the 5s default.
+vi.setConfig({ testTimeout: 20_000 });
 
 describe('CartPageContent — coupon gate', () => {
   beforeEach(() => {
@@ -66,12 +90,12 @@ describe('CartPageContent — coupon gate', () => {
 
   it('renders the coupon input by default', () => {
     renderPage();
-    expect(screen.getByLabelText('promoLabel')).toBeInTheDocument();
+    expect(screen.getByLabelText('Código promocional')).toBeInTheDocument();
   });
 
   it('hides the coupon block when couponsEnabled is false', () => {
     renderPage(false);
-    expect(screen.queryByLabelText('promoLabel')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Código promocional')).not.toBeInTheDocument();
   });
 
   it('clears a stale coupon and toasts when couponsEnabled is off', () => {
@@ -80,7 +104,9 @@ describe('CartPageContent — coupon gate', () => {
     renderPage(false);
 
     expect(sessionStorage.getItem('cart:coupon')).toBeNull();
-    expect(toast.info).toHaveBeenCalledWith('couponsDisabledCleared');
+    expect(toast.info).toHaveBeenCalledWith(
+      'O cupom foi removido porque cupons estão temporariamente desativados.',
+    );
   });
 
   it('does not toast when there was nothing to clear', () => {
@@ -115,10 +141,11 @@ describe('CartPageContent — tracking', () => {
     });
 
     renderPage();
-    await userEvent.type(screen.getByLabelText('promoLabel'), 'SAVE10');
-    await userEvent.click(screen.getByText('APLICAR'));
+    await userEvent.type(screen.getByLabelText('Código promocional'), 'SAVE10');
+    await userEvent.click(screen.getByRole('button', { name: 'Aplicar' }));
 
-    await screen.findByText(/SAVE10/);
+    // The code shows in the applied-coupon bar and in the summary's discount row.
+    expect((await screen.findAllByText(/SAVE10/)).length).toBeGreaterThan(0);
     expect(track).toHaveBeenCalledWith('coupon_applied', { code: 'SAVE10', discountCents: 1050 });
   });
 
@@ -128,8 +155,8 @@ describe('CartPageContent — tracking', () => {
     });
 
     renderPage();
-    await userEvent.type(screen.getByLabelText('promoLabel'), 'OLD10');
-    await userEvent.click(screen.getByText('APLICAR'));
+    await userEvent.type(screen.getByLabelText('Código promocional'), 'OLD10');
+    await userEvent.click(screen.getByRole('button', { name: 'Aplicar' }));
 
     await screen.findByText('Cupom expirado');
     expect(track).toHaveBeenCalledWith('coupon_rejected', { code: 'OLD10', reason: 'COUPON_EXPIRED' });
@@ -139,10 +166,32 @@ describe('CartPageContent — tracking', () => {
     vi.mocked(cartService.remove).mockResolvedValue({ items: [], totals: { subtotal: 0, lines: [], total: 0 } });
 
     renderPage();
-    await userEvent.click(screen.getByLabelText('Remover Show BRL'));
+    await userEvent.click(screen.getByRole('button', { name: 'Remover Show BRL' }));
 
     await vi.waitFor(() =>
       expect(track.mock.calls).toContainEqual(['cart_item_removed', { eventId: 'evt-1', cartSize: 0 }]),
     );
+  });
+});
+
+describe('CartPageContent — order summary and layout', () => {
+  beforeEach(() => {
+    track.mockClear();
+    sessionStorage.clear();
+  });
+
+  it('shows both items in the summary with the subtotal counting two items', () => {
+    renderPage(undefined, twoItemCart);
+
+    expect(screen.getByRole('list', { name: 'Itens do pedido' }).children).toHaveLength(2);
+    expect(screen.getByText('(2 itens)')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: '2 ingressos' })).toBeInTheDocument();
+  });
+
+  it('sends the buyer to checkout from the summary CTA', async () => {
+    renderPage();
+    await userEvent.click(screen.getByRole('button', { name: 'Ir para o pagamento' }));
+
+    expect(navigatePush).toHaveBeenCalledWith('/checkout');
   });
 });
