@@ -25,6 +25,9 @@ export const PAYOUT_ERROR_KEYS: Record<PayoutErrorCode, string> = {
 
 export const PAYOUT_UNEXPECTED_ERROR_KEY = 'payoutErrorUnexpected';
 
+// Client-side only: the amount was captured when the withdraw dialog opened and the live balance no longer covers it.
+export const PAYOUT_BALANCE_CHANGED_ERROR_KEY = 'payoutErrorBalanceChanged';
+
 export function isPayoutErrorCode(code: string | undefined): code is PayoutErrorCode {
   return code !== undefined && Object.prototype.hasOwnProperty.call(PAYOUT_ERROR_KEYS, code);
 }

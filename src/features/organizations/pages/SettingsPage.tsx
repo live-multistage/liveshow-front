@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { X } from 'lucide-react';
+import { ChevronDown, X } from 'lucide-react';
 import { useAuth } from '@/features/account';
 import { OrganizationHeader } from '../components/OrganizationHeader';
 import { OrganizationForm } from '../components/OrganizationForm';
@@ -12,6 +12,7 @@ import { StripeConnectSection } from '../components/StripeConnectSection';
 import { LedgerBalanceSection } from '../components/LedgerBalanceSection';
 import { OrganizationTaxDocumentCard } from '../components/OrganizationTaxDocumentCard';
 import { PixPayoutDestinationCard } from '../components/PixPayoutDestinationCard';
+import { PayoutHistoryList } from '../components/PayoutHistoryList';
 import { OrganizationImagesSection } from '../components/OrganizationImagesSection';
 import { useOrganization } from '../hooks/use-organizations';
 import { useOrganizationMembers } from '../hooks/use-organization-members';
@@ -119,11 +120,22 @@ export function SettingsPage({ organizationId }: Props) {
               </div>
             )}
             <div className={styles.sectionBody}>
-              <AsaasAccountSection orgId={organizationId} />
-              <StripeConnectSection orgId={organizationId} />
               <LedgerBalanceSection orgId={organizationId} />
               <OrganizationTaxDocumentCard orgId={organizationId} />
               <PixPayoutDestinationCard orgId={organizationId} />
+              <PayoutHistoryList orgId={organizationId} />
+              <details className={styles.advanced}>
+                <summary className={styles.advancedSummary}>
+                  <ChevronDown size={16} aria-hidden />
+                  {t('payoutAdvancedOption')}
+                </summary>
+                <div className={styles.advancedBody}>
+                  <p className={styles.advancedDescription}>{t('payoutAdvancedOptionDescription')}</p>
+                  <AsaasAccountSection orgId={organizationId} />
+                </div>
+              </details>
+              {/* Not in the custody prototype: kept after the advanced option so the Stripe flow does not regress. */}
+              <StripeConnectSection orgId={organizationId} />
             </div>
           </section>
         )}

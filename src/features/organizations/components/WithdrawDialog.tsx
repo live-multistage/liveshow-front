@@ -1,0 +1,127 @@
+'use client';
+
+import { useState } from 'react';
+import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
+import { Clock, Info, LoaderCircle } from 'lucide-react';
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@live-show/design-system';
+import type { PayoutDestinationView } from '@live-show/api-contracts';
+import type { AppError } from '@/lib/http/errors';
+import { formatPrice } from '@/features/events/utils/event-formatters';
+import { useWithdrawLedgerBalance } from '../hooks/use-withdraw-ledger-balance';
+import { PayoutAlert } from './PayoutCardFrame';
+import { formatPayoutDateTime } from '../utils/payout-dates';
+import { PAYOUT_BALANCE_CHANGED_ERROR_KEY, payoutErrorKey } from '../utils/payout-error-keys';
+import styles from './WithdrawDialog.module.scss';
+
+interface Props {
+  orgId: string;
+  // The live ASAAS available balance: compared with the amount captured on open.
+  available: number;
+  destination: PayoutDestinationView;
+  onClose: () => void;
+}
+
+interface AlertMessage {
+  key: string;
+  values?: Record<string, string>;
+}
+
+// The user cannot retry these with the same amount, so confirm stays disabled (as in the prototype).
+const AMOUNT_BLOCKING_CODES: readonly string[] = ['BELOW_MINIMUM', 'DAILY_CAP_EXCEEDED'];
+
+export function WithdrawDialog({ orgId, available, destination, onClose }: Props) {
+  const t = useTranslations('organizations');
+  const withdraw = useWithdrawLedgerBalance(orgId);
+  const [amount] = useState(available);
+  const [error, setError] = useState<AppError | null>(null);
+
+  const balanceChanged = available < amount;
+  const confirmBlocked = AMOUNT_BLOCKING_CODES.includes(error?.code ?? '');
+  const alertMessage = messageFor(error, balanceChanged, destination);
+
+  function confirm() {
+    setError(null);
+    withdraw.mutate(
+      { funding: 'ASAAS' },
+      {
+        onSuccess: () => {
+          toast.success(t('withdrawRequestedToast'));
+          onClose();
+        },
+        onError: (failure) => setError(failure),
+      },
+    );
+  }
+
+  function handleOpenChange(open: boolean) {
+    if (!open && !withdraw.isPending) onClose();
+  }
+
+  return (
+    <Dialog open onOpenChange={handleOpenChange}>
+      <DialogContent aria-busy={withdraw.isPending || undefined}>
+        <DialogHeader>
+          <DialogTitle>{t('withdrawConfirmTitle')}</DialogTitle>
+          <DialogDescription>
+            {t('withdrawDialogDestination', {
+              maskedKey: destination.maskedKey,
+              holderName: destination.holderName,
+            })}
+          </DialogDescription>
+        </DialogHeader>
+
+        <div className={styles.body}>
+          <span className={styles.label}>{t('withdrawDialogAvailableLabel')}</span>
+          <strong className={styles.amount}>{formatPrice(amount)}</strong>
+          <p className={styles.note}>
+            <Info size={16} aria-hidden />
+            {t('withdrawDialogDailyCap')}
+          </p>
+          {destination.status === 'FIRST_PAYOUT_REVIEW' && (
+            <div className={styles.review}>
+              <Clock size={18} aria-hidden />
+              <span>{t('withdrawDialogFirstPayoutReview')}</span>
+            </div>
+          )}
+          {alertMessage && <PayoutAlert>{t(alertMessage.key, alertMessage.values)}</PayoutAlert>}
+        </div>
+
+        <DialogFooter className={styles.footer}>
+          <Button variant="outline" onClick={onClose} disabled={withdraw.isPending}>
+            {t('payoutCancel')}
+          </Button>
+          <Button onClick={confirm} disabled={withdraw.isPending || confirmBlocked}>
+            {withdraw.isPending && <LoaderCircle size={16} aria-hidden className={styles.spin} />}
+            {withdraw.isPending ? t('withdrawSending') : t('withdrawConfirmAction')}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function messageFor(
+  error: AppError | null,
+  balanceChanged: boolean,
+  destination: PayoutDestinationView,
+): AlertMessage | null {
+  if (error) return serverMessage(error, destination);
+  if (balanceChanged) return { key: PAYOUT_BALANCE_CHANGED_ERROR_KEY };
+  return null;
+}
+
+function serverMessage(error: AppError, destination: PayoutDestinationView): AlertMessage {
+  const key = payoutErrorKey(error);
+  if (error.code !== 'DESTINATION_COOLDOWN') return { key };
+  const date = destination.cooldownUntil ? formatPayoutDateTime(destination.cooldownUntil) : '';
+  return { key, values: { date } };
+}

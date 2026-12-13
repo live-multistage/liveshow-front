@@ -73,3 +73,9 @@ describe('resolvePixWithdrawBlock', () => {
     expect(resolvePixWithdrawBlock({ ...row, available: 0 }, null)).toEqual({ kind: 'noKey' });
   });
 });
+
+describe('resolvePixWithdrawBlock with the payout history', () => {
+  it('blocks while the payout history has a payout in flight, even if the balance says otherwise', () => {
+    expect(resolvePixWithdrawBlock(row, verified, true)).toEqual({ kind: 'inProgress' });
+  });
+});

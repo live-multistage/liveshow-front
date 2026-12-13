@@ -1,0 +1,74 @@
+@use '../../../styles/_variables' as *;
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.label {
+  font-family: var(--font-space-mono), 'Space Mono', monospace;
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $text-secondary;
+}
+
+.amount {
+  font-size: 2.125rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: $text-primary;
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0;
+  font-size: 0.875rem;
+  color: $text-secondary;
+
+  svg {
+    color: $text-muted;
+  }
+}
+
+.review {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid rgba($action, 0.45);
+  border-radius: 14px;
+  background: $action-bg;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: $text-secondary;
+
+  svg {
+    margin-top: 1px;
+    color: $accent-text;
+  }
+}
+
+.footer {
+  @media (max-width: $dashboard-mobile-max) {
+    flex-direction: column-reverse;
+
+    & > button {
+      width: 100%;
+    }
+  }
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

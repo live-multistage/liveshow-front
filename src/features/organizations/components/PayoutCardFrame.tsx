@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { AlertCircle } from 'lucide-react';
+import type { PayoutStatusTone } from '../utils/payout-history';
 import styles from './PayoutCard.module.scss';
 
 interface FrameProps {
@@ -28,7 +29,7 @@ export function PayoutCardFrame({ icon, title, status, children }: FrameProps) {
 }
 
 interface PillProps {
-  tone: 'pend' | 'ok';
+  tone: PayoutStatusTone;
   label: string;
 }
 

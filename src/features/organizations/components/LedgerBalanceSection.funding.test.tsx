@@ -13,6 +13,7 @@ import type { OrganizationLedgerResponse, StripeAccountStatus } from '../types/o
 vi.mock('../hooks/use-organization-ledger', () => ({ useOrganizationLedger: vi.fn() }));
 vi.mock('../hooks/use-stripe-status', () => ({ useStripeStatus: vi.fn() }));
 vi.mock('../hooks/use-payout-destination', () => ({ usePayoutDestination: vi.fn() }));
+vi.mock('../hooks/use-organization-payouts', () => ({ useOrganizationPayouts: vi.fn(() => ({ data: [] })) }));
 vi.mock('../hooks/use-withdraw-ledger-balance', async () => {
   const actual = await vi.importActual<typeof import('../hooks/use-withdraw-ledger-balance')>(
     '../hooks/use-withdraw-ledger-balance',
