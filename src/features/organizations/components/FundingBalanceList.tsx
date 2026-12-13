@@ -35,11 +35,11 @@ function zeroStripeRow(): LedgerFundingBalance {
   };
 }
 
-// The Stripe row stays hidden until it has money or the account is connected.
-function visibleStripeRow(rows: LedgerFundingBalance[], stripeReady: boolean): LedgerFundingBalance | undefined {
-  const stripeRow = rows.find((row) => row.funding === 'STRIPE') ?? (stripeReady ? zeroStripeRow() : undefined);
-  if (!stripeRow) return undefined;
-  return stripeReady || hasStripeValue(stripeRow) ? stripeRow : undefined;
+// The Stripe rows stay hidden until they have money or the account is connected; one row per currency.
+function visibleStripeRows(rows: LedgerFundingBalance[], stripeReady: boolean): LedgerFundingBalance[] {
+  const stripeRows = rows.filter((row) => row.funding === 'STRIPE');
+  if (stripeRows.length === 0) return stripeReady ? [zeroStripeRow()] : [];
+  return stripeRows.filter((row) => stripeReady || hasStripeValue(row));
 }
 
 export function FundingBalanceList({
@@ -52,13 +52,14 @@ export function FundingBalanceList({
 }: Props) {
   const t = useTranslations('organizations');
   const asaasRow = rows.find((row) => row.funding === 'ASAAS');
-  const stripeRow = visibleStripeRow(rows, stripeReady);
+  const stripeRows = visibleStripeRows(rows, stripeReady);
 
   return (
     <>
       {asaasRow && <AsaasFundingRow orgId={orgId} row={asaasRow} />}
-      {stripeRow && (
+      {stripeRows.map((stripeRow) => (
         <FundingBalanceRow
+          key={stripeRow.currency}
           row={stripeRow}
           action={
             stripeRow.available > 0 ? (
@@ -73,7 +74,7 @@ export function FundingBalanceList({
             ) : null
           }
         />
-      )}
+      ))}
     </>
   );
 }
