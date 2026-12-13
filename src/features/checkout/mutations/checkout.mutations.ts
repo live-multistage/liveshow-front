@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query';
+import { useAuth } from '@/features/account';
 import { checkoutService } from '../services/checkout.service';
 import type { OrderView, PlaceOrderRequest } from '../types/checkout.types';
 
@@ -22,10 +23,14 @@ export function usePlaceOrderMutation() {
 // again when either changes. The previous answer stays on screen while a new one
 // loads, so applying a coupon does not drop the method the buyer already picked.
 // No retries: a down payment-options must not hold the Stripe checkout for seconds.
+// Waits for the session: fired before the token is attached it 401s, and with no
+// retry the checkout would stay Stripe-only (same race as the cart, see cart.queries.ts).
 export function usePaymentOptionsQuery(couponCode?: string) {
+  const { isLoggedIn, isLoading } = useAuth();
   return useQuery({
     queryKey: ['orders', 'payment-options', couponCode ?? null],
     queryFn: () => checkoutService.getPaymentOptions(couponCode),
+    enabled: !isLoading && isLoggedIn,
     staleTime: 0,
     retry: false,
     placeholderData: keepPreviousData,
