@@ -34,8 +34,21 @@ describe('adminPayoutErrorKey', () => {
     expect(adminPayoutErrorKey({ code: 'SAME_ADMIN' })).toBe('errorSameAdmin');
   });
 
+  it('maps each refusal of the admin contract to its own copy', () => {
+    expect(adminPayoutErrorKey({ code: 'SELF_APPROVAL_FORBIDDEN' })).toBe('errorSelfApproval');
+    expect(adminPayoutErrorKey({ code: 'RESOLUTION_CHANGED' })).toBe('errorResolutionChanged');
+    expect(adminPayoutErrorKey({ code: 'PAYOUT_NOT_PENDING' })).toBe('errorNotPending');
+    expect(adminPayoutErrorKey({ code: 'NO_RESOLUTION' })).toBe('errorNoResolution');
+    expect(adminPayoutErrorKey({ code: 'NOT_RESOLVABLE' })).toBe('errorNotResolvable');
+    expect(adminPayoutErrorKey({ code: 'TRANSFER_MAY_HAVE_LEFT' })).toBe('errorTransferMayHaveLeft');
+    expect(adminPayoutErrorKey({ code: 'RESOLUTION_ALREADY_RECORDED' })).toBe('errorResolutionAlreadyRecorded');
+    expect(adminPayoutErrorKey({ code: 'PAYMENT_SECRETS_UNAVAILABLE' })).toBe('errorPaymentSecretsUnavailable');
+    expect(adminPayoutErrorKey({ code: 'PAYOUT_DESTINATION_NOT_FOUND' })).toBe('errorDestinationNotFound');
+  });
+
   it('falls back to the generic copy for any other code or none', () => {
     expect(adminPayoutErrorKey({ code: 'NOT_FOUND' })).toBe('errorGeneric');
+    expect(adminPayoutErrorKey({ code: 'constructor' })).toBe('errorGeneric');
     expect(adminPayoutErrorKey({})).toBe('errorGeneric');
   });
 });

@@ -201,7 +201,7 @@ function PendingResolution({
   const { user } = useAuth();
   const confirm = useConfirmPayoutResolution();
   const discard = useDiscardPayoutResolution();
-  const [errorKey, setErrorKey] = useState<'errorSameAdmin' | 'errorGeneric' | null>(null);
+  const [errorKey, setErrorKey] = useState<string | null>(null);
 
   // The API refuses confirm and discard by the admin who registered it with SAME_ADMIN;
   // disabling both here saves the round trip.
