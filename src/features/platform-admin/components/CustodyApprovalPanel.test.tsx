@@ -123,6 +123,18 @@ describe('CustodyApprovalPanel', () => {
     expect(toast.success).toHaveBeenCalledTimes(1);
   });
 
+  it('disables Rejeitar on a row while its approval is in flight', () => {
+    approve.mockReturnValue(new Promise(() => {}));
+    givenQueue([makeItem()]);
+
+    render(<CustodyApprovalPanel />);
+    const row = screen.getByRole('row', { name: /Rock Fest/ });
+    fireEvent.click(within(row).getByRole('button', { name: 'approveAction' }));
+
+    expect(within(row).getByRole('button', { name: 'approvingAction' })).toBeDisabled();
+    expect(within(row).getByRole('button', { name: 'rejectAction' })).toBeDisabled();
+  });
+
   it('returns the row to its approve action and shows the error when the approval fails', async () => {
     approve.mockRejectedValue({ code: 'SAME_ADMIN' });
     givenQueue([makeItem()]);

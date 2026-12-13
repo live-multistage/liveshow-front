@@ -19,10 +19,12 @@ function useInvalidatingMutation<TData, TVariables>(
         throw normalizeError(err);
       }
     },
-    onSettled: () => {
-      qc.invalidateQueries({ queryKey: ['platform-admin', 'payouts'] });
-      qc.invalidateQueries({ queryKey: ['platform-admin', 'custody'] });
-    },
+    // Returned so the mutation stays pending until the queues are refreshed.
+    onSettled: () =>
+      Promise.all([
+        qc.invalidateQueries({ queryKey: ['platform-admin', 'payouts'] }),
+        qc.invalidateQueries({ queryKey: ['platform-admin', 'custody'] }),
+      ]),
   });
 }
 

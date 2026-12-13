@@ -79,7 +79,12 @@ export function CustodyApprovalPanel() {
                       >
                         {approvingIds.has(item.payout.id) ? t('approvingAction') : t('approveAction')}
                       </Button>
-                      <Button variant="outline" size="sm" onClick={() => setRejectTarget(item)}>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        disabled={approvingIds.has(item.payout.id)}
+                        onClick={() => setRejectTarget(item)}
+                      >
                         {t('rejectAction')}
                       </Button>
                     </div>
