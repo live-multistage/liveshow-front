@@ -92,7 +92,7 @@ describe('PayoutReauthDialog', () => {
 
   it('shows the password error key when the challenge is refused', async () => {
     const user = userEvent.setup();
-    const mutateAsync = vi.fn().mockRejectedValue({ message: 'wrong', status: 401, code: 'INVALID_PASSWORD' });
+    const mutateAsync = vi.fn().mockRejectedValue({ message: 'wrong', status: 400, code: 'INVALID_PASSWORD' });
     givenChallenge(mutateAsync);
     givenSave(vi.fn());
     renderDialog();
@@ -100,6 +100,7 @@ describe('PayoutReauthDialog', () => {
     await passPasswordStep(user, 'senha-errada');
 
     expect(await screen.findByText('payoutErrorInvalidPassword')).toBeInTheDocument();
+    expect(screen.getByLabelText('payoutReauthPasswordLabel')).toHaveAttribute('aria-invalid', 'true');
     expect(screen.queryByLabelText('payoutReauthCodeLabel')).not.toBeInTheDocument();
   });
 

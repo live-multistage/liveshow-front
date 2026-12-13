@@ -115,7 +115,9 @@ function ReauthSteps({ orgId, draft, onClose, onSaved, onRejected }: Props) {
   }
 
   if (!challenge) {
-    const passwordError = passwordForm.formState.errors.password?.message;
+    const passwordError =
+      passwordForm.formState.errors.password?.message ??
+      (error?.code === 'INVALID_PASSWORD' ? payoutErrorKey(error) : null);
     return (
       <form
         key="password-step"
@@ -148,7 +150,7 @@ function ReauthSteps({ orgId, draft, onClose, onSaved, onRejected }: Props) {
             />
             {passwordError && <p className={cardStyles.fieldError}>{t(passwordError)}</p>}
           </div>
-          {error && <PayoutAlert>{t(payoutErrorKey(error))}</PayoutAlert>}
+          {error && error.code !== 'INVALID_PASSWORD' && <PayoutAlert>{t(payoutErrorKey(error))}</PayoutAlert>}
         </div>
 
         <DialogFooter>
