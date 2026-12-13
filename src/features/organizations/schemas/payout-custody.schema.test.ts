@@ -19,6 +19,15 @@ describe('taxDocumentFormSchema', () => {
   });
 });
 
+describe('taxDocumentFormSchema holder name length', () => {
+  it('flags a holder name over 120 characters with its own i18n key', () => {
+    const result = taxDocumentFormSchema.safeParse({ taxDocument: '12.345.678/0001-95', holderName: 'A'.repeat(121) });
+    expect(result.success).toBe(false);
+    if (result.success) return;
+    expect(issueMessage(result.error, 'holderName')).toBe('payoutHolderNameTooLong');
+  });
+});
+
 describe('pixKeyFormSchema', () => {
   it('accepts a key that matches its type', () => {
     expect(pixKeyFormSchema.safeParse({ pixKeyType: 'EMAIL', pixKey: 'ana@example.com' }).success).toBe(true);

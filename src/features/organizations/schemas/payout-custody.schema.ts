@@ -6,7 +6,7 @@ import { PIX_KEY_TYPES, isValidPixKey, isValidTaxDocument } from '../utils/pix-k
 
 export const taxDocumentFormSchema = z.object({
   taxDocument: z.string().refine(isValidTaxDocument, { message: 'payoutTaxDocumentInvalid' }),
-  holderName: z.string().trim().min(2, { message: 'payoutHolderNameRequired' }).max(120),
+  holderName: z.string().trim().min(2, { message: 'payoutHolderNameRequired' }).max(120, { message: 'payoutHolderNameTooLong' }),
 });
 
 export type TaxDocumentForm = z.input<typeof taxDocumentFormSchema>;
