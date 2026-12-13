@@ -4,11 +4,13 @@ import type { AdminPayoutQueueItem } from '@live-show/api-contracts';
 import { CustodyApprovalPanel } from './CustodyApprovalPanel';
 import { usePayoutQueueQuery } from '../queries/get-payout-queue';
 import { useApproveCustodyPayout, useRejectCustodyPayout } from '../mutations/custody-payout.mutations';
+import { toast } from 'sonner';
 
 // The platform-admin suite runs on a loaded machine; RTL queries alone can pass 5s.
 vi.setConfig({ testTimeout: 15_000 });
 
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('../queries/get-payout-queue', () => ({ usePayoutQueueQuery: vi.fn() }));
 vi.mock('../mutations/custody-payout.mutations', () => ({
   useApproveCustodyPayout: vi.fn(),
@@ -57,7 +59,8 @@ describe('CustodyApprovalPanel', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    vi.mocked(useApproveCustodyPayout).mockReturnValue({ mutate: approve, isPending: false } as never);
+    approve.mockReset().mockResolvedValue(undefined);
+    vi.mocked(useApproveCustodyPayout).mockReturnValue({ mutateAsync: approve, isPending: false } as never);
     vi.mocked(useRejectCustodyPayout).mockReturnValue({ mutate: reject, isPending: false } as never);
   });
 
@@ -88,20 +91,49 @@ describe('CustodyApprovalPanel', () => {
     render(<CustodyApprovalPanel />);
     fireEvent.click(within(screen.getByRole('row', { name: /Rock Fest/ })).getByRole('button', { name: 'approveAction' }));
 
-    expect(approve).toHaveBeenCalledWith('p1', expect.anything());
+    expect(approve).toHaveBeenCalledWith('p1');
   });
 
-  it('shows loading only on the row being approved and leaves the other rows actionable', () => {
-    vi.mocked(useApproveCustodyPayout).mockReturnValue({ mutate: approve, isPending: true, variables: 'p1' } as never);
+  it('keeps two rows in flight busy independently and settles each one on its own', async () => {
+    const settle: Array<{ resolve: () => void; reject: (error: unknown) => void }> = [];
+    approve.mockImplementation(
+      () =>
+        new Promise<undefined>((resolve, reject) =>
+          settle.push({ resolve: () => resolve(undefined), reject }),
+        ),
+    );
     const other = makeItem({ organizationName: 'Clube Vila Norte', payout: { ...makeItem().payout, id: 'p2' } });
     givenQueue([makeItem(), other]);
 
     render(<CustodyApprovalPanel />);
+    const rowA = screen.getByRole('row', { name: /Rock Fest/ });
+    const rowB = screen.getByRole('row', { name: /Clube Vila Norte/ });
+    fireEvent.click(within(rowA).getByRole('button', { name: 'approveAction' }));
+    fireEvent.click(within(rowB).getByRole('button', { name: 'approveAction' }));
 
-    const pendingRow = screen.getByRole('row', { name: /Rock Fest/ });
-    expect(within(pendingRow).getByRole('button', { name: 'approvingAction' })).toBeDisabled();
-    const otherRow = screen.getByRole('row', { name: /Clube Vila Norte/ });
-    expect(within(otherRow).getByRole('button', { name: 'approveAction' })).toBeEnabled();
+    expect(within(rowA).getByRole('button', { name: 'approvingAction' })).toBeDisabled();
+    expect(within(rowB).getByRole('button', { name: 'approvingAction' })).toBeDisabled();
+
+    settle[0].resolve();
+
+    await waitFor(() =>
+      expect(within(rowA).getByRole('button', { name: 'approveAction' })).toBeEnabled(),
+    );
+    expect(within(rowB).getByRole('button', { name: 'approvingAction' })).toBeDisabled();
+    expect(toast.success).toHaveBeenCalledTimes(1);
+  });
+
+  it('returns the row to its approve action and shows the error when the approval fails', async () => {
+    approve.mockRejectedValue({ code: 'SAME_ADMIN' });
+    givenQueue([makeItem()]);
+
+    render(<CustodyApprovalPanel />);
+    fireEvent.click(within(screen.getByRole('row', { name: /Rock Fest/ })).getByRole('button', { name: 'approveAction' }));
+
+    await waitFor(() =>
+      expect(within(screen.getByRole('row', { name: /Rock Fest/ })).getByRole('button', { name: 'approveAction' })).toBeEnabled(),
+    );
+    expect(toast.error).toHaveBeenCalledWith('errorSameAdmin');
   });
 
   it('requires a reason before rejecting, then rejects with the trimmed reason', async () => {
