@@ -56,13 +56,15 @@ export function AsaasFundingRow({ orgId, row }: Props) {
   const payoutInFlight = hasPayoutInFlight(payouts.data ?? []);
   const block = resolvePixWithdrawBlock(row, destination.data, payoutInFlight);
   const hint = block ? blockMessage(block, row, locale) : null;
+  // A failed background refresh keeps the cached key: only a failed first load blocks the reason.
+  const keyLoadFailed = destination.isError && destination.data === undefined;
   const disabled = destination.data === undefined || block !== null;
   const verifiedDestination = destination.data;
 
   return (
     <FundingBalanceRow
       row={row}
-      hint={destination.isError ? t('payoutSectionLoadError') : hint ? t(hint.key, hint.values) : null}
+      hint={keyLoadFailed ? t('payoutSectionLoadError') : hint ? t(hint.key, hint.values) : null}
       action={
         <>
           <Button variant="outline" size="sm" disabled={disabled} onClick={() => setDialogOpen(true)}>
