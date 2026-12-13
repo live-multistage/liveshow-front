@@ -39,8 +39,15 @@ interface AlertMessage {
   values?: Record<string, string>;
 }
 
-// The user cannot retry these with the same amount, so confirm stays disabled (as in the prototype).
-const AMOUNT_BLOCKING_CODES: readonly string[] = ['BELOW_MINIMUM', 'DAILY_CAP_EXCEEDED'];
+// Retrying cannot succeed for these: the amount is out of range or the account cannot withdraw, so confirm stays disabled.
+const BLOCKING_CODES: readonly string[] = [
+  'BELOW_MINIMUM',
+  'DAILY_CAP_EXCEEDED',
+  'ASAAS_CUSTODY_DISABLED',
+  'ORGANIZATION_ON_HOLD',
+  'PIX_PAYOUTS_DISABLED',
+  'TAX_DOCUMENT_REQUIRED',
+];
 
 export function WithdrawDialog({ orgId, available, destination, onClose }: Props) {
   const t = useTranslations('organizations');
@@ -49,7 +56,7 @@ export function WithdrawDialog({ orgId, available, destination, onClose }: Props
   const [error, setError] = useState<AppError | null>(null);
 
   const balanceChanged = available < amount;
-  const confirmBlocked = AMOUNT_BLOCKING_CODES.includes(error?.code ?? '');
+  const confirmBlocked = BLOCKING_CODES.includes(error?.code ?? '');
   const alertMessage = messageFor(error, balanceChanged, destination);
 
   function confirm() {

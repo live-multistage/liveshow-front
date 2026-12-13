@@ -164,6 +164,23 @@ describe('WithdrawDialog', () => {
     expect(toast.success).not.toHaveBeenCalled();
   });
 
+  it.each(['ASAAS_CUSTODY_DISABLED', 'ORGANIZATION_ON_HOLD', 'PIX_PAYOUTS_DISABLED', 'TAX_DOCUMENT_REQUIRED'])(
+    'disables Confirmar after the definitive refusal %s, since retrying cannot succeed',
+    async (code) => {
+      const user = userEvent.setup();
+      givenWithdraw({
+        mutate: vi.fn((_variables: unknown, options: { onError: (error: AppError) => void }) =>
+          options.onError(appError(code)),
+        ),
+      });
+      renderDialog();
+
+      await user.click(screen.getByRole('button', { name: 'withdrawConfirmAction' }));
+
+      expect(screen.getByRole('button', { name: 'withdrawConfirmAction' })).toBeDisabled();
+    },
+  );
+
   it('shows the cooldown error with the date the key becomes usable', async () => {
     const user = userEvent.setup();
     givenWithdraw({
