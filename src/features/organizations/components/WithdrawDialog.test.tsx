@@ -132,7 +132,7 @@ describe('WithdrawDialog', () => {
 
     await user.click(screen.getByRole('button', { name: 'withdrawConfirmAction' }));
 
-    expect(toast.success).toHaveBeenCalledWith('withdrawRequestedToast');
+    expect(toast.success).toHaveBeenCalledWith(expect.stringMatching(/^withdrawRequestedToast /));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
@@ -147,8 +147,8 @@ describe('WithdrawDialog', () => {
 
     await user.click(screen.getByRole('button', { name: 'withdrawConfirmAction' }));
 
-    expect(toast.success).toHaveBeenCalledWith('withdrawAwaitingApprovalToast');
-    expect(toast.success).not.toHaveBeenCalledWith('withdrawRequestedToast');
+    expect(toast.success).toHaveBeenCalledWith(expect.stringMatching(/^withdrawAwaitingApprovalToast /));
+    expect(toast.success).not.toHaveBeenCalledWith(expect.stringMatching(/^withdrawRequestedToast /));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
@@ -198,6 +198,32 @@ describe('WithdrawDialog', () => {
     await user.click(screen.getByRole('button', { name: 'withdrawConfirmAction' }));
 
     expect(screen.getByRole('alert')).toHaveTextContent(formatPayoutDateTime(COOLDOWN_UNTIL, 'pt-BR'));
+  });
+
+  it('tells the owner the rest stays for tomorrow when the balance is above the daily cap', () => {
+    renderDialog({ available: 6000 });
+
+    expect(screen.getByText('withdrawDialogPartialNotice')).toBeInTheDocument();
+  });
+
+  it('does not mention the daily cap remainder when the balance is within the cap', () => {
+    renderDialog({ available: 1284.5 });
+
+    expect(screen.queryByText('withdrawDialogPartialNotice')).not.toBeInTheDocument();
+  });
+
+  it('announces the amount the API accepted when it is below the balance', async () => {
+    const user = userEvent.setup();
+    givenWithdraw({
+      mutate: vi.fn((_variables: unknown, options: { onSuccess: (view: PayoutView) => void }) =>
+        options.onSuccess({ ...REQUESTED, status: 'APPROVED', amount: 5000 }),
+      ),
+    });
+    renderDialog({ available: 6000 });
+
+    await user.click(screen.getByRole('button', { name: 'withdrawConfirmAction' }));
+
+    expect(vi.mocked(toast.success).mock.calls[0][0]).toMatch(/^withdrawRequestedToast .*5\.000,00/);
   });
 
   it('refetches the ledger when it opens so the amount is current', () => {

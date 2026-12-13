@@ -1,6 +1,8 @@
 import type { LedgerFundingBalance, PayoutDestinationView } from '@live-show/api-contracts';
 
 export const PIX_WITHDRAW_MINIMUM_BRL = 20;
+// Per tax document, per day: a larger balance is paid over more than one day.
+export const PIX_DAILY_CAP_BRL = 5000;
 
 export type PixWithdrawBlock =
   | { kind: 'debt' }

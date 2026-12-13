@@ -24,6 +24,7 @@ import {
 } from '../hooks/use-withdraw-ledger-balance';
 import { PayoutAlert } from './PayoutCardFrame';
 import { formatPayoutDateTime } from '../utils/payout-dates';
+import { PIX_DAILY_CAP_BRL } from '../utils/pix-withdraw-availability';
 import { PAYOUT_BALANCE_CHANGED_ERROR_KEY, payoutErrorKey } from '../utils/payout-error-keys';
 import styles from './WithdrawDialog.module.scss';
 
@@ -74,7 +75,7 @@ export function WithdrawDialog({ orgId, available, destination, onClose }: Props
       { funding: 'ASAAS' },
       {
         onSuccess: (payout) => {
-          toast.success(t(successToastKey(payout)));
+          toast.success(t(successToastKey(payout), { amount: formatPrice(acceptedAmount(payout, available)) }));
           onClose();
         },
         onError: (failure) => setError(failure),
@@ -106,6 +107,12 @@ export function WithdrawDialog({ orgId, available, destination, onClose }: Props
             <Info size={16} aria-hidden />
             {t('withdrawDialogDailyCap')}
           </p>
+          {available > PIX_DAILY_CAP_BRL && (
+            <p className={styles.note}>
+              <Info size={16} aria-hidden />
+              {t('withdrawDialogPartialNotice')}
+            </p>
+          )}
           {destination.status === 'FIRST_PAYOUT_REVIEW' && (
             <div className={styles.review}>
               <Clock size={18} aria-hidden />
@@ -127,6 +134,11 @@ export function WithdrawDialog({ orgId, available, destination, onClose }: Props
       </DialogContent>
     </Dialog>
   );
+}
+
+// The API may accept less than the balance (daily cap): the toast names the amount it answered with.
+function acceptedAmount(result: WithdrawLedgerResult, fallback: number): number {
+  return isAsyncPayoutResult(result) ? result.amount : fallback;
 }
 
 // RESERVED waits for the admin approval; APPROVED is already on its way to Asaas.
