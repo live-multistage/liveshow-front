@@ -138,8 +138,7 @@ export type PayoutErrorCode =
   | 'NEGATIVE_BALANCE'
   | 'PIX_PAYOUTS_DISABLED'
   | 'ASAAS_CUSTODY_DISABLED'
-  | 'ORGANIZATION_ON_HOLD'
-  | 'SAME_ADMIN';
+  | 'ORGANIZATION_ON_HOLD';
 
 // Estados em que o saque ainda está em voo: o histórico segue atualizando.
 export const IN_FLIGHT_PAYOUT_STATUSES: readonly PayoutStatus[] = [

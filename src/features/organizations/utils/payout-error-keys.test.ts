@@ -25,7 +25,6 @@ const CONTRACT_CODES = [
   'PAYOUT_IN_PROGRESS',
   'NEGATIVE_BALANCE',
   'PIX_PAYOUTS_DISABLED',
-  'SAME_ADMIN',
 ];
 
 describe('payout error keys', () => {

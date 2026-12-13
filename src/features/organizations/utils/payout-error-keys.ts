@@ -22,7 +22,6 @@ export const PAYOUT_ERROR_KEYS: Record<PayoutErrorCode, string> = {
   PIX_PAYOUTS_DISABLED: 'payoutErrorPixPayoutsDisabled',
   ASAAS_CUSTODY_DISABLED: 'payoutErrorCustodyDisabled',
   ORGANIZATION_ON_HOLD: 'payoutErrorOnHold',
-  SAME_ADMIN: 'payoutErrorSameAdmin',
 };
 
 export const PAYOUT_UNEXPECTED_ERROR_KEY = 'payoutErrorUnexpected';

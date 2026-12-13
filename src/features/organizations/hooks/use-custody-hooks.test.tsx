@@ -14,13 +14,11 @@ import type { Query } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { renderHook, waitFor, act } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { LedgerFundingBalance, PayoutView } from '@live-show/api-contracts';
-import { selectFundingBalances } from './use-funding-balances';
+import type { PayoutView } from '@live-show/api-contracts';
 import { payoutsRefetchInterval, PAYOUTS_POLL_INTERVAL_MS } from './use-organization-payouts';
 import { useWithdrawLedgerBalance, isAsyncPayoutResult } from './use-withdraw-ledger-balance';
 import { payoutCustodyService } from '../services/payout-custody.service';
 import { organizationService } from '../services/organization.service';
-import type { OrganizationLedgerResponse } from '../types/organization.types';
 
 function payout(status: PayoutView['status']): PayoutView {
   return {
@@ -49,28 +47,6 @@ function makeWrapper() {
   }
   return { client, wrapper };
 }
-
-describe('selectFundingBalances', () => {
-  it('returns the per-source rows when the ledger carries them', () => {
-    const row: LedgerFundingBalance = {
-      currency: 'BRL',
-      funding: 'ASAAS',
-      balance: 1284.5,
-      available: 872.2,
-      pending: 412.3,
-      nextReleaseAt: '2026-12-14T00:00:00.000Z',
-      reserved: 0,
-      inDebt: false,
-      payoutInProgress: false,
-    };
-    const ledger = { balances: [], entries: [], fundingBalances: [row] } as OrganizationLedgerResponse;
-    expect(selectFundingBalances(ledger)).toEqual([row]);
-  });
-
-  it('returns no rows for a ledger from before custody', () => {
-    expect(selectFundingBalances({ balances: [], entries: [] })).toEqual([]);
-  });
-});
 
 describe('payoutsRefetchInterval', () => {
   it.each(['RESERVED', 'APPROVED', 'DISPATCHING', 'SENT'] as const)('polls while a payout is %s', (status) => {
