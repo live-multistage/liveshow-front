@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Clock, KeyRound, Plus } from 'lucide-react';
 import { Button, Skeleton } from '@live-show/design-system';
 import type { PayoutDestinationView } from '@live-show/api-contracts';
@@ -29,6 +29,7 @@ interface StatusCopy {
 // Saved key, or the form to register/replace one. The re-authentication dialog runs on top of the form.
 export function PixPayoutDestinationCard({ orgId }: Props) {
   const t = useTranslations('organizations');
+  const locale = useLocale();
   const { data: destination, isLoading, isError } = usePayoutDestination(orgId);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<PixKeyDraft | null>(null);
@@ -94,7 +95,7 @@ export function PixPayoutDestinationCard({ orgId }: Props) {
     );
   }
 
-  const copy = statusCopy(destination);
+  const copy = statusCopy(destination, locale);
   return frame(
     <>
       <dl className={styles.facts}>
@@ -128,9 +129,9 @@ export function PixPayoutDestinationCard({ orgId }: Props) {
   );
 }
 
-function statusCopy(view: PayoutDestinationView): StatusCopy {
+function statusCopy(view: PayoutDestinationView, locale: string): StatusCopy {
   if (view.status === 'COOLDOWN' && view.cooldownUntil) {
-    const date = formatPayoutDateTime(view.cooldownUntil);
+    const date = formatPayoutDateTime(view.cooldownUntil, locale);
     return {
       tone: 'pend',
       pillKey: 'payoutKeyPillCooldown',

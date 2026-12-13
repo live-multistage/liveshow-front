@@ -11,7 +11,7 @@ import {
   useConfirmPayoutResolution,
 } from '../mutations/custody-payout.mutations';
 
-vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+vi.mock('next-intl', () => ({ useLocale: () => 'pt-BR', useTranslations: () => (key: string) => key }));
 vi.mock('@/features/account', () => ({ useAuth: () => ({ user: { id: 'admin-1' } }) }));
 vi.mock('@/features/dashboard/components/OrgBalancesCard', () => ({
   OrgBalancesCard: () => <div>orgBalancesCard</div>,

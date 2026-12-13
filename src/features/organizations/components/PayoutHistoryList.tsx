@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { History } from 'lucide-react';
 import type { PayoutView } from '@live-show/api-contracts';
 import { formatPrice } from '@/features/events/utils/event-formatters';
@@ -53,6 +53,7 @@ function HistoryBody({ isLoading, isError, rows }: BodyProps) {
 
 function HistoryRow({ payout }: { payout: PayoutView }) {
   const t = useTranslations('organizations');
+  const locale = useLocale();
   const display = payoutStatusDisplay(payout.status);
   if (!display) return null;
 
@@ -63,7 +64,7 @@ function HistoryRow({ payout }: { payout: PayoutView }) {
   return (
     <li className={styles.row}>
       <div className={styles.main}>
-        <strong className={styles.date}>{formatPayoutDateTime(payout.createdAt)}</strong>
+        <strong className={styles.date}>{formatPayoutDateTime(payout.createdAt, locale)}</strong>
         {payout.destinationMasked && (
           <small className={styles.muted}>
             {t('payoutHistoryDestination', { maskedKey: payout.destinationMasked })}

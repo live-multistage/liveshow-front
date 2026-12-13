@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Button } from '@live-show/design-system';
 import type { AdminPayoutQueueItem } from '@live-show/api-contracts';
@@ -16,6 +16,7 @@ import styles from './PlatformTable.module.scss';
 // "Aprovar" tab: first-time Pix withdrawals waiting for an admin decision.
 export function CustodyApprovalPanel() {
   const t = useTranslations('platformPayouts');
+  const locale = useLocale();
   const { data, isLoading, isError } = usePayoutQueueQuery('approval');
   const approve = useApproveCustodyPayout();
   const [rejectTarget, setRejectTarget] = useState<AdminPayoutQueueItem | null>(null);
@@ -68,7 +69,7 @@ export function CustodyApprovalPanel() {
                   <td className={styles.mono}>{item.payout.destinationMasked ?? '—'}</td>
                   <td className={styles.mono}>{item.holderNameFromAsaas ?? '—'}</td>
                   <td className={styles.mono}>{moneyExact(item.payout.amount)}</td>
-                  <td className={styles.mono}>{formatQueueDate(item.payout.createdAt)}</td>
+                  <td className={styles.mono}>{formatQueueDate(item.payout.createdAt, locale)}</td>
                   <td>
                     <div className={styles.actions}>
                       <Button

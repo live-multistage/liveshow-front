@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+vi.mock('next-intl', () => ({ useLocale: () => 'pt-BR', useTranslations: () => (key: string) => key }));
 vi.mock('./AsaasFundingRow', () => ({ AsaasFundingRow: () => null }));
 
 import { render, screen, within } from '@testing-library/react';

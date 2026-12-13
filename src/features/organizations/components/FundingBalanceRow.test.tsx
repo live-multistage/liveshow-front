@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 vi.mock('next-intl', () => ({
+  useLocale: () => 'pt-BR',
   useTranslations: () => (key: string, values?: Record<string, string | number>) =>
     values ? `${key} ${Object.values(values).join(' ')}` : key,
 }));

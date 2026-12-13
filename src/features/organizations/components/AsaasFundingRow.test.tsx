@@ -1,7 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+vi.mock('next-intl', () => ({ useLocale: () => 'pt-BR', useTranslations: () => (key: string) => key }));
 vi.mock('../hooks/use-payout-destination', () => ({ usePayoutDestination: vi.fn() }));
 vi.mock('../hooks/use-organization-payouts', () => ({ useOrganizationPayouts: vi.fn() }));
+vi.mock('../hooks/use-organization-ledger', () => ({ useOrganizationLedger: vi.fn(() => ({ refetch: vi.fn() })) }));
 vi.mock('../hooks/use-withdraw-ledger-balance', () => ({ useWithdrawLedgerBalance: vi.fn() }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 

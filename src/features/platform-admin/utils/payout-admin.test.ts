@@ -19,12 +19,13 @@ describe('payoutAgeParts', () => {
 });
 
 describe('formatQueueDate', () => {
-  it('formats day, short month and time as in the prototype', () => {
-    expect(formatQueueDate(new Date(2026, 11, 12, 14, 30).toISOString())).toBe('12 dez, 14:30');
+  it('formats day, short month and time in the active locale', () => {
+    expect(formatQueueDate(new Date(2026, 11, 12, 14, 30).toISOString(), 'en-US')).toBe('Dec 12, 02:30 PM');
+    expect(formatQueueDate(new Date(2026, 11, 12, 14, 30).toISOString(), 'pt-BR')).toMatch(/12 de dez.*14:30/);
   });
 
   it('pads single-digit hours and minutes', () => {
-    expect(formatQueueDate(new Date(2026, 0, 3, 9, 5).toISOString())).toBe('3 jan, 09:05');
+    expect(formatQueueDate(new Date(2026, 0, 3, 9, 5).toISOString(), 'pt-BR')).toMatch(/3 de jan.*09:05/);
   });
 });
 

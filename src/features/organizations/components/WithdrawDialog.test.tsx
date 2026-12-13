@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 vi.mock('next-intl', () => ({
+  useLocale: () => 'pt-BR',
   useTranslations: () => (key: string, values?: Record<string, string | number>) =>
     values ? `${key} ${Object.values(values).join(' ')}` : key,
 }));
@@ -196,7 +197,7 @@ describe('WithdrawDialog', () => {
 
     await user.click(screen.getByRole('button', { name: 'withdrawConfirmAction' }));
 
-    expect(screen.getByRole('alert')).toHaveTextContent(formatPayoutDateTime(COOLDOWN_UNTIL));
+    expect(screen.getByRole('alert')).toHaveTextContent(formatPayoutDateTime(COOLDOWN_UNTIL, 'pt-BR'));
   });
 
   it('refetches the ledger when it opens so the amount is current', () => {

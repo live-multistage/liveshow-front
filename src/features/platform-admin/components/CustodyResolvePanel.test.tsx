@@ -13,7 +13,7 @@ import { useAuth } from '@/features/account';
 // The platform-admin suite runs on a loaded machine; RTL queries alone can pass 5s.
 vi.setConfig({ testTimeout: 15_000 });
 
-vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+vi.mock('next-intl', () => ({ useLocale: () => 'pt-BR', useTranslations: () => (key: string) => key }));
 vi.mock('../queries/get-payout-queue', () => ({ usePayoutQueueQuery: vi.fn() }));
 vi.mock('../mutations/custody-payout.mutations', () => ({
   useRegisterPayoutResolution: vi.fn(),

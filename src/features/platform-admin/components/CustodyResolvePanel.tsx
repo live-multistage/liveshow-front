@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Button } from '@live-show/design-system';
 import { usePayoutQueueQuery } from '../queries/get-payout-queue';
 import { moneyExact } from '../utils/format';
@@ -12,6 +12,7 @@ import styles from './PlatformTable.module.scss';
 // "Resolver" tab: withdrawals whose Pix transfer outcome an admin has to record.
 export function CustodyResolvePanel() {
   const t = useTranslations('platformPayouts');
+  const locale = useLocale();
   const { data, isLoading, isError } = usePayoutQueueQuery('resolve');
   const [drawerPayoutId, setDrawerPayoutId] = useState<string | null>(null);
 
@@ -43,7 +44,7 @@ export function CustodyResolvePanel() {
                   <tr key={item.payout.id} className={styles.bodyRow}>
                     <td className={styles.primary}>{item.organizationName}</td>
                     <td className={styles.mono}>{moneyExact(item.payout.amount)}</td>
-                    <td className={styles.mono}>{formatQueueDate(item.payout.createdAt)}</td>
+                    <td className={styles.mono}>{formatQueueDate(item.payout.createdAt, locale)}</td>
                     <td className={styles.mono}>{t(age.key, { count: age.count })}</td>
                     <td>
                       <span className={styles.badge}>{item.lastAsaasStatus ?? '—'}</span>

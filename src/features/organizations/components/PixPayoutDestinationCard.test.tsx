@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 vi.mock('next-intl', () => ({
+  useLocale: () => 'pt-BR',
   useTranslations: () => (key: string, values?: Record<string, string | number>) =>
     values ? `${key} ${Object.values(values).join(' ')}` : key,
 }));
@@ -112,7 +113,7 @@ describe('PixPayoutDestinationCard', () => {
 
     render(<PixPayoutDestinationCard orgId="org-1" />);
 
-    const date = formatPayoutDateTime(COOLDOWN_UNTIL);
+    const date = formatPayoutDateTime(COOLDOWN_UNTIL, 'pt-BR');
     expect(screen.getByText(`payoutKeyPillCooldown ${date}`)).toBeInTheDocument();
     expect(screen.getByText(`payoutKeyCooldownNote ${date}`)).toBeInTheDocument();
   });

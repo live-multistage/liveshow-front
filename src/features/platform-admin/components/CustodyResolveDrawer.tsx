@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Controller, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import {
@@ -36,6 +36,7 @@ interface Props {
 // Side panel for one withdrawal: registers a resolution, or confirms one another admin registered.
 export function CustodyResolveDrawer({ item, onClose }: Props) {
   const t = useTranslations('platformPayouts');
+  const locale = useLocale();
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
@@ -46,7 +47,7 @@ export function CustodyResolveDrawer({ item, onClose }: Props) {
           <DialogDescription>
             {t('drawerSummary', {
               amount: moneyExact(item.payout.amount),
-              date: formatQueueDate(item.payout.createdAt),
+              date: formatQueueDate(item.payout.createdAt, locale),
             })}
           </DialogDescription>
         </DialogHeader>
@@ -196,6 +197,7 @@ function PendingResolution({
   onClose: () => void;
 }) {
   const t = useTranslations('platformPayouts');
+  const locale = useLocale();
   const { user } = useAuth();
   const confirm = useConfirmPayoutResolution();
   const discard = useDiscardPayoutResolution();
@@ -251,7 +253,7 @@ function PendingResolution({
         <div>
           <dt>{t('registeredBy')}</dt>
           <dd>
-            {resolution.byAdminId} · {formatQueueDate(resolution.at)}
+            {resolution.byAdminId} · {formatQueueDate(resolution.at, locale)}
           </dd>
         </div>
       </dl>

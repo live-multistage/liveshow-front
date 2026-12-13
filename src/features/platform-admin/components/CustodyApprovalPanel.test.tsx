@@ -4,12 +4,13 @@ import type { AdminPayoutQueueItem } from '@live-show/api-contracts';
 import { CustodyApprovalPanel } from './CustodyApprovalPanel';
 import { usePayoutQueueQuery } from '../queries/get-payout-queue';
 import { useApproveCustodyPayout, useRejectCustodyPayout } from '../mutations/custody-payout.mutations';
+import { formatQueueDate } from '../utils/payout-admin';
 import { toast } from 'sonner';
 
 // The platform-admin suite runs on a loaded machine; RTL queries alone can pass 5s.
 vi.setConfig({ testTimeout: 15_000 });
 
-vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+vi.mock('next-intl', () => ({ useLocale: () => 'pt-BR', useTranslations: () => (key: string) => key }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('../queries/get-payout-queue', () => ({ usePayoutQueueQuery: vi.fn() }));
 vi.mock('../mutations/custody-payout.mutations', () => ({
@@ -74,7 +75,7 @@ describe('CustodyApprovalPanel', () => {
     expect(within(row).getByText('12.***.***/0001-**')).toBeInTheDocument();
     expect(within(row).getByText('ROCK FEST PRODUCOES LTDA')).toBeInTheDocument();
     expect(within(row).getByText('R$ 640,00')).toBeInTheDocument();
-    expect(within(row).getByText('12 dez, 14:30')).toBeInTheDocument();
+    expect(within(row).getByText(formatQueueDate(requestedAt, 'pt-BR'))).toBeInTheDocument();
   });
 
   it('shows a dash when Asaas did not return the holder name', () => {

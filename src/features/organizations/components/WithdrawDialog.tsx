@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Clock, Info, LoaderCircle } from 'lucide-react';
 import {
@@ -52,6 +52,7 @@ const BLOCKING_CODES: readonly string[] = [
 
 export function WithdrawDialog({ orgId, available, destination, onClose }: Props) {
   const t = useTranslations('organizations');
+  const locale = useLocale();
   const withdraw = useWithdrawLedgerBalance(orgId);
   const ledger = useOrganizationLedger(orgId);
   const { refetch } = ledger;
@@ -65,7 +66,7 @@ export function WithdrawDialog({ orgId, available, destination, onClose }: Props
 
   const balanceChanged = available !== openedAmount;
   const confirmBlocked = BLOCKING_CODES.includes(error?.code ?? '');
-  const alertMessage = messageFor(error, balanceChanged, destination);
+  const alertMessage = messageFor(error, balanceChanged, destination, locale);
 
   function confirm() {
     setError(null);
@@ -138,15 +139,16 @@ function messageFor(
   error: AppError | null,
   balanceChanged: boolean,
   destination: PayoutDestinationView,
+  locale: string,
 ): AlertMessage | null {
-  if (error) return serverMessage(error, destination);
+  if (error) return serverMessage(error, destination, locale);
   if (balanceChanged) return { key: PAYOUT_BALANCE_CHANGED_ERROR_KEY };
   return null;
 }
 
-function serverMessage(error: AppError, destination: PayoutDestinationView): AlertMessage {
+function serverMessage(error: AppError, destination: PayoutDestinationView, locale: string): AlertMessage {
   const key = payoutErrorKey(error);
   if (error.code !== 'DESTINATION_COOLDOWN') return { key };
-  const date = destination.cooldownUntil ? formatPayoutDateTime(destination.cooldownUntil) : '';
+  const date = destination.cooldownUntil ? formatPayoutDateTime(destination.cooldownUntil, locale) : '';
   return { key, values: { date } };
 }

@@ -1,15 +1,13 @@
-const MONTHS_PT = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'] as const;
-
-const pad = (value: number) => String(value).padStart(2, '0');
-
-// "14 dez", the short form used by the custody prototype.
-export function formatPayoutDate(iso: string): string {
-  const date = new Date(iso);
-  return `${date.getDate()} ${MONTHS_PT[date.getMonth()]}`;
+// Dates follow the active locale; the device time zone is kept, as before.
+export function formatPayoutDate(iso: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' }).format(new Date(iso));
 }
 
-// "13 dez, 14:30"
-export function formatPayoutDateTime(iso: string): string {
-  const date = new Date(iso);
-  return `${formatPayoutDate(iso)}, ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+export function formatPayoutDateTime(iso: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale, {
+    day: 'numeric',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(new Date(iso));
 }

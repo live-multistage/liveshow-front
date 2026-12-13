@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Button } from '@live-show/design-system';
 import type { LedgerFundingBalance } from '@live-show/api-contracts';
 import { formatPrice } from '@/features/events/utils/event-formatters';
@@ -27,7 +27,7 @@ interface BlockMessage {
   values?: Record<string, string>;
 }
 
-function blockMessage(block: PixWithdrawBlock, row: LedgerFundingBalance): BlockMessage {
+function blockMessage(block: PixWithdrawBlock, row: LedgerFundingBalance, locale: string): BlockMessage {
   switch (block.kind) {
     case 'debt':
       return { key: 'ledgerFundingReasonDebt' };
@@ -36,7 +36,7 @@ function blockMessage(block: PixWithdrawBlock, row: LedgerFundingBalance): Block
     case 'noKey':
       return { key: 'ledgerFundingReasonNoKey' };
     case 'cooldown':
-      return { key: 'ledgerFundingReasonCooldown', values: { date: formatPayoutDateTime(block.until) } };
+      return { key: 'ledgerFundingReasonCooldown', values: { date: formatPayoutDateTime(block.until, locale) } };
     case 'belowMinimum':
       return {
         key: 'ledgerFundingReasonMinimum',
@@ -48,13 +48,14 @@ function blockMessage(block: PixWithdrawBlock, row: LedgerFundingBalance): Block
 // Sacar stays disabled until the key is known; a failed key load says so instead of spinning forever.
 export function AsaasFundingRow({ orgId, row }: Props) {
   const t = useTranslations('organizations');
+  const locale = useLocale();
   const destination = usePayoutDestination(orgId);
   const payouts = useOrganizationPayouts(orgId);
   const [dialogOpen, setDialogOpen] = useState(false);
 
   const payoutInFlight = hasPayoutInFlight(payouts.data ?? []);
   const block = resolvePixWithdrawBlock(row, destination.data, payoutInFlight);
-  const hint = block ? blockMessage(block, row) : null;
+  const hint = block ? blockMessage(block, row, locale) : null;
   const disabled = destination.data === undefined || block !== null;
   const verifiedDestination = destination.data;
 

@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Badge } from '@live-show/design-system';
 import type { LedgerFundingBalance } from '@live-show/api-contracts';
 import { formatPrice } from '@/features/events/utils/event-formatters';
@@ -16,6 +16,7 @@ interface Props {
 
 export function FundingBalanceRow({ row, action, hint = null }: Props) {
   const t = useTranslations('organizations');
+  const locale = useLocale();
   const isAsaas = row.funding === 'ASAAS';
   const shownAmount = row.inDebt ? row.balance : row.available;
 
@@ -45,7 +46,7 @@ export function FundingBalanceRow({ row, action, hint = null }: Props) {
             {row.nextReleaseAt
               ? t('ledgerFundingPending', {
                   amount: formatPrice(row.pending, row.currency),
-                  date: formatPayoutDate(row.nextReleaseAt),
+                  date: formatPayoutDate(row.nextReleaseAt, locale),
                 })
               : t('ledgerFundingPendingNoDate', { amount: formatPrice(row.pending, row.currency) })}
           </span>
