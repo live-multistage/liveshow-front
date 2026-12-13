@@ -8,6 +8,9 @@ vi.mock('../hooks/use-withdraw-ledger-balance', () => ({
   isAsyncPayoutResult: (result: { rail?: string }) => 'rail' in result,
 }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+vi.mock('../hooks/use-organization-ledger', () => ({
+  useOrganizationLedger: vi.fn(() => ({ refetch: vi.fn() })),
+}));
 
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -16,6 +19,7 @@ import type { PayoutDestinationView, PayoutView } from '@live-show/api-contracts
 import type { AppError } from '@/lib/http/errors';
 import { WithdrawDialog } from './WithdrawDialog';
 import { useWithdrawLedgerBalance } from '../hooks/use-withdraw-ledger-balance';
+import { useOrganizationLedger } from '../hooks/use-organization-ledger';
 import { formatPayoutDateTime } from '../utils/payout-dates';
 
 const mockedWithdraw = vi.mocked(useWithdrawLedgerBalance);
@@ -193,6 +197,24 @@ describe('WithdrawDialog', () => {
     await user.click(screen.getByRole('button', { name: 'withdrawConfirmAction' }));
 
     expect(screen.getByRole('alert')).toHaveTextContent(formatPayoutDateTime(COOLDOWN_UNTIL));
+  });
+
+  it('refetches the ledger when it opens so the amount is current', () => {
+    const refetch = vi.fn();
+    vi.mocked(useOrganizationLedger).mockReturnValue({ refetch } as never);
+
+    renderDialog();
+
+    expect(refetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows the new amount when the available balance rises while the dialog is open', () => {
+    const { rerender, onClose } = renderDialog({ available: 1284.5 });
+
+    rerender(<WithdrawDialog orgId="org-1" available={2000} destination={VERIFIED} onClose={onClose} />);
+
+    expect(screen.getByText(/2\.000,00/)).toBeInTheDocument();
+    expect(screen.queryByText(/1\.284,50/)).not.toBeInTheDocument();
   });
 
   it('shows the balance-changed copy when the available balance drops below the amount it opened with', () => {

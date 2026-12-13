@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Clock, Info, LoaderCircle } from 'lucide-react';
@@ -16,6 +16,7 @@ import {
 import type { PayoutDestinationView } from '@live-show/api-contracts';
 import type { AppError } from '@/lib/http/errors';
 import { formatPrice } from '@/features/events/utils/event-formatters';
+import { useOrganizationLedger } from '../hooks/use-organization-ledger';
 import {
   isAsyncPayoutResult,
   useWithdrawLedgerBalance,
@@ -52,10 +53,17 @@ const BLOCKING_CODES: readonly string[] = [
 export function WithdrawDialog({ orgId, available, destination, onClose }: Props) {
   const t = useTranslations('organizations');
   const withdraw = useWithdrawLedgerBalance(orgId);
-  const [amount] = useState(available);
+  const ledger = useOrganizationLedger(orgId);
+  const { refetch } = ledger;
+  const [openedAmount] = useState(available);
   const [error, setError] = useState<AppError | null>(null);
 
-  const balanceChanged = available < amount;
+  // The parent row reads the same ledger query, so refetching updates `available` for the open dialog.
+  useEffect(() => {
+    void refetch();
+  }, [refetch]);
+
+  const balanceChanged = available !== openedAmount;
   const confirmBlocked = BLOCKING_CODES.includes(error?.code ?? '');
   const alertMessage = messageFor(error, balanceChanged, destination);
 
@@ -92,7 +100,7 @@ export function WithdrawDialog({ orgId, available, destination, onClose }: Props
 
         <div className={styles.body}>
           <span className={styles.label}>{t('withdrawDialogAvailableLabel')}</span>
-          <strong className={styles.amount}>{formatPrice(amount)}</strong>
+          <strong className={styles.amount}>{formatPrice(available)}</strong>
           <p className={styles.note}>
             <Info size={16} aria-hidden />
             {t('withdrawDialogDailyCap')}
