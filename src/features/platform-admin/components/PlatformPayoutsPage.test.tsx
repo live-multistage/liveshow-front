@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import type { AdminPayoutQueueItem, CustodyExposureView } from '@live-show/api-contracts';
 import { PlatformPayoutsPage } from './PlatformPayoutsPage';
 import { usePayoutQueueQuery } from '../queries/get-payout-queue';
@@ -103,5 +103,19 @@ describe('PlatformPayoutsPage', () => {
     fireEvent.click(screen.getByRole('tab', { name: /tabs\.balances/ }));
     expect(screen.getByText('orgBalancesCard')).toBeInTheDocument();
     expect(screen.queryByText('kpiLiability')).not.toBeInTheDocument();
+  });
+
+  it('exposes the four sections as tabs of one labelled tablist', () => {
+    render(<PlatformPayoutsPage />);
+
+    const tablist = screen.getByRole('tablist', { name: 'tabsLabel' });
+    const tabs = within(tablist).getAllByRole('tab');
+    expect(tabs.map((tab) => tab.textContent?.replace(/\d+$/, ''))).toEqual([
+      'tabs.approval',
+      'tabs.resolve',
+      'tabs.exposure',
+      'tabs.balances',
+    ]);
+    expect(screen.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', tabs[0].id);
   });
 });

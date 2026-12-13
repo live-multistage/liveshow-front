@@ -91,6 +91,19 @@ describe('CustodyApprovalPanel', () => {
     expect(approve).toHaveBeenCalledWith('p1', expect.anything());
   });
 
+  it('shows loading only on the row being approved and leaves the other rows actionable', () => {
+    vi.mocked(useApproveCustodyPayout).mockReturnValue({ mutate: approve, isPending: true, variables: 'p1' } as never);
+    const other = makeItem({ organizationName: 'Clube Vila Norte', payout: { ...makeItem().payout, id: 'p2' } });
+    givenQueue([makeItem(), other]);
+
+    render(<CustodyApprovalPanel />);
+
+    const pendingRow = screen.getByRole('row', { name: /Rock Fest/ });
+    expect(within(pendingRow).getByRole('button', { name: 'approvingAction' })).toBeDisabled();
+    const otherRow = screen.getByRole('row', { name: /Clube Vila Norte/ });
+    expect(within(otherRow).getByRole('button', { name: 'approveAction' })).toBeEnabled();
+  });
+
   it('requires a reason before rejecting, then rejects with the trimmed reason', async () => {
     givenQueue([makeItem()]);
 
