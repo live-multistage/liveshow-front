@@ -1,3 +1,4 @@
+@use 'sass:map';
 @use '../../../styles/_variables' as *;
 
 .page {
@@ -29,6 +30,13 @@
   letter-spacing: 0.1em;
   color: $text-label;
   margin: 0;
+}
+
+// Payout receipts are sibling cards (each one frames itself); the gap is the design token.
+.receipts {
+  display: flex;
+  flex-direction: column;
+  gap: map.get($space, xl);
 }
 
 .sectionBody {

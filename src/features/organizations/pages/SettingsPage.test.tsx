@@ -102,15 +102,24 @@ describe('SettingsPage', () => {
     expect(screen.queryByText('sectionIdentity')).not.toBeInTheDocument();
   });
 
-  it('orders the receipts as balance, document, Pix key, withdrawals, advanced option, then Stripe', () => {
+  it('renders the receipts as sibling cards in order: balance, document, Pix key, withdrawals, Stripe, advanced option', () => {
     members.current = [{ userId: 'owner-1', role: 'OWNER' }];
     render(<SettingsPage organizationId="org-1" />);
 
-    const order = ['saldo', 'documento', 'chave', 'saques', 'asaas-org-1', 'stripe'];
-    const nodes = order.map((label) => screen.getByLabelText(label));
-    nodes.slice(1).forEach((node, index) => {
-      expect(nodes[index].compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const order = ['saldo', 'documento', 'chave', 'saques', 'stripe', 'asaas-org-1'];
+    const receipts = screen.getByTestId('receipts');
+    expect(receipts.children).toHaveLength(order.length);
+    order.forEach((label, index) => {
+      expect(receipts.children[index]).toContainElement(screen.getByLabelText(label));
     });
+  });
+
+  it('titles the balance and Stripe cards so they are not loose blocks', () => {
+    members.current = [{ userId: 'owner-1', role: 'OWNER' }];
+    render(<SettingsPage organizationId="org-1" />);
+
+    expect(screen.getByText('balanceCardTitle')).toBeInTheDocument();
+    expect(screen.getByText('stripeCardTitle')).toBeInTheDocument();
   });
 
   it('collapses the advanced Asaas option by default and keeps the Asaas account inside it', () => {

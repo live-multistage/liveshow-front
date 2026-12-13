@@ -121,7 +121,9 @@ export type OrganizationLedgerEntryType =
   | 'AD_REVENUE'
   | 'DISPUTE'
   | 'ASAAS_SPLIT'
-  | 'ASAAS_SPLIT_REVERSAL';
+  | 'ASAAS_SPLIT_REVERSAL'
+  | 'RESERVE_HOLD'
+  | 'RESERVE_RELEASE';
 
 export interface OrganizationLedgerEntry {
   id: string;
@@ -136,6 +138,8 @@ export interface OrganizationLedgerEntry {
   buyerFee: number | null;
   commissionRate: number | null;
   commissionAmount: number | null;
+  // Reserve entries: when the held amount becomes available. Absent on older APIs.
+  availableAt?: string | null;
   createdAt: string;
 }
 

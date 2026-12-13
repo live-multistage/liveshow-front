@@ -18,7 +18,11 @@ import { useOrganizationLedger } from '../hooks/use-organization-ledger';
 import { useStripeStatus } from '../hooks/use-stripe-status';
 import { useWithdrawLedgerBalance, classifyWithdrawError } from '../hooks/use-withdraw-ledger-balance';
 import { formatPrice } from '@/features/events/utils/event-formatters';
-import type { OrganizationLedgerEntryType, OrganizationPayoutResult } from '../types/organization.types';
+import type {
+  OrganizationLedgerEntry,
+  OrganizationLedgerEntryType,
+  OrganizationPayoutResult,
+} from '../types/organization.types';
 import type { AppError } from '@/lib/http/errors';
 import { FundingBalanceList } from './FundingBalanceList';
 import styles from './LedgerBalanceSection.module.scss';
@@ -36,9 +40,21 @@ const LEDGER_TYPES: readonly string[] = [
   'DISPUTE',
   'ASAAS_SPLIT',
   'ASAAS_SPLIT_REVERSAL',
+  'RESERVE_HOLD',
+  'RESERVE_RELEASE',
 ] satisfies OrganizationLedgerEntryType[];
 
 const MAX_ENTRIES = 5;
+
+// A held reserve is not credited until its release date; the row says so instead of showing a plain amount.
+function isHeldUntilRelease(entry: OrganizationLedgerEntry, now: number): boolean {
+  if (entry.type !== 'RESERVE_HOLD' || !entry.availableAt) return false;
+  return new Date(entry.availableAt).getTime() > now;
+}
+
+function formatReleaseDate(isoDate: string): string {
+  return new Date(isoDate).toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' });
+}
 
 export function LedgerBalanceSection({ orgId }: Props) {
   const t = useTranslations('organizations');
@@ -199,19 +215,28 @@ export function LedgerBalanceSection({ orgId }: Props) {
 
       {recentEntries.length > 0 && (
         <ul className={styles.entries}>
-          {recentEntries.map((entry) => (
-            <li key={entry.id} className={styles.entry}>
-              <span className={styles.entryType} data-type={entry.type}>
-                {t(LEDGER_TYPES.includes(entry.type) ? `ledger${entry.type}` : 'ledgerOTHER')}
-              </span>
-              <span className={styles.entryDate}>
-                {new Date(entry.createdAt).toLocaleDateString('pt-BR')}
-              </span>
-              <span className={styles.entryAmount} data-negative={entry.amount < 0 || undefined}>
-                {formatPrice(entry.amount, entry.currency)}
-              </span>
-            </li>
-          ))}
+          {recentEntries.map((entry) => {
+            const heldUntilRelease = isHeldUntilRelease(entry, Date.now());
+            return (
+              <li key={entry.id} className={styles.entry}>
+                <span className={styles.entryType} data-type={entry.type}>
+                  {heldUntilRelease && entry.availableAt
+                    ? t('ledgerReserveReleasesOn', { date: formatReleaseDate(entry.availableAt) })
+                    : t(LEDGER_TYPES.includes(entry.type) ? `ledger${entry.type}` : 'ledgerOTHER')}
+                </span>
+                <span className={styles.entryDate}>
+                  {new Date(entry.createdAt).toLocaleDateString('pt-BR')}
+                </span>
+                <span
+                  className={styles.entryAmount}
+                  data-negative={entry.amount < 0 || undefined}
+                  data-pending={heldUntilRelease || undefined}
+                >
+                  {formatPrice(entry.amount, entry.currency)}
+                </span>
+              </li>
+            );
+          })}
         </ul>
       )}
 

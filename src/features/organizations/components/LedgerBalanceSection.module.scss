@@ -131,6 +131,12 @@
   &[data-negative] {
     color: $error;
   }
+
+  // Reserve still held until its release date: not yet credited to the balance.
+  &[data-pending] {
+    color: $text-secondary;
+    font-weight: 500;
+  }
 }
 
 .skeleton {
