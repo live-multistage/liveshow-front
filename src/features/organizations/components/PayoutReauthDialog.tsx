@@ -157,7 +157,7 @@ function ReauthSteps({ orgId, draft, onClose, onSaved, onRejected }: Props) {
               {error.code === 'PASSWORD_REQUIRED' && (
                 <>
                   {' '}
-                  <Link href="/settings#seguranca">{t('payoutErrorPasswordRequiredLink')}</Link>
+                  <Link href="/forgot-password">{t('payoutErrorPasswordRequiredLink')}</Link>
                 </>
               )}
             </PayoutAlert>

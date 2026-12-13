@@ -100,7 +100,7 @@ describe('PayoutReauthDialog', () => {
     await passPasswordStep(user, 'qualquer');
 
     expect(await screen.findByText('payoutErrorPasswordRequired')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'payoutErrorPasswordRequiredLink' })).toHaveAttribute('href', '/settings#seguranca');
+    expect(screen.getByRole('link', { name: 'payoutErrorPasswordRequiredLink' })).toHaveAttribute('href', '/forgot-password');
   });
 
   it('shows the password error key when the challenge is refused', async () => {
