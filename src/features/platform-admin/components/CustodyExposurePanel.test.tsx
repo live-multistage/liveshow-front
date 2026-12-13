@@ -70,6 +70,15 @@ describe('CustodyExposurePanel', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
+  it('shows an empty state instead of an empty table when no document has exposure', () => {
+    givenExposure(makeExposure({ byDocument: [] }));
+
+    render(<CustodyExposurePanel />);
+
+    expect(screen.getByText('byDocumentEmpty')).toBeInTheDocument();
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
+  });
+
   it('exposes the daily cap used by each document as a meter', () => {
     givenExposure(makeExposure());
 

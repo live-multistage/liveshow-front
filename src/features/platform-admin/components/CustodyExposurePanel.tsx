@@ -57,25 +57,29 @@ function ExposureContent({ exposure }: { exposure: CustodyExposureView }) {
       </div>
 
       <p className={styles.sectionTitle}>{t('byDocument')}</p>
-      <div className={tableStyles.card}>
-        <div className={tableStyles.scroll}>
-          <table className={tableStyles.table}>
-            <thead>
-              <tr className={tableStyles.headRow}>
-                <th>{t('colDocument')}</th>
-                <th>{t('colOrganizations')}</th>
-                <th>{t('colExposed')}</th>
-                <th>{t('colDailyCap')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {byDocument.map((row) => (
-                <DocumentRow key={row.taxDocumentMasked} row={row} dailyCap={dailyCap} />
-              ))}
-            </tbody>
-          </table>
+      {byDocument.length === 0 ? (
+        <p className={tableStyles.empty}>{t('byDocumentEmpty')}</p>
+      ) : (
+        <div className={tableStyles.card}>
+          <div className={tableStyles.scroll}>
+            <table className={tableStyles.table}>
+              <thead>
+                <tr className={tableStyles.headRow}>
+                  <th>{t('colDocument')}</th>
+                  <th>{t('colOrganizations')}</th>
+                  <th>{t('colExposed')}</th>
+                  <th>{t('colDailyCap')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {byDocument.map((row) => (
+                  <DocumentRow key={row.taxDocumentMasked} row={row} dailyCap={dailyCap} />
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
-      </div>
+      )}
     </>
   );
 }
