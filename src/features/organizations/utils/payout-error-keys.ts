@@ -5,6 +5,7 @@ import type { AppError } from '@/lib/http/errors';
 // Typed as a full Record so a new contract code fails to compile until it is mapped.
 export const PAYOUT_ERROR_KEYS: Record<PayoutErrorCode, string> = {
   INVALID_PASSWORD: 'payoutErrorInvalidPassword',
+  PASSWORD_REQUIRED: 'payoutErrorPasswordRequired',
   TAX_DOCUMENT_REQUIRED: 'payoutErrorTaxDocumentRequired',
   CHALLENGE_RATE_LIMITED: 'payoutErrorChallengeRateLimited',
   INVALID_CODE: 'payoutErrorInvalidCode',

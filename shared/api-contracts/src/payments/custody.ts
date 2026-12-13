@@ -122,6 +122,7 @@ export interface WithdrawAsaasRequest {
 
 export type PayoutErrorCode =
   | 'INVALID_PASSWORD'
+  | 'PASSWORD_REQUIRED'
   | 'TAX_DOCUMENT_REQUIRED'
   | 'CHALLENGE_RATE_LIMITED'
   | 'INVALID_CODE'

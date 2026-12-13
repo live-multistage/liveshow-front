@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { z } from 'zod';
@@ -150,7 +151,17 @@ function ReauthSteps({ orgId, draft, onClose, onSaved, onRejected }: Props) {
             />
             {passwordError && <p className={cardStyles.fieldError}>{t(passwordError)}</p>}
           </div>
-          {error && error.code !== 'INVALID_PASSWORD' && <PayoutAlert>{t(payoutErrorKey(error))}</PayoutAlert>}
+          {error && error.code !== 'INVALID_PASSWORD' && (
+            <PayoutAlert>
+              {t(payoutErrorKey(error))}
+              {error.code === 'PASSWORD_REQUIRED' && (
+                <>
+                  {' '}
+                  <Link href="/settings#seguranca">{t('payoutErrorPasswordRequiredLink')}</Link>
+                </>
+              )}
+            </PayoutAlert>
+          )}
         </div>
 
         <DialogFooter>

@@ -90,6 +90,19 @@ describe('PayoutReauthDialog', () => {
     expect(screen.getByLabelText('payoutReauthCodeLabel')).toBeInTheDocument();
   });
 
+  it('explains an account without a password and links to the security settings', async () => {
+    const user = userEvent.setup();
+    const mutateAsync = vi.fn().mockRejectedValue({ message: 'no password', status: 400, code: 'PASSWORD_REQUIRED' });
+    givenChallenge(mutateAsync);
+    givenSave(vi.fn());
+    renderDialog();
+
+    await passPasswordStep(user, 'qualquer');
+
+    expect(await screen.findByText('payoutErrorPasswordRequired')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'payoutErrorPasswordRequiredLink' })).toHaveAttribute('href', '/settings#seguranca');
+  });
+
   it('shows the password error key when the challenge is refused', async () => {
     const user = userEvent.setup();
     const mutateAsync = vi.fn().mockRejectedValue({ message: 'wrong', status: 400, code: 'INVALID_PASSWORD' });
