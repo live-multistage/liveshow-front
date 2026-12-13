@@ -45,7 +45,7 @@ function blockMessage(block: PixWithdrawBlock, row: LedgerFundingBalance): Block
   }
 }
 
-// Sacar stays disabled until the key is known: a disabled reason means the withdraw cannot be sent.
+// Sacar stays disabled until the key is known; a failed key load says so instead of spinning forever.
 export function AsaasFundingRow({ orgId, row }: Props) {
   const t = useTranslations('organizations');
   const destination = usePayoutDestination(orgId);
@@ -55,14 +55,13 @@ export function AsaasFundingRow({ orgId, row }: Props) {
   const payoutInFlight = hasPayoutInFlight(payouts.data ?? []);
   const block = resolvePixWithdrawBlock(row, destination.data, payoutInFlight);
   const hint = block ? blockMessage(block, row) : null;
-  const destinationLoading = destination.data === undefined;
-  const disabled = destinationLoading || block !== null;
+  const disabled = destination.data === undefined || block !== null;
   const verifiedDestination = destination.data;
 
   return (
     <FundingBalanceRow
       row={row}
-      hint={hint ? t(hint.key, hint.values) : null}
+      hint={destination.isError ? t('payoutSectionLoadError') : hint ? t(hint.key, hint.values) : null}
       action={
         <>
           <Button variant="outline" size="sm" disabled={disabled} onClick={() => setDialogOpen(true)}>

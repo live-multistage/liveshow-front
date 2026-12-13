@@ -124,6 +124,16 @@ describe('AsaasFundingRow, Pix withdraw', () => {
     expect(screen.getByRole('button', { name: 'withdrawButton' })).toBeDisabled();
   });
 
+  it('explains why Sacar is disabled when the Pix key fails to load', () => {
+    mockedDestination.mockReturnValue({ data: undefined, isError: true } as unknown as ReturnType<
+      typeof usePayoutDestination
+    >);
+    render(<AsaasFundingRow orgId="org-1" row={asaasRow()} />);
+
+    expect(screen.getByRole('button', { name: 'withdrawButton' })).toBeDisabled();
+    expect(screen.getByText('payoutSectionLoadError')).toBeInTheDocument();
+  });
+
   it('disables Sacar with the minimum-amount reason below the minimum', () => {
     render(<AsaasFundingRow orgId="org-1" row={asaasRow({ balance: 12.4, available: 12.4 })} />);
 
