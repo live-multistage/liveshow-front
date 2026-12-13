@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { RefreshCw, Wallet } from 'lucide-react';
 import {
@@ -46,18 +46,20 @@ const LEDGER_TYPES: readonly string[] = [
 
 const MAX_ENTRIES = 5;
 
-// A held reserve is not credited until its release date; the row says so instead of showing a plain amount.
+// The backend writes RESERVE_HOLD with no release date and RESERVE_RELEASE at its own future
+// instant. Only the RELEASE row carries that date: until it passes, the row is not credited yet.
 function isHeldUntilRelease(entry: OrganizationLedgerEntry, now: number): boolean {
-  if (entry.type !== 'RESERVE_HOLD' || !entry.availableAt) return false;
+  if (entry.type !== 'RESERVE_RELEASE' || !entry.availableAt) return false;
   return new Date(entry.availableAt).getTime() > now;
 }
 
-function formatReleaseDate(isoDate: string): string {
-  return new Date(isoDate).toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' });
+function formatReleaseDate(isoDate: string, locale: string): string {
+  return new Date(isoDate).toLocaleDateString(locale, { day: 'numeric', month: 'short' });
 }
 
 export function LedgerBalanceSection({ orgId }: Props) {
   const t = useTranslations('organizations');
+  const locale = useLocale();
   const { data: ledger, isLoading, isError, refetch } = useOrganizationLedger(orgId);
   const { data: stripeStatus } = useStripeStatus(orgId);
   const withdraw = useWithdrawLedgerBalance(orgId);
@@ -221,7 +223,7 @@ export function LedgerBalanceSection({ orgId }: Props) {
               <li key={entry.id} className={styles.entry}>
                 <span className={styles.entryType} data-type={entry.type}>
                   {heldUntilRelease && entry.availableAt
-                    ? t('ledgerReserveReleasesOn', { date: formatReleaseDate(entry.availableAt) })
+                    ? t('ledgerReserveReleasesOn', { date: formatReleaseDate(entry.availableAt, locale) })
                     : t(LEDGER_TYPES.includes(entry.type) ? `ledger${entry.type}` : 'ledgerOTHER')}
                 </span>
                 <span className={styles.entryDate}>

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key, useLocale: () => 'pt' }));
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { toast } from 'sonner';
@@ -355,10 +355,12 @@ describe('LedgerBalanceSection', () => {
       expect(screen.queryByText('ledgerOTHER')).not.toBeInTheDocument();
     });
 
-    it('marks a held reserve with a future release date as pending, not already credited', () => {
+    // Backend contract: sale writes RESERVE_HOLD with availableAt null and RESERVE_RELEASE
+    // with the future release instant. The release date belongs to the RELEASE row only.
+    it('shows a RELEASE with a future release date as pending, not already credited', () => {
       const availableAt = new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString();
       mockedLedger.mockReturnValue({
-        data: { balances: ledger.balances, entries: [{ ...entry('e1', 'RESERVE_HOLD', -11.57), availableAt }] },
+        data: { balances: ledger.balances, entries: [{ ...entry('e1', 'RESERVE_RELEASE', 11.57), availableAt }] },
         isLoading: false,
         isError: false,
       } as ReturnType<typeof useOrganizationLedger>);
@@ -366,14 +368,13 @@ describe('LedgerBalanceSection', () => {
       render(<LedgerBalanceSection orgId="org-1" />);
 
       expect(screen.getByText('ledgerReserveReleasesOn')).toBeInTheDocument();
-      expect(screen.queryByText('ledgerRESERVE_HOLD')).not.toBeInTheDocument();
-      expect(screen.getByText(normalized(formatPrice(-11.57, 'BRL')))).toHaveAttribute('data-pending');
+      expect(screen.queryByText('ledgerRESERVE_RELEASE')).not.toBeInTheDocument();
+      expect(screen.getByText(normalized(formatPrice(11.57, 'BRL')))).toHaveAttribute('data-pending');
     });
 
-    it('keeps the plain reserve label once the release date has passed', () => {
-      const availableAt = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    it('keeps a HOLD labelled as held when the backend leaves its release date empty', () => {
       mockedLedger.mockReturnValue({
-        data: { balances: ledger.balances, entries: [{ ...entry('e1', 'RESERVE_HOLD', -11.57), availableAt }] },
+        data: { balances: ledger.balances, entries: [{ ...entry('e1', 'RESERVE_HOLD', -11.57), availableAt: null }] },
         isLoading: false,
         isError: false,
       } as ReturnType<typeof useOrganizationLedger>);
@@ -383,6 +384,21 @@ describe('LedgerBalanceSection', () => {
       expect(screen.getByText('ledgerRESERVE_HOLD')).toBeInTheDocument();
       expect(screen.queryByText('ledgerReserveReleasesOn')).not.toBeInTheDocument();
       expect(screen.getByText(normalized(formatPrice(-11.57, 'BRL')))).not.toHaveAttribute('data-pending');
+    });
+
+    it('keeps the plain release label once the release date has passed', () => {
+      const availableAt = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+      mockedLedger.mockReturnValue({
+        data: { balances: ledger.balances, entries: [{ ...entry('e1', 'RESERVE_RELEASE', 11.57), availableAt }] },
+        isLoading: false,
+        isError: false,
+      } as ReturnType<typeof useOrganizationLedger>);
+
+      render(<LedgerBalanceSection orgId="org-1" />);
+
+      expect(screen.getByText('ledgerRESERVE_RELEASE')).toBeInTheDocument();
+      expect(screen.queryByText('ledgerReserveReleasesOn')).not.toBeInTheDocument();
+      expect(screen.getByText(normalized(formatPrice(11.57, 'BRL')))).not.toHaveAttribute('data-pending');
     });
   });
 
