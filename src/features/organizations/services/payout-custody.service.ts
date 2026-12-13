@@ -72,7 +72,7 @@ export const payoutCustodyService = {
     return data;
   },
 
-  // Asynchronous: the API answers 202 with the payout in RESERVED or DISPATCHING.
+  // Asynchronous: the API answers 202 with the payout in RESERVED (admin approval) or APPROVED.
   withdrawAsaasBalance: async (orgId: string): Promise<PayoutView> => {
     const { data } = await httpClient.post<PayoutView>(`/organizations/${orgId}/ledger/withdraw`, {
       funding: 'ASAAS',

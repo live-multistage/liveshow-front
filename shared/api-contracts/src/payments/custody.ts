@@ -137,6 +137,8 @@ export type PayoutErrorCode =
   | 'PAYOUT_IN_PROGRESS'
   | 'NEGATIVE_BALANCE'
   | 'PIX_PAYOUTS_DISABLED'
+  | 'ASAAS_CUSTODY_DISABLED'
+  | 'ORGANIZATION_ON_HOLD'
   | 'SAME_ADMIN';
 
 // Estados em que o saque ainda está em voo: o histórico segue atualizando.

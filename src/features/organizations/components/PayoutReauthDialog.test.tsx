@@ -206,5 +206,23 @@ describe('PayoutReauthDialog', () => {
 
       expect(onRejected).toHaveBeenCalledWith(mismatch);
     });
+
+    it('explains that a withdraw in progress blocks replacing the key, on the code step', async () => {
+      const user = userEvent.setup();
+      const onRejected = vi.fn();
+      const mutate = vi.fn((_body: unknown, options: { onError: (e: AppError) => void }) =>
+        options.onError({ message: 'busy', status: 409, code: 'PAYOUT_IN_PROGRESS' }),
+      );
+      givenChallenge(vi.fn().mockResolvedValue(challengeWith(60)));
+      givenSave(mutate);
+      renderDialog({ onRejected });
+      await passPasswordStep(user);
+      await user.type(await screen.findByLabelText('payoutReauthCodeLabel'), '482913');
+
+      await user.click(screen.getByRole('button', { name: 'payoutReauthConfirm' }));
+
+      expect(await screen.findByText('payoutKeyErrorPayoutInProgress')).toBeInTheDocument();
+      expect(onRejected).not.toHaveBeenCalled();
+    });
   });
 });

@@ -56,3 +56,9 @@ export function useConfirmPayoutResolution() {
     platformPayoutsService.confirmResolution(payoutId),
   );
 }
+
+export function useDiscardPayoutResolution() {
+  return useInvalidatingMutation<AdminPayoutQueueItem, string>((payoutId) =>
+    platformPayoutsService.discardResolution(payoutId),
+  );
+}

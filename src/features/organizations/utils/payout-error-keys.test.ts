@@ -1,7 +1,14 @@
 import { describe, it, expect } from 'vitest';
-import { PAYOUT_ERROR_KEYS, PAYOUT_UNEXPECTED_ERROR_KEY, payoutErrorKey } from './payout-error-keys';
+import {
+  PAYOUT_ERROR_KEYS,
+  PAYOUT_UNEXPECTED_ERROR_KEY,
+  payoutErrorKey,
+  pixKeySaveErrorKey,
+} from './payout-error-keys';
 
 const CONTRACT_CODES = [
+  'ASAAS_CUSTODY_DISABLED',
+  'ORGANIZATION_ON_HOLD',
   'INVALID_PASSWORD',
   'TAX_DOCUMENT_REQUIRED',
   'CHALLENGE_RATE_LIMITED',
@@ -38,5 +45,19 @@ describe('payout error keys', () => {
 
   it('does not treat inherited object properties as codes', () => {
     expect(payoutErrorKey({ code: 'constructor' })).toBe(PAYOUT_UNEXPECTED_ERROR_KEY);
+  });
+
+  it('maps the custody gates to their own copy', () => {
+    expect(payoutErrorKey({ code: 'ASAAS_CUSTODY_DISABLED' })).toBe('payoutErrorCustodyDisabled');
+    expect(payoutErrorKey({ code: 'ORGANIZATION_ON_HOLD' })).toBe('payoutErrorOnHold');
+  });
+
+  it('words PAYOUT_IN_PROGRESS differently when the Pix key is being replaced', () => {
+    expect(pixKeySaveErrorKey({ code: 'PAYOUT_IN_PROGRESS' })).toBe('payoutKeyErrorPayoutInProgress');
+  });
+
+  it('keeps the shared copy for every other code when saving the Pix key', () => {
+    expect(pixKeySaveErrorKey({ code: 'INVALID_CODE' })).toBe('payoutErrorInvalidCode');
+    expect(pixKeySaveErrorKey({ code: 'SOMETHING_NEW' })).toBe(PAYOUT_UNEXPECTED_ERROR_KEY);
   });
 });

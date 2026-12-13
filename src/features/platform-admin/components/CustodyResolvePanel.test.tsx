@@ -6,6 +6,7 @@ import { usePayoutQueueQuery } from '../queries/get-payout-queue';
 import {
   useRegisterPayoutResolution,
   useConfirmPayoutResolution,
+  useDiscardPayoutResolution,
 } from '../mutations/custody-payout.mutations';
 import { useAuth } from '@/features/account';
 
@@ -17,6 +18,7 @@ vi.mock('../queries/get-payout-queue', () => ({ usePayoutQueueQuery: vi.fn() }))
 vi.mock('../mutations/custody-payout.mutations', () => ({
   useRegisterPayoutResolution: vi.fn(),
   useConfirmPayoutResolution: vi.fn(),
+  useDiscardPayoutResolution: vi.fn(),
 }));
 vi.mock('@/features/account', () => ({ useAuth: vi.fn() }));
 
@@ -60,6 +62,7 @@ const pendingResolution = {
 describe('CustodyResolvePanel', () => {
   const register = vi.fn();
   const confirm = vi.fn();
+  const discard = vi.fn();
   let queue: AdminPayoutQueueItem[];
 
   beforeEach(() => {
@@ -68,6 +71,7 @@ describe('CustodyResolvePanel', () => {
     vi.mocked(usePayoutQueueQuery).mockImplementation(() => ({ data: queue, isLoading: false, isError: false }) as never);
     vi.mocked(useRegisterPayoutResolution).mockReturnValue({ mutate: register, isPending: false } as never);
     vi.mocked(useConfirmPayoutResolution).mockReturnValue({ mutate: confirm, isPending: false } as never);
+    vi.mocked(useDiscardPayoutResolution).mockReturnValue({ mutate: discard, isPending: false } as never);
     vi.mocked(useAuth).mockReturnValue({ user: { id: 'admin-1' } } as never);
   });
 
@@ -149,6 +153,26 @@ describe('CustodyResolvePanel', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'confirmResolution' }));
 
     expect(confirm).toHaveBeenCalledWith('p2', expect.anything());
+  });
+
+  it('discards a pending resolution from the drawer when another admin registered it', () => {
+    queue = [makeItem({ pendingResolution })];
+    render(<CustodyResolvePanel />);
+
+    fireEvent.click(within(screen.getByRole('row', { name: /Festival/ })).getByRole('button', { name: 'viewResolution' }));
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'discardResolution' }));
+
+    expect(discard).toHaveBeenCalledWith('p2', expect.anything());
+  });
+
+  it('disables discarding for the admin who registered the resolution', () => {
+    queue = [makeItem({ pendingResolution })];
+    vi.mocked(useAuth).mockReturnValue({ user: { id: 'admin-2' } } as never);
+    render(<CustodyResolvePanel />);
+
+    fireEvent.click(within(screen.getByRole('row', { name: /Festival/ })).getByRole('button', { name: 'viewResolution' }));
+
+    expect(within(screen.getByRole('dialog')).getByRole('button', { name: 'discardResolution' })).toBeDisabled();
   });
 
   it('disables confirmation for the admin who registered the resolution', () => {

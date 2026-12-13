@@ -18,7 +18,11 @@ import {
 } from '@live-show/design-system';
 import type { AdminPayoutQueueItem, AdminPayoutResolution } from '@live-show/api-contracts';
 import { useAuth } from '@/features/account';
-import { useConfirmPayoutResolution, useRegisterPayoutResolution } from '../mutations/custody-payout.mutations';
+import {
+  useConfirmPayoutResolution,
+  useDiscardPayoutResolution,
+  useRegisterPayoutResolution,
+} from '../mutations/custody-payout.mutations';
 import { moneyExact } from '../utils/format';
 import { adminPayoutErrorKey, formatQueueDate } from '../utils/payout-admin';
 import tableStyles from './PlatformTable.module.scss';
@@ -194,17 +198,31 @@ function PendingResolution({
   const t = useTranslations('platformPayouts');
   const { user } = useAuth();
   const confirm = useConfirmPayoutResolution();
+  const discard = useDiscardPayoutResolution();
   const [errorKey, setErrorKey] = useState<'errorSameAdmin' | 'errorGeneric' | null>(null);
 
-  // The API refuses this with SAME_ADMIN; disabling it here saves the round trip.
+  // The API refuses confirm and discard by the admin who registered it with SAME_ADMIN;
+  // disabling both here saves the round trip.
   const isSameAdmin = user?.id === resolution.byAdminId;
   const shownErrorKey = isSameAdmin ? 'errorSameAdmin' : errorKey;
+  const busy = confirm.isPending || discard.isPending;
 
   const handleConfirm = () => {
     setErrorKey(null);
     confirm.mutate(item.payout.id, {
       onSuccess: () => {
         toast.success(t('confirmSuccess'));
+        onClose();
+      },
+      onError: (error) => setErrorKey(adminPayoutErrorKey(error)),
+    });
+  };
+
+  const handleDiscard = () => {
+    setErrorKey(null);
+    discard.mutate(item.payout.id, {
+      onSuccess: () => {
+        toast.success(t('discardSuccess'));
         onClose();
       },
       onError: (error) => setErrorKey(adminPayoutErrorKey(error)),
@@ -247,10 +265,13 @@ function PendingResolution({
       )}
 
       <DialogFooter className={styles.footer}>
-        <Button type="button" variant="outline" onClick={onClose} disabled={confirm.isPending}>
+        <Button type="button" variant="outline" onClick={onClose} disabled={busy}>
           {t('close')}
         </Button>
-        <Button type="button" onClick={handleConfirm} disabled={isSameAdmin || confirm.isPending}>
+        <Button type="button" variant="outline" onClick={handleDiscard} disabled={isSameAdmin || busy}>
+          {t('discardResolution')}
+        </Button>
+        <Button type="button" onClick={handleConfirm} disabled={isSameAdmin || busy}>
           {t('confirmResolution')}
         </Button>
       </DialogFooter>

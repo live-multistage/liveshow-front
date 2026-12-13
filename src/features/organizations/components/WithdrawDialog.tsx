@@ -16,7 +16,11 @@ import {
 import type { PayoutDestinationView } from '@live-show/api-contracts';
 import type { AppError } from '@/lib/http/errors';
 import { formatPrice } from '@/features/events/utils/event-formatters';
-import { useWithdrawLedgerBalance } from '../hooks/use-withdraw-ledger-balance';
+import {
+  isAsyncPayoutResult,
+  useWithdrawLedgerBalance,
+  type WithdrawLedgerResult,
+} from '../hooks/use-withdraw-ledger-balance';
 import { PayoutAlert } from './PayoutCardFrame';
 import { formatPayoutDateTime } from '../utils/payout-dates';
 import { PAYOUT_BALANCE_CHANGED_ERROR_KEY, payoutErrorKey } from '../utils/payout-error-keys';
@@ -53,8 +57,8 @@ export function WithdrawDialog({ orgId, available, destination, onClose }: Props
     withdraw.mutate(
       { funding: 'ASAAS' },
       {
-        onSuccess: () => {
-          toast.success(t('withdrawRequestedToast'));
+        onSuccess: (payout) => {
+          toast.success(t(successToastKey(payout)));
           onClose();
         },
         onError: (failure) => setError(failure),
@@ -107,6 +111,12 @@ export function WithdrawDialog({ orgId, available, destination, onClose }: Props
       </DialogContent>
     </Dialog>
   );
+}
+
+// RESERVED waits for the admin approval; APPROVED is already on its way to Asaas.
+function successToastKey(result: WithdrawLedgerResult): string {
+  const awaitsApproval = isAsyncPayoutResult(result) && result.status === 'RESERVED';
+  return awaitsApproval ? 'withdrawAwaitingApprovalToast' : 'withdrawRequestedToast';
 }
 
 function messageFor(

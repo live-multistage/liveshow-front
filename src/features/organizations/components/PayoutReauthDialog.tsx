@@ -21,7 +21,7 @@ import type { AppError } from '@/lib/http/errors';
 import { usePayoutDestinationChallenge, useSavePayoutDestination } from '../hooks/use-payout-destination';
 import { payoutCodeSchema, payoutPasswordSchema } from '../schemas/payout-custody.schema';
 import { normalizePixKey } from '../utils/pix-key';
-import { payoutErrorKey } from '../utils/payout-error-keys';
+import { payoutErrorKey, pixKeySaveErrorKey } from '../utils/payout-error-keys';
 import { PayoutAlert } from './PayoutCardFrame';
 import styles from './PayoutReauthDialog.module.scss';
 import cardStyles from './PayoutCard.module.scss';
@@ -206,7 +206,7 @@ function ReauthSteps({ orgId, draft, onClose, onSaved, onRejected }: Props) {
           {counting ? t('payoutReauthResend', { seconds: secondsLeft }) : t('payoutReauthResendNow')}
         </Button>
 
-        {otherError && <PayoutAlert>{t(payoutErrorKey(otherError))}</PayoutAlert>}
+        {otherError && <PayoutAlert>{t(pixKeySaveErrorKey(otherError))}</PayoutAlert>}
       </div>
 
       <DialogFooter>

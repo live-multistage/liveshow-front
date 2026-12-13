@@ -34,6 +34,15 @@ describe('platformPayoutsService', () => {
     expect(post).toHaveBeenLastCalledWith('/admin/payouts/p-2/resolution/confirm');
   });
 
+  it('discards a pending resolution so the withdrawal returns to the queue', async () => {
+    post.mockResolvedValue({ data: { payout: { id: 'p-2' }, pendingResolution: null } });
+    await expect(platformPayoutsService.discardResolution('p-2')).resolves.toEqual({
+      payout: { id: 'p-2' },
+      pendingResolution: null,
+    });
+    expect(post).toHaveBeenLastCalledWith('/admin/payouts/p-2/resolution/discard');
+  });
+
   it('reads the custody exposure', async () => {
     get.mockResolvedValueOnce({ data: { liability: 0 } });
     await expect(platformPayoutsService.getCustodyExposure()).resolves.toEqual({ liability: 0 });

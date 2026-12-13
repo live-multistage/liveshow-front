@@ -44,6 +44,14 @@ export const platformPayoutsService = {
     return data;
   },
 
+  // Second admin turns down a resolution: the withdrawal goes back to the resolve queue.
+  discardResolution: async (payoutId: string): Promise<AdminPayoutQueueItem> => {
+    const { data } = await httpClient.post<AdminPayoutQueueItem>(
+      `/admin/payouts/${payoutId}/resolution/discard`,
+    );
+    return data;
+  },
+
   getCustodyExposure: async (): Promise<CustodyExposureView> => {
     const { data } = await httpClient.get<CustodyExposureView>('/admin/custody/exposure');
     return data;

@@ -20,6 +20,8 @@ export const PAYOUT_ERROR_KEYS: Record<PayoutErrorCode, string> = {
   PAYOUT_IN_PROGRESS: 'payoutErrorPayoutInProgress',
   NEGATIVE_BALANCE: 'payoutErrorNegativeBalance',
   PIX_PAYOUTS_DISABLED: 'payoutErrorPixPayoutsDisabled',
+  ASAAS_CUSTODY_DISABLED: 'payoutErrorCustodyDisabled',
+  ORGANIZATION_ON_HOLD: 'payoutErrorOnHold',
   SAME_ADMIN: 'payoutErrorSameAdmin',
 };
 
@@ -28,6 +30,9 @@ export const PAYOUT_UNEXPECTED_ERROR_KEY = 'payoutErrorUnexpected';
 // Client-side only: the amount was captured when the withdraw dialog opened and the live balance no longer covers it.
 export const PAYOUT_BALANCE_CHANGED_ERROR_KEY = 'payoutErrorBalanceChanged';
 
+// Same code as the withdraw, different sentence: replacing the key while a withdraw is in flight.
+export const PIX_KEY_PAYOUT_IN_PROGRESS_ERROR_KEY = 'payoutKeyErrorPayoutInProgress';
+
 export function isPayoutErrorCode(code: string | undefined): code is PayoutErrorCode {
   return code !== undefined && Object.prototype.hasOwnProperty.call(PAYOUT_ERROR_KEYS, code);
 }
@@ -35,4 +40,10 @@ export function isPayoutErrorCode(code: string | undefined): code is PayoutError
 /** i18n key for a failed custody request; unknown codes fall back to the generic copy. */
 export function payoutErrorKey(error: Pick<AppError, 'code'>): string {
   return isPayoutErrorCode(error.code) ? PAYOUT_ERROR_KEYS[error.code] : PAYOUT_UNEXPECTED_ERROR_KEY;
+}
+
+/** i18n key for a refused PUT of the Pix key (the key form is the context, not the withdraw). */
+export function pixKeySaveErrorKey(error: Pick<AppError, 'code'>): string {
+  if (error.code === 'PAYOUT_IN_PROGRESS') return PIX_KEY_PAYOUT_IN_PROGRESS_ERROR_KEY;
+  return payoutErrorKey(error);
 }

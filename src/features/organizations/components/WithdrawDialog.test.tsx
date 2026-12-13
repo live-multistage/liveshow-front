@@ -3,7 +3,10 @@ vi.mock('next-intl', () => ({
   useTranslations: () => (key: string, values?: Record<string, string | number>) =>
     values ? `${key} ${Object.values(values).join(' ')}` : key,
 }));
-vi.mock('../hooks/use-withdraw-ledger-balance', () => ({ useWithdrawLedgerBalance: vi.fn() }));
+vi.mock('../hooks/use-withdraw-ledger-balance', () => ({
+  useWithdrawLedgerBalance: vi.fn(),
+  isAsyncPayoutResult: (result: { rail?: string }) => 'rail' in result,
+}));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
 import { render, screen, within } from '@testing-library/react';
@@ -113,7 +116,22 @@ describe('WithdrawDialog', () => {
     expect(screen.getByRole('button', { name: 'withdrawSending' })).toBeDisabled();
   });
 
-  it('closes and shows the requested toast when the withdraw succeeds', async () => {
+  it('closes and shows the sending toast when the API answers APPROVED', async () => {
+    const user = userEvent.setup();
+    givenWithdraw({
+      mutate: vi.fn((_variables: unknown, options: { onSuccess: (view: PayoutView) => void }) =>
+        options.onSuccess({ ...REQUESTED, status: 'APPROVED' }),
+      ),
+    });
+    const { onClose } = renderDialog();
+
+    await user.click(screen.getByRole('button', { name: 'withdrawConfirmAction' }));
+
+    expect(toast.success).toHaveBeenCalledWith('withdrawRequestedToast');
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('tells the owner the withdraw awaits admin approval when the API answers RESERVED', async () => {
     const user = userEvent.setup();
     givenWithdraw({
       mutate: vi.fn((_variables: unknown, options: { onSuccess: (view: PayoutView) => void }) =>
@@ -124,7 +142,8 @@ describe('WithdrawDialog', () => {
 
     await user.click(screen.getByRole('button', { name: 'withdrawConfirmAction' }));
 
-    expect(toast.success).toHaveBeenCalledWith('withdrawRequestedToast');
+    expect(toast.success).toHaveBeenCalledWith('withdrawAwaitingApprovalToast');
+    expect(toast.success).not.toHaveBeenCalledWith('withdrawRequestedToast');
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
