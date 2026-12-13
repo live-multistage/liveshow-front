@@ -13,7 +13,7 @@ export type {
   MyOrganizationsPageResponse,
   MyOrganizationsSummary,
 } from '@live-show/api-contracts';
-import type { OrganizationRole } from '@live-show/api-contracts';
+import type { LedgerFundingBalance, OrganizationRole } from '@live-show/api-contracts';
 
 // Roles allowed to create events/coupons — mirrors the backend's
 // member.isAdmin() (OWNER/ADMIN). Used to filter org selectors in the
@@ -173,6 +173,9 @@ export interface OrganizationLedgerResponse {
   entries: OrganizationLedgerEntry[];
   // Absent on APIs that predate the sales list.
   sales?: OrganizationSale[];
+  // Saldo por origem (custódia Asaas). Absent on APIs that predate custody;
+  // `balances` stays for the Stripe flow.
+  fundingBalances?: LedgerFundingBalance[];
 }
 
 // Mirrors PayoutOrganizationLedgerUseCase's return shape
