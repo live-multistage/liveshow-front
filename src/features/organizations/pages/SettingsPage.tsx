@@ -10,6 +10,8 @@ import { OrganizationForm } from '../components/OrganizationForm';
 import { AsaasAccountSection } from '../components/AsaasAccountSection';
 import { StripeConnectSection } from '../components/StripeConnectSection';
 import { LedgerBalanceSection } from '../components/LedgerBalanceSection';
+import { OrganizationTaxDocumentCard } from '../components/OrganizationTaxDocumentCard';
+import { PixPayoutDestinationCard } from '../components/PixPayoutDestinationCard';
 import { OrganizationImagesSection } from '../components/OrganizationImagesSection';
 import { useOrganization } from '../hooks/use-organizations';
 import { useOrganizationMembers } from '../hooks/use-organization-members';
@@ -120,6 +122,8 @@ export function SettingsPage({ organizationId }: Props) {
               <AsaasAccountSection orgId={organizationId} />
               <StripeConnectSection orgId={organizationId} />
               <LedgerBalanceSection orgId={organizationId} />
+              <OrganizationTaxDocumentCard orgId={organizationId} />
+              <PixPayoutDestinationCard orgId={organizationId} />
             </div>
           </section>
         )}

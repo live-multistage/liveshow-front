@@ -20,6 +20,8 @@ vi.mock('../components/AsaasAccountSection', () => ({
 }));
 vi.mock('../components/StripeConnectSection', () => ({ StripeConnectSection: () => null }));
 vi.mock('../components/LedgerBalanceSection', () => ({ LedgerBalanceSection: () => null }));
+vi.mock('../components/OrganizationTaxDocumentCard', () => ({ OrganizationTaxDocumentCard: () => null }));
+vi.mock('../components/PixPayoutDestinationCard', () => ({ PixPayoutDestinationCard: () => null }));
 vi.mock('../components/OrganizationImagesSection', () => ({
   OrganizationImagesSection: (props: { canManage: boolean }) => {
     imagesSection(props);
