@@ -25,7 +25,7 @@ import {
 import { PayoutAlert } from './PayoutCardFrame';
 import { formatPayoutDateTime } from '../utils/payout-dates';
 import { PIX_DAILY_CAP_BRL } from '../utils/pix-withdraw-availability';
-import { PAYOUT_BALANCE_CHANGED_ERROR_KEY, payoutErrorKey } from '../utils/payout-error-keys';
+import { PAYOUT_BALANCE_CHANGED_ERROR_KEY, payoutErrorKey, payoutErrorValues } from '../utils/payout-error-keys';
 import styles from './WithdrawDialog.module.scss';
 
 interface Props {
@@ -159,8 +159,6 @@ function messageFor(
 }
 
 function serverMessage(error: AppError, destination: PayoutDestinationView, locale: string): AlertMessage {
-  const key = payoutErrorKey(error);
-  if (error.code !== 'DESTINATION_COOLDOWN') return { key };
-  const date = destination.cooldownUntil ? formatPayoutDateTime(destination.cooldownUntil, locale) : '';
-  return { key, values: { date } };
+  const values = payoutErrorValues(error, (iso) => formatPayoutDateTime(iso, locale), destination.cooldownUntil);
+  return values ? { key: payoutErrorKey(error), values } : { key: payoutErrorKey(error) };
 }

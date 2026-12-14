@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { z } from 'zod';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
   Button,
   Dialog,
@@ -22,7 +22,8 @@ import type { AppError } from '@/lib/http/errors';
 import { usePayoutDestinationChallenge, useSavePayoutDestination } from '../hooks/use-payout-destination';
 import { payoutCodeSchema, payoutPasswordSchema } from '../schemas/payout-custody.schema';
 import { normalizePixKey } from '../utils/pix-key';
-import { payoutErrorKey, pixKeySaveErrorKey } from '../utils/payout-error-keys';
+import { formatPayoutDateTime } from '../utils/payout-dates';
+import { payoutErrorKey, payoutErrorValues, pixKeySaveErrorKey } from '../utils/payout-error-keys';
 import { PayoutAlert } from './PayoutCardFrame';
 import styles from './PayoutReauthDialog.module.scss';
 import cardStyles from './PayoutCard.module.scss';
@@ -57,6 +58,7 @@ export function PayoutReauthDialog(props: Props) {
 
 function ReauthSteps({ orgId, draft, onClose, onSaved, onRejected }: Props) {
   const t = useTranslations('organizations');
+  const locale = useLocale();
   const challengeRequest = usePayoutDestinationChallenge(orgId);
   const save = useSavePayoutDestination(orgId);
   const [challenge, setChallenge] = useState<PayoutDestinationChallenge | null>(null);
@@ -153,7 +155,7 @@ function ReauthSteps({ orgId, draft, onClose, onSaved, onRejected }: Props) {
           </div>
           {error && error.code !== 'INVALID_PASSWORD' && (
             <PayoutAlert>
-              {t(payoutErrorKey(error))}
+              {t(payoutErrorKey(error), payoutErrorValues(error, (iso) => formatPayoutDateTime(iso, locale)))}
               {error.code === 'PASSWORD_REQUIRED' && (
                 <>
                   {' '}
@@ -219,7 +221,9 @@ function ReauthSteps({ orgId, draft, onClose, onSaved, onRejected }: Props) {
           {counting ? t('payoutReauthResend', { seconds: secondsLeft }) : t('payoutReauthResendNow')}
         </Button>
 
-        {otherError && <PayoutAlert>{t(pixKeySaveErrorKey(otherError))}</PayoutAlert>}
+        {otherError && <PayoutAlert>
+            {t(pixKeySaveErrorKey(otherError), payoutErrorValues(otherError, (iso) => formatPayoutDateTime(iso, locale)))}
+          </PayoutAlert>}
       </div>
 
       <DialogFooter>
@@ -236,6 +240,7 @@ function ReauthSteps({ orgId, draft, onClose, onSaved, onRejected }: Props) {
 
 function Steps({ active }: { active: 'password' | 'code' }) {
   const t = useTranslations('organizations');
+  const locale = useLocale();
   return (
     <p className={styles.steps}>
       <span data-active={active === 'password'}>{t('payoutReauthStepPassword')}</span>

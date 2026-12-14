@@ -47,3 +47,20 @@ export function pixKeySaveErrorKey(error: Pick<AppError, 'code'>): string {
   if (error.code === 'PAYOUT_IN_PROGRESS') return PIX_KEY_PAYOUT_IN_PROGRESS_ERROR_KEY;
   return payoutErrorKey(error);
 }
+
+const ISO_INSTANT = /\d{4}-\d{2}-\d{2}T[\d:.]+Z/;
+
+/**
+ * ICU values for a payout error message. DESTINATION_COOLDOWN carries its release date in
+ * `message` (contract): it may come from the key or from a password/e-mail change, so the
+ * key's own `cooldownUntil` is only a fallback.
+ */
+export function payoutErrorValues(
+  error: Pick<AppError, 'code' | 'message'>,
+  formatDate: (iso: string) => string,
+  fallbackIso?: string | null,
+): { date: string } | undefined {
+  if (error.code !== 'DESTINATION_COOLDOWN') return undefined;
+  const iso = error.message?.match(ISO_INSTANT)?.[0] ?? fallbackIso;
+  return { date: iso ? formatDate(iso) : '' };
+}

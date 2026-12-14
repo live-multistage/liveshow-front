@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 vi.mock('next-intl', () => ({
+  useLocale: () => 'pt-BR',
   useTranslations: () => (key: string, values?: Record<string, string | number>) =>
     values ? `${key} ${Object.values(values).join(' ')}` : key,
 }));
@@ -90,7 +91,24 @@ describe('PayoutReauthDialog', () => {
     expect(screen.getByLabelText('payoutReauthCodeLabel')).toBeInTheDocument();
   });
 
-  it('explains an account without a password and links to the security settings', async () => {
+  it('shows the release date of a credential cooldown from the refusal', async () => {
+    const user = userEvent.setup();
+    const mutateAsync = vi.fn().mockRejectedValue({
+      message: 'The Pix key is in its waiting period until 2026-12-15T02:57:51.846Z',
+      status: 409,
+      code: 'DESTINATION_COOLDOWN',
+    });
+    givenChallenge(mutateAsync);
+    givenSave(vi.fn());
+    renderDialog();
+
+    await passPasswordStep(user, 'qualquer');
+
+    const alert = await screen.findByText(/^payoutErrorDestinationCooldown /);
+    expect(alert.textContent).toMatch(/de dez/);
+  });
+
+  it('explains an account without a password and links to the password reset', async () => {
     const user = userEvent.setup();
     const mutateAsync = vi.fn().mockRejectedValue({ message: 'no password', status: 400, code: 'PASSWORD_REQUIRED' });
     givenChallenge(mutateAsync);

@@ -3,6 +3,7 @@ import {
   PAYOUT_ERROR_KEYS,
   PAYOUT_UNEXPECTED_ERROR_KEY,
   payoutErrorKey,
+  payoutErrorValues,
   pixKeySaveErrorKey,
 } from './payout-error-keys';
 
@@ -59,5 +60,24 @@ describe('payout error keys', () => {
   it('keeps the shared copy for every other code when saving the Pix key', () => {
     expect(pixKeySaveErrorKey({ code: 'INVALID_CODE' })).toBe('payoutErrorInvalidCode');
     expect(pixKeySaveErrorKey({ code: 'SOMETHING_NEW' })).toBe(PAYOUT_UNEXPECTED_ERROR_KEY);
+  });
+});
+
+describe('payoutErrorValues', () => {
+  const fmt = (iso: string) => `fmt:${iso}`;
+
+  it('takes the release date from the message, over the key cooldown', () => {
+    const error = { code: 'DESTINATION_COOLDOWN', message: 'The Pix key is in its waiting period until 2026-12-15T02:57:51.846Z' };
+    expect(payoutErrorValues(error, fmt, '2026-12-01T00:00:00.000Z')).toEqual({ date: 'fmt:2026-12-15T02:57:51.846Z' });
+  });
+
+  it('falls back to the key cooldown when the message has no date', () => {
+    expect(payoutErrorValues({ code: 'DESTINATION_COOLDOWN', message: 'wait' }, fmt, '2026-12-01T00:00:00.000Z')).toEqual({
+      date: 'fmt:2026-12-01T00:00:00.000Z',
+    });
+  });
+
+  it('has no values for other codes', () => {
+    expect(payoutErrorValues({ code: 'BELOW_MINIMUM', message: '2026-12-15T02:57:51.846Z' }, fmt)).toBeUndefined();
   });
 });
