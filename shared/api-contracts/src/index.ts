@@ -9,6 +9,7 @@ export * from './auth/username';
 export * from './orders/types';
 export * from './orders/schemas';
 export * from './payments/types';
+export * from './payments/custody';
 export * from './cart/types';
 export * from './events/types';
 export * from './events/derive';

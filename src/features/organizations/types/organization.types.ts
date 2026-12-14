@@ -13,7 +13,7 @@ export type {
   MyOrganizationsPageResponse,
   MyOrganizationsSummary,
 } from '@live-show/api-contracts';
-import type { OrganizationRole } from '@live-show/api-contracts';
+import type { LedgerFundingBalance, OrganizationRole } from '@live-show/api-contracts';
 
 // Roles allowed to create events/coupons — mirrors the backend's
 // member.isAdmin() (OWNER/ADMIN). Used to filter org selectors in the
@@ -121,7 +121,9 @@ export type OrganizationLedgerEntryType =
   | 'AD_REVENUE'
   | 'DISPUTE'
   | 'ASAAS_SPLIT'
-  | 'ASAAS_SPLIT_REVERSAL';
+  | 'ASAAS_SPLIT_REVERSAL'
+  | 'RESERVE_HOLD'
+  | 'RESERVE_RELEASE';
 
 export interface OrganizationLedgerEntry {
   id: string;
@@ -136,6 +138,8 @@ export interface OrganizationLedgerEntry {
   buyerFee: number | null;
   commissionRate: number | null;
   commissionAmount: number | null;
+  // Reserve entries: when the held amount becomes available. Absent on older APIs.
+  availableAt?: string | null;
   createdAt: string;
 }
 
@@ -173,6 +177,9 @@ export interface OrganizationLedgerResponse {
   entries: OrganizationLedgerEntry[];
   // Absent on APIs that predate the sales list.
   sales?: OrganizationSale[];
+  // Saldo por origem (custódia Asaas). Absent on APIs that predate custody;
+  // `balances` stays for the Stripe flow.
+  fundingBalances?: LedgerFundingBalance[];
 }
 
 // Mirrors PayoutOrganizationLedgerUseCase's return shape

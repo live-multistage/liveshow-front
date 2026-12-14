@@ -18,8 +18,17 @@ vi.mock('../components/OrganizationForm', () => ({ OrganizationForm: () => <form
 vi.mock('../components/AsaasAccountSection', () => ({
   AsaasAccountSection: ({ orgId }: { orgId: string }) => <div aria-label={`asaas-${orgId}`} />,
 }));
-vi.mock('../components/StripeConnectSection', () => ({ StripeConnectSection: () => null }));
-vi.mock('../components/LedgerBalanceSection', () => ({ LedgerBalanceSection: () => null }));
+vi.mock('../components/StripeConnectSection', () => ({
+  StripeConnectSection: () => <div aria-label="stripe" />,
+}));
+vi.mock('../components/LedgerBalanceSection', () => ({ LedgerBalanceSection: () => <div aria-label="saldo" /> }));
+vi.mock('../components/OrganizationTaxDocumentCard', () => ({
+  OrganizationTaxDocumentCard: () => <div aria-label="documento" />,
+}));
+vi.mock('../components/PixPayoutDestinationCard', () => ({
+  PixPayoutDestinationCard: () => <div aria-label="chave" />,
+}));
+vi.mock('../components/PayoutHistoryList', () => ({ PayoutHistoryList: () => <div aria-label="saques" /> }));
 vi.mock('../components/OrganizationImagesSection', () => ({
   OrganizationImagesSection: (props: { canManage: boolean }) => {
     imagesSection(props);
@@ -91,5 +100,35 @@ describe('SettingsPage', () => {
 
     expect(screen.queryByText('sectionContact')).not.toBeInTheDocument();
     expect(screen.queryByText('sectionIdentity')).not.toBeInTheDocument();
+  });
+
+  it('renders the receipts as sibling cards in order: balance, document, Pix key, withdrawals, Stripe, advanced option', () => {
+    members.current = [{ userId: 'owner-1', role: 'OWNER' }];
+    render(<SettingsPage organizationId="org-1" />);
+
+    const order = ['saldo', 'documento', 'chave', 'saques', 'stripe', 'asaas-org-1'];
+    const receipts = screen.getByTestId('receipts');
+    expect(receipts.children).toHaveLength(order.length);
+    order.forEach((label, index) => {
+      expect(receipts.children[index]).toContainElement(screen.getByLabelText(label));
+    });
+  });
+
+  it('titles the balance and Stripe cards so they are not loose blocks', () => {
+    members.current = [{ userId: 'owner-1', role: 'OWNER' }];
+    render(<SettingsPage organizationId="org-1" />);
+
+    expect(screen.getByText('balanceCardTitle')).toBeInTheDocument();
+    expect(screen.getByText('stripeCardTitle')).toBeInTheDocument();
+  });
+
+  it('collapses the advanced Asaas option by default and keeps the Asaas account inside it', () => {
+    members.current = [{ userId: 'owner-1', role: 'OWNER' }];
+    render(<SettingsPage organizationId="org-1" />);
+
+    const details = screen.getByText('payoutAdvancedOption').closest('details');
+    expect(details).not.toHaveAttribute('open');
+    expect(details).toContainElement(screen.getByLabelText('asaas-org-1'));
+    expect(screen.getByText('payoutAdvancedOptionDescription')).toBeInTheDocument();
   });
 });
