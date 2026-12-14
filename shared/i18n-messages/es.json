@@ -1898,7 +1898,7 @@
     "payoutErrorTaxDocumentInvalid": "CPF o CNPJ no válido. Revisa los dígitos.",
     "payoutErrorTaxDocumentLocked": "El documento ya está guardado. Para cambiarlo, contacta con soporte.",
     "payoutErrorNoDestination": "Registra una clave Pix para retirar.",
-    "payoutErrorDestinationCooldown": "Esta clave Pix solo puede recibir retiros a partir de {date}.",
+    "payoutErrorDestinationCooldown": "Por seguridad, después de registrar la clave Pix o cambiar contraseña o correo, los retiros y el cambio de clave se liberan a partir de {date}.",
     "payoutErrorBelowMinimum": "El retiro mínimo es R$ 20,00.",
     "payoutErrorDailyCapExceeded": "El monto supera el límite diario de R$ 5.000,00.",
     "payoutErrorPayoutInProgress": "Ya hay un retiro en curso. Espera a que termine.",

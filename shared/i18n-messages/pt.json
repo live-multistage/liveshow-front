@@ -1898,7 +1898,7 @@
     "payoutErrorTaxDocumentInvalid": "CPF ou CNPJ inválido. Confira os dígitos.",
     "payoutErrorTaxDocumentLocked": "O documento já foi salvo. Para alterar, fale com o suporte.",
     "payoutErrorNoDestination": "Cadastre uma chave Pix para sacar.",
-    "payoutErrorDestinationCooldown": "Esta chave Pix só pode receber saques a partir de {date}.",
+    "payoutErrorDestinationCooldown": "Por segurança, depois de cadastrar a chave Pix ou trocar senha ou e-mail, saques e troca de chave ficam liberados a partir de {date}.",
     "payoutErrorBelowMinimum": "Saque mínimo de R$ 20,00.",
     "payoutErrorDailyCapExceeded": "Valor acima do limite diário de R$ 5.000,00.",
     "payoutErrorPayoutInProgress": "Já há um saque em andamento. Aguarde a conclusão.",

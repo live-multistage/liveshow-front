@@ -1898,7 +1898,7 @@
     "payoutErrorTaxDocumentInvalid": "Invalid CPF or CNPJ. Check the digits.",
     "payoutErrorTaxDocumentLocked": "The document is already saved. To change it, contact support.",
     "payoutErrorNoDestination": "Add a Pix key to withdraw.",
-    "payoutErrorDestinationCooldown": "This Pix key can only receive withdrawals from {date}.",
+    "payoutErrorDestinationCooldown": "For security, after a new Pix key or a password or e-mail change, withdrawals and key changes are available from {date}.",
     "payoutErrorBelowMinimum": "Minimum withdrawal is R$ 20.00.",
     "payoutErrorDailyCapExceeded": "Amount above the daily limit of R$ 5,000.00.",
     "payoutErrorPayoutInProgress": "A withdrawal is already in progress. Wait for it to finish.",
