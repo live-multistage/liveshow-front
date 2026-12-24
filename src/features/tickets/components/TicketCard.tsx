@@ -113,17 +113,21 @@ export function TicketCard({ ticket }: TicketCardProps) {
             </Button>
           )}
           {hasPhysical && (
-            <Link className={styles.btnDetails} href={`/tickets/${event.id}/pass`}>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" />
-                <rect x="3" y="14" width="7" height="7" rx="1" /><path d="M14 14h3v3h-3zM20 14h1M14 20h1M20 20h1" />
-              </svg>
-              Ingresso presencial
-            </Link>
+            <Button asChild variant="outline" size="lg">
+              <Link href={`/tickets/${event.id}/pass`}>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" /><path d="M14 14h3v3h-3zM20 14h1M14 20h1M20 20h1" />
+                </svg>
+                Ingresso presencial
+              </Link>
+            </Button>
           )}
-          <Link className={styles.btnDetails} href={eventHref(event)}>
-            {t('details')}
-          </Link>
+          <Button asChild variant="outline" size="lg">
+            <Link href={eventHref(event)}>
+              {t('details')}
+            </Link>
+          </Button>
         </div>
       </div>
     </div>

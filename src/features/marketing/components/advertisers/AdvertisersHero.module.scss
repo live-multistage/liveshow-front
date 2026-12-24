@@ -109,6 +109,11 @@
   margin-bottom: 30px;
 }
 
+// Narrower than the xl padding, so both actions fit on one line.
+.ctaRow .secondary {
+  padding-inline: 18px;
+}
+
 .guarantees {
   display: flex;
   flex-wrap: wrap;

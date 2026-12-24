@@ -68,7 +68,7 @@ function HeroCopy({ t, guarantees }: { t: ReturnType<typeof useTranslations>; gu
             <ArrowRight size={17} strokeWidth={2.4} />
           </a>
         </Button>
-        <Button asChild variant="ghost" size="xl">
+        <Button asChild variant="ghost" size="xl" className={styles.secondary}>
           <a href="#posicoes">{t('secondary')}</a>
         </Button>
       </div>
