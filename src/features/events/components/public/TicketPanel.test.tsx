@@ -399,3 +399,37 @@ describe('TicketPanel — per-product ownership', () => {
     expect(screen.getByRole('link', { name: 'inCartGoToCheckout' })).toHaveAttribute('href', '/checkout');
   });
 });
+
+describe('TicketPanel purchase buttons while pending', () => {
+  it('marks only the buy button busy and disabled while it adds to cart', async () => {
+    state.auth = { isLoggedIn: true, user: { id: 'u-1' } };
+    renderPanel([PAID]);
+
+    await userEvent.click(screen.getByRole('button', { name: 'buyTicket' }));
+
+    const buy = screen.getByRole('button', { name: 'adding' });
+    expect(buy).toHaveAttribute('aria-busy', 'true');
+    expect(buy).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'addToCart' })).not.toHaveAttribute('aria-busy');
+  });
+
+  it('marks only the cart button busy and disabled while it adds to cart', async () => {
+    state.auth = { isLoggedIn: true, user: { id: 'u-1' } };
+    renderPanel([PAID]);
+
+    await userEvent.click(screen.getByRole('button', { name: 'addToCart' }));
+
+    const cart = screen.getByRole('button', { name: 'adding' });
+    expect(cart).toHaveAttribute('aria-busy', 'true');
+    expect(cart).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'buyTicket' })).not.toHaveAttribute('aria-busy');
+  });
+
+  it('keeps a sold-out buy button disabled and not busy', () => {
+    renderPanel([makeTicket({ id: 'tp-pro', name: 'Pro', price: 39.9, capabilities: ['LIVE_VIEW'], soldOut: true })]);
+
+    const soldOut = screen.getByRole('button', { name: 'soldOut' });
+    expect(soldOut).toBeDisabled();
+    expect(soldOut).not.toHaveAttribute('aria-busy');
+  });
+});
