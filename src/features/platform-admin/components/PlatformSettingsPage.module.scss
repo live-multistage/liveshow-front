@@ -64,8 +64,9 @@ $red-strong: #ef4444;
   color: #fff;
   background: $red-strong;
   border: none;
-  border-radius: 7px;
-  padding: 7px 12px;
+  border-radius: 999px;
+  height: 2rem;
+  padding: 0 0.75rem;
   cursor: pointer;
 
   &:disabled { opacity: .6; cursor: default; }
