@@ -419,6 +419,14 @@
   width: 100%;
 }
 
+// While disabled this button tells the applicant what is missing, so its label
+// has to stay readable: the Button's own faded pink would hide it.
+.submitArea .submit:disabled {
+  background: $bg-hover;
+  color: $text-secondary;
+  opacity: 1;
+}
+
 .trust {
   display: flex;
   flex-wrap: wrap;

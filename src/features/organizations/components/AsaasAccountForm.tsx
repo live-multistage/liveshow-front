@@ -238,7 +238,7 @@ export function AsaasAccountForm({ isPending, error, onSubmit, onCancel }: Props
       </div>
 
       <div className={styles.actions}>
-        <Button type="button" variant="outline" onClick={onCancel}>
+        <Button type="button" variant="outline" size="lg" onClick={onCancel}>
           {t('asaas.cancelButton')}
         </Button>
         <Button type="submit" size="lg" loading={isPending} disabled={isPending}>
