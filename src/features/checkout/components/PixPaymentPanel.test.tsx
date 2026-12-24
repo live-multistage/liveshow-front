@@ -88,6 +88,15 @@ describe('PixPaymentPanel', () => {
     expect(screen.queryByText('Abra o app do seu banco')).not.toBeInTheDocument();
   });
 
+  it('keeps the same copy button element when it switches to copied', async () => {
+    renderPanel({ kind: 'ready', action: actionExpiringIn(10 * 60_000) });
+
+    const copy = screen.getByRole('button', { name: 'Copiar código Pix' });
+    await userEvent.click(copy);
+
+    expect(await screen.findByRole('button', { name: 'Código copiado' })).toBe(copy);
+  });
+
   it('says so when the clipboard refuses the copy', async () => {
     mockClipboard(vi.fn().mockRejectedValue(new Error('denied')));
     renderPanel({ kind: 'ready', action: actionExpiringIn(10 * 60_000) });

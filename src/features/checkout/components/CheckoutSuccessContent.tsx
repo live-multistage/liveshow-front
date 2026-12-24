@@ -3,6 +3,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { Button } from '@live-show/design-system';
 import { CheckCircle2, Clock, Ticket, ArrowRight, Compass, XCircle } from 'lucide-react';
 import { formatPrice } from '@/features/events';
 import { AdBanner } from '@/features/advertisements';
@@ -83,9 +84,9 @@ function ConfirmingPayment({ pollingExpired }: { pollingExpired: boolean }) {
         </>
       )}
       <div className={resultStyles.actions}>
-        <Link href="/tickets" className={resultStyles.secondary}>
-          Ver meus ingressos
-        </Link>
+        <Button asChild size="xl" variant="outline">
+          <Link href="/tickets">Ver meus ingressos</Link>
+        </Button>
       </div>
     </ResultCard>
   );
@@ -96,12 +97,12 @@ function PaymentNotCompleted({ title, desc }: { title: string; desc: string }) {
     <ResultCard icon={<XCircle size={40} />} iconClass={resultStyles.iconFailed} title={title}>
       <p className={resultStyles.desc}>{desc}</p>
       <div className={resultStyles.actions}>
-        <Link href="/checkout" className={resultStyles.primary}>
-          Voltar ao checkout
-        </Link>
-        <Link href="/events" className={resultStyles.secondary}>
-          Explorar eventos
-        </Link>
+        <Button asChild size="xl">
+          <Link href="/checkout">Voltar ao checkout</Link>
+        </Button>
+        <Button asChild size="xl" variant="outline">
+          <Link href="/events">Explorar eventos</Link>
+        </Button>
       </div>
     </ResultCard>
   );
@@ -114,12 +115,12 @@ function OrderUnverifiable() {
         Confira em Meus ingressos se a compra foi concluída. Se o pagamento foi aprovado, seus ingressos estarão lá.
       </p>
       <div className={resultStyles.actions}>
-        <Link href="/tickets" className={resultStyles.primary}>
-          Ver meus ingressos
-        </Link>
-        <Link href="/checkout" className={resultStyles.secondary}>
-          Voltar ao checkout
-        </Link>
+        <Button asChild size="xl">
+          <Link href="/tickets">Ver meus ingressos</Link>
+        </Button>
+        <Button asChild size="xl" variant="outline">
+          <Link href="/checkout">Voltar ao checkout</Link>
+        </Button>
       </div>
     </ResultCard>
   );
@@ -192,15 +193,19 @@ function PaidOrder({ order }: { order: OrderView }) {
 
         {/* CTAs */}
         <div className={styles.actions}>
-          <Link href="/tickets" className={styles.primaryBtn}>
-            <Ticket size={15} />
-            VER MEUS INGRESSOS
-            <ArrowRight size={14} />
-          </Link>
-          <Link href="/events" className={styles.secondaryBtn}>
-            <Compass size={14} />
-            Explorar eventos
-          </Link>
+          <Button asChild size="xl">
+            <Link href="/tickets">
+              <Ticket size={15} />
+              VER MEUS INGRESSOS
+              <ArrowRight size={14} />
+            </Link>
+          </Button>
+          <Button asChild size="xl" variant="outline">
+            <Link href="/events">
+              <Compass size={14} />
+              Explorar eventos
+            </Link>
+          </Button>
         </div>
       </div>
     </div>

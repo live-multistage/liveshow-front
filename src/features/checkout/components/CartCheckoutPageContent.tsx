@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { Button } from '@live-show/design-system';
 import { useQueryClient } from '@tanstack/react-query';
 import { Shield, AlertCircle, AlertTriangle, Globe } from 'lucide-react';
 import { formatPrice } from '@/features/events/utils/event-formatters';
@@ -305,9 +306,11 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
         <div className={styles.error}>
           <AlertCircle size={32} />
           <p>{t('emptyCart')}</p>
-          <Link href="/events" className={styles.backBtn}>
-            Explorar eventos
-          </Link>
+          <Button asChild size="xl">
+            <Link href="/events">
+              Explorar eventos
+            </Link>
+          </Button>
         </div>
       </CheckoutPageFrame>
     );
@@ -335,10 +338,10 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
                     <p>{payError.message}</p>
                   </div>
                   {internationalCard && (
-                    <button type="button" className={styles.ghostButton} onClick={() => selectMethod(internationalCard.id)}>
+                    <Button type="button" variant="outline" size="lg" onClick={() => selectMethod(internationalCard.id)}>
                       <Globe size={16} aria-hidden />
                       {t('payInternational')}
-                    </button>
+                    </Button>
                   )}
                 </div>
               ) : (
@@ -396,14 +399,16 @@ export function CartCheckoutPageContent({ couponsEnabled = true, fiscalEnabled =
                 <span>{t('total')}</span>
                 <strong>{formatPrice(payableTotal, currency)}</strong>
               </div>
-              <button
+              <Button
+                size="xl"
                 className={styles.payBtn}
                 onClick={handlePay}
+                loading={submitting}
                 disabled={payDisabled}
                 aria-busy={submitting}
               >
                 {payLabel}
-              </button>
+              </Button>
               <p className={styles.secure}>
                 <Shield size={13} aria-hidden />
                 {t('secureNotice')}
