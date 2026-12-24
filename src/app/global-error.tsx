@@ -27,7 +27,7 @@ export default function GlobalError({ error, reset }: { error: Error; reset: () 
           {requestId ? <p style={{ fontFamily: 'monospace', fontSize: '0.75rem' }}>ID: {requestId}</p> : null}
           <button
             onClick={reset}
-            style={{ background: '#FF2E9E', color: '#0A0A0B', borderRadius: '999px', height: '40px', border: 'none' }}
+            style={{ background: '#FF2E9E', color: '#0A0A0B', borderRadius: '999px', height: '40px', padding: '0 20px', border: 'none' }}
           >
             Try again
           </button>
