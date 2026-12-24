@@ -106,33 +106,4 @@
 }
 
 .ghost,
-.primary {
-  height: 48px;
-  padding: 0 22px;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
 
-  &:disabled {
-    cursor: not-allowed;
-    opacity: .6;
-  }
-
-  &:focus-visible {
-    outline: 2px solid $action;
-    outline-offset: 2px;
-  }
-}
-
-.ghost {
-  border: 1px solid rgba(255, 255, 255, .16);
-  background: transparent;
-  color: $text-primary;
-}
-
-.primary {
-  border: 0;
-  background: $action;
-  color: $ink;
-}

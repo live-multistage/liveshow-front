@@ -29,7 +29,8 @@
   margin: 18px 0 0;
 }
 
-.resend {
+// Scoped under .body so it beats the link variant's padding (same specificity otherwise).
+.body .resend {
   align-self: flex-start;
   padding: 0;
 }

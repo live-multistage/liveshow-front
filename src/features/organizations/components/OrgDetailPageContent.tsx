@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { UserPlus, Trash2, Crown, Shield, User, Music, ArrowLeft, Search } from 'lucide-react';
 import Link from 'next/link';
+import { Button } from '@live-show/design-system';
 import { useOrgMembersQuery } from '../queries/get-members';
 import { useAddMemberMutation } from '../mutations/add-member.mutation';
 import { useRemoveMemberMutation } from '../mutations/remove-member.mutation';
@@ -114,13 +115,15 @@ export function OrgDetailPageContent({ org, currentUserId }: Props) {
                 {new Date(member.joinedAt).toLocaleDateString('pt-BR')}
               </span>
               {canManage && member.role !== 'OWNER' && (
-                <button
+                <Button
+                  variant="ghost"
+                  size="icon"
                   className={styles.removeBtn}
                   onClick={() => removeMutation.mutate(member.userId)}
                   disabled={removeMutation.isPending}
                 >
                   <Trash2 size={14} />
-                </button>
+                </Button>
               )}
             </div>
           ))}
@@ -139,10 +142,10 @@ export function OrgDetailPageContent({ org, currentUserId }: Props) {
                 onChange={(e) => { setSearchEmail(e.target.value); setSearchResult(null); setSearchError(''); }}
                 onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
               />
-              <button className={styles.searchBtn} onClick={handleSearch} disabled={searching}>
+              <Button variant="outline" onClick={handleSearch} disabled={searching}>
                 <Search size={14} />
                 {searching ? t('searching') : t('searchBtn')}
-              </button>
+              </Button>
             </div>
 
             {searchError && <p className={styles.error}>{searchError}</p>}
@@ -166,14 +169,10 @@ export function OrgDetailPageContent({ org, currentUserId }: Props) {
                     <option value="VIEWER">{t('roleVIEWER')}</option>
                     <option value="ADMIN">{t('roleADMIN')}</option>
                   </select>
-                  <button
-                    className={styles.addBtn}
-                    onClick={handleAdd}
-                    disabled={addMutation.isPending}
-                  >
+                  <Button onClick={handleAdd} disabled={addMutation.isPending}>
                     <UserPlus size={14} />
                     {addMutation.isPending ? t('adding') : t('addBtn')}
-                  </button>
+                  </Button>
                 </div>
                 {addError && <p className={styles.error}>{addError}</p>}
               </div>

@@ -159,7 +159,7 @@ function TaxDocumentForm({
       {error && <PayoutAlert>{t(payoutErrorKey(error))}</PayoutAlert>}
 
       <div className={styles.actions}>
-        <Button type="submit" disabled={isPending}>
+        <Button type="submit" size="lg" disabled={isPending}>
           {t('taxDocumentSave')}
         </Button>
       </div>

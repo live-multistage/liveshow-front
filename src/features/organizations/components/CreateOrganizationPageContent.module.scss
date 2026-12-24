@@ -13,18 +13,13 @@
   gap: 0.75rem;
 }
 
-.back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  background: none;
-  border: none;
+// Scoped under .header so it beats the ghost variant's colour, padding and height.
+.header .back {
   color: $text-secondary;
   font-size: 0.8rem;
   font-weight: 500;
-  cursor: pointer;
+  height: auto;
   padding: 0;
-  transition: color 0.15s;
   width: fit-content;
 
   &:hover { color: $text-primary; }

@@ -228,6 +228,32 @@ describe('LedgerBalanceSection', () => {
     buttons.forEach((button) => expect(button).toBeDisabled());
   });
 
+  it('marks the confirm withdraw action busy while the withdrawal is pending', async () => {
+    const user = userEvent.setup();
+    mockedLedger.mockReturnValue({
+      data: ledger,
+      isLoading: false,
+      isError: false,
+    } as ReturnType<typeof useOrganizationLedger>);
+    const mutate = vi.fn();
+    mockedWithdraw.mockReturnValue({ mutate, isPending: false } as unknown as ReturnType<
+      typeof useWithdrawLedgerBalance
+    >);
+
+    const { rerender } = render(<LedgerBalanceSection orgId="org-1" />);
+    await user.click(screen.getAllByText('withdrawButton')[0]);
+    const dialog = await screen.findByRole('dialog');
+
+    mockedWithdraw.mockReturnValue({ mutate, isPending: true } as unknown as ReturnType<
+      typeof useWithdrawLedgerBalance
+    >);
+    rerender(<LedgerBalanceSection orgId="org-1" />);
+
+    const confirm = within(dialog).getByText('withdrawing').closest('button');
+    expect(confirm).toHaveAttribute('aria-busy', 'true');
+    expect(confirm).toBeDisabled();
+  });
+
   describe('settlement hold', () => {
     const AVAILABLE = 400;
     const PENDING = 600;

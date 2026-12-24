@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Button } from '@live-show/design-system';
 import { z } from 'zod';
 import { useCreateOrganizationMutation } from '../mutations/create-organization.mutation';
 import type { OrganizationResponse } from '../types/organization.types';
@@ -72,9 +73,9 @@ export function CreateOrganizationForm({ onSuccess }: Props) {
       )}
 
       <div className={styles.actions}>
-        <button type="submit" className={styles.submit} disabled={mutation.isPending}>
+        <Button type="submit" size="lg" loading={mutation.isPending} disabled={mutation.isPending}>
           {mutation.isPending ? t('creating') : t('createBtn')}
-        </button>
+        </Button>
       </div>
     </form>
   );

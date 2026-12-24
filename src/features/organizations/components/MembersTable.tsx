@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { Button } from '@live-show/design-system';
 import { Crown, Shield, Calendar, Eye, ScanLine } from 'lucide-react';
 import type { OrganizationMemberResponse, OrganizationRole } from '../types/organization.types';
 import { MemberRoleSelector } from './MemberRoleSelector';
@@ -81,13 +82,15 @@ export function MembersTable({
                   />
                 )}
                 {onRemove && (
-                  <button
+                  <Button
+                    variant="ghost"
+                    size="sm"
                     className={styles.removeBtn}
                     onClick={() => onRemove(member.id)}
                     disabled={isRemoving}
                   >
                     Remover
-                  </button>
+                  </Button>
                 )}
               </div>
             )}

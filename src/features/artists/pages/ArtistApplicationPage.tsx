@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { Button } from '@live-show/design-system';
 import { ArrowRight, Check, CheckCircle2, X } from 'lucide-react';
 import { useAuth } from '@/features/account/hooks/use-auth';
 import { useCreateArtistApplication } from '../hooks/use-create-artist-application';
@@ -58,10 +59,12 @@ export function ArtistApplicationContent() {
             aprovação.
           </p>
           <div className={styles.gateActions}>
-            <Link href={REGISTER_HREF} className={styles.primaryLink}>
-              Criar conta e continuar
-              <ArrowRight size={16} />
-            </Link>
+            <Button asChild size="lg">
+              <Link href={REGISTER_HREF}>
+                Criar conta e continuar
+                <ArrowRight size={16} />
+              </Link>
+            </Button>
             <Link href={LOGIN_HREF} className={styles.secondaryLink}>
               Já tenho conta →
             </Link>
@@ -167,8 +170,9 @@ export function ArtistApplicationContent() {
                 Vamos analisar e responder por e-mail. Enquanto isso, prepare fotos e um pouco
                 de material do seu trabalho para o seu perfil.
               </p>
-              <button
+              <Button
                 type="button"
+                variant="outline"
                 className={styles.resetButton}
                 onClick={() => {
                   setSubmitted(false);
@@ -179,7 +183,7 @@ export function ArtistApplicationContent() {
                 }}
               >
                 Enviar outra candidatura
-              </button>
+              </Button>
             </div>
           ) : (
             <form className={styles.card} onSubmit={handleSubmit}>
@@ -271,10 +275,10 @@ export function ArtistApplicationContent() {
               {mutation.error && <p className={styles.error}>{mutation.error.message}</p>}
 
               <div className={styles.submitArea}>
-                <button type="submit" className={styles.submit} disabled={!canSubmit}>
+                <Button type="submit" size="lg" className={styles.submit} disabled={!canSubmit}>
                   {canSubmit ? 'Enviar candidatura' : 'Preencha os campos obrigatórios'}
                   {canSubmit && <ArrowRight size={18} />}
-                </button>
+                </Button>
                 <div className={styles.trust}>
                   {TRUST_CHIPS.map((chip) => (
                     <span key={chip} className={styles.trustChip}>

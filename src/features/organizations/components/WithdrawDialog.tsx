@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { Clock, Info, LoaderCircle } from 'lucide-react';
+import { Clock, Info } from 'lucide-react';
 import {
   Button,
   Dialog,
@@ -126,8 +126,7 @@ export function WithdrawDialog({ orgId, available, destination, onClose }: Props
           <Button variant="outline" onClick={onClose} disabled={withdraw.isPending}>
             {t('payoutCancel')}
           </Button>
-          <Button onClick={confirm} disabled={withdraw.isPending || confirmBlocked}>
-            {withdraw.isPending && <LoaderCircle size={16} aria-hidden className={styles.spin} />}
+          <Button onClick={confirm} loading={withdraw.isPending} disabled={withdraw.isPending || confirmBlocked}>
             {withdraw.isPending ? t('withdrawSending') : t('withdrawConfirmAction')}
           </Button>
         </DialogFooter>

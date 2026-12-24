@@ -39,19 +39,6 @@
   margin: 0;
 }
 
-.closeBtn {
-  background: none;
-  border: none;
-  color: $text-muted;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  padding: 0.25rem;
-  border-radius: 4px;
-  transition: color 0.15s;
-
-  &:hover { color: $text-primary; }
-}
 
 .form {
   display: flex;
@@ -107,32 +94,4 @@
   gap: 0.5rem;
   justify-content: flex-end;
   padding-top: 0.25rem;
-}
-
-.cancelBtn {
-  background: none;
-  border: 1px solid $border;
-  color: $text-secondary;
-  border-radius: 6px;
-  padding: 0.5rem 1rem;
-  font-size: 0.875rem;
-  cursor: pointer;
-  transition: border-color 0.15s, color 0.15s;
-
-  &:hover { border-color: $text-secondary; color: $text-primary; }
-}
-
-.submitBtn {
-  background-color: $action;
-  color: $text-primary;
-  border: none;
-  border-radius: 6px;
-  padding: 0.5rem 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: opacity 0.15s;
-
-  &:hover:not(:disabled) { opacity: 0.88; }
-  &:disabled { opacity: 0.5; cursor: not-allowed; }
 }

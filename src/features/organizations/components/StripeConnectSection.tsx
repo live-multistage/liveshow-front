@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { ExternalLink, CheckCircle2, Clock, AlertCircle } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { useStripeStatus } from '../hooks/use-stripe-status';
 import { useInitiateStripeConnect } from '../hooks/use-initiate-stripe-connect';
 import { requirementLabel, disabledReasonLabel } from '../utils/stripe-requirements';
@@ -45,14 +46,15 @@ export function StripeConnectSection({ orgId }: Props) {
         {connectMutation.error && (
           <p className={styles.error}>{connectMutation.error.message}</p>
         )}
-        <button
+        <Button
           className={styles.btn}
           onClick={handleConnect}
+          loading={connectMutation.isPending}
           disabled={connectMutation.isPending}
         >
           <ExternalLink size={14} />
           {connectMutation.isPending ? 'Redirecionando...' : 'Conectar Stripe'}
-        </button>
+        </Button>
       </div>
     );
   }
@@ -96,14 +98,15 @@ export function StripeConnectSection({ orgId }: Props) {
         {connectMutation.error && (
           <p className={styles.error}>{connectMutation.error.message}</p>
         )}
-        <button
+        <Button
           className={styles.btn}
           onClick={handleConnect}
+          loading={connectMutation.isPending}
           disabled={connectMutation.isPending}
         >
           <ExternalLink size={14} />
           {connectMutation.isPending ? 'Redirecionando...' : 'Continuar configuração'}
-        </button>
+        </Button>
       </div>
     );
   }

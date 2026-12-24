@@ -96,37 +96,8 @@
   }
 }
 
-.primary,
-.ghost {
-  display: inline-flex;
-  align-items: center;
+.cta {
   align-self: flex-start;
-  gap: 8px;
-  height: 48px;
-  padding: 0 22px;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-
-  &:focus-visible {
-    outline: 2px solid $action;
-    outline-offset: 2px;
-  }
-}
-
-.primary {
-  border: 0;
-  background: $action;
-  color: $ink;
-  box-shadow: 0 10px 30px rgba(255, 46, 158, .25);
-}
-
-.ghost {
-  border: 1px solid rgba(255, 255, 255, .16);
-  background: transparent;
-  color: $text-primary;
 }
 
 .state {

@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { ChevronDown, Globe, Wallet, X } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { useAuth } from '@/features/account';
 import { OrganizationHeader } from '../components/OrganizationHeader';
 import { OrganizationForm } from '../components/OrganizationForm';
@@ -111,13 +112,14 @@ export function SettingsPage({ organizationId }: Props) {
                     ? t('stripeConnected')
                     : t('stripeLinkExpired')}
                 </span>
-                <button
-                  className={styles.bannerClose}
+                <Button
+                  variant="ghost"
+                  size="icon"
                   onClick={() => setStripeBanner(null)}
                   aria-label={t('close')}
                 >
                   <X size={14} />
-                </button>
+                </Button>
               </div>
             )}
             <div className={styles.receipts} data-testid="receipts">

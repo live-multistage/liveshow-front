@@ -185,6 +185,7 @@ export function LedgerBalanceSection({ orgId }: Props) {
                   size="sm"
                   className={styles.withdrawButton}
                   onClick={() => setWithdrawCurrency(b.currency)}
+                  loading={pendingRow === b.currency}
                   disabled={withdraw.isPending}
                 >
                   {pendingRow === b.currency ? t('withdrawing') : t('withdrawButton')}
@@ -293,7 +294,7 @@ export function LedgerBalanceSection({ orgId }: Props) {
             <Button variant="outline" onClick={closeDialog} disabled={withdraw.isPending}>
               {t('withdrawConfirmCancel')}
             </Button>
-            <Button onClick={confirmWithdraw} disabled={withdraw.isPending}>
+            <Button onClick={confirmWithdraw} loading={withdraw.isPending} disabled={withdraw.isPending}>
               {withdraw.isPending ? t('withdrawing') : t('withdrawConfirmAction')}
             </Button>
           </DialogFooter>

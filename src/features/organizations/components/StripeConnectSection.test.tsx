@@ -157,3 +157,24 @@ describe('StripeConnectSection requirements panel', () => {
     expect(screen.getByText('Continuar configuração')).toBeInTheDocument();
   });
 });
+
+describe('StripeConnectSection redirect feedback', () => {
+  it('marks the connect button busy and disabled while the redirect is pending', () => {
+    mockedStatus.mockReturnValue({
+      data: statusWith({ hasAccount: false }),
+      isLoading: false,
+      isError: false,
+    } as ReturnType<typeof useStripeStatus>);
+    mockedConnect.mockReturnValue({
+      mutate: vi.fn(),
+      isPending: true,
+      error: null,
+    } as unknown as ReturnType<typeof useInitiateStripeConnect>);
+
+    render(<StripeConnectSection orgId="org-1" />);
+
+    const connect = screen.getByRole('button', { name: 'Redirecionando...' });
+    expect(connect).toHaveAttribute('aria-busy', 'true');
+    expect(connect).toBeDisabled();
+  });
+});

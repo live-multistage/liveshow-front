@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { X } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { inviteMemberSchema, type InviteMemberValues } from '../schemas/invite-member.schema';
 import { MemberRoleSelector } from './MemberRoleSelector';
 import type { OrganizationRole } from '../types/organization.types';
@@ -44,9 +45,9 @@ export function InviteMemberModal({ isOpen, onClose, onInvite, isPending, error 
       <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
         <div className={styles.header}>
           <h2 className={styles.title}>Convidar Membro</h2>
-          <button className={styles.closeBtn} onClick={handleClose}>
+          <Button variant="ghost" size="icon" onClick={handleClose}>
             <X size={18} />
-          </button>
+          </Button>
         </div>
 
         <form
@@ -79,12 +80,12 @@ export function InviteMemberModal({ isOpen, onClose, onInvite, isPending, error 
           {error && <p className={`${styles.error} ${styles.globalError}`}>{error}</p>}
 
           <div className={styles.actions}>
-            <button type="button" className={styles.cancelBtn} onClick={handleClose}>
+            <Button type="button" variant="outline" size="lg" onClick={handleClose}>
               Cancelar
-            </button>
-            <button type="submit" className={styles.submitBtn} disabled={isPending}>
+            </Button>
+            <Button type="submit" size="lg" loading={isPending} disabled={isPending}>
               {isPending ? 'Enviando...' : 'Enviar Convite'}
-            </button>
+            </Button>
           </div>
         </form>
       </div>

@@ -67,6 +67,7 @@ export function FundingBalanceList({
                 variant="outline"
                 size="sm"
                 onClick={() => onWithdrawStripe(stripeRow.currency)}
+                loading={withdrawingCurrency === stripeRow.currency}
                 disabled={isWithdrawing}
               >
                 {withdrawingCurrency === stripeRow.currency ? t('withdrawing') : t('withdrawButton')}

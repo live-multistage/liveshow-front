@@ -5,6 +5,7 @@ import { Controller, useForm, type FieldPath } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
 import { AlertCircle } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import type { CreateAsaasSubaccountRequest } from '@live-show/api-contracts';
 import type { AppError } from '@/lib/http/errors';
 import {
@@ -237,12 +238,12 @@ export function AsaasAccountForm({ isPending, error, onSubmit, onCancel }: Props
       </div>
 
       <div className={styles.actions}>
-        <button type="button" className={styles.ghost} onClick={onCancel}>
+        <Button type="button" variant="outline" onClick={onCancel}>
           {t('asaas.cancelButton')}
-        </button>
-        <button type="submit" className={styles.primary} disabled={isPending}>
+        </Button>
+        <Button type="submit" size="lg" loading={isPending} disabled={isPending}>
           {isPending ? t('asaas.submitting') : t('asaas.submitButton')}
-        </button>
+        </Button>
       </div>
     </form>
   );

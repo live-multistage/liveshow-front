@@ -81,6 +81,7 @@ export function OrganizationImagesSection({ organization, canManage }: Props) {
                 type="button"
                 variant="outline"
                 size="sm"
+                loading={pendingKind === slot.kind}
                 disabled={pendingKind !== undefined}
                 onClick={() => inputRefs[slot.kind].current?.click()}
               >

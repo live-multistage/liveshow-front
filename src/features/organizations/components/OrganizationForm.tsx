@@ -2,6 +2,7 @@
 
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Button } from '@live-show/design-system';
 import {
   createOrganizationSchema,
   type CreateOrganizationValues,
@@ -70,9 +71,9 @@ export function OrganizationForm({
       {error && <p className={`${styles.error} ${styles.globalError}`}>{error}</p>}
 
       <div className={styles.actions}>
-        <button type="submit" className={styles.submit} disabled={isPending}>
+        <Button type="submit" size="lg" loading={isPending} disabled={isPending}>
           {isPending ? 'Salvando...' : submitLabel}
-        </button>
+        </Button>
       </div>
     </form>
   );

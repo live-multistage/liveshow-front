@@ -48,32 +48,3 @@
   justify-content: flex-end;
   padding-top: 0.25rem;
 }
-
-.cancelBtn {
-  background: none;
-  border: 1px solid $border;
-  color: $text-secondary;
-  border-radius: 6px;
-  padding: 0.5rem 1rem;
-  font-size: 0.875rem;
-  cursor: pointer;
-  transition: border-color 0.15s, color 0.15s;
-
-  &:hover:not(:disabled) { border-color: $text-secondary; color: $text-primary; }
-  &:disabled { opacity: 0.5; cursor: not-allowed; }
-}
-
-.confirmBtn {
-  background-color: $error;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  padding: 0.5rem 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: opacity 0.15s;
-
-  &:hover:not(:disabled) { opacity: 0.88; }
-  &:disabled { opacity: 0.5; cursor: not-allowed; }
-}

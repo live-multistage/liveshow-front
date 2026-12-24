@@ -121,6 +121,13 @@ describe('WithdrawDialog', () => {
     expect(screen.getByRole('button', { name: 'withdrawSending' })).toBeDisabled();
   });
 
+  it('marks the confirm button busy while the withdraw is sent', () => {
+    givenWithdraw({ isPending: true });
+    renderDialog();
+
+    expect(screen.getByRole('button', { name: 'withdrawSending' })).toHaveAttribute('aria-busy', 'true');
+  });
+
   it('closes and shows the sending toast when the API answers APPROVED', async () => {
     const user = userEvent.setup();
     givenWithdraw({

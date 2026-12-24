@@ -201,19 +201,12 @@
   flex: 1;
 }
 
-.removeSocial {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+// Outlined row action: scoped under .socialRow so the border and red hover beat the ghost variant.
+.socialRow .removeSocial {
   width: 32px;
   height: 32px;
-  flex-shrink: 0;
-  background: transparent;
   border: 1px solid $border;
-  border-radius: 6px;
   color: $text-muted;
-  cursor: pointer;
-  transition: color 0.15s, border-color 0.15s;
 
   &:hover {
     color: $error;

@@ -54,4 +54,21 @@ describe('FundingBalanceList Stripe rows', () => {
 
     expect(onWithdrawStripe).toHaveBeenCalledWith('USD');
   });
+
+  it('marks the withdraw button of the pending row busy and disabled', () => {
+    render(
+      <FundingBalanceList
+        orgId="org-1"
+        rows={[stripeRow({ currency: 'BRL' })]}
+        stripeReady
+        withdrawingCurrency="BRL"
+        isWithdrawing
+        onWithdrawStripe={vi.fn()}
+      />,
+    );
+
+    const pending = screen.getByRole('button', { name: 'withdrawing' });
+    expect(pending).toHaveAttribute('aria-busy', 'true');
+    expect(pending).toBeDisabled();
+  });
 });
