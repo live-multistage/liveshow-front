@@ -58,12 +58,14 @@
   }
 }
 
-// Icon + label, for the event detail page.
+// Icon + label, for the event detail page. Same box as the design-system sm
+// button, since it sits beside one.
 .inline {
-  border-radius: 8px;
-  padding: 8px 14px;
+  height: 2rem;
+  border-radius: $radius-btn;
+  padding: 0 0.75rem;
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--foreground);
   border: 1px solid var(--border);
 

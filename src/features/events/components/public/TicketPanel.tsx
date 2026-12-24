@@ -231,7 +231,7 @@ export function TicketPanel({ event, tickets }: Props) {
               });
             }}
           >
-            <Tv2 size={16} />
+            {!claimFreeTicket.isPending && <Tv2 size={16} />}
             {claimFreeTicket.isPending ? t('adding') : t('watch')}
           </Button>
           <p className={styles.totalNote}>{t('validFor')}</p>
