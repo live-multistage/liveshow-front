@@ -217,6 +217,15 @@ $popover-bg: #141417;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
+.sbHead .sbNew {
+  gap: 4px;
+  margin-right: -4px;
+  padding: 4px 6px;
+  font-size: 12px;
+
+  :global(svg) { width: 12px; height: 12px; }
+}
+
 .sbTitle {
   font-family: $mono;
   font-size: 11px;

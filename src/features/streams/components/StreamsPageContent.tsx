@@ -232,7 +232,7 @@ export function StreamsPageContent() {
               <div className={guided.sbHead}>
                 <span className={guided.sbTitle}>{t('sidebarTitle')} · {orderedStreams.length}</span>
                 {!isChannel && orderedStreams.length > 0 && !creating && (
-                  <Button type="button" variant="link" onClick={() => setCreating(true)}>
+                  <Button type="button" variant="link" className={guided.sbNew} onClick={() => setCreating(true)}>
                     <Plus size={12} aria-hidden /> {t('newStream')}
                   </Button>
                 )}
