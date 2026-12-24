@@ -111,7 +111,7 @@ export function ForgotPasswordForm() {
 
                 {error && <p className={styles.errorBanner} role="alert">{t('errors.GENERIC')}</p>}
 
-                <Button type="submit" disabled={isPending || !hydrated} className={styles.submit}>
+                <Button type="submit" size="xl" loading={isPending} disabled={isPending || !hydrated} className={styles.submit}>
                   {t('submit')}
                   <ArrowIcon />
                 </Button>

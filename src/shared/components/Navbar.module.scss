@@ -260,31 +260,10 @@
 }
 
 // ─── Auth buttons ─────────────────────────────────────────────
-.loginLink {
+// Entrar/Cadastrar: the Button's own display would beat a plain class, so the
+// visibility rule is scoped under .actions to win without !important.
+.actions .authBtn {
   display: none;
-  color: $muted;
-  font-size: 0.875rem;
-  padding: 0.5rem 0.75rem;
-  text-decoration: none;
-  transition: color 0.15s;
-
-  &:hover { color: $text-primary; }
-
-  @media (min-width: $sm) { display: inline-flex; }
-}
-
-.registerBtn {
-  display: none;
-  background-color: $action;
-  color: $text-primary;
-  padding: 0.5rem 1rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  text-decoration: none;
-  border-radius: 8px;
-  transition: background-color 0.15s;
-
-  &:hover { background-color: darken($action, 8%); }
 
   @media (min-width: $sm) { display: inline-flex; }
 }
@@ -372,10 +351,7 @@
   &:hover { opacity: 0.8; }
 }
 
-.mobileRegister {
-  color: $action;
-  font-size: 0.875rem;
-  padding: 0.75rem 0;
-  font-weight: 600;
-  text-decoration: none;
+.mobileAuthBtn {
+  width: 100%;
+  margin-top: 0.75rem;
 }

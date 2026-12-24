@@ -110,7 +110,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
 
         {serverErrorMessage && <p className={styles.errorBanner}>{serverErrorMessage}</p>}
 
-        <Button type="submit" disabled={isPending || !hydrated} className={styles.btnSubmit}>
+        <Button type="submit" size="xl" loading={isPending} disabled={isPending || !hydrated} className={styles.btnSubmit}>
           {t('submit')}
         </Button>
       </form>

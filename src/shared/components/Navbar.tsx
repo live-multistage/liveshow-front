@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { Menu, X, ShoppingCart } from 'lucide-react';
-import { Logo } from '@live-show/design-system';
+import { Button, Logo } from '@live-show/design-system';
 import { useTranslations } from 'next-intl';
 import { useAuth } from '@/features/account/hooks/use-auth';
 import { useAuthCheck } from '@/features/account/hooks/use-auth-check';
@@ -85,8 +85,12 @@ export function Navbar() {
             <NavbarUserActions user={user} canAccessDashboard={canAccessDashboard} logout={logout} />
           ) : (
             <>
-              <Link href={`/login?redirect=${encodeURIComponent(pathname)}`} className={styles.loginLink}>{t('login')}</Link>
-              <Link href={`/register?redirect=${encodeURIComponent(pathname)}`} className={styles.registerBtn}>{t('register')}</Link>
+              <Button asChild variant="ghost" className={styles.authBtn}>
+                <Link href={`/login?redirect=${encodeURIComponent(pathname)}`}>{t('login')}</Link>
+              </Button>
+              <Button asChild className={styles.authBtn}>
+                <Link href={`/register?redirect=${encodeURIComponent(pathname)}`}>{t('register')}</Link>
+              </Button>
             </>
           )}
 
@@ -135,8 +139,12 @@ export function Navbar() {
             </>
           ) : (
             <>
-              <Link href={`/login?redirect=${encodeURIComponent(pathname)}`} className={styles.mobileLink} onClick={() => setMenuOpen(false)}>{t('login')}</Link>
-              <Link href={`/register?redirect=${encodeURIComponent(pathname)}`} className={styles.mobileRegister} onClick={() => setMenuOpen(false)}>{t('register')}</Link>
+              <Button asChild variant="ghost" size="xl" className={styles.mobileAuthBtn}>
+                <Link href={`/login?redirect=${encodeURIComponent(pathname)}`} onClick={() => setMenuOpen(false)}>{t('login')}</Link>
+              </Button>
+              <Button asChild size="xl" className={styles.mobileAuthBtn}>
+                <Link href={`/register?redirect=${encodeURIComponent(pathname)}`} onClick={() => setMenuOpen(false)}>{t('register')}</Link>
+              </Button>
             </>
           )}
         </div>

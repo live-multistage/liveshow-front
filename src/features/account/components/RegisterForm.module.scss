@@ -128,13 +128,7 @@
 // ── Submit button ─────────────────────────────────────────────────
 
 .btnSubmit {
-  width: 100% !important;
-  height: 50px !important;
-  border-radius: 12px !important;
-  font-family: var(--font-space-mono), 'Space Mono', monospace !important;
-  font-size: 12px !important;
-  font-weight: 700 !important;
-  letter-spacing: .1em !important;
+  width: 100%;
   margin-top: 4px;
 }
 
@@ -179,11 +173,7 @@
 }
 
 .oauthBtn {
-  height: 48px !important;
-  border-radius: 12px !important;
-  font-family: var(--font-archivo), 'Archivo', sans-serif !important;
-  font-size: 13.5px !important;
-  font-weight: 600 !important;
+  width: 100%;
 }
 
 // ── Social consent ────────────────────────────────────────────────
