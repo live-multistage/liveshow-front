@@ -109,7 +109,7 @@
   margin-bottom: 30px;
 }
 
-// Narrower than the xl padding, so both actions fit on one line.
+// Text-like action: keeps the 18px side padding it had before the Button.
 .ctaRow .secondary {
   padding-inline: 18px;
 }
