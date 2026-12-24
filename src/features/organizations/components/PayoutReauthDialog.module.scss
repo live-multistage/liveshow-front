@@ -1,0 +1,35 @@
+@use '../../../styles/_variables' as *;
+
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-family: var(--font-space-mono), 'Space Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #8f8f97;
+
+  span[data-active='true'] {
+    color: $action;
+  }
+
+  i {
+    width: 28px;
+    height: 1px;
+    background: rgba(255, 255, 255, .18);
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 18px 0 0;
+}
+
+.resend {
+  align-self: flex-start;
+  padding: 0;
+}

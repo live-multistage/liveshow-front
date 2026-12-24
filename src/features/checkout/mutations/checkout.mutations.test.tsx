@@ -1,5 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
+const auth = { isLoggedIn: true, isLoading: false };
+vi.mock('@/features/account', () => ({ useAuth: () => auth }));
+
 vi.mock('../services/checkout.service', () => ({
   checkoutService: { getOrder: vi.fn(), getPaymentOptions: vi.fn(), getPaymentAction: vi.fn() },
 }));
@@ -76,6 +79,22 @@ describe('useOrderQuery', () => {
 });
 
 describe('usePaymentOptionsQuery', () => {
+  afterEach(() => Object.assign(auth, { isLoggedIn: true, isLoading: false }));
+
+  // Fired before the session hands over its token, the call 401s and the checkout stays Stripe-only.
+  it('waits for the session before asking, then asks once it is ready', async () => {
+    vi.mocked(checkoutService.getPaymentOptions).mockClear();
+    vi.mocked(checkoutService.getPaymentOptions).mockResolvedValue({ stripe: true, play: null, asaas: { pix: true, card: true } });
+    Object.assign(auth, { isLoggedIn: false, isLoading: true });
+    const { rerender } = renderHook(() => usePaymentOptionsQuery(), { wrapper });
+    await act(async () => {});
+    expect(checkoutService.getPaymentOptions).not.toHaveBeenCalled();
+
+    Object.assign(auth, { isLoggedIn: true, isLoading: false });
+    rerender();
+    await waitFor(() => expect(checkoutService.getPaymentOptions).toHaveBeenCalledTimes(1));
+  });
+
   it('loads the cart eligibility from the payment-options endpoint', async () => {
     const options = { stripe: true, play: null, asaas: { pix: true, card: true } };
     vi.mocked(checkoutService.getPaymentOptions).mockResolvedValueOnce(options);

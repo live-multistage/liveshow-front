@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { Wallet } from 'lucide-react';
+import { RefreshCw, Wallet } from 'lucide-react';
 import {
   Button,
   Dialog,
@@ -12,13 +12,19 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  Skeleton,
 } from '@live-show/design-system';
 import { useOrganizationLedger } from '../hooks/use-organization-ledger';
 import { useStripeStatus } from '../hooks/use-stripe-status';
 import { useWithdrawLedgerBalance, classifyWithdrawError } from '../hooks/use-withdraw-ledger-balance';
 import { formatPrice } from '@/features/events/utils/event-formatters';
-import type { OrganizationLedgerEntryType, OrganizationPayoutResult } from '../types/organization.types';
+import type {
+  OrganizationLedgerEntry,
+  OrganizationLedgerEntryType,
+  OrganizationPayoutResult,
+} from '../types/organization.types';
 import type { AppError } from '@/lib/http/errors';
+import { FundingBalanceList } from './FundingBalanceList';
 import styles from './LedgerBalanceSection.module.scss';
 
 interface Props {
@@ -34,23 +40,50 @@ const LEDGER_TYPES: readonly string[] = [
   'DISPUTE',
   'ASAAS_SPLIT',
   'ASAAS_SPLIT_REVERSAL',
+  'RESERVE_HOLD',
+  'RESERVE_RELEASE',
 ] satisfies OrganizationLedgerEntryType[];
 
 const MAX_ENTRIES = 5;
 
+// The backend writes RESERVE_HOLD with no release date and RESERVE_RELEASE at its own future
+// instant. Only the RELEASE row carries that date: until it passes, the row is not credited yet.
+function isHeldUntilRelease(entry: OrganizationLedgerEntry, now: number): boolean {
+  if (entry.type !== 'RESERVE_RELEASE' || !entry.availableAt) return false;
+  return new Date(entry.availableAt).getTime() > now;
+}
+
+function formatReleaseDate(isoDate: string, locale: string): string {
+  return new Date(isoDate).toLocaleDateString(locale, { day: 'numeric', month: 'short' });
+}
+
 export function LedgerBalanceSection({ orgId }: Props) {
   const t = useTranslations('organizations');
-  const { data: ledger, isLoading, isError } = useOrganizationLedger(orgId);
+  const locale = useLocale();
+  const { data: ledger, isLoading, isError, refetch } = useOrganizationLedger(orgId);
   const { data: stripeStatus } = useStripeStatus(orgId);
   const withdraw = useWithdrawLedgerBalance(orgId);
   const [withdrawCurrency, setWithdrawCurrency] = useState<string | null>(null);
 
   if (isLoading) {
-    return <p className={styles.loading}>{t('ledgerLoading')}</p>;
+    return (
+      <div className={styles.skeleton} role="status" aria-busy="true" aria-label={t('ledgerFundingLoading')}>
+        <Skeleton className={styles.skeletonWide} />
+        <Skeleton className={styles.skeletonNarrow} />
+      </div>
+    );
   }
 
   if (isError || !ledger) {
-    return <p className={styles.error}>{t('ledgerError')}</p>;
+    return (
+      <div className={styles.errorBox} role="alert">
+        <span>{t('ledgerFundingError')}</span>
+        <Button variant="outline" size="sm" onClick={() => refetch()}>
+          <RefreshCw size={16} aria-hidden />
+          {t('ledgerFundingRetry')}
+        </Button>
+      </div>
+    );
   }
 
   const stripeReady = Boolean(stripeStatus?.hasAccount && stripeStatus?.onboardingComplete);
@@ -60,6 +93,7 @@ export function LedgerBalanceSection({ orgId }: Props) {
   const hasDebt = ledger.balances.some((b) => b.balance < 0);
   const recentEntries = ledger.entries.slice(0, MAX_ENTRIES);
   const pendingRow = withdraw.isPending ? withdrawCurrency : null;
+  const fundingRows = ledger.fundingBalances;
 
   function closeDialog() {
     if (withdraw.isPending) return;
@@ -101,77 +135,110 @@ export function LedgerBalanceSection({ orgId }: Props) {
     });
   }
 
-  const dialogBalance = withdrawCurrency
-    ? balances.find((b) => b.currency === withdrawCurrency)
-    : undefined;
+  // The Stripe withdraw amount comes from its funding row when the ledger has one.
+  function findWithdrawBalance(currency: string) {
+    const stripeRow = fundingRows?.find((row) => row.funding === 'STRIPE' && row.currency === currency);
+    return stripeRow ?? balances.find((b) => b.currency === currency);
+  }
+
+  const dialogBalance = withdrawCurrency ? findWithdrawBalance(withdrawCurrency) : undefined;
 
   return (
     <div className={styles.container}>
-      {balances.map((b) => (
-        <div className={styles.balanceRow} key={b.currency}>
-          <span className={styles.balanceIcon}>
-            <Wallet size={18} aria-hidden />
-          </span>
-          <div className={styles.balanceInfo}>
-            <span className={styles.balanceLabel}>{t('ledgerBalanceLabel', { currency: b.currency })}</span>
-            <span className={styles.balanceValue} data-negative={b.available < 0 || undefined}>
-              {formatPrice(b.available, b.currency)}
-            </span>
-            {b.pending > 0 && (
-              <span className={styles.pendingValue}>
-                {t('ledgerPendingLabel', { amount: formatPrice(b.pending, b.currency) })}
-              </span>
-            )}
-          </div>
-          {b.available > 0 && (
-            <Button
-              variant="outline"
-              size="sm"
-              className={styles.withdrawButton}
-              onClick={() => setWithdrawCurrency(b.currency)}
-              disabled={withdraw.isPending}
-            >
-              {pendingRow === b.currency ? t('withdrawing') : t('withdrawButton')}
-            </Button>
+      {fundingRows ? (
+        <>
+          {fundingRows.length === 0 && ledger.entries.length === 0 ? (
+            <p className={styles.zeroHint}>{t('ledgerFundingEmpty')}</p>
+          ) : (
+            <FundingBalanceList
+              orgId={orgId}
+              rows={fundingRows}
+              stripeReady={stripeReady}
+              withdrawingCurrency={pendingRow}
+              isWithdrawing={withdraw.isPending}
+              onWithdrawStripe={(currency) => setWithdrawCurrency(currency)}
+            />
           )}
-        </div>
-      ))}
+          <p className={styles.footer}>{t('ledgerFundingFooter')}</p>
+        </>
+      ) : (
+        <>
+          {balances.map((b) => (
+            <div className={styles.balanceRow} key={b.currency}>
+              <span className={styles.balanceIcon}>
+                <Wallet size={18} aria-hidden />
+              </span>
+              <div className={styles.balanceInfo}>
+                <span className={styles.balanceLabel}>{t('ledgerBalanceLabel', { currency: b.currency })}</span>
+                <span className={styles.balanceValue} data-negative={b.available < 0 || undefined}>
+                  {formatPrice(b.available, b.currency)}
+                </span>
+                {b.pending > 0 && (
+                  <span className={styles.pendingValue}>
+                    {t('ledgerPendingLabel', { amount: formatPrice(b.pending, b.currency) })}
+                  </span>
+                )}
+              </div>
+              {b.available > 0 && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className={styles.withdrawButton}
+                  onClick={() => setWithdrawCurrency(b.currency)}
+                  disabled={withdraw.isPending}
+                >
+                  {pendingRow === b.currency ? t('withdrawing') : t('withdrawButton')}
+                </Button>
+              )}
+            </div>
+          ))}
 
-      {ledger.balances.length === 0 && <p className={styles.zeroHint}>{t('ledgerZeroHint')}</p>}
+          {ledger.balances.length === 0 && <p className={styles.zeroHint}>{t('ledgerZeroHint')}</p>}
 
-      {hasBalance && (
-        <p className={styles.notice} data-variant={stripeReady ? 'ready' : 'pending'}>
-          {stripeReady ? t('ledgerStripeOk') : t('ledgerStripePending')}
-        </p>
-      )}
+          {hasBalance && (
+            <p className={styles.notice} data-variant={stripeReady ? 'ready' : 'pending'}>
+              {stripeReady ? t('ledgerStripeOk') : t('ledgerStripePending')}
+            </p>
+          )}
 
-      {hasPending && (
-        <p className={styles.notice} data-variant="pending">
-          {t('ledgerPendingHint')}
-        </p>
-      )}
+          {hasPending && (
+            <p className={styles.notice} data-variant="pending">
+              {t('ledgerPendingHint')}
+            </p>
+          )}
 
-      {hasDebt && (
-        <p className={styles.notice} data-variant="debt">
-          {t('ledgerDebtNotice')}
-        </p>
+          {hasDebt && (
+            <p className={styles.notice} data-variant="debt">
+              {t('ledgerDebtNotice')}
+            </p>
+          )}
+        </>
       )}
 
       {recentEntries.length > 0 && (
         <ul className={styles.entries}>
-          {recentEntries.map((entry) => (
-            <li key={entry.id} className={styles.entry}>
-              <span className={styles.entryType} data-type={entry.type}>
-                {t(LEDGER_TYPES.includes(entry.type) ? `ledger${entry.type}` : 'ledgerOTHER')}
-              </span>
-              <span className={styles.entryDate}>
-                {new Date(entry.createdAt).toLocaleDateString('pt-BR')}
-              </span>
-              <span className={styles.entryAmount} data-negative={entry.amount < 0 || undefined}>
-                {formatPrice(entry.amount, entry.currency)}
-              </span>
-            </li>
-          ))}
+          {recentEntries.map((entry) => {
+            const heldUntilRelease = isHeldUntilRelease(entry, Date.now());
+            return (
+              <li key={entry.id} className={styles.entry}>
+                <span className={styles.entryType} data-type={entry.type}>
+                  {heldUntilRelease && entry.availableAt
+                    ? t('ledgerReserveReleasesOn', { date: formatReleaseDate(entry.availableAt, locale) })
+                    : t(LEDGER_TYPES.includes(entry.type) ? `ledger${entry.type}` : 'ledgerOTHER')}
+                </span>
+                <span className={styles.entryDate}>
+                  {new Date(entry.createdAt).toLocaleDateString('pt-BR')}
+                </span>
+                <span
+                  className={styles.entryAmount}
+                  data-negative={entry.amount < 0 || undefined}
+                  data-pending={heldUntilRelease || undefined}
+                >
+                  {formatPrice(entry.amount, entry.currency)}
+                </span>
+              </li>
+            );
+          })}
         </ul>
       )}
 
