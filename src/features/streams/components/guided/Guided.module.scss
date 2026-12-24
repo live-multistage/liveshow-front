@@ -335,8 +335,8 @@ $popover-bg: #141417;
 .splitBtn {
   display: inline-flex;
 
-  > :first-child { border-radius: 12px 0 0 12px; }
-  > :last-child { border-radius: 0 12px 12px 0; border-left: 1px solid rgba(0, 0, 0, 0.25); padding: 0 12px; }
+  > :first-child { border-radius: $radius-btn 0 0 $radius-btn; }
+  > :last-child { border-radius: 0 $radius-btn $radius-btn 0; border-left: 1px solid rgba(0, 0, 0, 0.25); padding: 0 12px; }
 }
 
 // ── Empty state / quick create ────────────────────────────────────
