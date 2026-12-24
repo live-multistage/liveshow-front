@@ -1273,6 +1273,8 @@
     }
   },
   "dateTimeInput": {
+    "previousMonth": "Mês anterior",
+    "nextMonth": "Próximo mês",
     "invalidDate": "Data inválida. Use dd/mm/aaaa.",
     "invalidTime": "Hora inválida. Use hh:mm (24h).",
     "datePlaceholder": "dd/mm/aaaa",

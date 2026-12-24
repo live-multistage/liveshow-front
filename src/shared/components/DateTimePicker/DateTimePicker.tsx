@@ -259,6 +259,7 @@ export function DateTimePicker({
               variant="ghost"
               size="icon"
               className={styles.navButton}
+              aria-label={t('previousMonth')}
               onClick={() => setView(new Date(view.getFullYear(), view.getMonth() - 1, 1))}
             >
               <ChevronLeft size={15} />
@@ -269,6 +270,7 @@ export function DateTimePicker({
               variant="ghost"
               size="icon"
               className={styles.navButton}
+              aria-label={t('nextMonth')}
               onClick={() => setView(new Date(view.getFullYear(), view.getMonth() + 1, 1))}
             >
               <ChevronRight size={15} />

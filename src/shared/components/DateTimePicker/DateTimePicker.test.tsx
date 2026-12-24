@@ -12,6 +12,8 @@ const PT_STRINGS: Record<string, string> = {
   time: 'HORA',
   today: 'Hoje',
   done: 'Pronto',
+  previousMonth: 'Mês anterior',
+  nextMonth: 'Próximo mês',
 };
 
 vi.mock('next-intl', () => {
@@ -65,6 +67,19 @@ describe('DateTimePicker', () => {
     expect(onChange).toHaveBeenCalled();
     const [value] = onChange.mock.calls[onChange.mock.calls.length - 1];
     expect(value).toMatch(/T20:00$/);
+  });
+
+  it('navigates the calendar month with the named previous and next buttons', () => {
+    render(<DateTimePicker value="" onChange={vi.fn()} />);
+    fireEvent.click(screen.getByLabelText('Abrir calendário'));
+    const monthLabel = () => screen.getByText(/\d{4}$/).textContent;
+    const initial = monthLabel();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Próximo mês' }));
+    expect(monthLabel()).not.toBe(initial);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Mês anterior' }));
+    expect(monthLabel()).toBe(initial);
   });
 
   it('clicking a quick-time pill updates the time input', () => {
