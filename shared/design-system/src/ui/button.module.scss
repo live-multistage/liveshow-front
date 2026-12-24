@@ -23,7 +23,9 @@
     opacity: 0.5;
   }
 
+  // Busy is not unavailable: keep the full colour so the label stays readable.
   &[aria-busy='true'] {
+    opacity: 1;
     pointer-events: none;
   }
 
