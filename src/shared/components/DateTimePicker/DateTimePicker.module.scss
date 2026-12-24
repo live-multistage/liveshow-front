@@ -180,21 +180,19 @@
   margin-bottom: 10px;
 }
 
-.navButton {
+// Scoped under the header so it beats the icon size and ghost colour of Button.
+.monthHeader .navButton {
   width: 30px;
   height: 30px;
-  border-radius: 6px;
-  border: none;
-  background: transparent;
   color: $text-secondary;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: color 0.15s, background-color 0.15s;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
 
   &:hover {
-    background-color: $bg-hover;
     color: $text-primary;
   }
 }
@@ -345,35 +343,4 @@
   justify-content: space-between;
   align-items: center;
   margin-top: 12px;
-}
-
-.todayButton {
-  background: transparent;
-  border: none;
-  color: $text-secondary;
-  font-size: 12.5px;
-  padding: 6px 2px;
-  cursor: pointer;
-  transition: color 0.15s;
-
-  &:hover {
-    color: $text-primary;
-  }
-}
-
-.doneButton {
-  height: 32px;
-  padding: 0 14px;
-  border-radius: 6px;
-  border: none;
-  background-color: $action;
-  color: #0a0a0b;
-  font-weight: 700;
-  font-size: 13px;
-  cursor: pointer;
-  transition: opacity 0.15s;
-
-  &:hover {
-    opacity: 0.88;
-  }
 }
