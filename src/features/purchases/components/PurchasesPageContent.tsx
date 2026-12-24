@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { Button } from '@live-show/design-system';
 import { Search, Calendar, Ticket, Check } from 'lucide-react';
 import type { OrderView } from '@live-show/api-contracts';
 import { useOrderHistoryQuery } from '../queries/get-order-history';
@@ -249,13 +250,15 @@ export function PurchasesPageContent({ fiscalEnabled }: Props) {
               Mostrando {shown.length} de {filtered.length} pedidos
             </div>
             {visible < filtered.length && (
-              <button
+              <Button
                 type="button"
+                variant="outline"
+                size="sm"
                 className={styles.loadMore}
                 onClick={() => setVisible((v) => v + PAGE_SIZE)}
               >
                 Carregar mais
-              </button>
+              </Button>
             )}
           </div>
         )}

@@ -132,8 +132,10 @@ export function WishlistPageContent() {
               icon: <Search size={16} aria-hidden="true" />,
             }}
             secondary={
-              <button
+              <Button
                 type="button"
+                variant="outline"
+                size="xl"
                 className={`${styles.notifyButton} ${notifyOn ? styles.notifyButtonOn : ''}`}
                 onClick={handleNotifyToggle}
                 disabled={prefsLoading || updatePrefs.isPending}
@@ -145,7 +147,7 @@ export function WishlistPageContent() {
                   <Bell size={16} aria-hidden="true" />
                 )}
                 {notifyOn ? t('notify.on') : t('notify.off')}
-              </button>
+              </Button>
             }
             kindsLabel={t('kindsLabel')}
             kinds={[

@@ -1,7 +1,8 @@
 'use client';
 
 import { watchPath } from '@/features/streaming/utils/watch-route';
-import Link from 'next/link';
+import Link from 'next/link';import { Button } from '@live-show/design-system';
+
 import { useTranslations } from 'next-intl';
 import type { PurchasedTicket } from '../types/ticket.types';
 import { formatDate, formatTime, eventHref } from '@/features/events';
@@ -95,19 +96,21 @@ export function TicketCard({ ticket }: TicketCardProps) {
 
         <div className={styles.actions}>
           {watchHref ? (
-            <Link className={styles.btnWatch} href={watchHref}>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-              {watchLabel}
-            </Link>
+            <Button asChild size="lg" className={styles.btnWatch}>
+              <Link href={watchHref}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                {watchLabel}
+              </Link>
+            </Button>
           ) : (
-            <button className={styles.btnWatch} disabled>
+            <Button size="lg" className={styles.btnWatch} disabled>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M8 5v14l11-7z" />
               </svg>
               {watchLabel}
-            </button>
+            </Button>
           )}
           {hasPhysical && (
             <Link className={styles.btnDetails} href={`/tickets/${event.id}/pass`}>

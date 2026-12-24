@@ -362,18 +362,7 @@ $label: #8f8f97;
 }
 .footerNote { font-size: 13px; color: $label; }
 .loadMore {
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #e7e7ea;
-  padding: 10px 20px;
-  border-radius: 999px;
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
   font-family: inherit;
-  transition: border-color 0.15s, color 0.15s;
-
-  &:hover { border-color: rgba(255, 46, 158, 0.45); color: #fff; }
 }
 
 /* order cards (one card per order, one row per line) */

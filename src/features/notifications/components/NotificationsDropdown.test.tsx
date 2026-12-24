@@ -5,7 +5,8 @@ vi.mock('next/link', () => ({
     <a href={href} onClick={onClick}>{children}</a>
   ),
 }));
-vi.mock('@live-show/design-system', () => ({
+vi.mock('@live-show/design-system', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@live-show/design-system')>()),
   Popover: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
   PopoverTrigger: ({ children }: { children: React.ReactNode }) => <>{children}</>,
   PopoverContent: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,

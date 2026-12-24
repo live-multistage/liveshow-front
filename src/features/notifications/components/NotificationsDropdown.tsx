@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Bell } from 'lucide-react';
-import { Popover, PopoverContent, PopoverTrigger } from '@live-show/design-system';
+import { Button, Popover, PopoverContent, PopoverTrigger } from '@live-show/design-system';
 import { useNotificationsQuery, useUnreadCountQuery } from '../queries/get-notifications';
 import { useMarkAllAsReadMutation, useMarkAsReadMutation } from '../mutations/mark-as-read.mutation';
 import type { NotificationResponse } from '../types/notification.types';
@@ -48,14 +48,15 @@ export function NotificationsDropdown({ triggerClassName }: { triggerClassName?:
       <PopoverContent align="end" sideOffset={8} className={styles.content}>
         <div className={styles.header}>
           <span className={styles.headerTitle}>Notificações</span>
-          <button
+          <Button
             type="button"
-            className={styles.markAllBtn}
+            variant="outline"
+            size="sm"
             onClick={() => markAllAsRead.mutate()}
             disabled={unreadCount === 0 || markAllAsRead.isPending}
           >
             Marcar todas como lidas
-          </button>
+          </Button>
         </div>
 
         <div className={styles.list}>

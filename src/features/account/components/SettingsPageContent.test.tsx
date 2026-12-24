@@ -3,7 +3,8 @@ vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('@tanstack/react-query', () => ({ useQuery: vi.fn() }));
 vi.mock('../hooks/use-auth', () => ({ useAuth: () => ({ logout: vi.fn() }) }));
 vi.mock('../mutations/upload-avatar.mutation', () => ({ useUploadAvatarMutation: () => ({ mutate: vi.fn(), isPending: false }) }));
-vi.mock('../mutations/change-password.mutation', () => ({ useChangePasswordMutation: () => ({ mutate: vi.fn(), isPending: false }) }));
+const pending = vi.hoisted(() => ({ profile: false, password: false }));
+vi.mock('../mutations/change-password.mutation', () => ({ useChangePasswordMutation: () => ({ mutate: vi.fn(), isPending: pending.password }) }));
 vi.mock('../mutations/disable-account.mutation', () => ({ useDisableAccountMutation: () => ({ mutate: vi.fn(), isPending: false }) }));
 vi.mock('../queries/get-sessions', () => ({
   useSessionsQuery: () => ({ data: { pages: [] }, fetchNextPage: vi.fn(), hasNextPage: false, isFetchingNextPage: false }),
@@ -26,7 +27,7 @@ vi.mock('@live-show/analytics-sdk/react', () => ({
 
 let updateProfileMutate: ReturnType<typeof vi.fn>;
 vi.mock('../mutations/update-profile.mutation', () => ({
-  useUpdateProfileMutation: () => ({ mutate: updateProfileMutate, isPending: false, error: null }),
+  useUpdateProfileMutation: () => ({ mutate: updateProfileMutate, isPending: pending.profile, error: null }),
 }));
 
 const usernameField = {
@@ -201,5 +202,32 @@ describe('SettingsPageContent — username', () => {
     render(<SettingsPageContent twoFactorEnabled={false} />);
     fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
     expect(usernameField.reset).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('SettingsPageContent — pending saves', () => {
+  beforeEach(() => {
+    pending.profile = false;
+    pending.password = false;
+    vi.mocked(useQuery).mockReturnValue({ data: me, isLoading: false } as never);
+  });
+
+  it('profile save is busy and disabled while saving', () => {
+    pending.profile = true;
+    render(<SettingsPageContent twoFactorEnabled={false} />);
+
+    const save = screen.getByRole('button', { name: 'Salvando...' });
+    expect(save).toHaveAttribute('aria-busy', 'true');
+    expect(save).toBeDisabled();
+  });
+
+  it('password save is busy and disabled while saving', () => {
+    pending.password = true;
+    render(<SettingsPageContent twoFactorEnabled={false} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Alterar senha' }));
+
+    const save = screen.getByRole('button', { name: 'Salvando...' });
+    expect(save).toHaveAttribute('aria-busy', 'true');
+    expect(save).toBeDisabled();
   });
 });
