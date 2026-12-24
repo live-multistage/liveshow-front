@@ -32,37 +32,47 @@
   scroll-snap-align: start;
 }
 
-// Arrow buttons
-.arrowLeft,
-.arrowRight {
+// Arrow buttons are design-system Buttons (outline, icon). Their rules are
+// scoped under `.section` (0,2,0 and up) so they beat the Button variant and
+// size rules (0,1,0), and the hover states beat `.outline:hover` (0,2,0).
+.section .arrowLeft,
+.section .arrowRight {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   z-index: 10;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
   border: 1.5px solid rgba(255,255,255,0.2);
   background-color: rgba(3,3,3,0.8);
   color: $text-primary;
   display: none;
-  align-items: center;
-  justify-content: center;
   cursor: pointer;
   backdrop-filter: blur(4px);
   transition: border-color 0.15s, background-color 0.15s;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
 
   &:hover {
     border-color: $action;
     background-color: rgba(3,3,3,0.95);
   }
+}
 
-  // Touch devices report no hover: gate the reveal behind (hover: hover) so
-  // :focus-within alone (which a touch tap can trigger) never shows arrows
-  // that only make sense with a pointer.
-  @media (hover: hover) {
-    .section:hover &,
-    .section:focus-within & { display: flex; }
+// Touch devices report no hover: gate the reveal behind (hover: hover) so
+// :focus-within alone (which a touch tap can trigger) never shows arrows
+// that only make sense with a pointer. Three classes deep, so it beats the
+// Button's display (0,1,0) and the hidden default above (0,2,0).
+@media (hover: hover) {
+  .section:hover .arrowLeft,
+  .section:hover .arrowRight,
+  .section:focus-within .arrowLeft,
+  .section:focus-within .arrowRight {
+    display: flex;
   }
 }
 

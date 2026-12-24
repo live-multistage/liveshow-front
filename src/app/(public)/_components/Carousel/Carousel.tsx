@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { Button } from '@live-show/design-system';
 import styles from './Carousel.module.scss';
 
 interface CarouselProps {
@@ -21,17 +22,31 @@ export function Carousel({ children }: CarouselProps) {
 
   return (
     <div className={styles.section}>
-      <button onClick={() => scroll('left')} className={styles.arrowLeft} aria-label={t('scrollLeft')}>
+      <Button
+        type="button"
+        variant="outline"
+        size="icon"
+        onClick={() => scroll('left')}
+        className={styles.arrowLeft}
+        aria-label={t('scrollLeft')}
+      >
         <ChevronLeft size={18} />
-      </button>
+      </Button>
 
       <div ref={trackRef} className={styles.track}>
         {children}
       </div>
 
-      <button onClick={() => scroll('right')} className={styles.arrowRight} aria-label={t('scrollRight')}>
+      <Button
+        type="button"
+        variant="outline"
+        size="icon"
+        onClick={() => scroll('right')}
+        className={styles.arrowRight}
+        aria-label={t('scrollRight')}
+      >
         <ChevronRight size={18} />
-      </button>
+      </Button>
     </div>
   );
 }
