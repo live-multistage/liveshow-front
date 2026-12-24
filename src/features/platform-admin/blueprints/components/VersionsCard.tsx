@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useFormatter, useTranslations } from 'next-intl';
+import { Button } from '@live-show/design-system';
 import type { BlueprintDetail } from '@live-show/api-contracts';
 import type { AppError } from '@/lib/http/errors';
 import { blueprintErrorMessage } from '../errorMessage';
@@ -48,9 +49,9 @@ export function VersionsCard({ blueprint, onError }: Props) {
                 </div>
               </div>
               {state === 'draft' && v.analysis.ok && (
-                <button className={styles.action} disabled={publish.isPending} onClick={() => publish.mutate({ id: blueprint.id, versionId: v.id }, onErr)}>
+                <Button size="sm" disabled={publish.isPending} onClick={() => publish.mutate({ id: blueprint.id, versionId: v.id }, onErr)}>
                   {t('detail.publish')}
-                </button>
+                </Button>
               )}
               {state === 'draft' && !v.analysis.ok && (
                 <Link className={styles.action} href={`/dashboard/platform/blueprints/${blueprint.id}/editor?version=${v.id}`}>
@@ -58,9 +59,9 @@ export function VersionsCard({ blueprint, onError }: Props) {
                 </Link>
               )}
               {state === 'published' && (
-                <button className={styles.action} disabled={activate.isPending} onClick={() => activate.mutate({ id: blueprint.id, versionId: v.id }, onErr)}>
+                <Button size="sm" disabled={activate.isPending} onClick={() => activate.mutate({ id: blueprint.id, versionId: v.id }, onErr)}>
                   {t('detail.activate')}
-                </button>
+                </Button>
               )}
             </li>
           );

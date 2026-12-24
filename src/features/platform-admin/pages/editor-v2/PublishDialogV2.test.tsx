@@ -42,10 +42,10 @@ const diff = { added: 5, removed: 2, edited: 12, hidden: 1, moved: 3, responsive
 const mutateAsync = vi.fn();
 const callbacks = { onClose: vi.fn(), onPublished: vi.fn(), onConflict: vi.fn(), onFeaturedUnavailable: vi.fn() };
 
-function setup(document: PageDocumentV2, extra: { serverIssues?: Record<string, Record<string, string>>; diff?: typeof diff } = {}) {
+function setup(document: PageDocumentV2, extra: { serverIssues?: Record<string, Record<string, string>>; diff?: typeof diff; isPending?: boolean } = {}) {
   vi.mocked(usePublishDiffQuery).mockReturnValue({ data: extra.diff ?? diff, isFetching: false } as never);
   vi.mocked(usePageVersionsQuery).mockReturnValue({ data: [{ number: 3, isLive: true, publishedAt: '2026-11-02T21:40:00Z' }] } as never);
-  vi.mocked(usePublishPageMutation).mockReturnValue({ mutateAsync, isPending: false } as never);
+  vi.mocked(usePublishPageMutation).mockReturnValue({ mutateAsync, isPending: extra.isPending ?? false } as never);
   render(<PublishDialogV2 page={page} document={document} serverIssues={extra.serverIssues ?? {}} revision={5} settled {...callbacks} />);
   return userEvent.setup();
 }
@@ -86,6 +86,13 @@ describe('PublishDialogV2: ready to publish', () => {
     await user.type(screen.getByLabelText(/Resumo da mudança/), 'Nova seção de números');
     expect(confirm()).toBeEnabled();
     expect(screen.getByLabelText(/Resumo da mudança/)).toHaveAttribute('maxlength', '140');
+  });
+
+  it('marks the publish button busy and disabled while publishing', async () => {
+    setup(goodDoc(), { isPending: true });
+    const button = screen.getByRole('button', { name: /Publicando/ });
+    expect(button).toHaveAttribute('aria-busy', 'true');
+    expect(button).toBeDisabled();
   });
 
   it('publishes with the revision held by the editor', async () => {

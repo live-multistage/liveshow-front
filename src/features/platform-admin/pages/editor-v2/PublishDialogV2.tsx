@@ -135,7 +135,7 @@ export function PublishDialogV2({ page, document, serverIssues, revision, settle
         )}
         <DialogFooter>
           <Button type="button" variant="outline" disabled={publish.isPending} onClick={onClose}>{t(blocked ? 'close' : 'cancel')}</Button>
-          <Button type="button" disabled={!canPublish} onClick={() => void submit()}>
+          <Button type="button" loading={publish.isPending} disabled={!canPublish} onClick={() => void submit()}>
             {publish.isPending ? t('publishing') : t('confirm', { version: nextVersion })}
           </Button>
         </DialogFooter>

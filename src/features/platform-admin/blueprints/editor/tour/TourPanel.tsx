@@ -51,9 +51,9 @@ export function TourPanel({ tour, catalog, blueprintId, active, onDoForMe, onAct
           )}
           <span className={styles.stepLabel}>{t('tour.stepLabel', { n: step + 1 })}</span>
         </div>
-        <button type="button" className={styles.closeBtn} aria-label={t('tour.skip')} onClick={tour.skip}>
+        <Button type="button" variant="ghost" size="icon" aria-label={t('tour.skip')} onClick={tour.skip}>
           <X size={15} aria-hidden />
-        </button>
+        </Button>
       </header>
 
       <div className={styles.body}>

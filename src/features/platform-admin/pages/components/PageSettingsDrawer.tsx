@@ -97,7 +97,7 @@ export function PageSettingsDrawer({ page, onClose }: Props) {
   const footer = (
     <>
       <Button type="button" variant="outline" onClick={onClose}>{t('cancel')}</Button>
-      <Button type="button" disabled={!hasChanges || busy} onClick={() => void save()}>{update.isPending ? t('saving') : t('save')}</Button>
+      <Button type="button" loading={update.isPending} disabled={!hasChanges || busy} onClick={() => void save()}>{update.isPending ? t('saving') : t('save')}</Button>
     </>
   );
 

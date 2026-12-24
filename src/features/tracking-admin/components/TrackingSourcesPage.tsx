@@ -145,15 +145,16 @@ export function TrackingSourcesPage({ trackingEnabled }: Props) {
               <span className={`${styles.mono} ${styles.keyCell}`}>
                 {s.writeKeyPrefix ?? '—'}
                 {s.kind === 'web' && (
-                  <button
+                  <Button
                     type="button"
-                    className={styles.rotateButton}
+                    variant="ghost"
+                    size="icon"
                     onClick={() => handleRotate(s)}
                     aria-label={t('sources.rotate')}
                     title={t('sources.rotate')}
                   >
                     <RefreshCw size={13} />
-                  </button>
+                  </Button>
                 )}
               </span>
               <span className={styles.statusCell}>

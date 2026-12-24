@@ -36,9 +36,9 @@ export function EditorToolbar(p: Props) {
 
   return (
     <header className={styles.toolbar}>
-      <button type="button" className={styles.back} onClick={p.onBack} aria-label={t('editor.back')}>
+      <Button type="button" variant="ghost" size="icon" onClick={p.onBack} aria-label={t('editor.back')}>
         <ArrowLeft size={18} aria-hidden />
-      </button>
+      </Button>
       <div className={styles.titleBlock}>
         <div className={styles.titleRow}>
           <h1 className={styles.title}>{p.name}</h1>

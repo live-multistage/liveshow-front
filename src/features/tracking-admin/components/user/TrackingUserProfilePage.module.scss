@@ -213,20 +213,6 @@ $tracking-red-border: rgba(248, 113, 113, .4);
   min-width: 0;
 }
 
-.copyBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: none;
-  border: none;
-  color: $tracking-zinc-400;
-  cursor: pointer;
-  padding: 2px;
-  flex-shrink: 0;
-
-  &:hover { color: var(--foreground); }
-}
-
 .link {
   font-family: var(--font-space-mono), 'Space Mono', monospace;
   font-size: 11.5px;

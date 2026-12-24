@@ -92,6 +92,16 @@ describe('NewPageDialog', () => {
     expect(push).toHaveBeenCalledWith('/dashboard/platform/pages/new-id');
   });
 
+  it('marks the create button busy and disabled while the page is being created', async () => {
+    create.mockReturnValue(new Promise<PageDetail>(() => {}));
+    renderDialog();
+    type(titleInput(), 'Festival');
+    await userEvent.click(screen.getByRole('button', { name: 'Criar e abrir editor' }));
+    const button = await screen.findByRole('button', { name: /Criando/ });
+    expect(button).toHaveAttribute('aria-busy', 'true');
+    expect(button).toBeDisabled();
+  });
+
   it('omits duplicateFromPageId for a blank page', async () => {
     create.mockResolvedValue({ id: 'x' } as PageDetail);
     renderDialog();

@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { useFormatter, useTranslations } from 'next-intl';
 import { ArrowLeft, X } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import type { BlueprintRunDto, BlueprintRunStepDto } from '@live-show/api-contracts';
 import { useBlueprintRunChildrenQuery } from '../queries/blueprints.queries';
 import styles from './RunDrawer.module.scss';
@@ -59,12 +60,12 @@ export function RunDrawer({ blueprintId, run, onClose, onNavigate }: Props) {
           {run.parentRunId ? (
             <div className={styles.crumbRow}>
               <span className={styles.crumb}>{t('runs.children.parentCrumb', { index: run.itemIndex })}</span>
-              <button className={styles.close} onClick={onClose} aria-label={t('drawer.close')}><X size={18} /></button>
+              <Button variant="ghost" size="icon" onClick={onClose} aria-label={t('drawer.close')}><X size={18} /></Button>
             </div>
           ) : (
             <div className={styles.headTop}>
               <span className={styles.pill}>{t(`runStatus.${run.status}`)}</span>
-              <button className={styles.close} onClick={onClose} aria-label={t('drawer.close')}><X size={18} /></button>
+              <Button variant="ghost" size="icon" onClick={onClose} aria-label={t('drawer.close')}><X size={18} /></Button>
             </div>
           )}
           {run.parentRunId && onNavigate && (

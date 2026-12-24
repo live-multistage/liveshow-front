@@ -29,21 +29,6 @@ $mono: var(--font-space-mono), 'Space Mono', monospace;
   word-break: break-all;
 }
 
-.copyBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  font-family: $mono;
-  font-size: 11px;
-  color: $pink;
-
-  &:hover { color: var(--foreground); }
-}
-
 .metaBar {
   display: flex;
   flex-wrap: wrap;
