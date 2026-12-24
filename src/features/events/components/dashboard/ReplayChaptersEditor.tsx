@@ -159,8 +159,7 @@ export function ReplayChaptersEditor({ eventId, chapters, window, readOnly }: Pr
 
       {(hasRows || form.dirty) && (
         <div className={styles.footer}>
-          <Button type="button" size="lg" onClick={form.save} disabled={!form.canSave}>
-            {form.saving && <span className={styles.spinner} aria-hidden />}
+          <Button type="button" size="lg" loading={form.saving} onClick={form.save} disabled={!form.canSave}>
             {form.saving ? t('saving') : t('save')}
           </Button>
           <Button type="button" size="lg" variant="outline" onClick={form.discard} disabled={!form.dirty || form.saving}>

@@ -74,31 +74,6 @@ $mono: var(--font-space-mono), 'Space Mono', monospace;
   50% { opacity: 0.35; transform: scale(0.7); }
 }
 
-.exportBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #e7e7ea;
-  font-family: var(--font-archivo), 'Archivo', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 11px 16px;
-  border-radius: 11px;
-  cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
-
-  &:hover:not(:disabled) {
-    border-color: rgba(255, 46, 158, 0.34);
-    color: #fff;
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: default;
-  }
-}
 
 /* Per-currency sales (no FX — a picker swaps which currency is shown). */
 .eventTableBlock { margin-top: 26px; }

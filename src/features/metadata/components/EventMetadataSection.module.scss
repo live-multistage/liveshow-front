@@ -106,20 +106,10 @@
 }
 
 .iconBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 24px;
   height: 24px;
-  border-radius: 4px;
-  border: none;
-  background: transparent;
-  color: $text-muted;
-  cursor: pointer;
-  transition: color 0.15s, background 0.15s;
 
-  &:hover { color: $text-primary; background: rgba(255,255,255,0.07); }
-  &.danger:hover { color: $error; background: rgba(220,38,38,0.1); }
+  &.danger:hover:not(:disabled) { color: $error; background: rgba(220,38,38,0.1); }
 }
 
 // ── Add / inline-edit form ────────────────────────────────────────
@@ -182,40 +172,7 @@
   justify-content: flex-end;
 }
 
-.btnSave {
-  padding: 5px 14px;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  font-family: var(--font-archivo), 'Archivo', sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border: none;
-  background: $action;
-  color: white;
-  cursor: pointer;
-  transition: opacity 0.15s;
 
-  &:hover:not(:disabled) { opacity: 0.85; }
-  &:disabled { opacity: 0.5; cursor: not-allowed; }
-}
-
-.btnCancel {
-  padding: 5px 14px;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  font-family: var(--font-archivo), 'Archivo', sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border: 1px solid $border;
-  background: transparent;
-  color: $text-muted;
-  cursor: pointer;
-  transition: color 0.15s;
-
-  &:hover { color: $text-primary; }
-}
 
 .empty {
   font-size: 0.82rem;

@@ -117,19 +117,8 @@
 .apply {
   margin-top: 4px;
   align-self: flex-start;
-  padding: 9px 16px;
-  border-radius: 10px;
-  border: none;
-  background: #ff2e9e;
-  color: #101013;
-  font-weight: 700;
-  font-size: 13px;
-  cursor: pointer;
-  transition: opacity .15s;
 
   &:disabled {
-    background: rgba(255, 255, 255, .08);
-    color: #7d7d85;
     cursor: default;
   }
 }

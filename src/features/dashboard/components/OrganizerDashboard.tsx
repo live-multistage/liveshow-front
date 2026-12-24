@@ -4,8 +4,7 @@ import Link from 'next/link';
 import { useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import { PlusIcon } from 'lucide-react';
-import { Skeleton } from '@live-show/design-system';
-import { Button } from '@/shared/components/Button';
+import { Button, Skeleton } from '@live-show/design-system';
 import { useNavigate } from '@/shared/hooks/use-navigate';
 import { EventDashboardCard } from '@/features/events';
 import { useMyOrganizationsQuery } from '@/features/organizations/queries/get-my-organizations';
@@ -45,11 +44,8 @@ export function OrganizerDashboard({ revenueShareEnabled = true }: Props) {
         </div>
         <div className={styles.headerRight}>
           <UpdatedIndicator updatedAt={dataUpdatedAt} isFetching={isFetching} onRefresh={refetch} />
-          <Button
-            variant="primary"
-            icon={<PlusIcon />}
-            onClick={() => navigate.push('/dashboard/events/new')}
-          >
+          <Button size="lg" onClick={() => navigate.push('/dashboard/events/new')}>
+            <PlusIcon />
             Novo evento
           </Button>
         </div>

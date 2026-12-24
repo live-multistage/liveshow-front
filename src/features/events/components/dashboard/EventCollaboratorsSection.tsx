@@ -8,7 +8,7 @@ import {
   useInviteCollaboratorMutation,
   useCancelInviteMutation,
 } from '@/features/collaborations';
-import { Button } from '@/shared/components/Button';
+import { Button } from '@live-show/design-system';
 import styles from './EventCollaboratorsSection.module.scss';
 
 interface Props {

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Lock, Pencil } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { useForm, useWatch, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
@@ -200,25 +201,15 @@ export function EditTicketSection({ eventId, stagesEventId, tickets, physicalTic
         </h3>
         <div className={styles.headerActions}>
           {isEditing && (
-            <button
-              type="button"
-              className={styles.cancelBtn}
-              onClick={cancelEdit}
-              disabled={isPending}
-            >
+            <Button type="button" variant="outline" onClick={cancelEdit} disabled={isPending}>
               {t('cancel')}
-            </button>
+            </Button>
           )}
-          <button
-            type="button"
-            className={styles.addBtn}
-            onClick={handleSubmit(onSubmit)}
-            disabled={isPending}
-          >
+          <Button type="button" loading={isPending} onClick={handleSubmit(onSubmit)} disabled={isPending}>
             {isEditing
               ? updateMutation.isPending ? t('saving') : t('save')
               : createMutation.isPending ? t('adding') : t('add')}
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -448,24 +439,28 @@ export function EditTicketSection({ eventId, stagesEventId, tickets, physicalTic
               <Lock size={14} color="var(--text-muted, #666)" />
             ) : (
               <div className={styles.ticketCardActions}>
-                <button
+                <Button
                   type="button"
+                  variant="ghost"
+                  size="icon"
                   className={styles.editBtn}
                   onClick={() => startEdit(ticket)}
                   disabled={isPending}
                   aria-label="edit"
                 >
                   <Pencil size={13} />
-                </button>
-                <button
+                </Button>
+                <Button
                   type="button"
+                  variant="ghost"
+                  size="icon"
                   className={styles.removeBtn}
                   onClick={() => deleteMutation.mutate(ticket.id)}
                   disabled={deleteMutation.isPending || editingId === ticket.id}
                   aria-label="remove"
                 >
                   ×
-                </button>
+                </Button>
               </div>
             )}
           </div>

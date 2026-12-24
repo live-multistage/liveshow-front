@@ -69,24 +69,14 @@
   gap: 2px;
 }
 
-.reorderBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+// Dense row: the arrows keep their 20x16 size inside .reorder.
+.reorder .reorderBtn {
   width: 20px;
   height: 16px;
-  border: none;
-  background: transparent;
   color: $text-muted;
-  cursor: pointer;
 
   &:hover:not(:disabled) {
     color: $text-primary;
-  }
-
-  &:disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
   }
 }
 
@@ -126,19 +116,11 @@
   }
 }
 
-.removeBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-  border: 1px solid $border;
-  background: transparent;
+// Icon-only remove in a block header: the red lives here, the size comes from the Button.
+.blockTop .removeBtn {
   color: $error;
-  cursor: pointer;
 
-  &:hover {
+  &:hover:not(:disabled) {
     background: $error-bg;
   }
 }

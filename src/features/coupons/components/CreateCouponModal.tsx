@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { X, Ticket, Plus } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { Controller, useForm } from 'react-hook-form';
 import { DateTimePicker } from '@/shared/components/DateTimePicker/DateTimePicker';
 import type { CreateCouponRequest, DiscountType } from '../types/coupon.types';
@@ -75,9 +76,9 @@ export function CreateCouponModal({ isOpen, orgs, defaultOrgId, events, isPendin
             <div className={styles.eyebrow}>NOVO CUPOM</div>
             <div className={styles.title}>Criar Cupom</div>
           </div>
-          <button className={styles.closeBtn} onClick={handleClose} type="button" aria-label="Fechar">
+          <Button type="button" variant="ghost" size="icon" onClick={handleClose} aria-label="Fechar">
             <X size={14} />
-          </button>
+          </Button>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)}>
@@ -195,13 +196,13 @@ export function CreateCouponModal({ isOpen, orgs, defaultOrgId, events, isPendin
           </div>
 
           <div className={styles.footer}>
-            <button type="button" className={styles.cancelBtn} onClick={handleClose}>
+            <Button type="button" variant="outline" size="lg" onClick={handleClose}>
               CANCELAR
-            </button>
-            <button type="submit" className={styles.submitBtn} disabled={isPending}>
+            </Button>
+            <Button type="submit" size="lg" loading={isPending} disabled={isPending}>
               <Plus size={15} strokeWidth={2.6} />
               {isPending ? 'Criando…' : 'Criar Cupom'}
-            </button>
+            </Button>
           </div>
         </form>
       </div>

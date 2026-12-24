@@ -32,6 +32,7 @@ import { EventMetadataSection } from '@/features/metadata';
 import { formatDate, formatTime, formatDuration } from '../../utils/event-formatters';
 import { toDateTimeLocal } from '@/shared/components/DateTimePicker/date-time-input.utils';
 import { eventHref, publicOrigin } from '../../utils/slug';
+import { Button } from '@live-show/design-system';
 import type { EventResponse } from '../../types/event.types';
 import styles from './EventDashboardDetailContent.module.scss';
 
@@ -340,10 +341,10 @@ function PublicUrlRow({ event, label, copyLabel, copiedLabel }: {
     <div className={styles.publicUrlRow}>
       <span className={styles.publicUrlLabel}>{label}</span>
       <code className={styles.publicUrlValue}>{url}</code>
-      <button type="button" onClick={copy} className={styles.publicUrlCopy} aria-live="polite">
+      <Button type="button" variant="outline" size="sm" onClick={copy} aria-live="polite">
         {copied ? <Check size={14} /> : <Copy size={14} />}
         {copied ? copiedLabel : copyLabel}
-      </button>
+      </Button>
     </div>
   );
 }

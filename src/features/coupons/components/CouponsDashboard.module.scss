@@ -130,26 +130,6 @@ $yellow: #ffd166;
   }
 }
 
-.createBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: $action;
-  border: none;
-  color: #0a0a0b;
-  font-family: var(--font-archivo), 'Archivo', sans-serif;
-  font-weight: 700;
-  font-size: 14px;
-  padding: 0 22px;
-  border-radius: 12px;
-  cursor: pointer;
-  height: 42px;
-  transition: background 0.15s;
-
-  &:hover { background: $pink-soft; }
-  &:disabled { opacity: 0.5; cursor: not-allowed; }
-}
-
 // ── KPI strip ──────────────────────────────────────────────────────
 .kpiGrid {
   display: grid;

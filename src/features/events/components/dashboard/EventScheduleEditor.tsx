@@ -248,24 +248,28 @@ export function EventScheduleEditor({ eventId }: Props) {
             <div key={block.tempId} className={styles.block}>
               <div className={styles.blockTop}>
                 <div className={styles.reorder}>
-                  <button
+                  <Button
                     type="button"
+                    variant="ghost"
+                    size="icon"
                     className={styles.reorderBtn}
                     disabled={index === 0}
                     onClick={() => moveBlock(index, -1)}
                     aria-label="up"
                   >
                     <ArrowUp size={13} />
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
+                    variant="ghost"
+                    size="icon"
                     className={styles.reorderBtn}
                     disabled={index === blocks.length - 1}
                     onClick={() => moveBlock(index, 1)}
                     aria-label="down"
                   >
                     <ArrowDown size={13} />
-                  </button>
+                  </Button>
                 </div>
                 <span className={styles.blockLabel}>
                   {t('blockLabel')} {String(index + 1).padStart(2, '0')}
@@ -286,14 +290,16 @@ export function EventScheduleEditor({ eventId }: Props) {
                     {t('typeSegment')}
                   </button>
                 </div>
-                <button
+                <Button
                   type="button"
+                  variant="ghost"
+                  size="icon"
                   className={styles.removeBtn}
                   onClick={() => removeBlock(block.tempId)}
                   aria-label="remove"
                 >
                   <Trash2 size={14} />
-                </button>
+                </Button>
               </div>
 
               <div className={`${styles.blockGrid} ${hasStages ? styles.blockGridWithStage : ''}`}>
@@ -396,10 +402,10 @@ export function EventScheduleEditor({ eventId }: Props) {
           </span>
         )}
         <span className={styles.footerSpacer} />
-        <Button type="button" variant="ghost" onClick={cancel} disabled={!dirty}>
+        <Button type="button" variant="outline" onClick={cancel} disabled={!dirty}>
           {t('cancel')}
         </Button>
-        <Button type="button" onClick={save} disabled={!canSave || replaceMutation.isPending}>
+        <Button type="button" loading={replaceMutation.isPending} onClick={save} disabled={!canSave || replaceMutation.isPending}>
           {replaceMutation.isPending ? t('saving') : t('save')}
         </Button>
       </div>

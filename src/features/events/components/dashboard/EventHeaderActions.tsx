@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Globe, EyeOff, Pencil, X, Check, StopCircle, RotateCcw } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { Button } from '@/shared/components/Button';
+import { Button } from '@live-show/design-system';
 import type { EventResponse } from '../../types/event.types';
 import { ResumeLiveDialog } from './ResumeLiveDialog';
 import styles from './EventDashboardDetailContent.module.scss';
@@ -102,47 +102,40 @@ export function EventHeaderActions({
       )}
 
       {canEdit && !editing && !readOnly && (
-        <Button variant="outline" icon={<Pencil size={14} />} onClick={onEdit}>
+        <Button variant="outline" onClick={onEdit}>
+          <Pencil size={14} />
           {t('edit')}
         </Button>
       )}
 
       {canPublish && !editing && !readOnly && (
         <Button
-          variant="primary"
-          icon={<Globe size={14} />}
-          isLoading={isPublishing}
-          loadingLabel={t('publishing')}
+          loading={isPublishing}
           disabled={publishBlocked}
           title={publishBlocked ? t('publishBlockedLibras') : undefined}
           onClick={onPublish}
         >
-          {t('publish')}
+          <Globe size={14} />
+          {isPublishing ? t('publishing') : t('publish')}
         </Button>
       )}
 
       {canUnpublish && !editing && !readOnly && (
-        <Button
-          variant="outline"
-          icon={<EyeOff size={14} />}
-          isLoading={isUnpublishing}
-          loadingLabel={t('unpublishing')}
-          onClick={onUnpublish}
-        >
-          {t('unpublish')}
+        <Button variant="outline" loading={isUnpublishing} onClick={onUnpublish}>
+          <EyeOff size={14} />
+          {isUnpublishing ? t('unpublishing') : t('unpublish')}
         </Button>
       )}
 
       {canFinish && !readOnly && (
         <Button
-          variant="danger"
-          icon={<StopCircle size={14} />}
-          isLoading={isFinishing}
-          loadingLabel={t('finishing')}
+          variant="destructive"
+          loading={isFinishing}
           title={t('finishOverrideTitle')}
           onClick={onFinish}
         >
-          {t('finish')}
+          <StopCircle size={14} />
+          {isFinishing ? t('finishing') : t('finish')}
         </Button>
       )}
 
@@ -156,12 +149,11 @@ export function EventHeaderActions({
         <>
           <Button
             variant="outline"
-            icon={<RotateCcw size={14} />}
-            isLoading={isResuming}
-            loadingLabel={t('resuming')}
+            loading={isResuming}
             onClick={() => setResumeDialogOpen(true)}
           >
-            {t('resumeLive', { minutes: resumeMinutesLeft })}
+            <RotateCcw size={14} />
+            {isResuming ? t('resuming') : t('resumeLive', { minutes: resumeMinutesLeft })}
           </Button>
           <ResumeLiveDialog
             open={resumeDialogOpen}
@@ -174,17 +166,13 @@ export function EventHeaderActions({
 
       {editing && !readOnly && (
         <>
-          <Button variant="outline" icon={<X size={14} />} onClick={onCancelEdit}>
+          <Button variant="outline" onClick={onCancelEdit}>
+            <X size={14} />
             {t('cancel')}
           </Button>
-          <Button
-            variant="primary"
-            icon={<Check size={14} />}
-            isLoading={isSaving}
-            loadingLabel={t('saving')}
-            onClick={onSave}
-          >
-            {t('save')}
+          <Button loading={isSaving} onClick={onSave}>
+            <Check size={14} />
+            {isSaving ? t('saving') : t('save')}
           </Button>
         </>
       )}

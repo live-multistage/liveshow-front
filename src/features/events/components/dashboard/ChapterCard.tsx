@@ -3,7 +3,7 @@
 import { useId } from 'react';
 import { useTranslations } from 'next-intl';
 import { AlertCircle, ChevronDown, Trash2, TriangleAlert, X } from 'lucide-react';
-import { Input, Textarea } from '@live-show/design-system';
+import { Button, Input, Textarea } from '@live-show/design-system';
 import type { ReplayChapterSuggestionIssue } from '@live-show/api-contracts';
 import { chapterDuration } from '@/features/streaming/utils/chapter-track';
 import {
@@ -130,9 +130,9 @@ export function ChapterCard({
       <div className={styles.top}>
         <span className={styles.ord}>{label}</span>
         <span className={styles.duration}>{durationText()}</span>
-        <button type="button" className={styles.remove} aria-label={t('remove')} onClick={onRemove}>
+        <Button type="button" variant="ghost" size="icon" className={styles.remove} aria-label={t('remove')} onClick={onRemove}>
           <Trash2 size={15} />
-        </button>
+        </Button>
       </div>
 
       <div className={`${styles.grid} ${multiStage ? styles.gridMulti : ''}`}>

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { Plus, Search, Ticket, Building2, Calendar, CheckCheck, Gift, TimerOff, ChevronDown } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { useMyOrganizationsQuery } from '@/features/organizations/queries/get-my-organizations';
 import { canManageOrg } from '@/features/organizations/types/organization.types';
 import { useMyEventsQuery } from '@/features/events';
@@ -203,14 +204,14 @@ export function CouponsDashboard() {
               <ChevronDown size={14} className={styles.chevron} />
             </div>
           )}
-          <button
-            className={styles.createBtn}
+          <Button
+            size="lg"
             onClick={() => { setCreateError(null); setModalOpen(true); }}
             disabled={!orgId}
           >
             <Plus size={15} strokeWidth={2.6} />
             Criar Cupom
-          </button>
+          </Button>
         </div>
       </div>
 

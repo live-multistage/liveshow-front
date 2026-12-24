@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Button } from '@live-show/design-system';
 import { SalesDashboard } from '@/features/analytics/components/SalesDashboard';
 import { EventSalesTable } from '@/features/analytics/components/EventSalesTable';
 import { useGetMySalesQuery } from '@/features/analytics/hooks/use-my-sales';
@@ -52,8 +53,8 @@ export default function DashboardSalesPage() {
             <span className={styles.updatedDot} />
             ATUALIZADO AGORA
           </span>
-          <button
-            className={styles.exportBtn}
+          <Button
+            variant="outline"
             onClick={() => downloadCsv(eventRows)}
             disabled={eventRows.length === 0}
           >
@@ -61,7 +62,7 @@ export default function DashboardSalesPage() {
               <path d="M12 3v12M8 11l4 4 4-4M4 21h16" />
             </svg>
             Exportar
-          </button>
+          </Button>
         </div>
       </div>
 
