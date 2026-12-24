@@ -231,31 +231,19 @@
 }
 
 .addCard {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
   width: 100%;
   margin-top: 16px;
-  padding: 15px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #c7c7cd;
-  background: transparent;
-  border: 1.5px dashed rgba(255, 255, 255, 0.18);
-  border-radius: 12px;
+  gap: 8px;
   cursor: pointer;
-  transition: border-color 0.15s, color 0.15s;
 
   &:hover:not(:disabled) {
     border-color: $accent-selected-border;
-    color: $text-primary;
   }
+}
 
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
+// The Button's border shorthand would reset the dashed style; button.addCard (0,1,1) beats it.
+button.addCard {
+  border-style: dashed;
 }
 
 .limitHint {

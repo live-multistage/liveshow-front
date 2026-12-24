@@ -183,22 +183,18 @@
 }
 
 .addBlock {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 100%;
   gap: 6px;
-  padding: 12px;
-  border-radius: 12px;
-  border: 1px dashed $border;
-  background: transparent;
-  color: $text-secondary;
-  font-size: 13px;
   cursor: pointer;
 
   &:hover {
     border-color: $accent-selected-border;
-    color: $text-primary;
   }
+}
+
+// The Button's border shorthand would reset the dashed style; button.addBlock (0,1,1) beats it.
+button.addBlock {
+  border-style: dashed;
 }
 
 .footer {

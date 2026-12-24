@@ -141,9 +141,9 @@ export function StageGroup({
             {f.cameras.map((c) => row(c, f.cameras))}
             {editable && (
               <div className={styles.addRow}>
-                <button type="button" className={styles.addBtn} disabled={addCamera.isPending} onClick={() => addCameraTo(f)}>
+                <Button type="button" variant="outline" size="sm" className={styles.addBtn} disabled={addCamera.isPending} onClick={() => addCameraTo(f)}>
                   <Plus size={11} aria-hidden /> {t('addCamera')}
-                </button>
+                </Button>
               </div>
             )}
           </div>
@@ -153,14 +153,14 @@ export function StageGroup({
       {editable && (
         <div className={styles.addRow}>
           {!angles && (
-            <button type="button" className={styles.addBtn} disabled={addCamera.isPending} onClick={() => addCameraTo(feeds[0])}>
+            <Button type="button" variant="outline" size="sm" className={styles.addBtn} disabled={addCamera.isPending} onClick={() => addCameraTo(feeds[0])}>
               <Plus size={11} aria-hidden /> {t('addCamera')}
-            </button>
+            </Button>
           )}
           {angles && (
-            <button type="button" className={styles.addBtn} disabled={addFeed.isPending} onClick={() => addFeed.mutate(undefined, { onError: fail })}>
+            <Button type="button" variant="outline" size="sm" className={styles.addBtn} disabled={addFeed.isPending} onClick={() => addFeed.mutate(undefined, { onError: fail })}>
               <Plus size={11} aria-hidden /> {t('addAngle')}
-            </button>
+            </Button>
           )}
         </div>
       )}

@@ -215,9 +215,9 @@ export function TicketRowsSection({
         </div>
       )}
 
-      <button type="button" className={styles.addRow} onClick={() => append(emptyTicketRow(format))}>
+      <Button type="button" variant="outline" size="lg" className={styles.addRow} onClick={() => append(emptyTicketRow(format))}>
         <Plus size={14} aria-hidden /> {t('add')}
-      </button>
+      </Button>
     </div>
   );
 }

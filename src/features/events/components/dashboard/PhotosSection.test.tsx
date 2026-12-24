@@ -131,3 +131,24 @@ describe('PhotosSection — teaser video field', () => {
     expect(await screen.findByTestId('teaser-video-preview')).toHaveAttribute('src', 'https://cdn.example.com/new.mp4');
   });
 });
+
+describe('PhotosSection — gallery add slot', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    (useUploadAssetMutation as unknown as ReturnType<typeof vi.fn>).mockReturnValue({ mutateAsync: vi.fn(), isPending: false });
+    (useUploadGalleryPhotoMutation as unknown as ReturnType<typeof vi.fn>).mockReturnValue({ mutateAsync: vi.fn(), isPending: false });
+    (useListEventPhotosQuery as unknown as ReturnType<typeof vi.fn>).mockReturnValue({ data: [] });
+  });
+
+  it('renders the gallery slot as a button and opens the file picker on click', async () => {
+    const user = userEvent.setup();
+    const openPicker = vi.spyOn(HTMLElement.prototype, 'click').mockImplementation(() => {});
+    renderWithClient(makeEvent());
+    const add = screen.getByRole('button', { name: /Galeria/ });
+    expect(add.tagName).toBe('BUTTON');
+    expect(add).toHaveAttribute('type', 'button');
+    await user.click(add);
+    expect(openPicker).toHaveBeenCalled();
+    openPicker.mockRestore();
+  });
+});

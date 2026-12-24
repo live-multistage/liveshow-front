@@ -630,22 +630,16 @@ $popover-bg: #141417;
 }
 
 .addBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: $mono;
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: $text-secondary;
-  padding: 6px 10px;
-  border: 1px dashed $border;
-  border-radius: 8px;
-  background: none;
   cursor: pointer;
 
-  &:hover:not(:disabled) { color: $text-primary; border-color: $text-muted; }
-  &:disabled { opacity: 0.5; cursor: default; }
+  &:hover:not(:disabled) {
+    border-color: $text-muted;
+  }
+}
+
+// The Button's border shorthand would reset the dashed style; button.addBtn (0,1,1) beats it.
+button.addBtn {
+  border-style: dashed;
 }
 
 // Name edited in place: looks like text until hovered/focused.

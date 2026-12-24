@@ -205,6 +205,14 @@ describe('ReplayChaptersSection', () => {
     expect(starts().map((i) => i.value)).toEqual(['0:15:00', '0:20:00']);
   });
 
+  it('renders the add control as a button named add', () => {
+    setup(loaded([chapter('1', 0, 12)]));
+    renderSection();
+    const add = screen.getByRole('button', { name: 'add' });
+    expect(add.tagName).toBe('BUTTON');
+    expect(add).toHaveAttribute('type', 'button');
+  });
+
   it('caps the chapter count at 200', () => {
     setup(loaded(Array.from({ length: 200 }, (_, i) => chapter(String(i), i / 2, i / 2 + 0.25))));
     renderSection();

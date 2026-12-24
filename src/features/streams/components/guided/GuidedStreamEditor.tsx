@@ -193,9 +193,9 @@ export function GuidedStreamEditor({
 
         <div className={styles.footRow}>
           {editable ? (
-            <button type="button" className={styles.addBtn} disabled={addStage.isPending} onClick={() => addStage.mutate(undefined, { onError: fail })}>
+            <Button type="button" variant="outline" size="sm" className={styles.addBtn} disabled={addStage.isPending} onClick={() => addStage.mutate(undefined, { onError: fail })}>
               <Plus size={11} aria-hidden /> {t('addStage')}
-            </button>
+            </Button>
           ) : <span />}
           <button type="button" className={styles.helpLink} aria-expanded={showHelp} onClick={() => setShowHelp((v) => !v)}>
             <BookOpen size={12} aria-hidden /> {t('howItWorks')}

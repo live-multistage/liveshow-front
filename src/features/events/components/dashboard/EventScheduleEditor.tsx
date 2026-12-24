@@ -390,9 +390,9 @@ export function EventScheduleEditor({ eventId }: Props) {
           );
         })}
 
-        <button type="button" className={styles.addBlock} onClick={addBlock}>
+        <Button type="button" variant="outline" size="lg" className={styles.addBlock} onClick={addBlock}>
           <Plus size={14} /> {t('addBlock')}
-        </button>
+        </Button>
       </div>
 
       <div className={styles.footer}>

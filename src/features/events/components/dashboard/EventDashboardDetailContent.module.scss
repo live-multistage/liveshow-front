@@ -627,7 +627,7 @@
   height: 80px;
   background-color: $bg;
   border: 1px dashed $border;
-  border-radius: 6px;
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -640,6 +640,7 @@
   flex-shrink: 0;
 
   &:hover:not(:disabled) { border-color: $action; color: $text-secondary; }
+  &:focus-visible { outline: 2px solid $action; outline-offset: 2px; }
   &:disabled { opacity: 0.5; cursor: not-allowed; }
 }
 
