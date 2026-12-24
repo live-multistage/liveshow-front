@@ -26,27 +26,6 @@
   margin: 0;
 }
 
-.btnAdd {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 10px;
-  border-radius: 5px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  font-family: var(--font-archivo), 'Archivo', sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border: 1px solid rgba(220,38,38,0.4);
-  background: rgba(220,38,38,0.1);
-  color: $action;
-  cursor: pointer;
-  transition: background 0.15s;
-
-  &:hover { background: rgba(220,38,38,0.2); }
-  &:disabled { opacity: 0.5; cursor: not-allowed; }
-}
-
 // ── Table ─────────────────────────────────────────────────────────
 .table {
   width: 100%;
