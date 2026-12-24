@@ -65,6 +65,14 @@ $mobile-max: 820px;
   width: 100%;
 }
 
+// While disabled this button tells the buyer what is missing, so its label has
+// to stay readable: the Button's own faded pink would hide it.
+.payBar .payBtn:disabled:not([aria-busy='true']) {
+  background: $bg-hover;
+  color: $text-secondary;
+  opacity: 1;
+}
+
 .secure {
   display: flex;
   align-items: center;
@@ -116,11 +124,12 @@ $mobile-max: 820px;
     }
   }
 
-  .payBtn {
+  .payBar .payBtn {
     flex: 1 1 0;
     width: auto;
     min-width: 0;
-    padding-inline: 16px;
+    padding-inline: 12px;
+    font-size: 14px;
   }
 }
 
