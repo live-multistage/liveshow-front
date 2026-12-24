@@ -43,21 +43,3 @@
   color: #0a0a0b;
 }
 
-.primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 10px;
-  background: #ff2e9e;
-  color: #0a0a0b;
-  font-size: 13px;
-  font-weight: 700;
-  border: none;
-  cursor: pointer;
-  white-space: nowrap;
-
-  &:hover { background: #ff7ec2; }
-  &:focus-visible { outline: 2px solid #ff2e9e; outline-offset: 2px; }
-}

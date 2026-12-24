@@ -134,25 +134,7 @@
 
 .actions { display: flex; gap: 7px; justify-content: flex-end; }
 
-.actionBtn {
-  font-family: var(--font-space-mono), 'Space Mono', monospace;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .04em;
-  padding: 6px 10px;
-  border-radius: 8px;
-  cursor: pointer;
-  color: #c7c7cd;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, .14);
-  white-space: nowrap;
-
-  &:hover:not(:disabled) { border-color: rgba(255, 46, 158, .45); color: #fff; }
-  &:focus-visible { outline: 2px solid #ff2e9e; outline-offset: 2px; }
-  &:disabled { opacity: .4; cursor: not-allowed; }
-}
-.actionDanger:hover:not(:disabled) { border-color: rgba(239,68,68,.5); color: #EF4444; }
-.actionGreen:hover:not(:disabled)  { border-color: rgba(127,224,160,.5); color: #7fe0a0; }
+.actions .actionDanger:hover:not(:disabled) { border-color: rgba(239,68,68,.5); color: #EF4444; }
 
 .empty {
   font-family: var(--font-space-mono), 'Space Mono', monospace;
@@ -174,21 +156,6 @@
 }
 .pagerInfo { font-family: var(--font-space-mono), 'Space Mono', monospace; font-size: 11px; color: #8f8f97; }
 .pagerBtns { display: flex; gap: 8px; }
-.pagerBtn {
-  font-size: 12px;
-  font-weight: 600;
-  padding: 8px 14px;
-  border-radius: 8px;
-  cursor: pointer;
-  color: #c7c7cd;
-  background: rgba(255, 255, 255, .05);
-  border: 1px solid rgba(255, 255, 255, .14);
-
-  &:hover:not(:disabled) { background: rgba(255, 255, 255, .1); color: #fff; }
-  &:focus-visible { outline: 2px solid #ff2e9e; outline-offset: 2px; }
-  &:disabled { opacity: .4; cursor: not-allowed; }
-}
-
 .filterError {
   margin-top: 10px;
   font-size: 12px;

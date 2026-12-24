@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { Switch } from '@live-show/design-system';
+import { Button, Switch } from '@live-show/design-system';
 import { useFiscalIssuerQuery } from '../queries/get-fiscal-issuer';
 import { useUpdateFiscalIssuerMutation } from '../mutations/update-fiscal-issuer.mutation';
 import type { FiscalIssuerView, FiscalTaxRegime } from '../types/platform-admin.types';
@@ -189,9 +189,9 @@ export function FiscalIssuerSection() {
         {!draft.active && <p className={styles.inactiveHint}>{t('inactiveHint')}</p>}
 
         <div className={styles.footer}>
-          <button type="submit" className={cardStyles.btnOutlineSm} disabled={update.isPending}>
+          <Button type="submit" disabled={update.isPending}>
             {t('save')}
-          </button>
+          </Button>
         </div>
       </form>
     </section>

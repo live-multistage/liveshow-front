@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import styles from './VitrineReview.module.scss';
+import { Button } from '@live-show/design-system';
 
 type Position = 'TOP' | 'BOTTOM' | 'SIDE';
 type Phase = 'off' | 'hold';
@@ -126,9 +127,9 @@ export function VitrineReview({ logoUrl, title, position: bought, animation, dur
       </div>
 
       <div className={styles.playRow}>
-        <button type="button" className={styles.play} onClick={play}>
+        <Button variant="outline" size="sm" onClick={play}>
           ▶ Reproduzir animação
-        </button>
+        </Button>
         <span className={styles.hint}>
           {animation === 'SLIDE' ? 'Deslizar' : 'Aparecer'} · {durationSec} s
         </span>

@@ -5,12 +5,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { toast } from 'sonner';
 import { Search, Plus, MoreVertical, Check, X, Ban, Archive, RotateCcw, Eye, Building2 } from 'lucide-react';
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-} from '@live-show/design-system';
+import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@live-show/design-system';
 import { OrganizationStatusBadge } from './OrganizationStatusBadge';
 import { CreateOrganizationDialog } from './CreateOrganizationDialog';
 import { ApproveOrgDialog } from './ApproveOrgDialog';
@@ -77,10 +72,10 @@ export function OrganizationDirectoryPage() {
           <h1 className={styles.title}>Diretório de Organizações</h1>
           <div className={styles.subtitle}>Aprove cadastros, gerencie status e supervisione toda a plataforma.</div>
         </div>
-        <button className={styles.createButton} onClick={() => setCreateOpen(true)}>
+        <Button size="lg" onClick={() => setCreateOpen(true)}>
           <Plus size={16} strokeWidth={2.6} />
           Nova organização
-        </button>
+        </Button>
       </div>
 
       <div className={styles.searchWrapper}>
@@ -239,13 +234,13 @@ export function OrganizationDirectoryPage() {
               {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, data.total)} de {data.total}
             </div>
             <div className={styles.pageButtons}>
-              <button className={styles.pageButton} disabled={page === 1} onClick={() => setPage((p) => p - 1)}>
+              <Button variant="outline" size="sm" disabled={page === 1} onClick={() => setPage((p) => p - 1)}>
                 ‹
-              </button>
-              <button className={`${styles.pageButton} ${styles.pageButtonActive}`}>{page}</button>
-              <button className={styles.pageButton} disabled={page >= totalPages} onClick={() => setPage((p) => p + 1)}>
+              </Button>
+              <Button variant="outline" size="sm" className={styles.pageButtonActive}>{page}</Button>
+              <Button variant="outline" size="sm" disabled={page >= totalPages} onClick={() => setPage((p) => p + 1)}>
                 ›
-              </button>
+              </Button>
             </div>
           </div>
         )}

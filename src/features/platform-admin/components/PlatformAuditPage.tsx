@@ -15,6 +15,7 @@ import { summarizeUserAgent } from '../utils/user-agent';
 import { AuditRowDetail } from './AuditRowDetail';
 import { PlatformPageShell } from './PlatformPageShell';
 import styles from './PlatformAuditPage.module.scss';
+import { Button } from '@live-show/design-system';
 
 const PAGE_SIZE = 25;
 
@@ -76,20 +77,22 @@ export function PlatformAuditPage() {
               {(page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, total)} de {total}
             </span>
             <div className={styles.pagerBtns}>
-              <button
-                className={styles.pagerBtn}
+              <Button
+                variant="outline"
+                size="sm"
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page <= 1}
               >
                 ← Anterior
-              </button>
-              <button
-                className={styles.pagerBtn}
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 disabled={page >= totalPages}
               >
                 Próxima →
-              </button>
+              </Button>
             </div>
           </div>
         )}

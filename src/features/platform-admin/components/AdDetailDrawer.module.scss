@@ -44,23 +44,6 @@
   line-height: 1.2;
 }
 
-.close {
-  flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  border: 1px solid rgba(255, 255, 255, .12);
-  background: transparent;
-  color: #c7c7cd;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  &:hover { border-color: rgba(255, 46, 158, .4); color: #fff; }
-  &:focus-visible { outline: 2px solid #ff2e9e; outline-offset: 2px; }
-}
-
 .empty {
   font-family: var(--font-space-mono), 'Space Mono', monospace;
   font-size: 12.5px;
@@ -171,34 +154,23 @@
   &:focus-visible { outline: 2px solid #ffd166; outline-offset: 1px; }
 }
 .err { margin-top: 8px; font-size: 12px; color: #ff8f8f; }
-.reviewActions { display: flex; gap: 10px; margin-top: 12px; }
+.reviewActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
 
-.approve, .reject {
-  flex: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 11px;
-  border-radius: 10px;
-  cursor: pointer;
-  border: 1px solid transparent;
+  // Scoped under the row so the review pair beats the Button variant and size rules.
+  .approve,
+  .reject {
+    flex: 1;
+  }
 
-  &:disabled { opacity: .45; cursor: not-allowed; }
-  &:focus-visible { outline: 2px solid #ff2e9e; outline-offset: 2px; }
-}
-.approve {
-  background: #7fe0a0;
-  color: #08130b;
-  &:hover:not(:disabled) { filter: brightness(1.08); }
-}
-.reject {
-  background: transparent;
-  border-color: rgba(239, 68, 68, .45);
-  color: #ff8f8f;
-  &:hover:not(:disabled) { background: rgba(239, 68, 68, .1); }
+  .reject {
+    border-color: rgba(239, 68, 68, .45);
+    color: #ff8f8f;
+
+    &:hover:not(:disabled) { background: rgba(239, 68, 68, .1); }
+  }
 }
 
 .historyTitle {
@@ -257,17 +229,3 @@
   color: #fbbf24;
 }
 
-.reasonPreset {
-  align-self: flex-start;
-  margin-bottom: 8px;
-  padding: 5px 10px;
-  font-size: 12px;
-  color: #ff7ec2;
-  background: transparent;
-  border: 1px solid rgba(255, 46, 158, .35);
-  border-radius: 8px;
-  cursor: pointer;
-
-  &:hover { background: rgba(255, 46, 158, .1); }
-  &:focus-visible { outline: 2px solid #ff2e9e; outline-offset: 2px; }
-}

@@ -190,19 +190,6 @@ $mono: var(--font-space-mono), 'Space Mono', monospace;
   gap: 12px;
 }
 
-.play {
-  font-family: $mono;
-  font-size: 11px;
-  padding: 7px 12px;
-  border: 1px solid rgba(255, 46, 158, 0.5);
-  border-radius: 8px;
-  background: rgba(255, 46, 158, 0.14);
-  color: #fff;
-  cursor: pointer;
-
-  &:focus-visible { outline: 2px solid #ff2e9e; outline-offset: 2px; }
-}
-
 .hint {
   display: block;
   font-size: 12px;

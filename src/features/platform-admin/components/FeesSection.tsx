@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { toast } from 'sonner';
 import { Pencil, Check, X } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import {
   usePlatformSettingsQuery,
   useSetDefaultFeeRateMutation,
@@ -73,19 +74,19 @@ export function FeesSection() {
                 aria-label={t('default.title')}
               />
               <span className={styles.feePct}>%</span>
-              <button className={styles.iconBtnOk} onClick={save} disabled={setFee.isPending} aria-label={t('default.save')}>
+              <Button size="icon" className={styles.iconBtn} onClick={save} disabled={setFee.isPending} aria-label={t('default.save')}>
                 <Check size={14} />
-              </button>
-              <button className={styles.iconBtn} onClick={() => setEditing(false)} aria-label={t('default.cancel')}>
+              </Button>
+              <Button variant="ghost" size="icon" className={styles.iconBtn} onClick={() => setEditing(false)} aria-label={t('default.cancel')}>
                 <X size={14} />
-              </button>
+              </Button>
             </div>
           ) : (
             <div className={styles.feeEditRow}>
               <span className={styles.feeValue}>{settings ? ratePct(settings.defaultFeeRate) : '—'}</span>
-              <button className={styles.btnOutlineSm} onClick={() => setEditing(true)} aria-label={t('default.edit')}>
+              <Button variant="outline" size="sm" onClick={() => setEditing(true)} aria-label={t('default.edit')}>
                 <Pencil size={12} /> {t('default.edit')}
-              </button>
+              </Button>
             </div>
           )}
           <div className={styles.feeMeta}>{changedLine}</div>

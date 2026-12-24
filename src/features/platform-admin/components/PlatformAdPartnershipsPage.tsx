@@ -122,15 +122,15 @@ export function PlatformAdPartnershipsPage() {
               <td className={styles.actions}>
                 {p.status === 'APPLIED' && (
                   <>
-                    <button type="button" onClick={() => act(p.id, 'approve')}>{t('approve')}</button>
-                    <button type="button" onClick={() => act(p.id, 'reject')}>{t('reject')}</button>
+                    <Button type="button" size="sm" onClick={() => act(p.id, 'approve')}>{t('approve')}</Button>
+                    <Button type="button" variant="outline" size="sm" onClick={() => act(p.id, 'reject')}>{t('reject')}</Button>
                   </>
                 )}
                 {p.status === 'APPROVED' && (
-                  <button type="button" onClick={() => act(p.id, 'suspend')}>{t('suspend')}</button>
+                  <Button type="button" variant="outline" size="sm" onClick={() => act(p.id, 'suspend')}>{t('suspend')}</Button>
                 )}
                 {p.status === 'SUSPENDED' && (
-                  <button type="button" onClick={() => act(p.id, 'reinstate')}>{t('reinstate')}</button>
+                  <Button type="button" size="sm" onClick={() => act(p.id, 'reinstate')}>{t('reinstate')}</Button>
                 )}
               </td>
             </tr>

@@ -658,31 +658,31 @@
   align-items: center;
   justify-content: flex-end;
   gap: 10px;
-}
 
-.balPayBtn,
-.balPayConfirm {
-  font-family: var(--font-space-mono), 'Space Mono', monospace;
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: .06em;
-  padding: 5px 9px;
-  border-radius: 6px;
-  cursor: pointer;
-  border: 1px solid rgba(255, 255, 255, .16);
-  background: rgba(255, 255, 255, .05);
-  color: #c7c7cd;
+  // Scoped under the cell so these beat the Button outline and size rules.
+  .balPayBtn,
+  .balPayConfirm {
+    font-family: var(--font-space-mono), 'Space Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    padding: 5px 9px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    background: rgba(255, 255, 255, .05);
+    color: #c7c7cd;
 
-  &:hover:not(:disabled) { background: rgba(255, 255, 255, .1); color: #fff; }
-  &:disabled { opacity: .4; cursor: not-allowed; }
-}
+    &:hover:not(:disabled) { background: rgba(255, 255, 255, .1); color: #fff; }
+    &:disabled { opacity: .4; cursor: not-allowed; }
+  }
 
-.balPayConfirm {
-  border-color: rgba(127, 224, 160, .5);
-  background: rgba(127, 224, 160, .14);
-  color: #7fe0a0;
+  .balPayConfirm {
+    border-color: rgba(127, 224, 160, .5);
+    background: rgba(127, 224, 160, .14);
+    color: #7fe0a0;
 
-  &:hover:not(:disabled) { background: rgba(127, 224, 160, .24); color: #a8f0c0; }
+    &:hover:not(:disabled) { background: rgba(127, 224, 160, .24); color: #a8f0c0; }
+  }
 }
 
 // ── Governance: audit trail ──────────────────────────────────────
@@ -1067,39 +1067,19 @@
   display: flex;
   gap: 7px;
   margin-top: 11px;
-}
 
-.queueApprove {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  background: #ff2e9e;
-  color: #0a0a0b;
-  border: none;
-  padding: 7px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
+  // Scoped under the row so the card's density beats the Button size rule.
+  .queueApprove,
+  .queueReject {
+    flex: 1;
+    font-size: 12px;
+  }
 
-  &:disabled { opacity: .6; cursor: default; }
-}
-
-.queueReject {
-  flex: 1;
-  background: transparent;
-  color: #c7c7cd;
-  border: 1px solid rgba(255, 255, 255, .14);
-  padding: 7px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color .15s, color .15s;
-
-  &:hover { border-color: rgba(239, 68, 68, .5); color: #EF4444; }
+  // Reject keeps its red hover; the outline variant supplies the rest.
+  .queueReject:hover {
+    border-color: rgba(239, 68, 68, .5);
+    color: #EF4444;
+  }
 }
 
 // ── Platform settings ────────────────────────────────────────────

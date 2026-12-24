@@ -233,23 +233,24 @@ function HouseAdRow({ item, onEnd, onViewReport, onEdit, onPauseResume, pending 
         onClick={(e) => e.stopPropagation()}
       >
         {canPause && (
-          <button className={table.actionBtn} onClick={() => onPauseResume('pause')} disabled={pending}>Pausar</button>
+          <Button variant="outline" size="sm" onClick={() => onPauseResume('pause')} disabled={pending}>Pausar</Button>
         )}
         {canResume && (
-          <button className={`${table.actionBtn} ${table.actionGreen}`} onClick={() => onPauseResume('resume')} disabled={pending}>Retomar</button>
+          <Button size="sm" onClick={() => onPauseResume('resume')} disabled={pending}>Retomar</Button>
         )}
         {canEnd && (
-          <button className={`${table.actionBtn} ${table.actionDanger}`} onClick={onEnd} disabled={pending}>Encerrar</button>
+          <Button variant="destructive" size="sm" onClick={onEnd} disabled={pending}>Encerrar</Button>
         )}
-        <button
-          className={table.actionBtn}
+        <Button
+          variant="outline"
+          size="sm"
           onClick={onEdit}
           disabled={!canEdit}
           title={canEdit ? undefined : 'Pause o anúncio para editar'}
         >
           Editar
-        </button>
-        <button className={table.actionBtn} onClick={onViewReport}>Ver desempenho</button>
+        </Button>
+        <Button variant="outline" size="sm" onClick={onViewReport}>Ver desempenho</Button>
       </div>
     </div>
   );

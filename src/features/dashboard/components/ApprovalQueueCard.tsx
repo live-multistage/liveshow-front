@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Check } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { useOrganizationDirectoryQuery } from '@/features/platform-admin/queries/get-organization-directory';
 import { useApproveOrganizationMutation } from '@/features/platform-admin/mutations/approve-organization.mutation';
 import { RejectOrgDialog } from '@/features/platform-admin/components/RejectOrgDialog';
@@ -47,17 +48,24 @@ export function ApprovalQueueCard() {
               </div>
             </div>
             <div className={styles.queueActions}>
-              <button
+              <Button
+                type="button"
                 className={styles.queueApprove}
                 disabled={approve.isPending}
+                loading={approve.isPending}
                 onClick={() => approve.mutate(org.id)}
               >
                 <Check size={12} strokeWidth={3} />
                 Aprovar
-              </button>
-              <button className={styles.queueReject} onClick={() => setRejecting(org)}>
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                className={styles.queueReject}
+                onClick={() => setRejecting(org)}
+              >
                 Rejeitar
-              </button>
+              </Button>
             </div>
           </div>
         ))}
