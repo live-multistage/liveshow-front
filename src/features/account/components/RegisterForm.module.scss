@@ -172,8 +172,12 @@
   }
 }
 
-.oauthBtn {
+// Two columns leave little room: the xl 16px label would touch the pill edges.
+.oauthGrid .oauthBtn {
   width: 100%;
+  padding-inline: 12px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 // ── Social consent ────────────────────────────────────────────────
