@@ -59,7 +59,7 @@ describe('DateTimePicker', () => {
 
   it('picking a day with no time set applies the default time', () => {
     const onChange = vi.fn();
-    render(<DateTimePicker value="" onChange={onChange} defaultTime="20:00" />);
+    render(<DateTimePicker value="" onChange={onChange} defaultTime="20:00" allowPast />);
     fireEvent.click(screen.getByLabelText('Abrir calendário'));
     fireEvent.click(screen.getByRole('button', { name: '15' }));
     expect(onChange).toHaveBeenCalled();
