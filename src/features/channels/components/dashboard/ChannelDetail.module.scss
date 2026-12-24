@@ -507,40 +507,6 @@
   gap: 4px;
 }
 
-.weekNavLabel {
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.04);
-  color: $text-secondary;
-  font-family: $mono;
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
-  border-radius: 8px;
-  padding: 6px 10px;
-  display: inline-flex;
-  align-items: center;
-
-  &:hover {
-    color: $text-primary;
-  }
-}
-
-// Arrows sit in a dense header row: keep their compact size, and scope under
-// .weekNav so they win over the Button ghost/icon size (same specificity otherwise).
-.weekNav .weekNavButton {
-  width: auto;
-  height: auto;
-  padding: 6px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  color: $text-secondary;
-
-  &:hover {
-    color: $text-primary;
-  }
-}
-
 .gridScroll {
   overflow-x: auto;
 }

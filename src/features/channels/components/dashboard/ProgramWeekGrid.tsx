@@ -87,26 +87,20 @@ export function ProgramWeekGrid({
         <div className={styles.weekNav}>
           <Button
             type="button"
-            variant="ghost"
-            size="icon"
-            className={styles.weekNavButton}
+            variant="outline"
+            size="sm"
             aria-label={t('previousWeek')}
             onClick={() => setWeekOffset((offset) => offset - 1)}
           >
             <ChevronLeft size={13} aria-hidden="true" />
           </Button>
-          <button
-            type="button"
-            className={styles.weekNavLabel}
-            onClick={() => setWeekOffset(0)}
-          >
+          <Button type="button" variant="outline" size="sm" onClick={() => setWeekOffset(0)}>
             {t('thisWeek')}
-          </button>
+          </Button>
           <Button
             type="button"
-            variant="ghost"
-            size="icon"
-            className={styles.weekNavButton}
+            variant="outline"
+            size="sm"
             aria-label={t('nextWeek')}
             onClick={() => setWeekOffset((offset) => offset + 1)}
           >
