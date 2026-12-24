@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { Copy, Check, Eye, EyeOff } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import styles from './IngestCredentials.module.scss';
 
 // Label + monospace value + copy (and reveal, for secrets). Shared by the
@@ -47,13 +48,13 @@ export function CopyField({
       <div className={styles.fieldRow}>
         <code className={`${styles.fieldValue} ${secret ? styles.fieldValueSecret : ''}`}>{shown}</code>
         {secret && (
-          <button className={styles.iconBtn} onClick={() => setRevealed((r) => !r)} title={revealed ? t('toggleClose') : t('reveal')}>
+          <Button type="button" variant="ghost" size="icon" className={styles.iconBtn} onClick={() => setRevealed((r) => !r)} title={revealed ? t('toggleClose') : t('reveal')}>
             {revealed ? <EyeOff size={13} /> : <Eye size={13} />}
-          </button>
+          </Button>
         )}
-        <button className={styles.iconBtn} onClick={copy} title={t('copy')}>
+        <Button type="button" variant="ghost" size="icon" className={styles.iconBtn} onClick={copy} title={t('copy')}>
           {copied ? <Check size={13} /> : <Copy size={13} />}
-        </button>
+        </Button>
       </div>
     </div>
   );

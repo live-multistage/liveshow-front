@@ -113,4 +113,32 @@ describe('IngestCredentials', () => {
     expect(regenerate).toHaveBeenCalledTimes(1);
     expect(nativeConfirm).not.toHaveBeenCalled();
   });
+
+  it('copy and reveal icons are named buttons of type button that keep their handlers', () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { clipboard: { writeText } });
+    render(<IngestCredentials cameraId="cam-1" defaultOpen />);
+
+    const copy = screen.getAllByRole('button', { name: 'Copiar' });
+    copy.forEach((button) => expect(button).toHaveAttribute('type', 'button'));
+    fireEvent.click(copy[copy.length - 1]);
+    expect(writeText).toHaveBeenCalledWith('sk_abcdef123456');
+
+    const reveal = screen.getByRole('button', { name: 'Mostrar' });
+    expect(reveal).toHaveAttribute('type', 'button');
+    expect(screen.queryByText('sk_abcdef123456')).toBeNull();
+    fireEvent.click(reveal);
+    expect(screen.getByText('sk_abcdef123456')).toBeDefined();
+    expect(screen.getByRole('button', { name: 'Ocultar' })).toHaveAttribute('type', 'button');
+  });
+
+  it('change-key button is a named button of type button and still asks first', async () => {
+    render(<IngestCredentials cameraId="cam-1" defaultOpen />);
+
+    const change = screen.getByRole('button', { name: 'Trocar chave' });
+    expect(change).toHaveAttribute('type', 'button');
+    fireEvent.click(change);
+    expect(await screen.findByRole('dialog', { name: 'Trocar a chave?' })).toBeDefined();
+    expect(regenerate).not.toHaveBeenCalled();
+  });
 });
