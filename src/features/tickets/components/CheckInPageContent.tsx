@@ -5,8 +5,8 @@ import { useParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 import { Html5Qrcode } from 'html5-qrcode';
 import { ScanLine, WifiOff, CheckCircle2, XCircle, AlertTriangle } from 'lucide-react';
-import { ticketingService } from '../services/ticketing.service';import { Button } from '@live-show/design-system';
-
+import { ticketingService } from '../services/ticketing.service';
+import { Button } from '@live-show/design-system';
 import {
   cachePublicKey,
   parseQrToken,

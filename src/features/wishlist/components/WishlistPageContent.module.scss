@@ -78,7 +78,9 @@
   }
 }
 
-.notifyButton.notifyButtonOn {
+// Also on hover: the outline hover would otherwise replace the green background.
+.notifyButton.notifyButtonOn,
+.notifyButton.notifyButtonOn:hover {
   background: rgba(74, 222, 128, 0.06);
   color: #7fe0a0;
   border-color: rgba(74, 222, 128, 0.35);

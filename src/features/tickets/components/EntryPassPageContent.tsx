@@ -2,8 +2,8 @@
 
 import { useQuery } from '@tanstack/react-query';
 import { useParams } from 'next/navigation';
-import Link from 'next/link';import { Button } from '@live-show/design-system';
-
+import Link from 'next/link';
+import { Button } from '@live-show/design-system';
 import { QRCodeSVG } from 'qrcode.react';
 import { ArrowLeft, Printer, CheckCircle2 } from 'lucide-react';
 import { ticketingService } from '../services/ticketing.service';

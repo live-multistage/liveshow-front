@@ -1,8 +1,8 @@
 'use client';
 
 import { watchPath } from '@/features/streaming/utils/watch-route';
-import Link from 'next/link';import { Button } from '@live-show/design-system';
-
+import Link from 'next/link';
+import { Button } from '@live-show/design-system';
 import { useTranslations } from 'next-intl';
 import type { PurchasedTicket } from '../types/ticket.types';
 import { formatDate, formatTime, eventHref } from '@/features/events';
