@@ -85,14 +85,16 @@ export function ProgramWeekGrid({
         </div>
 
         <div className={styles.weekNav}>
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="icon"
             className={styles.weekNavButton}
             aria-label={t('previousWeek')}
             onClick={() => setWeekOffset((offset) => offset - 1)}
           >
             <ChevronLeft size={13} aria-hidden="true" />
-          </button>
+          </Button>
           <button
             type="button"
             className={styles.weekNavLabel}
@@ -100,19 +102,21 @@ export function ProgramWeekGrid({
           >
             {t('thisWeek')}
           </button>
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="icon"
             className={styles.weekNavButton}
             aria-label={t('nextWeek')}
             onClick={() => setWeekOffset((offset) => offset + 1)}
           >
             <ChevronRight size={13} aria-hidden="true" />
-          </button>
+          </Button>
         </div>
 
-        <button type="button" className={styles.primaryAction} onClick={() => setEditing('new')}>
+        <Button type="button" onClick={() => setEditing('new')}>
           {t('newProgram')}
-        </button>
+        </Button>
       </div>
 
       {status !== 'PUBLISHED' && <p className={styles.help}>{t('draftNote')}</p>}
@@ -122,9 +126,9 @@ export function ProgramWeekGrid({
           <CalendarRange size={26} aria-hidden="true" />
           <p className={styles.gridEmptyTitle}>{t('emptyTitle')}</p>
           <p className={styles.help}>{t('emptyBody')}</p>
-          <button type="button" className={styles.ghostAction} onClick={() => setEditing('new')}>
+          <Button type="button" variant="outline" onClick={() => setEditing('new')}>
             {t('emptyCta')}
-          </button>
+          </Button>
         </div>
       ) : (
         <div className={styles.gridScroll}>

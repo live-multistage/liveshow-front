@@ -215,7 +215,7 @@ function StandaloneChannelPricingForm({ initial, onDone }: StandaloneProps) {
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
       <PricingFields value={value} onChange={setValue} />
-      <Button type="submit" disabled={update.isPending}>
+      <Button type="submit" disabled={update.isPending} loading={update.isPending}>
         {t('dashboard.save')}
       </Button>
     </form>

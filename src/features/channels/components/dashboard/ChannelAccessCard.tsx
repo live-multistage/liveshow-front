@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@live-show/design-system';
+import { Button, Dialog, DialogContent, DialogHeader, DialogTitle } from '@live-show/design-system';
 import { formatPrice } from '@/features/events/utils/event-formatters';
 import { useChannelSubscriptionSummaryQuery } from '../../queries/channel.queries';
 import { useSyncChannelPricingMutation } from '../../mutations/channel.mutations';
@@ -90,9 +90,9 @@ export function ChannelAccessCard({ channel, orgChannel }: Props) {
           </div>
 
           {orgChannel !== undefined && !synced && (
-            <button
+            <Button
               type="button"
-              className={styles.railAction}
+              variant="outline"
               disabled={syncPricing.isPending}
               onClick={() =>
                 syncPricing.mutate({
@@ -103,16 +103,16 @@ export function ChannelAccessCard({ channel, orgChannel }: Props) {
               }
             >
               {tSubscription(syncPricing.isPending ? 'syncing' : 'sync')}
-            </button>
+            </Button>
           )}
         </>
       ) : (
         <p className={styles.help}>{tAccess('freeDescription')}</p>
       )}
 
-      <button type="button" className={styles.railAction} onClick={() => setConfiguring(true)}>
+      <Button type="button" variant="outline" onClick={() => setConfiguring(true)}>
         {tAccess('configure')}
-      </button>
+      </Button>
 
       <Dialog open={configuring} onOpenChange={setConfiguring}>
         <DialogContent>

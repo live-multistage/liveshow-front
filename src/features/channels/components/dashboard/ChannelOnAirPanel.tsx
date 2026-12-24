@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { Radio } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { useTranslations } from 'next-intl';
 import { useMyEventsQuery } from '@/features/events';
 import {
@@ -112,24 +113,23 @@ export function ChannelOnAirPanel({
               ))}
             </select>
 
-            <button
+            <Button
               type="button"
-              className={styles.primaryAction}
               disabled={!selectedEventId || setOverride.isPending}
               onClick={handlePutOnAir}
             >
               {t('putOnAir')}
-            </button>
+            </Button>
 
             {sourceOverride && (
-              <button
+              <Button
                 type="button"
-                className={styles.ghostAction}
+                variant="outline"
                 disabled={clearOverride.isPending}
                 onClick={() => clearOverride.mutate(target)}
               >
                 {t('backToFeed')}
-              </button>
+              </Button>
             )}
           </div>
 

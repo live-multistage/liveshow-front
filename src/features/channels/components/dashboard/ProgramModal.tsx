@@ -213,7 +213,7 @@ export function ProgramModal({
               <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
                 {t('cancel')}
               </Button>
-              <Button type="submit" disabled={!form.canSubmit || form.isPending}>
+              <Button type="submit" disabled={!form.canSubmit || form.isPending} loading={form.isPending}>
                 {form.isPending ? t('saving') : t('save')}
               </Button>
             </div>

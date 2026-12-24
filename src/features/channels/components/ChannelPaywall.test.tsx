@@ -120,6 +120,15 @@ describe('ChannelPaywall', () => {
     expect(mutate).toHaveBeenCalledWith({ channelId: 'ch-1', interval: 'MONTHLY' });
   });
 
+  it('marks the subscribe CTA busy and disabled while the subscription is pending', () => {
+    subscribeState.isPending = true;
+    render(<ChannelPaywall channel={channel()} isLoggedIn />);
+
+    const cta = screen.getByText(/^cta:/);
+    expect(cta).toHaveAttribute('aria-busy', 'true');
+    expect(cta).toBeDisabled();
+  });
+
   it('shows the unavailable message and no CTA when pricing is not configured', () => {
     render(<ChannelPaywall channel={channel({ pricing: null })} isLoggedIn />);
 

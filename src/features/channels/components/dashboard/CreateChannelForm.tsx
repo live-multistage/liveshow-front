@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { ChevronDown, Clock } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { publicOrigin } from '@/features/events/utils/slug';
 import {
   DESCRIPTION_MAX,
@@ -187,13 +188,12 @@ export function CreateChannelForm() {
           <ChannelPricingForm value={form.pricing} onChange={form.setPricing} />
 
           <div className={styles.actions}>
-            <button type="submit" className={styles.submit} disabled={!form.canSubmit}>
-              {form.isPending && <span className={styles.spinner} aria-hidden="true" />}
+            <Button type="submit" disabled={!form.canSubmit} loading={form.isPending}>
               {form.isPending ? t('submitting') : t('submit')}
-            </button>
-            <Link className={styles.cancel} href={CHANNELS_HREF}>
-              {t('cancel')}
-            </Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link href={CHANNELS_HREF}>{t('cancel')}</Link>
+            </Button>
             <span className={styles.actionsSpacer} />
             <span className={`${styles.statusLine} ${status.tone}`}>
               {tStatus(`status.${status.key}`)}
