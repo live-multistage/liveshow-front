@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { Reveal } from '../shared/Reveal';
 import { SectionHeader } from '../shared/SectionHeader';
 import { organizerIcon, type OrganizerIconKey } from '../../data/organizers-icons';
@@ -11,7 +12,6 @@ import { LatencyPanel } from '../mocks/LatencyPanel';
 import { ReplayMock } from '../mocks/ReplayMock';
 import { TicketPairMock } from '../mocks/TicketPairMock';
 import { ProofSection } from './ProofSection';
-import ctaStyles from '../shared/OrganizerCtaLink.module.scss';
 import styles from './AboutPageContent.module.scss';
 
 const CONTACT_EMAIL = 'privacidade@showon.io';
@@ -281,9 +281,11 @@ export async function AboutPageContent() {
                 <h3 className={styles.ctaCardTitle}>{t('cta.viewer.title')}</h3>
                 <div className={styles.ctaCardText}>{t('cta.viewer.text')}</div>
               </div>
-              <Link href="/events" className={styles.ctaViewerButton}>
-                {t('cta.viewer.button')} <ArrowRight size={17} strokeWidth={2.4} />
-              </Link>
+              <Button asChild variant="outline" size="xl" className={styles.ctaViewerButton}>
+                <Link href="/events">
+                  {t('cta.viewer.button')} <ArrowRight size={17} strokeWidth={2.4} />
+                </Link>
+              </Button>
             </Reveal>
             <Reveal as="div" delay={160} className={`${styles.ctaCard} ${styles.ctaCardOrganizer}`}>
               <div className={styles.ctaGlowInner} aria-hidden="true" />
@@ -291,9 +293,11 @@ export async function AboutPageContent() {
                 <h3 className={styles.ctaCardTitle}>{t('cta.organizer.title')}</h3>
                 <div className={styles.ctaCardText}>{t('cta.organizer.text')}</div>
               </div>
-              <Link href="/be-partner" className={`${ctaStyles.cta} ${ctaStyles.lg} ${styles.ctaOrganizerButton}`}>
-                {t('cta.organizer.button')} <ArrowRight size={17} strokeWidth={2.4} />
-              </Link>
+              <Button asChild size="xl" className={styles.ctaOrganizerButton}>
+                <Link href="/be-partner">
+                  {t('cta.organizer.button')} <ArrowRight size={17} strokeWidth={2.4} />
+                </Link>
+              </Button>
             </Reveal>
           </div>
         </div>

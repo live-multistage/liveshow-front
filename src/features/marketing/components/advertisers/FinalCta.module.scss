@@ -63,26 +63,6 @@
   gap: 18px;
 }
 
-.cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: $action;
-  color: $ink;
-  font-weight: 700;
-  font-size: 17px;
-  padding: 17px 30px;
-  border-radius: 999px;
-  box-shadow: 0 0 40px rgba(255, 46, 158, 0.35);
-  transition: opacity 0.15s, transform 0.15s;
-
-  &:hover {
-    opacity: 0.88;
-    transform: translateY(-1px);
-    color: $ink;
-  }
-}
-
 .loginLink {
   font-size: 14.5px;
   color: $text-secondary;

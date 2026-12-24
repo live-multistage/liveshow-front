@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { AlertCircle, ArrowRight, RotateCcw } from 'lucide-react';
 import type { HomeRailsResponse } from '@live-show/api-contracts';
+import { Button } from '@live-show/design-system';
 import { AdBanner } from '@/features/advertisements/components/AdBanner';
 import { useHomeRailsQuery } from '../queries/get-home-rails';
 import { HomeRailSection } from './HomeRail';
@@ -74,14 +75,15 @@ export function HomeRails({ initialPage }: { initialPage?: HomeRailsResponse }) 
           </div>
           {/* Nothing loaded yet means the first page itself failed — retrying a
               "next" page there would do nothing. */}
-          <button
+          <Button
             type="button"
-            className={styles.retry}
+            variant="outline"
+            size="sm"
             onClick={() => void (rails.length > 0 ? q.fetchNextPage() : q.refetch())}
           >
             <RotateCcw size={14} aria-hidden />
             {t('retry')}
-          </button>
+          </Button>
         </div>
       )}
 

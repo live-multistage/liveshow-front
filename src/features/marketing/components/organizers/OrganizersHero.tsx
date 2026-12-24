@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Logo } from '@live-show/design-system';
+import { Button, Logo } from '@live-show/design-system';
 import { ScrollExpandMedia } from '../shared/ScrollExpandMedia';
 import { OrganizerCtaLink } from '../shared/OrganizerCtaLink';
 import { HeroPlayerMock } from './HeroPlayerMock';
@@ -61,16 +61,17 @@ export function OrganizersHero({ applicationsOpen = true }: Props) {
                 </OrganizerCtaLink>
                 {applicationsOpen ? <p className={styles.ctaHint}>{t('hero.ctaHint')}</p> : null}
               </div>
-              <a
-                href="#como-funciona"
-                className={styles.secondaryLink}
-                onClick={(event) => {
-                  event.preventDefault();
-                  goToHowItWorks();
-                }}
-              >
-                {t('hero.secondary')}
-              </a>
+              <Button asChild variant="ghost" size="xl">
+                <a
+                  href="#como-funciona"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    goToHowItWorks();
+                  }}
+                >
+                  {t('hero.secondary')}
+                </a>
+              </Button>
             </div>
           </div>
         );

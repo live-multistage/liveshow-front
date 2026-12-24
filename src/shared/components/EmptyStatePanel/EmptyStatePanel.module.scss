@@ -97,33 +97,6 @@
   margin-bottom: 34px;
 }
 
-.primaryCta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 13px 22px;
-  border-radius: 11px;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  background: $action;
-  color: $bg;
-  transition: opacity 0.18s ease, transform 0.18s ease;
-
-  &:hover {
-    opacity: 0.88;
-    transform: translateY(-1px);
-    color: $bg;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: opacity 0.18s ease;
-
-    &:hover {
-      transform: none;
-    }
-  }
-}
-
 .kinds {
   width: 100%;
   max-width: 720px;

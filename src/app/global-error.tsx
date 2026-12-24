@@ -25,7 +25,12 @@ export default function GlobalError({ error, reset }: { error: Error; reset: () 
           <h2>Something went wrong</h2>
           <p>{error.message}</p>
           {requestId ? <p style={{ fontFamily: 'monospace', fontSize: '0.75rem' }}>ID: {requestId}</p> : null}
-          <button onClick={reset}>Try again</button>
+          <button
+            onClick={reset}
+            style={{ background: '#FF2E9E', color: '#0A0A0B', borderRadius: '999px', height: '40px', border: 'none' }}
+          >
+            Try again
+          </button>
         </div>
       </body>
     </html>
