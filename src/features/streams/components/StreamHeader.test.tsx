@@ -42,3 +42,31 @@ describe('StreamHeader reorder buttons', () => {
     expect(onMove).not.toHaveBeenCalled();
   });
 });
+
+describe('StreamHeader pending actions', () => {
+  it('keeps Salvar busy and disabled while the rename is pending', () => {
+    render(
+      <StreamHeader
+        stream={stream} prepare={action} start={action} end={action} cancel={action} rollback={action}
+        onRename={vi.fn()} isRenaming showLifecycle
+      />,
+    );
+    fireEvent.click(screen.getByTitle('Editar'));
+    const save = screen.getByRole('button', { name: 'Salvar' });
+    expect(save).toHaveAttribute('aria-busy', 'true');
+    expect(save).toBeDisabled();
+  });
+
+  it('keeps Encerrar busy and disabled while the end is pending', () => {
+    const live: StreamResponse = { ...stream, status: 'LIVE' };
+    render(
+      <StreamHeader
+        stream={live} prepare={action} start={action} end={{ onClick: vi.fn(), isPending: true }}
+        cancel={action} rollback={action} onRename={vi.fn()} isRenaming={false} showLifecycle
+      />,
+    );
+    const end = screen.getByRole('button', { name: 'Encerrar' });
+    expect(end).toHaveAttribute('aria-busy', 'true');
+    expect(end).toBeDisabled();
+  });
+});

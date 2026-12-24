@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { ChevronDown, ChevronUp, Pencil, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { Button } from '@/shared/components/Button';
+import { Button } from '@live-show/design-system';
 import { useDeleteStreamMutation } from '../mutations/stream.mutations';
 import type { StreamResponse } from '../types/stream.types';
 import { useStreamTitle } from '../queries/streams.queries';
@@ -77,7 +77,7 @@ export function StreamHeader({
             onChange={(e) => setDescription(e.target.value)}
           />
           <Button
-            size="sm" variant="success" isLoading={isRenaming}
+            size="sm" loading={isRenaming}
             onClick={async () => {
               setRenameError(null);
               try {
@@ -91,7 +91,7 @@ export function StreamHeader({
           >
             Salvar
           </Button>
-          <Button size="sm" variant="subtle" onClick={() => setEditing(false)}>Cancelar</Button>
+          <Button size="sm" variant="outline" onClick={() => setEditing(false)}>Cancelar</Button>
           {renameError && <span className={styles.streamDesc}>{renameError}</span>}
         </div>
       </div>
@@ -142,27 +142,27 @@ export function StreamHeader({
       {showLifecycle && !isTerminal && (
         <div className={styles.lifecycle}>
           {status === 'DRAFT' && (
-            <Button variant="info" size="sm" uppercase isLoading={prepare.isPending} onClick={prepare.onClick}>
+            <Button size="sm" loading={prepare.isPending} onClick={prepare.onClick}>
               Preparar
             </Button>
           )}
           {status === 'READY' && (
-            <Button variant="success" size="sm" uppercase isLoading={start.isPending} onClick={start.onClick}>
+            <Button size="sm" loading={start.isPending} onClick={start.onClick}>
               Iniciar
             </Button>
           )}
           {status === 'LIVE' && (
             <>
-              <Button variant="danger" size="sm" uppercase isLoading={end.isPending} onClick={end.onClick}>
+              <Button variant="destructive" size="sm" loading={end.isPending} onClick={end.onClick}>
                 Encerrar
               </Button>
-              <Button variant="subtle" size="sm" uppercase isLoading={rollback.isPending} onClick={rollback.onClick}>
+              <Button variant="outline" size="sm" loading={rollback.isPending} onClick={rollback.onClick}>
                 Pausar
               </Button>
             </>
           )}
           {(status === 'DRAFT' || status === 'READY') && (
-            <Button variant="subtle" size="sm" uppercase isLoading={cancel.isPending} onClick={cancel.onClick}>
+            <Button variant="outline" size="sm" loading={cancel.isPending} onClick={cancel.onClick}>
               Cancelar
             </Button>
           )}

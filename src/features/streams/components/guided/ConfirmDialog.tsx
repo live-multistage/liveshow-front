@@ -1,8 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@live-show/design-system';
-import { Spinner } from './parts';
+import { Button, Dialog, DialogContent, DialogDescription, DialogTitle } from '@live-show/design-system';
 import styles from './Guided.module.scss';
 
 interface Props {
@@ -25,10 +24,10 @@ export function ConfirmDialog({ open, title, text, pending, confirmLabel, onCanc
         <DialogTitle>{title}</DialogTitle>
         <DialogDescription>{text}</DialogDescription>
         <div className={styles.confirmActions}>
-          <button type="button" className={`${styles.btn} ${styles.btnG}`} onClick={onCancel}>{t('confirmCancel')}</button>
-          <button type="button" className={`${styles.btn} ${styles.btnDanger}`} onClick={onConfirm} disabled={pending} aria-busy={pending}>
-            {pending && <Spinner />} {confirmLabel ?? t('confirmRemove')}
-          </button>
+          <Button variant="outline" onClick={onCancel}>{t('confirmCancel')}</Button>
+          <Button variant="destructive" loading={pending} onClick={onConfirm}>
+            {confirmLabel ?? t('confirmRemove')}
+          </Button>
         </div>
       </DialogContent>
     </Dialog>

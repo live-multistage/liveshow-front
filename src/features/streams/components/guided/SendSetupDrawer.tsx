@@ -2,7 +2,7 @@
 
 import { ArrowLeft, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@live-show/design-system';
+import { Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@live-show/design-system';
 import { useEdgeLadderEnabled } from '../../context/EdgeLadderFlagContext';
 import { IngestSetupPanel } from '../IngestSetupPanel';
 import { IngestCredentials } from '../IngestCredentials';
@@ -27,9 +27,9 @@ export function SendSetupDrawer({ camera, onClose }: Props) {
         <DialogContent side="right" hideClose>
           <div className={styles.dHead}>
             <DialogClose asChild>
-              <button type="button" className={`${styles.iconB} ${styles.dBack}`} aria-label={t('drawerBack')}>
+              <Button type="button" variant="ghost" size="icon" className={`${styles.iconB} ${styles.dBack}`} aria-label={t('drawerBack')}>
                 <ArrowLeft size={16} aria-hidden />
-              </button>
+              </Button>
             </DialogClose>
             <div className={styles.dHeadText}>
               <DialogTitle className={styles.dTitle}>{t('drawerTitle')}</DialogTitle>
@@ -38,9 +38,9 @@ export function SendSetupDrawer({ camera, onClose }: Props) {
               </DialogDescription>
             </div>
             <DialogClose asChild>
-              <button type="button" className={`${styles.iconB} ${styles.dClose}`} aria-label={t('drawerClose')}>
+              <Button type="button" variant="ghost" size="icon" className={`${styles.iconB} ${styles.dClose}`} aria-label={t('drawerClose')}>
                 <X size={16} aria-hidden />
-              </button>
+              </Button>
             </DialogClose>
           </div>
           <div className={styles.dBody}>
@@ -52,7 +52,7 @@ export function SendSetupDrawer({ camera, onClose }: Props) {
           </div>
           <div className={styles.dFoot}>
             <DialogClose asChild>
-              <button type="button" className={`${styles.btn} ${styles.btnP}`}>{t('drawerDone')}</button>
+              <Button type="button">{t('drawerDone')}</Button>
             </DialogClose>
           </div>
         </DialogContent>

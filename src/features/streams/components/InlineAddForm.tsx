@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
-import { Button } from '@/shared/components/Button';
+import { Button } from '@live-show/design-system';
 import styles from './StreamBuilder.module.scss';
 
 interface Props {
@@ -34,7 +34,8 @@ export function InlineAddForm({ buttonLabel, placeholder, isPending, withPriorit
 
   if (!open) {
     return (
-      <Button variant="subtle" size="sm" uppercase icon={<Plus size={11} />} onClick={() => setOpen(true)}>
+      <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
+        <Plus size={11} />
         {buttonLabel}
       </Button>
     );
@@ -63,10 +64,10 @@ export function InlineAddForm({ buttonLabel, placeholder, isPending, withPriorit
           onChange={(e) => setPriority(e.target.value)}
         />
       )}
-      <Button variant="danger" size="sm" uppercase isLoading={isPending} onClick={handleAdd}>
+      <Button size="sm" loading={isPending} onClick={handleAdd}>
         Add
       </Button>
-      <Button variant="subtle" size="sm" onClick={handleCancel}>✕</Button>
+      <Button variant="outline" size="sm" onClick={handleCancel}>✕</Button>
     </div>
   );
 }

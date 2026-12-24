@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Plus } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { toast } from 'sonner';
 import { useMyEventsQuery } from '@/features/events/queries/get-my-events';
 import { useEventStreamsQuery } from '../queries/streams.queries';
@@ -231,9 +232,9 @@ export function StreamsPageContent() {
               <div className={guided.sbHead}>
                 <span className={guided.sbTitle}>{t('sidebarTitle')} · {orderedStreams.length}</span>
                 {!isChannel && orderedStreams.length > 0 && !creating && (
-                  <button type="button" className={`${guided.btn} ${guided.btnT}`} onClick={() => setCreating(true)}>
+                  <Button type="button" variant="link" onClick={() => setCreating(true)}>
                     <Plus size={12} aria-hidden /> {t('newStream')}
-                  </button>
+                  </Button>
                 )}
               </div>
               {streamsLoading && <p className={guided.emptyNote}>{t('loading')}</p>}

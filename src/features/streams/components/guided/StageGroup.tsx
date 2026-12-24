@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { MoreHorizontal, Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
+import { Button } from '@live-show/design-system';
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from '@live-show/design-system';
@@ -97,9 +98,9 @@ export function StageGroup({
         {editable && (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button type="button" className={styles.iconB} aria-label={t('stageMenu', { stage: label })}>
+              <Button type="button" variant="ghost" size="icon" className={styles.iconB} aria-label={t('stageMenu', { stage: label })}>
                 <MoreHorizontal size={16} aria-hidden />
-              </button>
+              </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem onSelect={() => setTimeout(() => setRenameSignal((n) => n + 1), 0)}>

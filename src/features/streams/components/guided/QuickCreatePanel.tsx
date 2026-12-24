@@ -3,10 +3,10 @@
 import { useState } from 'react';
 import { AlertTriangle, ChevronDown, Zap } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { Popover, PopoverContent, PopoverTrigger, Switch } from '@live-show/design-system';
+import { Button, Popover, PopoverContent, PopoverTrigger, Switch } from '@live-show/design-system';
 import { useQuickCreateStreamMutation } from '../../mutations/guided.mutations';
 import { QUICK_CREATE_LIMITS, type QuickCreateStreamResponse } from '../../types/stream.types';
-import { Counter, Spinner } from './parts';
+import { Counter } from './parts';
 import styles from './Guided.module.scss';
 
 interface Props {
@@ -49,19 +49,19 @@ export function QuickCreatePanel({ eventId, onCreated }: Props) {
         </div>
       )}
       {create.isPending ? (
-        <button type="button" className={`${styles.btn} ${styles.btnP} ${styles.btnLg}`} disabled aria-busy="true">
-          <Spinner /> {t('creating')}
-        </button>
+        <Button type="button" size="lg" loading>
+          {t('creating')}
+        </Button>
       ) : (
         <div className={styles.splitBtn}>
-          <button type="button" className={`${styles.btn} ${styles.btnP} ${styles.btnLg}`} onClick={submit}>
+          <Button type="button" size="lg" onClick={submit}>
             <Zap size={16} aria-hidden /> {create.isError ? t('retry') : t('createReady')}
-          </button>
+          </Button>
           <Popover>
             <PopoverTrigger asChild>
-              <button type="button" className={`${styles.btn} ${styles.btnP} ${styles.btnLg}`} aria-label={t('howManyAria', { label: countLabel })}>
+              <Button type="button" size="lg" aria-label={t('howManyAria', { label: countLabel })}>
                 {countLabel} <ChevronDown size={14} aria-hidden />
-              </button>
+              </Button>
             </PopoverTrigger>
             <PopoverContent align="end" className={styles.pop} aria-label={t('popTitle')}>
               <div className={styles.popRow}>

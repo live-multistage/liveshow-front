@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { BookOpen, MoreHorizontal, Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
+import { Button } from '@live-show/design-system';
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from '@live-show/design-system';
@@ -25,7 +26,7 @@ import { ConfirmDialog } from './ConfirmDialog';
 import { ReadinessStrip } from './ReadinessStrip';
 import { SendSetupDrawer } from './SendSetupDrawer';
 import { StageGroup } from './StageGroup';
-import { InlineName, Spinner, StatusPill, type PillKind } from './parts';
+import { InlineName, StatusPill, type PillKind } from './parts';
 import styles from './Guided.module.scss';
 
 export const STATUS_PILL: Record<StreamStatus, PillKind> = {
@@ -115,19 +116,19 @@ export function GuidedStreamEditor({
         <div className={styles.wsActions}>
           {isLive && (
             <>
-              <button type="button" className={`${styles.btn} ${styles.btnG} ${styles.btnSm}`} onClick={lifecycle(rollback)} disabled={rollback.isPending}>
-                {rollback.isPending && <Spinner />} {t('pause')}
-              </button>
-              <button type="button" className={`${styles.btn} ${styles.btnDanger} ${styles.btnSm}`} onClick={lifecycle(end)} disabled={end.isPending}>
-                {end.isPending && <Spinner />} {t('end')}
-              </button>
+              <Button type="button" variant="outline" size="sm" onClick={lifecycle(rollback)} loading={rollback.isPending}>
+                {t('pause')}
+              </Button>
+              <Button type="button" variant="destructive" size="sm" onClick={lifecycle(end)} loading={end.isPending}>
+                {t('end')}
+              </Button>
             </>
           )}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button type="button" className={styles.iconB} aria-label={t('streamMenu')}>
+              <Button type="button" variant="ghost" size="icon" className={styles.iconB} aria-label={t('streamMenu')}>
                 <MoreHorizontal size={16} aria-hidden />
-              </button>
+              </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               {editable && (
