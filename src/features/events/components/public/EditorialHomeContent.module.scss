@@ -182,38 +182,11 @@
   margin-bottom: 28px;
 }
 
-.heroV2PrimaryBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  background: $action;
-  color: $ink;
-  font-weight: 700;
-  font-size: 14px;
-  border: none;
-  padding: 13px 22px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: filter .15s;
-  text-decoration: none;
-
-  &:hover { filter: brightness(1.08); }
-}
-
-.heroV2SecondaryBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+// Over the hero photo the secondary keeps its translucent fill; the rest of the
+// button comes from the design-system Button (variant secondary, size xl).
+.heroV2Actions .heroV2SecondaryBtn {
   background: rgba(20, 18, 24, .7);
-  border: 1px solid rgba(255, 255, 255, .15);
-  color: $text-primary;
-  font-weight: 600;
-  font-size: 14px;
-  padding: 13px 22px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background .15s;
-  text-decoration: none;
+  border-color: rgba(255, 255, 255, .15);
 
   &:hover { background: rgba(255, 255, 255, .1); }
 }

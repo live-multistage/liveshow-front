@@ -48,7 +48,7 @@ export function HomeComingSoon() {
               {t('subtitle')} {t(`${who}.subtitle`)}
             </p>
             <div className={styles.cta}>
-              <Button asChild size="lg" className={styles.primary}>
+              <Button asChild size="xl" className={styles.primary}>
                 <Link href={primary.href}>
                   <primary.Icon aria-hidden="true" />
                   {t(`${who}.cta`)}

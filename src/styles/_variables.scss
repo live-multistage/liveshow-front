@@ -67,6 +67,8 @@ $space: (
   l1: 64px, l2: 96px, l3: 128px,
 );
 $radius: (none: 0, sm: 6px, md: 10px, lg: 16px, full: 999px);
+// Pill radius for buttons and CTAs (same value as the design-system $radius-btn).
+$radius-btn: 999px;
 $shadow: (
   none: none,
   card: 0 12px 32px rgba(0, 0, 0, 0.45),

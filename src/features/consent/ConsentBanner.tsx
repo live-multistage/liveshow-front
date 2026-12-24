@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
+import { Button } from '@live-show/design-system';
 import { useAnalyticsConsent, type ConsentState } from '@/lib/analytics/consent';
 import { useAnalytics } from '@/lib/analytics/tracking';
 import { privacyService } from './privacy.service';
@@ -16,7 +17,8 @@ interface ConsentBannerProps {
 }
 
 // LGPD consent gate. Renders only until the visitor decides. Accept and Reject
-// carry equal visual weight — refusing must be as easy as accepting.
+// carry equal visual weight — refusing must be as easy as accepting. Both use
+// the same size (lg) so they share one height; on phones they split the width.
 export function ConsentBanner({ undecidedOnServer = false }: ConsentBannerProps) {
   const t = useTranslations('consent');
   const { consent, setConsent } = useAnalyticsConsent();
@@ -44,12 +46,12 @@ export function ConsentBanner({ undecidedOnServer = false }: ConsentBannerProps)
         </span>
       </div>
       <div className={styles.actions}>
-        <button type="button" className={styles.reject} onClick={() => choose('denied')}>
+        <Button type="button" variant="outline" size="lg" className={styles.choice} onClick={() => choose('denied')}>
           {t('reject')}
-        </button>
-        <button type="button" className={styles.accept} onClick={() => choose('granted')}>
+        </Button>
+        <Button type="button" size="lg" className={styles.choice} onClick={() => choose('granted')}>
           {t('accept')}
-        </button>
+        </Button>
       </div>
     </div>
   );

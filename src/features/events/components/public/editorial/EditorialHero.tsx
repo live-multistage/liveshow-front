@@ -13,6 +13,7 @@ import type {
 } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
+import { Button } from '@live-show/design-system';
 import type { Show } from '@/features/events/types/show';
 import { MediaWithTeaserVideo, type TeaserVideoPhase } from '@/shared/components/MediaWithTeaserVideo';
 import { onImgError } from './SmartImage';
@@ -141,24 +142,30 @@ function SlideContent({ show }: { show: Show }) {
       <div className={styles.heroV2Actions}>
         {show.isLive ? (
           <>
-            <Link href={playHref(show)} className={styles.heroV2PrimaryBtn}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-              {t('watchNow')}
-            </Link>
-            <Link href={infoHref(show)} className={styles.heroV2SecondaryBtn}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 16v-4M12 8h.01" />
-              </svg>
-              {t('details')}
-            </Link>
+            <Button asChild size="xl">
+              <Link href={playHref(show)}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                {t('watchNow')}
+              </Link>
+            </Button>
+            <Button asChild size="xl" variant="secondary" className={styles.heroV2SecondaryBtn}>
+              <Link href={infoHref(show)}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 16v-4M12 8h.01" />
+                </svg>
+                {t('details')}
+              </Link>
+            </Button>
           </>
         ) : (
-          <Link href={infoHref(show)} className={styles.heroV2PrimaryBtn}>
-            {isFree ? t('exploreEvent') : t('tickets', { price: priceLabel })}
-          </Link>
+          <Button asChild size="xl">
+            <Link href={infoHref(show)}>
+              {isFree ? t('exploreEvent') : t('tickets', { price: priceLabel })}
+            </Link>
+          </Button>
         )}
       </div>
     </div>
