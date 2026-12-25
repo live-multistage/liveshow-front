@@ -3,8 +3,10 @@
 import { useEffect, useState } from 'react';
 import { ChevronDown, ChevronUp, Pencil, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
 import { Button } from '@live-show/design-system';
 import { useDeleteStreamMutation } from '../mutations/stream.mutations';
+import { ConfirmDialog } from './guided/ConfirmDialog';
 import type { StreamResponse } from '../types/stream.types';
 import { useStreamTitle } from '../queries/streams.queries';
 import styles from './StreamBuilder.module.scss';
@@ -54,6 +56,9 @@ export function StreamHeader({
   const [description, setDescription] = useState(stream.description ?? '');
   const [renameError, setRenameError] = useState<string | null>(null);
   const del = useDeleteStreamMutation(stream.eventId, onDeleted);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const tGuided = useTranslations('streamsGuided');
+  const fail = () => toast.error(tGuided('actionFailed'));
 
   // Builder stays mounted across stream selection changes (no key), so re-seed
   // the edit inputs when a different stream is selected to avoid stale values.
@@ -124,17 +129,17 @@ export function StreamHeader({
             </button>
           )}
           {canEdit && (
-            <button
-              className={styles.headerIconBtn}
-              title="Excluir"
-              onClick={() => {
-                if (confirm('Excluir esta stream? Esta ação não pode ser desfeita.')) {
-                  del.mutate(stream.id);
-                }
-              }}
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className={styles.headerDeleteBtn}
+              aria-label={tGuided('menuRemoveStream')}
+              title={tGuided('menuRemoveStream')}
+              onClick={() => setConfirmingDelete(true)}
             >
               <Trash2 size={13} />
-            </button>
+            </Button>
           )}
         </div>
       </div>
@@ -168,6 +173,15 @@ export function StreamHeader({
           )}
         </div>
       )}
+
+      <ConfirmDialog
+        open={confirmingDelete}
+        title={tGuided('confirmRemoveStreamTitle')}
+        text={tGuided('confirmRemoveStreamText')}
+        pending={del.isPending}
+        onCancel={() => setConfirmingDelete(false)}
+        onConfirm={() => del.mutate(stream.id, { onSuccess: () => setConfirmingDelete(false), onError: fail })}
+      />
     </div>
   );
 }

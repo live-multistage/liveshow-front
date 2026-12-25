@@ -1,10 +1,11 @@
-import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import { StreamHeader } from './StreamHeader';
 import type { StreamResponse } from '../types/stream.types';
 
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
-vi.mock('../mutations/stream.mutations', () => ({ useDeleteStreamMutation: () => ({ mutate: vi.fn() }) }));
+const deleteStreamMutate = vi.hoisted(() => vi.fn());
+vi.mock('../mutations/stream.mutations', () => ({ useDeleteStreamMutation: () => ({ mutate: deleteStreamMutate, isPending: false }) }));
 vi.mock('../queries/streams.queries', () => ({ useStreamTitle: (s: { title: string }) => s.title }));
 
 const stream: StreamResponse = {
@@ -40,6 +41,33 @@ describe('StreamHeader reorder buttons', () => {
     expect(down.disabled).toBe(true);
     fireEvent.click(up);
     expect(onMove).not.toHaveBeenCalled();
+  });
+});
+
+describe('StreamHeader stream removal', () => {
+  beforeEach(() => deleteStreamMutate.mockReset());
+
+  it('asks for confirmation before deleting the stream', () => {
+    renderHeader({});
+    fireEvent.click(screen.getByRole('button', { name: 'menuRemoveStream' }));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(deleteStreamMutate).not.toHaveBeenCalled();
+  });
+
+  it('cancel closes the dialog without deleting', () => {
+    renderHeader({});
+    fireEvent.click(screen.getByRole('button', { name: 'menuRemoveStream' }));
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'confirmCancel' }));
+    expect(deleteStreamMutate).not.toHaveBeenCalled();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('confirm deletes the stream once', () => {
+    renderHeader({});
+    fireEvent.click(screen.getByRole('button', { name: 'menuRemoveStream' }));
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'confirmRemove' }));
+    expect(deleteStreamMutate).toHaveBeenCalledTimes(1);
+    expect(deleteStreamMutate).toHaveBeenCalledWith('s', expect.objectContaining({ onError: expect.any(Function) }));
   });
 });
 

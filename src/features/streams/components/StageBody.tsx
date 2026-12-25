@@ -2,11 +2,15 @@
 
 import { useState } from 'react';
 import { ChevronRight, Layers, Trash2 } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
+import { Button } from '@live-show/design-system';
 import { useStageFeedsQuery } from '../queries/streams.queries';
 import { useCreateFeedMutation, useDeleteFeedMutation } from '../mutations/feed.mutations';
 import type { StageResponse } from '../types/stream.types';
 import { FeedBody } from './FeedBody';
 import { InlineAddForm } from './InlineAddForm';
+import { ConfirmDialog } from './guided/ConfirmDialog';
 import styles from './StreamBuilder.module.scss';
 
 interface Props {
@@ -20,6 +24,9 @@ export function StageBody({ stage, streamStatus, eventId }: Props) {
   const createFeed = useCreateFeedMutation(stage.id);
   const deleteFeed = useDeleteFeedMutation(stage.id);
   const [expandedFeeds, setExpandedFeeds] = useState<Set<string>>(new Set());
+  const [pendingFeed, setPendingFeed] = useState<{ id: string; name: string } | null>(null);
+  const t = useTranslations('streamsGuided');
+  const fail = () => toast.error(t('actionFailed'));
   const isLive = streamStatus === 'LIVE';
   const isTerminal = streamStatus === 'ENDED' || streamStatus === 'CANCELLED';
   const canCreate = !isTerminal;
@@ -48,13 +55,17 @@ export function StageBody({ stage, streamStatus, eventId }: Props) {
                 {feed.name}
               </p>
               {canDelete && (
-                <button
-                  className={`${styles.iconBtn} ${styles.danger}`}
-                  onClick={(e) => { e.stopPropagation(); deleteFeed.mutate(feed.id); }}
-                  title="Remover feed"
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className={styles.deleteBtn}
+                  aria-label={t('menuRemoveFeed')}
+                  title={t('menuRemoveFeed')}
+                  onClick={(e) => { e.stopPropagation(); setPendingFeed({ id: feed.id, name: feed.name }); }}
                 >
                   <Trash2 size={11} />
-                </button>
+                </Button>
               )}
             </div>
             {open && <FeedBody feed={feed} streamStatus={streamStatus} eventId={eventId} />}
@@ -69,6 +80,18 @@ export function StageBody({ stage, streamStatus, eventId }: Props) {
           onAdd={(name) => createFeed.mutate({ name })}
         />
       )}
+
+      <ConfirmDialog
+        open={pendingFeed !== null}
+        title={t('confirmRemoveFeedTitle', { feed: pendingFeed?.name ?? '' })}
+        text={t('confirmRemoveFeedText')}
+        pending={deleteFeed.isPending}
+        onCancel={() => setPendingFeed(null)}
+        onConfirm={() => {
+          if (!pendingFeed) return;
+          deleteFeed.mutate(pendingFeed.id, { onSuccess: () => setPendingFeed(null), onError: fail });
+        }}
+      />
     </div>
   );
 }
