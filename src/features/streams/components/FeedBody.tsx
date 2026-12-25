@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Video, Play, HandMetal } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { useFeedCamerasQuery } from '../queries/streams.queries';
 import { useFeedIngestQuery, useActiveTranscodeJobQuery } from '../queries/ingest.queries';
 import { useCreateCameraMutation, useToggleCameraMutation } from '../mutations/camera.mutations';
@@ -61,13 +62,15 @@ function CameraRow({
         {canMonitor && <SignalBadge live={live} jobStatus={job?.status} jobMode={job?.mode} />}
 
         {isLiveStream && job?.status === 'RUNNING' && (
-          <button
-            className={styles.iconBtn}
+          <Button
+            variant="ghost"
+            size="icon"
+            className={`${styles.iconBtn} ${styles.previewBtn}`}
             onClick={() => onPreview(job.packageId)}
             title="Pré-visualizar"
           >
             <Play size={12} />
-          </button>
+          </Button>
         )}
         {/* NBR 15290 — mark this camera as the mandatory Janela de Libras.
             Only relevant on publicly-funded events; not applicable to a

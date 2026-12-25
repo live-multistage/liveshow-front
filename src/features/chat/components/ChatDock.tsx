@@ -2,6 +2,7 @@
 
 import { X, MessageSquare } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { Button } from '@live-show/design-system';
 import type { ChatMe, ChatMessage, ReactionEmoji } from '../types/chat.types';
 import type { ChatStatus } from '../hooks/use-chat';
 import { ChatMessageList } from './ChatMessageList';
@@ -59,9 +60,9 @@ export function ChatDock({
           <span className={styles.title}>{t('title')}</span>
           <span className={styles.count}>{t('messagesCount', { count: messages.length })}</span>
         </div>
-        <button className={styles.closeBtn} onClick={onClose} aria-label={t('close')}>
+        <Button variant="ghost" size="icon" className={styles.closeBtn} onClick={onClose} aria-label={t('close')}>
           <X size={12} />
-        </button>
+        </Button>
       </div>
 
       {status === 'reconnecting' && (

@@ -45,10 +45,10 @@
   font-size: 0.75rem;
 }
 
-.sendBtn {
+button.sendBtn {
   width: 1.625rem;
   height: 1.625rem;
-  border-radius: 6px;
+  border-radius: 999px;
   background-color: $action;
   border: none;
   color: #0a0a0b;
@@ -58,6 +58,11 @@
   cursor: pointer;
   flex-shrink: 0;
   transition: opacity 0.15s;
+
+  svg {
+    width: 13px;
+    height: 13px;
+  }
 
   &:disabled {
     opacity: 0.4;
@@ -76,9 +81,9 @@
     font-size: 15px;
   }
 
-  .sendBtn {
+  button.sendBtn {
     width: 44px;
     height: 44px;
-    border-radius: 10px;
+    border-radius: 999px;
   }
 }

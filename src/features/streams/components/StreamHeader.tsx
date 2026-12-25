@@ -115,18 +115,18 @@ export function StreamHeader({
         <div className={styles.streamActionsWrap}>
           {onMove && (
             <>
-              <button className={styles.headerIconBtn} title={t('moveUp')} aria-label={t('moveUp')} disabled={!canMoveUp} onClick={() => onMove(-1)}>
+              <Button variant="ghost" size="icon" className={styles.headerIconBtn} title={t('moveUp')} aria-label={t('moveUp')} disabled={!canMoveUp} onClick={() => onMove(-1)}>
                 <ChevronUp size={13} />
-              </button>
-              <button className={styles.headerIconBtn} title={t('moveDown')} aria-label={t('moveDown')} disabled={!canMoveDown} onClick={() => onMove(1)}>
+              </Button>
+              <Button variant="ghost" size="icon" className={styles.headerIconBtn} title={t('moveDown')} aria-label={t('moveDown')} disabled={!canMoveDown} onClick={() => onMove(1)}>
                 <ChevronDown size={13} />
-              </button>
+              </Button>
             </>
           )}
           {canEdit && (
-            <button className={styles.headerIconBtn} title="Editar" onClick={() => setEditing(true)}>
+            <Button variant="ghost" size="icon" className={styles.headerIconBtn} title="Editar" onClick={() => setEditing(true)}>
               <Pencil size={13} />
-            </button>
+            </Button>
           )}
           {canEdit && (
             <Button

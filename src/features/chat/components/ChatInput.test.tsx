@@ -88,6 +88,18 @@ describe('ChatInput', () => {
   });
 });
 
+describe('ChatInput send button', () => {
+  it('is a named submit button that sends the trimmed text', async () => {
+    const onSend = vi.fn();
+    render(<ChatInput eventId="evt-1" streamId={null} onSend={onSend} me={me()} />);
+
+    fireEvent.change(screen.getByPlaceholderText('placeholder'), { target: { value: ' oi ' } });
+    await userEvent.click(screen.getByRole('button', { name: 'send' }));
+
+    expect(onSend).toHaveBeenCalledWith('oi');
+  });
+});
+
 describe('ChatInput — mentions', () => {
   beforeEach(() => {
     auth.isLoggedIn = true;
