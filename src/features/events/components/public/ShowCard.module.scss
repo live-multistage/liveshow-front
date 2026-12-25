@@ -277,8 +277,12 @@
   border-radius: 6px;
 }
 
-.btnCta {
+// a.cls (0,1,1) beats the Button default and size classes (0,1,0). The pill
+// radius overrides the mixin's radius (action-button rule).
+a.btnCta {
   @include card-cta;
+  height: auto;
+  border-radius: 999px;
 }
 
 .wishlistButton {

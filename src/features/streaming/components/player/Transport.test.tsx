@@ -126,6 +126,14 @@ describe('Transport.AudioTrack', () => {
     expect(document.activeElement).toBe(trigger);
   });
 
+  it('keeps the panel close as a button named closePanel', () => {
+    const { getByLabelText, getByRole } = render(
+      <Harness options={{ cameras: [camWithTracks('a', ['por', 'eng'])] }}><Transport.AudioTrack /></Harness>,
+    );
+    fireEvent.click(getByLabelText('chooseAudioTrack'));
+    expect(getByRole('button', { name: 'closePanel' })).toBeInTheDocument();
+  });
+
   it('closes from the scrim and from the close button', () => {
     const { getByLabelText, getByTestId, queryByRole } = render(
       <Harness options={{ cameras: [camWithTracks('a', ['por', 'eng'])] }}><Transport.AudioTrack /></Harness>,

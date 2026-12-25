@@ -83,3 +83,19 @@ describe('MyTicketsPageContent — tickets_viewed tracking', () => {
     expect(track).not.toHaveBeenCalled();
   });
 });
+
+describe('MyTicketsPageContent empty state', () => {
+  it('keeps the browse action as a link to the home page', () => {
+    useTickets.mockReturnValue({
+      tickets: [],
+      withReplay: [],
+      withoutReplay: [],
+      withCamera: [],
+      isLoading: false,
+    });
+
+    render(<MyTicketsPageContent />);
+
+    expect(screen.getByRole('link', { name: 'empty.cta' })).toHaveAttribute('href', '/');
+  });
+});

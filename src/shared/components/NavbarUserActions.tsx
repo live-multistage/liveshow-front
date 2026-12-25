@@ -5,7 +5,7 @@
 // traffic) then never download the Radix menu/popover code it needs.
 import Link from 'next/link';
 import { Ticket, User, LogOut, Settings, LayoutGrid, LibraryBig, Heart } from 'lucide-react';
-import { Avatar, AvatarFallback, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@live-show/design-system';
+import { Avatar, AvatarFallback, Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@live-show/design-system';
 import { useTranslations } from 'next-intl';
 import type { AuthUser } from '@/features/account';
 import { NotificationsDropdown } from '@/features/notifications/components/NotificationsDropdown';
@@ -32,19 +32,23 @@ export function NavbarUserActions({ user, canAccessDashboard, logout }: Props) {
   return (
     <>
       {canAccessDashboard && (
-        <Link href="/dashboard" className={styles.iconBtn} aria-label="Dashboard">
-          <LayoutGrid size={19} />
-        </Link>
+        <Button asChild variant="ghost" size="icon" className={styles.iconBtn}>
+          <Link href="/dashboard" aria-label="Dashboard">
+            <LayoutGrid size={19} />
+          </Link>
+        </Button>
       )}
 
       <span className={styles.hideMobile}>
         <NotificationsDropdown />
       </span>
 
-      <Link href="/tickets" className={styles.ticketsBtn}>
-        <Ticket size={15} />
-        {t('tickets')}
-      </Link>
+      <Button asChild variant="outline" size="sm" className={styles.ticketsBtn}>
+        <Link href="/tickets">
+          <Ticket size={15} />
+          {t('tickets')}
+        </Link>
+      </Button>
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>

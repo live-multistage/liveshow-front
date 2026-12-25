@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FocusEvent } from 'react';
 import { Check, ChevronDown, ChevronUp, Radio, X } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { useTranslations } from 'next-intl';
 import type { LockedStreamOffer } from '../types/live.types';
 import { LockedStreamItem } from './LockedStreamItem';
@@ -131,9 +132,9 @@ export function TransmissionSelector({ streams, activeStreamId, onStreamChange, 
             <div className={styles.panelHeader}>
               <span className={styles.eyebrow}>{t('transmissions')}</span>
               <span className={styles.count}>{streams.length + lockedStreams.length}</span>
-              <button className={styles.closeBtn} onClick={close} aria-label={t('closePanel')}>
+              <Button variant="ghost" size="icon" className={styles.closeBtn} onClick={close} aria-label={t('closePanel')}>
                 <X size={16} aria-hidden="true" />
-              </button>
+              </Button>
             </div>
             {streams.map((s) => {
               const isActive = s.id === active?.id;

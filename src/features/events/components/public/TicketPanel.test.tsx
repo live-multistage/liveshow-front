@@ -306,6 +306,18 @@ describe('TicketPanel direct watch', () => {
   });
 });
 
+describe('TicketPanel free preview link', () => {
+  it('keeps the free preview as a link to the player while the event is live', () => {
+    renderPanel([PAID], makeEvent({ status: 'LIVE' }));
+
+    const previews = screen.getAllByRole('link', { name: 'freePreview' });
+    expect(previews.length).toBeGreaterThan(0);
+    for (const preview of previews) {
+      expect(preview).toHaveAttribute('href', '/watch/evt-1');
+    }
+  });
+});
+
 describe('TicketPanel tier tracking', () => {
   it('tracks ticket_tier_selected with the price in integer cents when a tier is picked', async () => {
     renderPanel([FREE, PAID]);

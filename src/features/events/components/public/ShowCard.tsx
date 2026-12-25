@@ -3,6 +3,7 @@
 import { watchPath } from '@/features/streaming/utils/watch-route';
 import Image from 'next/image';
 import Link from 'next/link';
+import { Button } from '@live-show/design-system';
 import { useTranslations, useLocale } from 'next-intl';
 import type { Show } from '../../types/show';
 import { formatPriceRange } from '../../utils/event-formatters';
@@ -188,12 +189,14 @@ export function ShowCard({ show, purchased = false, layout = 'vertical', size = 
             )
           }
         </div>
-        <Link href={ctaHref} className={styles.btnCta}>
-          {cta}
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </Link>
+        <Button asChild className={styles.btnCta}>
+          <Link href={ctaHref}>
+            {cta}
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </Link>
+        </Button>
       </div>
     </div>
   );

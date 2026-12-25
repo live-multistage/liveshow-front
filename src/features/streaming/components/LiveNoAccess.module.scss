@@ -134,9 +134,8 @@
   gap: 12px;
 }
 
-.primaryBtn {
-  display: inline-flex;
-  align-items: center;
+// a.cls (0,1,1) beats the Button variant and size classes (0,1,0).
+a.primaryBtn {
   gap: 9px;
   text-decoration: none;
   background: $action;
@@ -150,9 +149,7 @@
   &:hover { background: #ff5fb4; }
 }
 
-.secondaryBtn {
-  display: inline-flex;
-  align-items: center;
+a.secondaryBtn {
   gap: 9px;
   text-decoration: none;
   background: rgba(255, 255, 255, .07);
@@ -165,6 +162,8 @@
   transition: border-color .15s;
 
   &:hover { border-color: rgba(255, 255, 255, .34); }
+  // Arrow keeps its 14px drawing; the Button sizes svg to 1rem.
+  svg { width: 14px; height: 14px; }
 }
 
 .reassurance {
@@ -359,9 +358,7 @@
   letter-spacing: -.02em;
 }
 
-.priceBtn {
-  display: inline-flex;
-  align-items: center;
+a.priceBtn {
   gap: 8px;
   text-decoration: none;
   background: $action;
@@ -373,4 +370,5 @@
   transition: background-color .15s;
 
   &:hover { background: #ff5fb4; }
+  svg { width: 14px; height: 14px; }
 }

@@ -201,12 +201,15 @@
 // ── Demo / free preview ──────────────────────────────────────────
 .demoLink { text-align: center; margin-top: 10px; }
 
-.demoBtn {
-  display: inline-block;
+// A text link, not a pill: a.cls (0,1,1) beats the Button ghost and size classes.
+a.demoBtn {
+  height: auto;
+  padding: 0;
   background: none;
   border: none;
   color: $text-muted;
   font-size: .8rem;
+  font-weight: 400;
   cursor: pointer;
   text-decoration: none;
   transition: color .15s;

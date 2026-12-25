@@ -1,6 +1,7 @@
 'use client';
 
 import { ChevronLeft, Users, Video, MessageSquare, Share2, List } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import type { CSSProperties } from 'react';
 import { useTranslations } from 'next-intl';
 import { ReportButton } from '@/features/reports';
@@ -97,9 +98,9 @@ export function Header({
   const activeStreamTitle = multiStream ? streamTitle(labels, streams.find((s) => s.id === activeStreamId) ?? streams[0], [...streams, ...lockedStreams]) : null;
   return (
     <header className={`${styles.header} ${className ?? ''}`} style={style}>
-      <button onClick={onExit} className={styles.backBtn} aria-label={t('back')}>
+      <Button variant="ghost" size="icon" onClick={onExit} className={styles.backBtn} aria-label={t('back')}>
         <ChevronLeft size={16} />
-      </button>
+      </Button>
 
       <div className={styles.titleGroup}>
         {badge === 'live' ? (
@@ -195,9 +196,9 @@ export function Header({
             <span className={styles.badge}>{chatMessageCount}</span>
           </button>
         )}
-        <button className={styles.iconBtn} onClick={onShare} title={t('share')} aria-label={t('share')}>
+        <Button variant="ghost" size="icon" className={styles.iconBtn} onClick={onShare} title={t('share')} aria-label={t('share')}>
           <Share2 size={14} />
-        </button>
+        </Button>
         <ReportButton eventId={eventId} className={styles.iconBtn} iconOnly />
       </div>
     </header>

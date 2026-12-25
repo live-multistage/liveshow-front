@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Check, X } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import styles from './transport-controls.module.scss';
 
 export interface PlayerMenuItem {
@@ -67,7 +68,9 @@ export function PlayerMenu({ items, activeId, onSelect, trigger, triggerClassNam
               <span className={styles.panelHandle} />
               <div className={styles.panelHeader}>
                 <span className={styles.panelEyebrow}>{panel.eyebrow}</span>
-                <button
+                <Button
+                  variant="ghost"
+                  size="icon"
                   className={styles.panelClose}
                   aria-label={panel.closeLabel}
                   onClick={() => {
@@ -76,7 +79,7 @@ export function PlayerMenu({ items, activeId, onSelect, trigger, triggerClassNam
                   }}
                 >
                   <X size={16} aria-hidden="true" />
-                </button>
+                </Button>
               </div>
             </>
           )}

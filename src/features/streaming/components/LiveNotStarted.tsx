@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
+import { Button } from '@live-show/design-system';
 import { Bell, Calendar, Video } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useAuth } from '@/features/account/hooks/use-auth';
@@ -103,11 +104,11 @@ export function LiveNotStarted({ eventId, eventTitle, cameraCount, lockedStreams
 
       {/* Top bar — echoes the player Header, AGUARDANDO variant */}
       <header className={styles.header}>
-        <button onClick={onExit} className={styles.backBtn} aria-label="Voltar" type="button">
+        <Button variant="ghost" size="icon" onClick={onExit} className={styles.backBtn} aria-label="Voltar" type="button">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
             <path d="M15 18l-6-6 6-6" />
           </svg>
-        </button>
+        </Button>
         <div className={styles.titleGroup}>
           <span className={styles.waitingBadge}>
             <span className={styles.waitingDot} />
@@ -196,18 +197,21 @@ export function LiveNotStarted({ eventId, eventTitle, cameraCount, lockedStreams
           )}
 
           <div className={styles.actions}>
-            <button
+            <Button
               type="button"
               className={styles.remindBtn}
+              aria-pressed={remindMeSaved}
               onClick={handleRemindMe}
               disabled={toggleWishlist.isPending}
             >
               <Bell size={14} fill={remindMeSaved ? 'currentColor' : 'none'} />
               {remindMeSaved ? 'Você será avisado' : 'Avisar quando começar'}
-            </button>
-            <Link href={`/events/${slug}`} className={styles.scheduleBtn}>
-              Ver programação
-            </Link>
+            </Button>
+            <Button asChild variant="outline" className={styles.scheduleBtn}>
+              <Link href={`/events/${slug}`}>
+                Ver programação
+              </Link>
+            </Button>
           </div>
         </div>
       </main>

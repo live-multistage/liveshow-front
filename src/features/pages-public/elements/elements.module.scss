@@ -200,7 +200,8 @@ $mono: var(--font-space-mono), 'Space Mono', monospace;
   .liveBadge { position: static; }
 }
 .featuredTitle { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -.035em; line-height: 1.05; }
-.featuredCta {
+// a.cls (0,1,1) beats the Button default and size classes (0,1,0).
+a.featuredCta {
   display: inline-flex;
   align-items: center;
   height: 46px;

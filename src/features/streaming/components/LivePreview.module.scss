@@ -32,17 +32,16 @@
   @extend %glass;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: 999px; // same circle as 50% on this square box; matches the action-button radius rule
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
 }
 
-.openBtn {
+// a.cls (0,1,1) beats the Button outline and size classes (0,1,0).
+a.openBtn {
   @extend %glass;
-  display: inline-flex;
-  align-items: center;
   gap: 8px;
   min-height: 44px;
   padding: 0 18px;
@@ -50,4 +49,5 @@
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
+  svg { width: 15px; height: 15px; }
 }

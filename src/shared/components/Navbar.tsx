@@ -98,10 +98,12 @@ export function Navbar() {
             <LanguageSwitcher />
           </span>
 
-          <Link href="/cart" className={styles.cartBtn} aria-label={t('cart')}>
-            <ShoppingCart size={19} />
-            {cartCount > 0 && <span className={styles.cartBadge}>{cartCount}</span>}
-          </Link>
+          <Button asChild variant="ghost" size="icon" className={styles.cartBtn}>
+            <Link href="/cart" aria-label={t('cart')}>
+              <ShoppingCart size={19} />
+              {cartCount > 0 && <span className={styles.cartBadge}>{cartCount}</span>}
+            </Link>
+          </Button>
 
           <button
             type="button"
@@ -135,7 +137,7 @@ export function Navbar() {
                 <Link href="/dashboard" className={styles.mobileLink} onClick={() => setMenuOpen(false)}>{t('dashboard')}</Link>
               )}
               <Link href="/account" className={styles.mobileLink} onClick={() => setMenuOpen(false)}>{t('account')}</Link>
-              <button onClick={() => { logout(); setMenuOpen(false); }} className={styles.mobileLogout}>{t('logout')}</button>
+              <Button variant="ghost" size="xl" onClick={() => { logout(); setMenuOpen(false); }} className={styles.mobileLogout}>{t('logout')}</Button>
             </>
           ) : (
             <>

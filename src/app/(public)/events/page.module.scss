@@ -188,7 +188,7 @@
   color: #b9b9c0;
   width: 26px;
   height: 26px;
-  border-radius: 50%;
+  border-radius: 999px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -380,10 +380,9 @@
   margin-bottom: 16px;
 }
 
-.clearBtn {
+// Outline sm from the Button; the pink text is the only local change. button.cls (0,1,1) beats the Button size class.
+button.clearBtn {
   color: #ff2e9e;
-  background: none;
-  border: none;
   font-size: 14px;
   cursor: pointer;
   transition: opacity 0.15s;

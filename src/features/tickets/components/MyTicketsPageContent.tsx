@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { Button } from '@live-show/design-system';
 import { ShoppingBag } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useListEventsQuery, eventToShow, ShowCard } from '@/features/events';
@@ -74,9 +75,11 @@ export function MyTicketsPageContent() {
             </div>
             <h3 className={styles.emptyTitle}>{t('empty.title')}</h3>
             <p className={styles.emptyDesc}>{t('empty.desc')}</p>
-            <Link href="/" className={styles.emptyBtn}>
-              {t('empty.cta')}
-            </Link>
+            <Button asChild className={styles.emptyBtn}>
+              <Link href="/">
+                {t('empty.cta')}
+              </Link>
+            </Button>
           </div>
         ) : (
           <>

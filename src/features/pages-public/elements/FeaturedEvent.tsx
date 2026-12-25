@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { Button } from '@live-show/design-system';
 import { eventHref } from '@/features/events/utils/slug';
 import { formatDateShort } from '@/features/events/utils/event-formatters';
 import { EventSkeleton, Notice, Placeholder } from './EventCards';
@@ -23,7 +25,9 @@ export const FeaturedEvent: ElementView<'featuredEvent'> = ({ props, common, ctx
         {e.startsAt && <span className={styles.eventDate}>{formatDateShort(e.startsAt)}</span>}
         {e.isLive && <span className={styles.liveBadge}>AO VIVO</span>}
         <h2 className={styles.featuredTitle}>{e.title}</h2>
-        <a href={eventHref(e)} className={styles.featuredCta}>{props.ctaLabel || 'Comprar ingresso'}</a>
+        <Button asChild className={styles.featuredCta}>
+          <Link href={eventHref(e)}>{props.ctaLabel || 'Comprar ingresso'}</Link>
+        </Button>
       </div>
     </div>
   );

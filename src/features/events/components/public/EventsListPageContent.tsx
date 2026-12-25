@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import {
+  Button,
   CustomSelect,
   CustomSelectContent,
   CustomSelectItem,
@@ -336,9 +337,9 @@ export function EventsListPageContent({
         {isError && (
           <div className={styles.empty}>
             <p className={styles.emptyTitle}>{t('error')}</p>
-            <button onClick={() => refetch()} className={styles.clearBtn}>
+            <Button variant="outline" size="sm" onClick={() => refetch()} className={styles.clearBtn}>
               {tPage('retry')}
-            </button>
+            </Button>
           </div>
         )}
 
@@ -347,9 +348,9 @@ export function EventsListPageContent({
           <div className={styles.empty}>
             <p className={styles.emptyTitle}>{t('noResults')}</p>
             <p className={styles.emptySubtitle}>{tPage('emptySubtitle')}</p>
-            <button onClick={() => router.push(hrefForClearedSearch(searchParams), { scroll: false })} className={styles.clearBtn}>
+            <Button variant="outline" size="sm" onClick={() => router.push(hrefForClearedSearch(searchParams), { scroll: false })} className={styles.clearBtn}>
               {t('clearFilters')}
-            </button>
+            </Button>
           </div>
         )}
 

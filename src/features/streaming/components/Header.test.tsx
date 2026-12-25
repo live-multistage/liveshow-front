@@ -45,6 +45,20 @@ const baseProps = {
   onShare: vi.fn(),
 };
 
+describe('Header controls', () => {
+  it('keeps the back and share controls as buttons that call their handlers', () => {
+    const onExit = vi.fn();
+    const onShare = vi.fn();
+    render(<Header {...baseProps} onExit={onExit} onShare={onShare} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'back' }));
+    fireEvent.click(screen.getByRole('button', { name: 'share' }));
+
+    expect(onExit).toHaveBeenCalledTimes(1);
+    expect(onShare).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe('Header — stays clear of the camera drawer', () => {
   it('does not constrain its box when the drawer is closed', () => {
     const { container } = render(
@@ -217,6 +231,14 @@ describe('Header — transmission selector', () => {
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(queryByRole('dialog')).toBeNull();
     expect(document.activeElement).toBe(trigger);
+  });
+
+  it('keeps the transmissions panel close as a button', () => {
+    const { getByLabelText, getByRole } = render(
+      <Header {...baseProps} streams={streams} activeStreamId="main" onStreamChange={vi.fn()} />,
+    );
+    fireEvent.click(getByLabelText(/^switchTransmission/));
+    expect(within(getByRole('dialog')).getByRole('button', { name: 'closePanel' })).toBeInTheDocument();
   });
 
   it('closes from the close button and from the scrim', () => {

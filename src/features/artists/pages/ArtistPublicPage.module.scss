@@ -257,19 +257,20 @@
 }
 
 
-.seeShowsButton {
-  display: inline-flex;
-  align-items: center;
+// a.cls (0,1,1) beats the Button outline and size classes (0,1,0); the pill radius is the action-button rule.
+a.seeShowsButton {
   gap: 8px;
   background: rgba(255, 255, 255, .05);
   border: 1px solid rgba(255, 255, 255, .14);
   color: #e7e7ea;
-  border-radius: 10px;
+  border-radius: 999px;
+  height: auto;
   padding: 11px 20px;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   transition: border-color .15s ease, color .15s ease;
+  svg { width: 15px; height: 15px; }
 
   &:hover {
     border-color: rgba(255, 255, 255, .28);

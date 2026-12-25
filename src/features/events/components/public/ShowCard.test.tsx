@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { ShowCard } from './ShowCard';
 import type { Show } from '../../types/show';
 import styles from './ShowCard.module.scss';
+import { eventHref } from '../../utils/slug';
 
 vi.mock('next-intl', () => ({
   useTranslations: () => (key: string) => key,
@@ -48,6 +49,15 @@ describe('ShowCard', () => {
     render(<ShowCard show={makeShow()} />);
 
     expect(screen.getByText('Episódio 3')).toBeInTheDocument();
+  });
+
+  it('keeps the CTA as its own link to the show page, outside the card link', () => {
+    const show = makeShow();
+    render(<ShowCard show={show} />);
+
+    const cta = screen.getByRole('link', { name: 'details' });
+    expect(cta).toHaveAttribute('href', eventHref(show));
+    expect(cta.parentElement?.closest('a')).toBeNull();
   });
 
   it('lazy-loads the cover by default and loads it eagerly when it is the LCP card', () => {

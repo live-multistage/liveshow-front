@@ -420,17 +420,21 @@ export function TicketPanel({ event, tickets }: Props) {
 
         {hasDemo && (
           <div className={styles.demoLink}>
-            <Link href={watchPath(event.id)} className={styles.demoBtn}>
-              {t('freePreview')}
-            </Link>
+            <Button asChild variant="ghost" className={styles.demoBtn}>
+              <Link href={watchPath(event.id)}>
+                {t('freePreview')}
+              </Link>
+            </Button>
           </div>
         )}
 
         {isLive && (
           <div className={styles.demoLink}>
-            <Link href={watchPath(event.id)} className={styles.demoBtn}>
-              {t('freePreview')}
-            </Link>
+            <Button asChild variant="ghost" className={styles.demoBtn}>
+              <Link href={watchPath(event.id)}>
+                {t('freePreview')}
+              </Link>
+            </Button>
           </div>
         )}
 
