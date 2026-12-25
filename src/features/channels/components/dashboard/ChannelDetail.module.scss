@@ -615,15 +615,21 @@
   text-overflow: ellipsis;
 }
 
-.blockDelete {
+button.blockDelete {
   flex: 0 0 auto;
+  width: auto;
+  height: auto;
   padding: 5px 5px 0 0;
+  border-radius: 999px;
   border: 0;
   background: none;
   color: rgba(255, 255, 255, 0.4);
   cursor: pointer;
 
+  svg { width: 12px; height: 12px; }
+
   &:hover {
+    background: none;
     color: $error;
   }
 }

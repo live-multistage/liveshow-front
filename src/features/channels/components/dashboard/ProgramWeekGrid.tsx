@@ -178,14 +178,16 @@ export function ProgramWeekGrid({
                         <span className={styles.blockTime}>{formatBlockRange(block)}</span>
                         <span className={styles.blockName}>{block.name}</span>
                       </button>
-                      <button
+                      <Button
                         type="button"
+                        variant="ghost"
+                        size="icon"
                         className={styles.blockDelete}
                         aria-label={t('deleteProgram')}
                         onClick={() => setDeleting(block)}
                       >
                         <Trash2 size={12} aria-hidden="true" />
-                      </button>
+                      </Button>
                     </div>
                   ))}
               </div>

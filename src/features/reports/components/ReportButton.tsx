@@ -20,15 +20,17 @@ export function ReportButton({ eventId, className, iconOnly = false }: Props) {
   return (
     <>
       {iconOnly ? (
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size="icon"
           className={className}
           onClick={openModal}
           aria-label={t('trigger')}
           title={t('trigger')}
         >
           <Flag size={14} />
-        </button>
+        </Button>
       ) : (
         <Button type="button" variant="outline" size="sm" className={className} onClick={openModal}>
           <Flag size={14} />

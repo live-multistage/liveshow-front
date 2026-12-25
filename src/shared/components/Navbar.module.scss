@@ -311,8 +311,11 @@ a.cartBtn {
 }
 
 // ─── Mobile ───────────────────────────────────────────────────
-.menuToggle {
+button.menuToggle {
   display: flex;
+  width: auto;
+  height: auto;
+  border-radius: 999px;
   padding: 0.5rem;
   color: $text-primary;
   background: none;
@@ -323,7 +326,9 @@ a.cartBtn {
   justify-content: center;
   transition: color 0.15s;
 
-  &:hover { color: $text-primary; }
+  svg { width: 16px; height: 16px; }
+
+  &:hover { background: none; color: $text-primary; }
 
   @media (min-width: $lg) { display: none; }
 }

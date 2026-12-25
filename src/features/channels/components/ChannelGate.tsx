@@ -9,6 +9,7 @@ import { LiveGateLoading } from '@/features/streaming/components/LiveGateLoading
 import { useLiveAccessQuery } from '@/features/streaming/queries/live.queries';
 import Link from 'next/link';
 import { X } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { NotFoundContent } from '@/shared/components/NotFoundContent';
 import type { PlayerAudioState } from '@/features/streaming/hooks/use-player-audio';
 import { useChannelPlaybackQuery, useChannelQuery } from '../queries/channel.queries';
@@ -42,13 +43,15 @@ function PastDueBanner() {
     <div className={styles.pastDueBanner} role="status">
       <span>{t('pastDueBanner')}</span>
       <Link href="/account/subscriptions">{t('pastDueAction')}</Link>
-      <button
+      <Button
         type="button"
+        variant="ghost"
+        size="icon"
         aria-label={t('dismiss')}
         onClick={() => setDismissed(true)}
       >
         <X size={14} aria-hidden="true" />
-      </button>
+      </Button>
     </div>
   );
 }

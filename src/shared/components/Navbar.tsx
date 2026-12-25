@@ -105,15 +105,17 @@ export function Navbar() {
             </Link>
           </Button>
 
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="icon"
             onClick={() => setMenuOpen(!menuOpen)}
             className={styles.menuToggle}
             aria-label={menuOpen ? t('closeMenu') : t('openMenu')}
             aria-expanded={menuOpen}
           >
             {menuOpen ? <X size={16} /> : <Menu size={16} />}
-          </button>
+          </Button>
         </div>
       </div>
 
