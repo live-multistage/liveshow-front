@@ -24,7 +24,9 @@ export function StageBody({ stage, streamStatus, eventId }: Props) {
   const createFeed = useCreateFeedMutation(stage.id);
   const deleteFeed = useDeleteFeedMutation(stage.id);
   const [expandedFeeds, setExpandedFeeds] = useState<Set<string>>(new Set());
-  const [pendingFeed, setPendingFeed] = useState<{ id: string; name: string } | null>(null);
+  // The target outlives the dialog's close animation, so the title keeps the name while it fades.
+  const [feedToDelete, setFeedToDelete] = useState<{ id: string; name: string } | null>(null);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
   const t = useTranslations('streamsGuided');
   const fail = () => toast.error(t('actionFailed'));
   const isLive = streamStatus === 'LIVE';
@@ -62,7 +64,7 @@ export function StageBody({ stage, streamStatus, eventId }: Props) {
                   className={styles.deleteBtn}
                   aria-label={t('menuRemoveFeed')}
                   title={t('menuRemoveFeed')}
-                  onClick={(e) => { e.stopPropagation(); setPendingFeed({ id: feed.id, name: feed.name }); }}
+                  onClick={(e) => { e.stopPropagation(); setFeedToDelete({ id: feed.id, name: feed.name }); setConfirmingDelete(true); }}
                 >
                   <Trash2 size={11} />
                 </Button>
@@ -82,14 +84,14 @@ export function StageBody({ stage, streamStatus, eventId }: Props) {
       )}
 
       <ConfirmDialog
-        open={pendingFeed !== null}
-        title={t('confirmRemoveFeedTitle', { feed: pendingFeed?.name ?? '' })}
+        open={confirmingDelete}
+        title={t('confirmRemoveFeedTitle', { feed: feedToDelete?.name ?? '' })}
         text={t('confirmRemoveFeedText')}
         pending={deleteFeed.isPending}
-        onCancel={() => setPendingFeed(null)}
+        onCancel={() => setConfirmingDelete(false)}
         onConfirm={() => {
-          if (!pendingFeed) return;
-          deleteFeed.mutate(pendingFeed.id, { onSuccess: () => setPendingFeed(null), onError: fail });
+          if (!feedToDelete) return;
+          deleteFeed.mutate(feedToDelete.id, { onSuccess: () => setConfirmingDelete(false), onError: fail });
         }}
       />
     </div>

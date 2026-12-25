@@ -23,7 +23,9 @@ export function StageList({ streamId, streamStatus, eventId }: Props) {
   const createStage = useCreateStageMutation(streamId);
   const deleteStage = useDeleteStageMutation(streamId);
   const [expandedStages, setExpandedStages] = useState<Set<string>>(new Set());
-  const [pendingStage, setPendingStage] = useState<{ id: string; name: string } | null>(null);
+  // The target outlives the dialog's close animation, so the title keeps the name while it fades.
+  const [stageToDelete, setStageToDelete] = useState<{ id: string; name: string } | null>(null);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
   const t = useTranslations('streamsGuided');
   const fail = () => toast.error(t('actionFailed'));
 
@@ -77,7 +79,7 @@ export function StageList({ streamId, streamStatus, eventId }: Props) {
                   className={styles.deleteBtn}
                   aria-label={t('menuRemoveStage')}
                   title={t('menuRemoveStage')}
-                  onClick={(e) => { e.stopPropagation(); setPendingStage({ id: stage.id, name: stage.name }); }}
+                  onClick={(e) => { e.stopPropagation(); setStageToDelete({ id: stage.id, name: stage.name }); setConfirmingDelete(true); }}
                 >
                   <Trash2 size={12} />
                 </Button>
@@ -89,14 +91,14 @@ export function StageList({ streamId, streamStatus, eventId }: Props) {
       })}
 
       <ConfirmDialog
-        open={pendingStage !== null}
-        title={t('confirmRemoveStageTitle', { stage: pendingStage?.name ?? '' })}
+        open={confirmingDelete}
+        title={t('confirmRemoveStageTitle', { stage: stageToDelete?.name ?? '' })}
         text={t('confirmRemoveStageText')}
         pending={deleteStage.isPending}
-        onCancel={() => setPendingStage(null)}
+        onCancel={() => setConfirmingDelete(false)}
         onConfirm={() => {
-          if (!pendingStage) return;
-          deleteStage.mutate(pendingStage.id, { onSuccess: () => setPendingStage(null), onError: fail });
+          if (!stageToDelete) return;
+          deleteStage.mutate(stageToDelete.id, { onSuccess: () => setConfirmingDelete(false), onError: fail });
         }}
       />
     </div>
