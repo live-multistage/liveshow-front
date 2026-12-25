@@ -264,13 +264,13 @@ export function StreamSetupTutorial({ eventId, onClose, onComplete }: Props) {
         <div className={styles.modalHeader}>
           <div className={styles.headerLeft}>
             {stepIndex > 0 && (
-              <Button variant="ghost" size="icon" className={styles.backBtn} onClick={handleBack} disabled={isPending}>
+              <Button variant="ghost" size="icon" className={styles.backBtn} onClick={handleBack} aria-label="Voltar" disabled={isPending}>
                 <ArrowLeft size={14} />
               </Button>
             )}
             <span className={styles.headerLabel}>TUTORIAL DE STREAM</span>
           </div>
-          <Button variant="ghost" size="icon" className={styles.closeBtn} onClick={onClose}>
+          <Button variant="ghost" size="icon" className={styles.closeBtn} onClick={onClose} aria-label="Fechar">
             <X size={16} />
           </Button>
         </div>
