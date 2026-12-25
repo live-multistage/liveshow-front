@@ -164,7 +164,7 @@
   color: #f87171;
 }
 
-.submit {
+button.submit {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -176,7 +176,8 @@
   font-size: 14px;
   border: none;
   padding: 14px;
-  border-radius: 12px;
+  border-radius: 999px;
+  height: auto;
   cursor: pointer;
   margin-top: 2px;
   transition: filter .15s ease;

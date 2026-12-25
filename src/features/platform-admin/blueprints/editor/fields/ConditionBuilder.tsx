@@ -4,7 +4,7 @@ import { Fragment, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { X } from 'lucide-react';
 import type { BlueprintFieldType } from '@live-show/api-contracts';
-import { Input, cn } from '@live-show/design-system';
+import { Button, Input, cn } from '@live-show/design-system';
 import { ChoiceSelect } from '../../../mailing/components/BlockInspector';
 import {
   ISO_DATETIME, RULE_OPS, conditionToRules, isCompleteRule, parseRef, rulesToCondition, type Operand, type Rule, type RuleOp, type RuleSet,
@@ -70,14 +70,16 @@ export function ConditionBuilder({ id, value, fields, onChange }: Props) {
                 {rule.op !== 'exists' && (
                   <OperandInput id={`${id}-value-${i}`} type={typeOf(rule.left)} value={rule.right} onChange={(right) => update(i, { right })} />
                 )}
-                <button
+                <Button
                   type="button"
-                  className={styles.iconBtn}
+                  variant="ghost"
+                  size="icon"
+                  className={`${styles.removeBtn} ${styles.removeBtnDense}`}
                   aria-label={t('editor.condition.removeRule')}
                   onClick={() => emit({ ...draft, rules: draft.rules.filter((_, j) => j !== i) })}
                 >
                   <X size={12} />
-                </button>
+                </Button>
               </div>
               {incomplete && <p className={styles.stale}>{t('editor.condition.incomplete')}</p>}
             </div>

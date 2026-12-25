@@ -111,12 +111,12 @@ export function PagePreview({ document, resolved, selectedId, device, locked, on
             {selected && (
               <div className={styles.toolbar} role="toolbar" aria-label={t('preview.toolbar.label')}>
                 <span>{name}</span>
-                <button type="button" disabled={locked || index === 0} aria-label={t('preview.toolbar.up')} onClick={() => onMove(section.id, -1)}>
+                <Button type="button" variant="ghost" size="icon" disabled={locked || index === 0} aria-label={t('preview.toolbar.up')} onClick={() => onMove(section.id, -1)}>
                   <ArrowUp aria-hidden="true" />
-                </button>
-                <button type="button" disabled={locked || index === sections.length - 1} aria-label={t('preview.toolbar.down')} onClick={() => onMove(section.id, 1)}>
+                </Button>
+                <Button type="button" variant="ghost" size="icon" disabled={locked || index === sections.length - 1} aria-label={t('preview.toolbar.down')} onClick={() => onMove(section.id, 1)}>
                   <ArrowDown aria-hidden="true" />
-                </button>
+                </Button>
                 <button type="button" disabled={locked} aria-label={t(section.hidden ? 'preview.toolbar.show' : 'preview.toolbar.hide')} onClick={() => onToggleHidden(section.id)}>
                   {section.hidden ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
                 </button>

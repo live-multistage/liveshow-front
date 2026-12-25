@@ -163,6 +163,21 @@ $field-border: rgba(255, 255, 255, .1);
   cursor: pointer;
 }
 
+// Remove-row icon: the Button ghost icon keeps this 24px box, border and tone.
+button.removeBtn {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: 1px solid $field-border;
+  border-radius: 999px;
+  color: #8f8f97;
+  cursor: pointer;
+  svg { width: 13px; height: 13px; }
+}
+
+button.removeBtnDense svg { width: 12px; height: 12px; }
+
 .nowChip {
   align-self: center;
   font-family: $mono;

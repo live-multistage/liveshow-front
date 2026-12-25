@@ -69,9 +69,9 @@ export function RunDrawer({ blueprintId, run, onClose, onNavigate }: Props) {
             </div>
           )}
           {run.parentRunId && onNavigate && (
-            <button className={styles.parentBtn} onClick={() => onNavigate(run.parentRunId!)}>
+            <Button variant="ghost" size="sm" className={styles.parentBtn} onClick={() => onNavigate(run.parentRunId!)}>
               <ArrowLeft size={12} />{t('runs.children.parent')}
-            </button>
+            </Button>
           )}
           {run.parentRunId ? (
             <div className={styles.headTop}>

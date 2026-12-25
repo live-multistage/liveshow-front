@@ -57,19 +57,21 @@
 .crumbRow { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .crumb { font-family: var(--font-space-mono), 'Space Mono', monospace; font-size: 10.5px; color: #71717a; }
 
-.parentBtn {
+button.parentBtn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   margin-bottom: 14px;
   background: rgba(255, 255, 255, .04);
   border: 1px solid rgba(255, 255, 255, .12);
-  border-radius: 8px;
+  border-radius: 999px;
+  height: auto;
   padding: 6px 11px;
   font-family: var(--font-space-mono), 'Space Mono', monospace;
   font-size: 11px;
   color: #c7c7cd;
   cursor: pointer;
+  svg { width: 12px; height: 12px; }
 
   &:hover { border-color: rgba(255, 255, 255, .28); color: #fff; }
 }

@@ -807,11 +807,12 @@
   &:focus { outline: none; border-color: rgba(255, 190, 90, .6); }
 }
 
-.impSearchBtn {
+button.impSearchBtn {
   font-size: 12.5px;
   font-weight: 600;
   padding: 0 16px;
-  border-radius: 8px;
+  border-radius: 999px;
+  height: auto;
   cursor: pointer;
   color: #1a1205;
   background: #ffbe5a;
@@ -861,7 +862,7 @@
   color: #7d7d85;
 }
 
-.impStartBtn {
+button.impStartBtn {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -869,8 +870,10 @@
   font-size: 11.5px;
   font-weight: 600;
   padding: 6px 12px;
-  border-radius: 7px;
+  border-radius: 999px;
+  height: auto;
   cursor: pointer;
+  svg { width: 12px; height: 12px; }
   color: #ffbe5a;
   background: rgba(255, 190, 90, .1);
   border: 1px solid rgba(255, 190, 90, .35);

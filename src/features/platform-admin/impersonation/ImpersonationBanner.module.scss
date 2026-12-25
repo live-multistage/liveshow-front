@@ -40,7 +40,7 @@
   border: 1px solid rgba(255, 210, 140, .5);
 }
 
-.endBtn {
+button.endBtn {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -48,8 +48,10 @@
   font-size: 12px;
   font-weight: 600;
   padding: 6px 12px;
-  border-radius: 7px;
+  border-radius: 999px;
+  height: auto;
   cursor: pointer;
+  svg { width: 13px; height: 13px; }
   color: #fff;
   background: rgba(0, 0, 0, .3);
   border: 1px solid rgba(255, 255, 255, .3);

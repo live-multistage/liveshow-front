@@ -41,7 +41,7 @@ $red-strong: #ef4444;
   50% { opacity: .35; }
 }
 
-.btnOutline {
+a.btnOutline {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -49,10 +49,12 @@ $red-strong: #ef4444;
   font-weight: 600;
   color: #e4e4e7;
   border: 1px solid $border;
-  border-radius: 8px;
+  border-radius: 999px;
+  height: auto;
   padding: 9px 14px;
   background: transparent;
   text-decoration: none;
+  svg { width: 13px; height: 13px; }
   cursor: pointer;
 
   &:hover { border-color: $muted; }

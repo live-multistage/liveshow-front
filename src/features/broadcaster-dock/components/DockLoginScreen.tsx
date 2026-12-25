@@ -6,6 +6,7 @@ import { useHydrated } from '@/shared/hooks/use-hydrated';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { loginSchema, type LoginFormValues } from '@/features/account/schemas/login.schema';
 import { useDockLoginMutation } from '../hooks/use-dock-login.mutation';
+import { Button } from '@live-show/design-system';
 import styles from './DockLoginScreen.module.scss';
 
 export function DockLoginScreen() {
@@ -93,14 +94,14 @@ export function DockLoginScreen() {
 
           {error && <p className={styles.errorBanner}>{error.message}</p>}
 
-          <button type="submit" disabled={isPending || !hydrated} className={styles.submit}>
+          <Button type="submit" size="lg" disabled={isPending || !hydrated} className={styles.submit}>
             {isPending ? 'Entrando...' : 'Acessar o Studio'}
             {!isPending && (
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             )}
-          </button>
+          </Button>
         </form>
       </div>
     </div>

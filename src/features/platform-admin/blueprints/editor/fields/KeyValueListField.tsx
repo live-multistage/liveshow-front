@@ -4,7 +4,7 @@ import { useRef, type ChangeEvent, type SyntheticEvent } from 'react';
 import { useTranslations } from 'next-intl';
 import { Lock, X } from 'lucide-react';
 import type { BlueprintKeyValue } from '@live-show/api-contracts';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, Input, cn } from '@live-show/design-system';
+import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, Input, cn } from '@live-show/design-system';
 import { useBlueprintSecretsQuery } from '../../queries/blueprint-secrets.queries';
 import { refOf } from '../expr-builders';
 import type { AvailableField } from '../useEditorGraph';
@@ -102,9 +102,9 @@ export function KeyValueListField({ id, label, value, maxItems, fields, allowSec
               secretNames={secretNames}
               onChange={(v) => update(index, { value: v })}
             />
-            <button type="button" className={styles.iconBtn} aria-label={t('editor.fields.removeRow')} onClick={() => remove(index)}>
+            <Button type="button" variant="ghost" size="icon" className={styles.removeBtn} aria-label={t('editor.fields.removeRow')} onClick={() => remove(index)}>
               <X size={13} />
-            </button>
+            </Button>
           </div>
         ))}
       </div>

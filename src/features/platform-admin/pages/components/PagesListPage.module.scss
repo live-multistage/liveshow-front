@@ -76,13 +76,14 @@ $mono: var(--font-space-mono), 'Space Mono', monospace;
 .archived { color: $text-secondary; background: $hover-soft; border-color: $border; }
 .pending { color: $warning; background: $pill-pending-bg; border-color: $pill-pending-border; }
 
-.iconBtn {
+a.iconBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 30px;
   height: 30px;
-  border-radius: 6px;
+  border-radius: 999px;
+  svg { width: 15px; height: 15px; }
   color: $text-secondary;
   &:hover { color: $text-primary; background: $hover-soft; }
   &:focus-visible { outline: 2px solid $action; outline-offset: 2px; }
