@@ -61,6 +61,24 @@ describe('FeedRow feed removal', () => {
     expect(onDelete).toHaveBeenCalledWith('feed-1', expect.objectContaining({ onSuccess: expect.any(Function), onError: expect.any(Function) }));
   });
 
+  it('deletes the feed after 3 s even when the OBS cleanup never answers', async () => {
+    vi.useFakeTimers();
+    try {
+      const onDelete = vi.fn();
+      const callVendorRequest = vi.fn(() => new Promise<Record<string, unknown>>(() => {}));
+      renderFeed(onDelete, callVendorRequest);
+      fireEvent.click(screen.getByRole('button', { name: 'menuRemoveFeed' }));
+      fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'confirmRemove' }));
+      await vi.advanceTimersByTimeAsync(2999);
+      expect(onDelete).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(1);
+      expect(onDelete).toHaveBeenCalledTimes(1);
+      expect(onDelete).toHaveBeenCalledWith('feed-1', expect.anything());
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('keeps the dialog open and warns when the delete fails', async () => {
     const onDelete = vi.fn((_id: string, options: { onError: () => void }) => options.onError());
     renderFeed(onDelete);

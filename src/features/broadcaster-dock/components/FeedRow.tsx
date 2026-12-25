@@ -13,6 +13,9 @@ import { CameraRow } from './CameraRow';
 import { CameraCreateForm } from './CameraCreateForm';
 import { useStreamLabels } from '@/features/streams/utils/stream-labels';
 
+// OBS may connect and never answer a vendor request; the feed delete must not wait on it.
+const CLEANUP_TIMEOUT_MS = 3000;
+
 type CallVendorRequest = (requestType: string, requestData?: Record<string, unknown>) => Promise<Record<string, unknown>>;
 
 interface FeedRowProps {
@@ -44,7 +47,10 @@ export function FeedRow({ feedId, feedName, canDelete, onDelete, callVendorReque
 
   async function handleConfirmDelete() {
     setDeleting(true);
-    await removeCameraCanvases();
+    await Promise.race([
+      removeCameraCanvases(),
+      new Promise((resolve) => setTimeout(resolve, CLEANUP_TIMEOUT_MS)),
+    ]);
     onDelete(feedId, {
       onSuccess: () => { setDeleting(false); setConfirmingDelete(false); },
       onError: () => { setDeleting(false); toast.error(t('actionFailed')); },
