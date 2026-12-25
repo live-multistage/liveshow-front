@@ -2,10 +2,13 @@
 
 import { useState } from 'react';
 import { ChevronRight, Plus, Trash2 } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
 import { useStageFeedsQuery } from '@/features/streams/queries/streams.queries';
 import { useCreateFeedMutation, useDeleteFeedMutation } from '@/features/streams/mutations/feed.mutations';
 import type { StageResponse } from '@/features/streams/types/stream.types';
 import { Button, Card, Input } from '@live-show/design-system';
+import { ConfirmDialog } from '@/features/streams/components/guided/ConfirmDialog';
 import styles from './Dock.module.scss';
 import { FeedRow } from './FeedRow';
 import { useStreamLabels } from '@/features/streams/utils/stream-labels';
@@ -69,7 +72,7 @@ interface StageRowProps {
   siblings: StageResponse[];
   canCreate: boolean;
   canDelete: boolean;
-  onDeleteStage: (id: string) => void;
+  onDeleteStage: (id: string, options: { onSuccess: () => void; onError: () => void }) => void;
   callVendorRequest: CallVendorRequest;
 }
 
@@ -79,6 +82,18 @@ export function StageRow({ stage, siblings, canCreate, canDelete, onDeleteStage,
   const feedsQuery = useStageFeedsQuery(expanded ? stage.id : null);
   const createFeed = useCreateFeedMutation(stage.id);
   const deleteFeed = useDeleteFeedMutation(stage.id);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const t = useTranslations('streamsGuided');
+  const stageName = labels.stage(stage, siblings);
+
+  function handleConfirmDelete() {
+    setDeleting(true);
+    onDeleteStage(stage.id, {
+      onSuccess: () => { setDeleting(false); setConfirmingDelete(false); },
+      onError: () => { setDeleting(false); toast.error(t('actionFailed')); },
+    });
+  }
 
   return (
     <Card className={styles.stageCard}>
@@ -89,16 +104,20 @@ export function StageRow({ stage, siblings, canCreate, canDelete, onDeleteStage,
           onClick={() => setExpanded((v) => !v)}
         >
           <ChevronRight className={`${styles.chevron} ${expanded ? styles.chevronOpen : ''}`} />
-          <span className={styles.cardTitle}>{labels.stage(stage, siblings)}</span>
+          <span className={styles.cardTitle}>{stageName}</span>
         </button>
         {canDelete && (
-          <button
+          <Button
             type="button"
-            onClick={() => onDeleteStage(stage.id)}
+            variant="ghost"
+            size="icon"
             className={styles.deleteBtn}
+            aria-label={t('menuRemoveStage')}
+            title={t('menuRemoveStage')}
+            onClick={() => setConfirmingDelete(true)}
           >
             <Trash2 className={styles.icon} />
-          </button>
+          </Button>
         )}
       </div>
       {expanded && (
@@ -113,7 +132,7 @@ export function StageRow({ stage, siblings, canCreate, canDelete, onDeleteStage,
               feedId={feed.id}
               feedName={labels.feed(feed, feedsQuery.data)}
               canDelete={canDelete}
-              onDelete={(id) => deleteFeed.mutate(id)}
+              onDelete={(id, options) => deleteFeed.mutate(id, options)}
               callVendorRequest={callVendorRequest}
             />
           ))}
@@ -129,6 +148,15 @@ export function StageRow({ stage, siblings, canCreate, canDelete, onDeleteStage,
           )}
         </div>
       )}
+
+      <ConfirmDialog
+        open={confirmingDelete}
+        title={t('confirmRemoveStageTitle', { stage: stageName })}
+        text={t('confirmRemoveStageText')}
+        pending={deleting}
+        onCancel={() => setConfirmingDelete(false)}
+        onConfirm={handleConfirmDelete}
+      />
     </Card>
   );
 }

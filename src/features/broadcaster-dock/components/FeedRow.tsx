@@ -2,8 +2,12 @@
 
 import { useState } from 'react';
 import { ChevronRight, Trash2 } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
+import { Button } from '@live-show/design-system';
 import { useFeedCamerasQuery } from '@/features/streams/queries/streams.queries';
 import { streamsService } from '@/features/streams/services/streams.service';
+import { ConfirmDialog } from '@/features/streams/components/guided/ConfirmDialog';
 import styles from './Dock.module.scss';
 import { CameraRow } from './CameraRow';
 import { CameraCreateForm } from './CameraCreateForm';
@@ -15,7 +19,7 @@ interface FeedRowProps {
   feedId: string;
   feedName: string;
   canDelete: boolean;
-  onDelete: (id: string) => void;
+  onDelete: (id: string, options: { onSuccess: () => void; onError: () => void }) => void;
   callVendorRequest: CallVendorRequest;
 }
 
@@ -23,8 +27,11 @@ export function FeedRow({ feedId, feedName, canDelete, onDelete, callVendorReque
   const [expanded, setExpanded] = useState(false);
   const labels = useStreamLabels();
   const camerasQuery = useFeedCamerasQuery(expanded ? feedId : null);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const t = useTranslations('streamsGuided');
 
-  async function handleDeleteFeed() {
+  async function removeCameraCanvases() {
     try {
       const cameras = await streamsService.listCameras(feedId);
       await Promise.allSettled(
@@ -33,7 +40,15 @@ export function FeedRow({ feedId, feedName, canDelete, onDelete, callVendorReque
     } catch {
       // best-effort cleanup only — a failure here should never block deleting the feed itself
     }
-    onDelete(feedId);
+  }
+
+  async function handleConfirmDelete() {
+    setDeleting(true);
+    await removeCameraCanvases();
+    onDelete(feedId, {
+      onSuccess: () => { setDeleting(false); setConfirmingDelete(false); },
+      onError: () => { setDeleting(false); toast.error(t('actionFailed')); },
+    });
   }
 
   return (
@@ -48,13 +63,17 @@ export function FeedRow({ feedId, feedName, canDelete, onDelete, callVendorReque
           <span className={styles.truncate}>{feedName}</span>
         </button>
         {canDelete && (
-          <button
+          <Button
             type="button"
-            onClick={handleDeleteFeed}
+            variant="ghost"
+            size="icon"
             className={styles.deleteBtn}
+            aria-label={t('menuRemoveFeed')}
+            title={t('menuRemoveFeed')}
+            onClick={() => setConfirmingDelete(true)}
           >
             <Trash2 className={styles.icon} />
-          </button>
+          </Button>
         )}
       </div>
       {expanded && (
@@ -76,6 +95,15 @@ export function FeedRow({ feedId, feedName, canDelete, onDelete, callVendorReque
           </div>
         </div>
       )}
+
+      <ConfirmDialog
+        open={confirmingDelete}
+        title={t('confirmRemoveFeedTitle', { feed: feedName })}
+        text={t('confirmRemoveFeedText')}
+        pending={deleting}
+        onCancel={() => setConfirmingDelete(false)}
+        onConfirm={handleConfirmDelete}
+      />
     </div>
   );
 }

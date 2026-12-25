@@ -151,12 +151,10 @@
   min-width: 0;
 }
 
-.deleteBtn {
-  color: $text-muted;
-  flex-shrink: 0;
-
-  &:hover { color: $danger; }
-}
+// Ghost Button trash in the dock rows: keeps the row's tone and icon size.
+button.deleteBtn { color: $text-muted; flex-shrink: 0; }
+button.deleteBtn svg { width: 0.875rem; height: 0.875rem; }
+button.deleteBtn:hover:not(:disabled) { color: $danger; }
 
 // ── Event/stream cards ──────────────────────────────────────────────────────
 
