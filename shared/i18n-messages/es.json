@@ -928,7 +928,8 @@
           "OTIMA": "Óptima",
           "ATENCAO": "Requiere atención",
           "CRITICA": "Mala"
-        }
+        },
+        "watching": "{count, plural, =0 {Nadie está viendo ahora} one {# persona viendo ahora} other {# personas viendo ahora}}"
       },
       "steps": {
         "name": {

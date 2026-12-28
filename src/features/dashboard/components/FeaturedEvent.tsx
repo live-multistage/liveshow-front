@@ -4,10 +4,11 @@ import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
-import { Check, CircleAlert } from 'lucide-react';
+import { Check, CircleAlert, Eye } from 'lucide-react';
 import { Button, Skeleton } from '@live-show/design-system';
 import { useListTicketProductsQuery, type EventResponse } from '@/features/events';
 import { eventDay } from '@/features/events/utils/event-adapter';
+import { useViewerCount } from '@/features/streaming/hooks/use-viewer-count';
 import { watchPath } from '@/features/streaming/utils/watch-route';
 import { useEventSignalQuery, type EventSignal } from '@/features/streams';
 import { draftSteps, firstPending, publishedSteps, type Step } from '../utils/event-steps';
@@ -196,6 +197,19 @@ function DraftSummary({ event, canManage }: { event: EventResponse; canManage: b
   );
 }
 
+/** Audience of the whole event, across its transmissions. Says nothing until the count is known. */
+function LiveAudience({ eventId }: { eventId: string }) {
+  const t = useTranslations('dashboard.organizerHome');
+  const { currentViewers, hasCount } = useViewerCount(eventId);
+  if (!hasCount) return null;
+  return (
+    <p className={styles.audience}>
+      <Eye size={18} aria-hidden />
+      {t('featured.watching', { count: currentViewers })}
+    </p>
+  );
+}
+
 interface Props {
   event: EventResponse;
   /** The person manages the event's own organization (not a collaborator or a plain member). */
@@ -229,6 +243,7 @@ export function FeaturedEvent({ event, canManage, orders }: Props) {
         </p>
         <h2 className={styles.title}>{event.title}</h2>
         {place && <p className={styles.place}>{place}</p>}
+        {isLive && <LiveAudience eventId={event.id} />}
       </div>
       <div className={styles.summary}>
         {isLive ? <LiveSummary event={event} canManage={canManage} />

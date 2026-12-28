@@ -10,6 +10,7 @@ const state = vi.hoisted(() => ({
   signal: undefined as unknown,
   signalError: false,
   role: 'OWNER',
+  viewers: { currentViewers: 0, hasCount: true },
 }));
 const refetch = vi.hoisted(() => vi.fn());
 
@@ -21,6 +22,7 @@ vi.mock('@/features/events', () => ({
 vi.mock('@/features/streams', () => ({
   useEventSignalQuery: () => ({ signal: state.signal, isLoading: false, isError: state.signalError, refetch }),
 }));
+vi.mock('@/features/streaming/hooks/use-viewer-count', () => ({ useViewerCount: () => state.viewers }));
 vi.mock('@/features/organizations/queries/get-my-organizations', () => ({
   useMyOrganizationsQuery: () => ({ data: [{ id: 'org', role: state.role }] }),
 }));
@@ -105,6 +107,20 @@ describe('OrganizerDashboard', () => {
     expect(featured().getByRole('heading', { name: 'Uma câmera está sem sinal' })).toBeInTheDocument();
     expect(featured().getAllByText('Sem sinal')).toHaveLength(1);
     expect(featured().getByText('Ótima')).toBeInTheDocument();
+  });
+
+  it('shows the audience only while live, and never a zero that was not counted', () => {
+    state.viewers = { currentViewers: 1234, hasCount: true };
+    const upcoming = show();
+    expect(screen.queryByText(/assistindo agora/)).not.toBeInTheDocument();
+    upcoming.unmount();
+    state.events = [event('rock', 'Noite de Rock', 'LIVE', 0)];
+    const live = show();
+    expect(featured().getByText('1.234 pessoas assistindo agora')).toBeInTheDocument();
+    live.unmount();
+    state.viewers = { currentViewers: 0, hasCount: false };
+    show();
+    expect(screen.queryByText(/assistindo agora/)).not.toBeInTheDocument();
   });
 
   it('never reads a failed check as a camera without signal', () => {

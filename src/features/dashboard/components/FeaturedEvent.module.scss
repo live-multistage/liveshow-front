@@ -95,6 +95,16 @@
 
 .place { margin: 0; font-size: 16px; color: #d4d4da; }
 
+.audience {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: $text-primary;
+}
+
 // ── What is missing ───────────────────────────────────────────────
 .summary {
   display: flex;

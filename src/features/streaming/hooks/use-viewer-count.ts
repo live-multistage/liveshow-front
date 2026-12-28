@@ -14,5 +14,7 @@ export function useViewerCount(eventId: string | undefined, streamId: string | n
     currentViewers: query.data?.currentViewers ?? 0,
     totalViews: query.data?.totalViews ?? 0,
     isLoading: query.isLoading,
+    // False until a count arrives: a failed request also reads as 0 above.
+    hasCount: query.data !== undefined,
   };
 }

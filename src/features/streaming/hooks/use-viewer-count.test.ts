@@ -33,4 +33,15 @@ describe('useViewerCount', () => {
     await waitFor(() => expect(result.current.currentViewers).toBe(3));
     expect(viewerTrackingService.getViewers).toHaveBeenLastCalledWith('evt-1', null);
   });
+
+  it('tells an empty audience from a count that failed', async () => {
+    vi.mocked(viewerTrackingService.getViewers).mockResolvedValueOnce({ currentViewers: 0, totalViews: 9 });
+    const counted = renderHook(() => useViewerCount('evt-1'), { wrapper });
+    await waitFor(() => expect(counted.result.current.hasCount).toBe(true));
+
+    vi.mocked(viewerTrackingService.getViewers).mockRejectedValueOnce(new Error('502'));
+    const failed = renderHook(() => useViewerCount('evt-2'), { wrapper });
+    await waitFor(() => expect(failed.result.current.isLoading).toBe(false));
+    expect(failed.result.current).toMatchObject({ currentViewers: 0, hasCount: false });
+  });
 });
