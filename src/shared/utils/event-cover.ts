@@ -45,5 +45,5 @@ export function coverUrl(event: EventCoverSource): string | null {
 }
 
 export function placeLabel(event: EventPlaceSource): string {
-  return [event.venue, event.city].filter(Boolean).join(' · ');
+  return [event.venue, event.city].filter(Boolean).join(', ');
 }

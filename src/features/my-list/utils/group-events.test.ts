@@ -79,12 +79,6 @@ describe('groupAccessibleEvents', () => {
     expect(grouped.upcoming).toHaveLength(0);
   });
 
-  it('narrows to venue-only tickets under the venue filter', () => {
-    const grouped = groupAccessibleEvents([UPCOMING, VENUE], { filter: 'venue' });
-
-    expect(grouped.upcoming.map((e) => e.id)).toEqual(['venue']);
-  });
-
   it('orders replays newest first and upcoming soonest first', () => {
     const older = make({ id: 'old', status: 'FINISHED', canWatchReplay: true, startsAt: '2026-07-01T00:00:00.000Z' });
     const newer = make({ id: 'new', status: 'FINISHED', canWatchReplay: true, startsAt: '2026-08-01T00:00:00.000Z' });

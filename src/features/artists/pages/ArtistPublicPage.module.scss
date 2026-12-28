@@ -1,525 +1,267 @@
 @use '../../../styles/_variables' as *;
 
-@keyframes arPulse {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: .3; }
-}
-
-.page {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 32px 80px;
-  color: #f4f4f5;
-
-  @media (max-width: 640px) {
-    padding: 0 20px 64px;
-  }
-}
-
-// ── Breadcrumb ────────────────────────────────────────────────────
-
-.breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-family: var(--font-space-mono);
-  font-size: 11px;
-  letter-spacing: .12em;
-  color: #71717a;
-  margin: 22px 0 16px;
-}
-
-.breadcrumbLink {
-  color: #a1a1aa;
-  text-decoration: none;
-
-  &:hover { color: #f4f4f5; }
-}
-
-.breadcrumbSep { color: #3f3f46; }
-
-.breadcrumbCurrent { color: #ff8ec9; }
-
-// ── Hero (full-bleed) ─────────────────────────────────────────────
-// Breaks out of the page column to the viewport edges; inner content is
-// re-constrained to the column so it lines up with the rest of the page.
-
 .hero {
   position: relative;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  margin-top: 8px;
-  background: #0e0e11;
-  border-bottom: 1px solid rgba(255, 255, 255, .08);
-}
-
-.heroBanner {
-  position: relative;
-  height: 440px;
-  // The blurred avatar backdrop is scaled 1.25x; unclipped it paints over the
-  // actions row below and swallows clicks on "Seguir".
-  overflow: hidden;
-  background:
-    radial-gradient(130% 120% at 78% 12%, rgba(152, 16, 250, .62), transparent 58%),
-    radial-gradient(100% 120% at 8% 88%, rgba(255, 46, 158, .42), transparent 60%),
-    linear-gradient(165deg, #3a1444 0%, #20122a 48%, #0e0e11 100%);
-
-  @media (max-width: 640px) {
-    height: 360px;
-  }
-}
-
-.heroBannerImg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: .18;
-  mix-blend-mode: luminosity;
-}
-
-.heroScrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 0%, rgba(14, 14, 17, .15) 55%, #0e0e11 100%);
-}
-
-.heroContent {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 32px 26px;
-  display: flex;
-  align-items: flex-end;
-  gap: 24px;
-  flex-wrap: wrap;
-
-  @media (max-width: 640px) {
-    padding: 0 20px 22px;
-    gap: 16px;
-  }
-}
-
-.avatar {
-  width: 132px;
-  height: 132px;
-  flex: none;
-  border-radius: 50%;
-  border: 5px solid #0e0e11;
-  overflow: hidden;
-  background: #1a1320;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
-
-  @media (max-width: 640px) {
-    width: 104px;
-    height: 104px;
-    border-width: 4px;
-  }
-}
-
-.avatarImg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.avatarPlaceholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #71717a;
-}
-
-.heroInfo {
-  flex: 1;
-  min-width: 260px;
-  padding-bottom: 6px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  justify-content: flex-end;
+  height: 760px;
+  margin: 0 calc(var(--gutter) * -1);
+  padding: 0 var(--gutter) 40px;
+  overflow: hidden;
+  background: $surface-card;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba($bg, 0.6), rgba($bg, 0) 22%, rgba($bg, 0) 42%, $bg);
+    pointer-events: none;
+  }
 }
 
-.nameRow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: settle 16s both ease-out;
+}
+
+@keyframes settle {
+  from { transform: scale(1.1); }
+}
+
+// Without a photo there is nothing to look at above the name.
+.bare {
+  height: 420px;
+}
+
+.head {
+  position: relative;
+  z-index: 1;
 }
 
 .name {
-  margin: 0;
-  font-size: 44px;
+  margin: 0 0 0 -0.04em;
+  font-size: max(44px, min(22cqw, calc(150cqw / var(--length))));
   font-weight: 900;
-  letter-spacing: -.04em;
-  line-height: .9;
+  line-height: 0.84;
+  letter-spacing: -0.06em;
+  overflow-wrap: break-word;
+}
 
-  @media (max-width: 640px) {
-    font-size: 32px;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 20px;
+  font-size: 15px;
+  color: #e8e8ec;
+
+  > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: $text-primary;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  // The follow button is the page's main action after the ticket.
+  .follow button {
+    height: 44px;
+    padding: 0 22px;
+    font-size: 15px;
   }
 }
 
-.liveBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--font-space-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .1em;
-  color: #ff8ec9;
-  background: rgba(255, 46, 158, .12);
-  border: 1px solid rgba(255, 46, 158, .4);
-  border-radius: 999px;
-  padding: 6px 12px;
-}
-
-.liveDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #ff2e9e;
-  animation: arPulse 1.3s infinite;
-}
-
-.trendingBadge {
+.trending {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-space-mono);
-  font-size: 11px;
   font-weight: 700;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: $accent-text;
-  background: $action-bg;
-  border-color: $action-dim;
-  border-radius: 999px;
-  padding: 6px 12px;
 }
 
-.metaLine {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  flex-wrap: wrap;
-  font-family: var(--font-space-mono);
-  font-size: 12px;
-  letter-spacing: .04em;
-  color: #c7c7cd;
-  margin: 0;
+.credit {
+  position: absolute;
+  z-index: 1;
+  right: var(--gutter);
+  bottom: 12px;
+  max-width: 50%;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: right;
 }
 
-.metaSep { color: #5c5c66; }
-
-.genreRow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.genreChip {
-  font-family: var(--font-space-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .1em;
-  color: #c7c7cd;
-  background: rgba(255, 255, 255, .05);
-  border: 1px solid rgba(255, 255, 255, .12);
-  border-radius: 999px;
-  padding: 5px 12px;
-}
-
-// Actions + socials strip under the banner, still inside the full-bleed block.
-.heroBottom {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 32px;
-
-  @media (max-width: 640px) {
-    padding: 0 20px;
-  }
-}
-
-.actionsRow {
-  padding: 22px 0;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-
-// a.cls (0,1,1) beats the Button outline and size classes (0,1,0); the pill radius is the action-button rule.
-a.seeShowsButton {
-  gap: 8px;
-  background: rgba(255, 255, 255, .05);
-  border: 1px solid rgba(255, 255, 255, .14);
-  color: #e7e7ea;
-  border-radius: 999px;
-  height: auto;
-  padding: 11px 20px;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: border-color .15s ease, color .15s ease;
-  svg { width: 15px; height: 15px; }
-
-  &:hover {
-    border-color: rgba(255, 255, 255, .28);
-    color: #fff;
-  }
-}
-
-.socialsRow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: auto;
-}
-
-.socialLink {
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, .05);
-  border: 1px solid rgba(255, 255, 255, .12);
-  color: #b9b9c0;
-  transition: border-color .15s ease, color .15s ease;
-
-  &:hover {
-    border-color: rgba(255, 46, 158, .5);
-    color: #ff6ea8;
-  }
-}
-
-// ── Bio ───────────────────────────────────────────────────────────
-
-.bioCard {
-  margin-top: 24px;
-  background: #0e0e11;
-  border: 1px solid rgba(255, 255, 255, .08);
-  border-radius: 18px;
-  padding: 24px 26px;
-}
-
-.bioLabel {
-  display: block;
-  margin: 0 0 14px;
-  font-family: var(--font-space-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .14em;
-  color: #ff5fb4;
-}
-
-.bioText {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.7;
-  color: #b9b9c0;
-  max-width: 70ch;
-  text-wrap: pretty;
-}
-
-// ── Events ────────────────────────────────────────────────────────
-
-.eventsSection {
-  margin-top: 34px;
-  scroll-margin-top: 24px;
-}
-
-.eventsHeader {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.eventsHeading {
-  margin: 0;
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -.025em;
-}
-
-.eventsCountChip {
-  font-family: var(--font-space-mono);
-  font-size: 10.5px;
-  letter-spacing: .08em;
-  color: #9a9aa2;
-  border: 1px solid rgba(255, 255, 255, .1);
-  border-radius: 999px;
-  padding: 3px 10px;
-}
-
-.eventsGrid {
+.next {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 20px;
-}
-
-// ── Empty ─────────────────────────────────────────────────────────
-
-.empty {
-  border: 1px dashed rgba(255, 255, 255, .14);
-  border-radius: 18px;
-  padding: 64px 32px;
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px 40px;
   align-items: center;
-  text-align: center;
-  gap: 16px;
-  background: radial-gradient(80% 120% at 50% 0%, rgba(255, 46, 158, .06), transparent 60%);
+  margin-top: 24px;
+  padding: 28px 32px;
+  border-radius: 16px;
+  background: #fff;
+  color: $ink;
+
+  h2 {
+    margin: 0 0 6px;
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    margin: 0;
+    font-size: 16px;
+    color: #3f3f46;
+  }
+
+  .countdown {
+    margin-top: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: $ink;
+  }
 }
 
-.emptyIconBox {
-  width: 64px;
-  height: 64px;
-  border-radius: 18px;
-  background: rgba(255, 46, 158, .1);
-  border: 1px solid rgba(255, 46, 158, .28);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ff8ec9;
+.day {
+  font-size: 112px;
+
+  small {
+    margin-top: 14px;
+    font-size: 20px;
+  }
 }
 
-.emptyTitle {
-  margin: 0;
+.none {
+  padding-top: 32px;
+}
+
+.bio {
+  max-width: 20ch;
+  margin: 88px 0 0;
+  font-size: clamp(26px, 4cqw, 54px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+// Poster type only works for a line or two; a full biography is for reading.
+.long {
+  max-width: 62ch;
   font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -.02em;
-}
-
-.emptyDescription {
-  margin: 0;
-  font-size: 14.5px;
+  font-weight: 400;
   line-height: 1.6;
-  color: #a1a1aa;
-  max-width: 44ch;
+  letter-spacing: 0;
+  white-space: pre-line;
 }
 
-// ── Not found ─────────────────────────────────────────────────────
+.genres {
+  margin: 20px 0 0;
+  font-size: 16px;
+  color: $text-secondary;
+}
 
 .notFound {
-  max-width: 640px;
-  margin: 80px auto;
-  text-align: center;
-  padding: 0 24px;
-}
+  max-width: 560px;
+  padding: 140px 0 60px;
 
-.notFoundTitle {
-  font-size: 24px;
-  font-weight: 800;
-  margin: 0 0 8px;
-}
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(34px, 5cqw, 68px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
 
-.notFoundDescription {
-  color: #9a9aa2;
-  margin: 0;
-}
-
-// ── Skeleton (mirrors the loaded layout) ──────────────────────────
-
-.skeletonBreadcrumb {
-  width: 180px;
-  height: 12px;
-  margin: 22px 0 16px;
+  p {
+    margin: 0 0 20px;
+    font-size: 18px;
+    color: #ececf0;
+  }
 }
 
 .skeletonHero {
-  margin-top: 8px;
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, .07);
-  background: #0e0e11;
-  margin-bottom: 34px;
-}
-
-.skeletonBanner {
-  width: 100%;
-  height: 190px;
+  height: 760px;
+  margin: 0 calc(var(--gutter) * -1);
   border-radius: 0;
 }
 
-.skeletonHeroBody {
-  padding: 0 32px 30px;
-  display: flex;
-  gap: 22px;
-  align-items: flex-end;
-  margin-top: -46px;
-}
-
-.skeletonAvatar {
-  width: 120px;
-  height: 120px;
-  flex: none;
-  border-radius: 50%;
-  border: 4px solid #0e0e11;
-}
-
-.skeletonLines {
-  flex: 1;
-  padding-bottom: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.skeletonName {
-  width: 280px;
-  max-width: 100%;
-  height: 30px;
-  border-radius: 8px;
-}
-
-.skeletonMeta {
-  width: 200px;
-  max-width: 100%;
-  height: 16px;
-  border-radius: 6px;
-}
-
-.skeletonCard {
-  aspect-ratio: 3 / 4;
+.skeletonNext {
+  height: 170px;
+  margin-top: 24px;
   border-radius: 16px;
 }
 
-// Avatar-as-backdrop fallback: heavy blur + overscale hides the blur edges.
-.heroBannerImgBlur {
-  filter: blur(28px);
-  transform: scale(1.25);
-  opacity: .22;
+@container (max-width: 819px) {
+  .hero {
+    height: 620px;
+    padding-bottom: 24px;
+  }
+
+  .bare {
+    height: 320px;
+  }
+
+  .actions {
+    gap: 8px 16px;
+  }
+
+  .credit {
+    top: 84px;
+    bottom: auto;
+  }
+
+  .next {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 16px 20px;
+    padding: 20px;
+
+    h2 {
+      font-size: 25px;
+    }
+
+    .countdown {
+      font-size: 16px;
+    }
+
+    > a {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .day {
+    font-size: 72px;
+
+    small {
+      margin-top: 10px;
+      font-size: 16px;
+    }
+  }
+
+  .bio {
+    margin-top: 56px;
+  }
+
+  .long {
+    font-size: 17px;
+  }
+
+  .skeletonHero {
+    height: 620px;
+  }
 }
 
-// CC credit for an imported Commons banner — legally required, visually quiet.
-.heroCredit {
-  position: absolute;
-  top: 12px;
-  right: 32px;
-  z-index: 1;
-  font-family: var(--font-space-mono);
-  font-size: 9px;
-  letter-spacing: .06em;
-  color: rgba(255, 255, 255, .45);
-  max-width: 50%;
-  text-align: right;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-
-  @media (max-width: 640px) {
-    right: 20px;
+@media (prefers-reduced-motion: reduce) {
+  .photo {
+    animation: none;
   }
 }

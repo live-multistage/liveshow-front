@@ -26,7 +26,7 @@ export function useToggleWishlistMutation() {
   const t = useTranslations('wishlist');
   const analytics = useAnalytics();
 
-  return useMutation({
+  const mutation = useMutation({
     mutationFn: async ({ eventId, saved }: ToggleWishlistArgs) => {
       try {
         if (saved) {
@@ -55,7 +55,13 @@ export function useToggleWishlistMutation() {
     },
     onSuccess: (_data, { eventId, saved }) => {
       // `saved` é o estado ANTES do toggle: se estava salvo, a mutation removeu.
-      toast.success(saved ? t('removedToast') : t('savedToast'));
+      if (saved) {
+        toast.success(t('removedToast'), {
+          action: { label: t('undo'), onClick: () => mutation.mutate({ eventId, saved: false }) },
+        });
+      } else {
+        toast.success(t('savedToast'));
+      }
       analytics.track(saved ? 'event_unsaved' : 'event_saved', { eventId });
     },
     onError: (_err, _vars, context) => {
@@ -71,4 +77,6 @@ export function useToggleWishlistMutation() {
       qc.invalidateQueries({ queryKey: wishlistKeys.list });
     },
   });
+
+  return mutation;
 }

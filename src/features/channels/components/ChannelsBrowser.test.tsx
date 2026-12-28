@@ -9,9 +9,9 @@ vi.mock('next-intl', () => ({
   useLocale: () => 'pt-BR',
 }));
 
-// ChannelCard is exercised elsewhere; here we only care about filter/search.
-vi.mock('./ChannelCard', () => ({
-  ChannelCard: ({ channel }: { channel: ChannelListItem }) => <div>{channel.name}</div>,
+vi.mock('@/features/events/queries/use-lineup', () => ({ useLineup: () => [] }));
+vi.mock('@/features/events/components/public/LineupStage', () => ({
+  LineupStage: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
 const channel = (o: Partial<ChannelListItem>): ChannelListItem =>
@@ -29,8 +29,8 @@ const channel = (o: Partial<ChannelListItem>): ChannelListItem =>
     createdAt: '2026-01-01T00:00:00.000Z',
     updatedAt: '2026-01-01T00:00:00.000Z',
     isOnAir: o.isOnAir ?? false,
-    current: null,
-    next: null,
+    current: o.current ?? null,
+    next: o.next ?? null,
   }) as ChannelListItem;
 
 const channels = [
@@ -46,41 +46,31 @@ describe('ChannelsBrowser', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('title');
   });
 
-  it('shows all channels by default', () => {
-    render(<ChannelsBrowser channels={channels} />);
-    expect(screen.getByText('Arena Rock')).toBeInTheDocument();
-    expect(screen.getByText('Palco Alternativo')).toBeInTheDocument();
-    expect(screen.getByText('Backstage')).toBeInTheDocument();
+  const picked = () => screen.getByRole('button', { pressed: true });
+
+  it('opens on a channel that is on air, with every channel in the dial', () => {
+    render(<ChannelsBrowser channels={[channels[1], channels[0], channels[2]]} />);
+    expect(screen.getAllByRole('button')).toHaveLength(3);
+    expect(picked()).toHaveTextContent('Arena Rock');
+    expect(screen.getByRole('link', { name: 'browse.watch' })).toHaveAttribute('href', '/channels/arena');
   });
 
-  it('does not blame a filter when there is no channel at all', () => {
+  it('changes the screen from the dial', () => {
+    render(<ChannelsBrowser channels={channels} />);
+    fireEvent.click(screen.getByRole('button', { name: /Palco Alternativo/ }));
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Palco Alternativo');
+    expect(screen.getByText('browse.offAir')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'browse.schedule' })).toHaveAttribute('href', '/channels/alt');
+  });
+
+  it('tells when an off-air channel comes back, with the date if it is not today', () => {
+    const next = { programId: 'p', name: 'Jazz', startsAt: '2099-01-31T00:00:00.000Z', endsAt: '2099-01-31T02:00:00.000Z' };
+    render(<ChannelsBrowser channels={[channel({ slug: 'alt', name: 'Alt', next })]} />);
+    expect(screen.getByText('browse.backOn:{"day":"30 jan","time":"21:00","title":"Jazz"}')).toBeInTheDocument();
+  });
+
+  it('says so when there is no channel at all', () => {
     render(<ChannelsBrowser channels={[]} />);
     expect(screen.getByText('browse.none')).toBeInTheDocument();
-    expect(screen.queryByText('browse.noMatches')).not.toBeInTheDocument();
-  });
-
-  it('filters to on-air channels', () => {
-    render(<ChannelsBrowser channels={channels} />);
-    fireEvent.click(screen.getByText(/browse\.filterLive/));
-    expect(screen.getByText('Arena Rock')).toBeInTheDocument();
-    expect(screen.getByText('Backstage')).toBeInTheDocument();
-    expect(screen.queryByText('Palco Alternativo')).not.toBeInTheDocument();
-  });
-
-  it('filters by subscription access', () => {
-    render(<ChannelsBrowser channels={channels} />);
-    fireEvent.click(screen.getByText(/browse\.filterSub/));
-    expect(screen.queryByText('Arena Rock')).not.toBeInTheDocument();
-    expect(screen.getByText('Palco Alternativo')).toBeInTheDocument();
-    expect(screen.getByText('Backstage')).toBeInTheDocument();
-  });
-
-  it('searches by name', () => {
-    render(<ChannelsBrowser channels={channels} />);
-    fireEvent.change(screen.getByPlaceholderText('browse.searchPlaceholder'), {
-      target: { value: 'arena' },
-    });
-    expect(screen.getByText('Arena Rock')).toBeInTheDocument();
-    expect(screen.queryByText('Backstage')).not.toBeInTheDocument();
   });
 });

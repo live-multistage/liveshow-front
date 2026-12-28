@@ -11,6 +11,9 @@ export { useGetEventQuery, useEventBySlugQuery, useListTicketProductsQuery, useS
 export { useMyEventsQuery, MY_EVENTS_KEY } from './queries/get-my-events';
 export { useListEventsQuery, useListEventsPageQuery, LIST_EVENTS_KEY, LIST_EVENTS_PAGE_KEY } from './queries/use-list-events';
 export { useEventCountsQuery } from './queries/use-event-counts';
+export { LineupStage } from './components/public/LineupStage';
+export { EventMosaic } from './components/public/EventMosaic';
+export { useLineup } from './queries/use-lineup';
 export { useRecommendedEventsQuery, RECOMMENDED_EVENTS_KEY } from './queries/use-recommended-events';
 export { useEventSchedule, eventScheduleKey } from './hooks/use-event-schedule';
 export { useReplaceEventScheduleMutation } from './mutations/schedule.mutations';

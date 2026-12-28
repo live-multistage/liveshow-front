@@ -1,10 +1,5 @@
 import type { PlaybackProgressEntry } from '@/features/playback-progress';
 import type { AccessibleEvent } from '../types/my-list.types';
-import { isVenueOnly } from './event-action';
-
-export type MyListFilter = 'all' | 'live' | 'upcoming' | 'replays' | 'venue';
-
-export const MY_LIST_FILTERS: MyListFilter[] = ['all', 'live', 'upcoming', 'replays', 'venue'];
 
 export interface GroupedEvents {
   live: AccessibleEvent[];
@@ -15,6 +10,9 @@ export interface GroupedEvents {
   /** Já aconteceu e o ingresso não dá replay. */
   past: AccessibleEvent[];
 }
+
+/** Cada filtro é uma seção da página. */
+export type MyListFilter = 'all' | keyof GroupedEvents;
 
 /** Progresso por id de evento, para o chamador não refazer o índice a cada render. */
 export type ProgressByEvent = Map<string, PlaybackProgressEntry>;
@@ -98,20 +96,8 @@ export function groupAccessibleEvents(
     return ub.localeCompare(ua);
   });
 
-  if (filter === 'live') return { ...grouped, continueWatching: [], upcoming: [], replays: [], past: [] };
-  if (filter === 'upcoming') return { ...grouped, live: [], continueWatching: [], replays: [], past: [] };
-  // O que está pela metade é replay também, então o filtro de replays mostra os dois.
-  if (filter === 'replays') return { ...grouped, live: [], upcoming: [], past: [] };
-  if (filter === 'venue') {
-    // Um ingresso presencial nunca dá playback, então ele só pode estar em
-    // "próximos" ou "encerrados" — filtrar as outras seções seria procurar onde não há.
-    return {
-      live: [],
-      continueWatching: [],
-      replays: [],
-      upcoming: grouped.upcoming.filter(isVenueOnly),
-      past: grouped.past.filter(isVenueOnly),
-    };
+  if (filter !== 'all') {
+    return { live: [], continueWatching: [], upcoming: [], replays: [], past: [], [filter]: grouped[filter] };
   }
   return grouped;
 }

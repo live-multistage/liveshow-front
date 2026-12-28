@@ -256,33 +256,15 @@
   "events": {
     "list": {
       "title": "Schedule",
-      "subtitle": "Live events from around the world, at your fingertips",
-      "searchPlaceholder": "Search by event, artist or city...",
+      "searchPlaceholder": "Search by event, artist or city",
       "all": "All",
-      "liveOnly": "Live Only",
-      "withReplay": "With Replay",
-      "loading": "Loading...",
-      "count": "{count, plural, one {# show found} other {# shows found}}",
+      "withReplay": "With replay",
+      "count": "{count, plural, one {# event} other {# events}}",
       "error": "Error loading events.",
-      "noResults": "No shows found",
+      "noResults": "No events found",
       "clearFilters": "Clear filters",
-      "sortDate": "Date",
-      "sortPriceLow": "Lowest Price",
-      "sortPriceHigh": "Highest Price",
-      "sortRating": "Rating",
-      "today": "Today",
-      "weekend": "Weekend",
-      "free": "Free",
-      "sortDateAsc": "Date ↑",
-      "sortDateDesc": "Date ↓",
-      "sortNameAsc": "Name A–Z",
-      "sortNameDesc": "Name Z–A",
-      "sortLiveFirst": "Live first",
-      "eyebrow": "Catalog",
-      "showsFound": "shows found",
-      "liveNow": "live now",
       "pagination": {
-        "range": "Showing {from}–{to} of {total} shows",
+        "range": "Showing {from} to {to} of {total}",
         "prev": "Previous",
         "next": "Next",
         "nav": "Pagination",
@@ -290,32 +272,27 @@
         "nextAria": "Next page"
       },
       "page": {
-        "eyebrow": "CATALOG",
-        "liveNow": "LIVE NOW",
-        "eventsUnit": "events",
-        "totalUnit": "in total",
+        "clearSearch": "Clear search",
+        "retry": "Try again",
+        "emptySubtitle": "Try another search or remove the filters.",
+        "filterAria": "Filter events",
         "sortAria": "Sort",
         "sort": {
-          "dateAsc": "DATE (SOONEST)",
-          "dateDesc": "DATE (LATEST)",
-          "nameAsc": "NAME (A → Z)",
-          "nameDesc": "NAME (Z → A)"
+          "dateAsc": "Soonest",
+          "dateDesc": "Furthest away",
+          "nameAsc": "Name, A to Z",
+          "nameDesc": "Name, Z to A"
         },
         "chips": {
-          "all": "ALL",
-          "live": "LIVE",
-          "replay": "WITH REPLAY",
-          "today": "TODAY",
-          "weekend": "WEEKEND",
-          "free": "FREE"
-        },
-        "clearSearch": "Clear search",
-        "found": "EVENTS FOUND",
-        "gridView": "Grid view",
-        "listView": "List view",
-        "retry": "Try again",
-        "emptySubtitle": "Try another search or remove the filters."
-      }
+          "all": "All",
+          "live": "Live",
+          "replay": "Replay",
+          "today": "Today",
+          "weekend": "Weekend",
+          "free": "Free"
+        }
+      },
+      "noResultsFor": "Nothing found for \"{query}\""
     },
     "detail": {
       "notFound": "Event not found.",
@@ -545,7 +522,8 @@
     "remaining": "{minutes} min left",
     "priceFrom": "From {price}",
     "startedAt": "Started at {time}",
-    "ticketsSoon": "Tickets coming soon"
+    "ticketsSoon": "Tickets coming soon",
+    "free": "Free"
   },
   "liveGate": {
     "checkingAccess": "Checking access",
@@ -4914,99 +4892,43 @@
   },
   "myList": {
     "title": "My list",
-    "subtitle": "The events you have access to, live and on replay.",
     "watchLive": "Watch",
     "watchReplay": "Watch replay",
     "details": "View details",
     "cancelled": "Event cancelled",
-    "venueOnly": "Venue ticket — grants entry to the event location.",
-    "exploreEvents": "Explore the lineup",
     "loadError": "We couldn't load your list.",
     "retry": "Try again",
-    "eyebrow": "YOUR ACCESS",
-    "totalLabel": "{count, plural, one {# event in your account} other {# events in your account}} · live, replays and venue tickets",
     "searchPlaceholder": "Search by event, venue or city",
     "filtersLabel": "Filter access",
-    "filters": {
-      "all": "ALL",
-      "live": "LIVE",
-      "upcoming": "UPCOMING",
-      "replays": "REPLAYS",
-      "venue": "IN PERSON"
-    },
-    "sections": {
-      "live": "LIVE NOW",
-      "upcoming": "UPCOMING EVENTS",
-      "replays": "AVAILABLE REPLAYS",
-      "continueWatching": "CONTINUE WATCHING",
-      "past": "PAST EVENTS"
-    },
-    "liveBadge": "LIVE",
-    "startedAt": "Started at {time} · your ticket covers the live stream and the replay",
-    "badges": {
-      "venue": "IN PERSON",
-      "stream": "LIVE + REPLAY",
-      "replay": "REPLAY",
-      "cancelled": "CANCELLED"
-    },
     "noResults": "No events found",
     "noResultsQuery": "Nothing matches \"{query}\". Try another name, venue or city.",
     "noResultsFilter": "No events in this filter.",
-    "remaining": "{time} left · {percent}% watched",
-    "emptyState": {
-      "all": {
-        "badge": "YOUR LIST IS EMPTY",
-        "title": "No events in your list yet",
-        "text": "Once you buy a ticket or redeem an access code, the event shows up here, ready to watch live and on replay."
-      },
-      "upcoming": {
-        "badge": "NO UPCOMING EVENTS",
-        "title": "Nothing scheduled for now",
-        "text": "Tickets for events that haven't happened yet live here."
-      },
-      "replays": {
-        "badge": "NO REPLAYS",
-        "title": "You don't have any replays yet",
-        "text": "Once one of your events ends, the recording shows up here with the full broadcast timeline and every camera."
-      },
-      "live": {
-        "badge": "NOTHING LIVE",
-        "title": "No access is live right now",
-        "text": "When an event from your list goes live, it shows up here first."
-      },
-      "venue": {
-        "badge": "NO VENUE TICKETS",
-        "title": "No in-person tickets",
-        "text": "Tickets with a QR code to get into the venue live here."
-      }
+    "venueOnly": "In-person ticket, for entry to the venue only",
+    "noReplay": "This ticket does not include the replay",
+    "startedAt": "Started at {time}",
+    "remaining": "{time} left",
+    "filters": {
+      "all": "All",
+      "live": "Live",
+      "upcoming": "Upcoming",
+      "continueWatching": "Continue watching",
+      "replays": "Replay",
+      "past": "Past"
     },
-    "kindsLabel": "WHAT SHOWS UP HERE",
-    "kinds": {
-      "purchased": {
-        "title": "Purchased tickets",
-        "text": "Digital or in-person, live and on replay."
-      },
-      "free": {
-        "title": "Free events",
-        "text": "Just RSVP and it's added to your list."
-      },
-      "redeemed": {
-        "title": "Redeemed access",
-        "text": "Invite codes or organizer courtesy passes."
-      }
+    "sections": {
+      "live": "Live",
+      "upcoming": "Upcoming",
+      "continueWatching": "Continue watching",
+      "replays": "Replay",
+      "past": "Past"
     },
-    "teaser": {
-      "eyebrow": "IN THE MEANTIME",
-      "title": "Trending on",
-      "titleAccent": "showon.io",
-      "all": "SEE ALL"
+    "empty": {
+      "title": "No events in your list yet",
+      "text": "Once you buy a ticket or redeem an access code, the event shows up here."
     }
   },
   "wishlist": {
-    "eyebrow": "SAVED",
     "title": "Wishlist",
-    "subtitle": "The events you want to watch. We'll let you know when the broadcast starts.",
-    "emptyCta": "Explore the lineup",
     "loadError": "We couldn't load your wishlist.",
     "retry": "Try again",
     "save": "Save",
@@ -5016,59 +4938,13 @@
     "errorToast": "Couldn't update your wishlist.",
     "savedToast": "Saved to your wishlist. We'll let you know when the broadcast starts.",
     "removedToast": "Removed from your wishlist.",
-    "kindsLabel": "HOW IT WORKS",
-    "tabs": {
-      "all": "ALL",
-      "upcoming": "UPCOMING",
-      "live": "LIVE",
-      "finished": "PAST"
-    },
+    "undo": "Undo",
+    "cancelled": "Event cancelled",
+    "over": "Ended",
+    "onNow": "On air now",
     "empty": {
-      "all": {
-        "badge": "NO FAVORITES",
-        "title": "You haven't saved any events yet",
-        "text": "Tap the heart on any event to keep it here. We'll let you know when the broadcast starts."
-      },
-      "upcoming": {
-        "badge": "NOTHING COMING UP",
-        "title": "No favorites scheduled",
-        "text": "Saved events that haven't happened yet show up here."
-      },
-      "live": {
-        "badge": "NOTHING LIVE",
-        "title": "No favorites on air right now",
-        "text": "When a saved event goes live, it shows up here first."
-      },
-      "finished": {
-        "badge": "NOTHING PAST",
-        "title": "No favorites have wrapped up yet",
-        "text": "Saved events that already ended land here, with replay access when it's available."
-      }
-    },
-    "notify": {
-      "off": "Notify me about new events",
-      "on": "Notifications on",
-      "toast": "Done. We'll let you know when a new event joins the lineup."
-    },
-    "kinds": {
-      "save": {
-        "title": "Save with one tap",
-        "text": "The heart shows up on every poster and on the event page."
-      },
-      "notify": {
-        "title": "Get notified",
-        "text": "We'll let you know when a favorite's broadcast starts."
-      },
-      "buy": {
-        "title": "Buy whenever you want",
-        "text": "A favorite becomes a ticket in two clicks, no need to search again."
-      }
-    },
-    "teaser": {
-      "eyebrow": "GET STARTED",
-      "title": "Save your first",
-      "titleAccent": "favorite",
-      "all": "SEE ALL"
+      "title": "You haven't saved any events yet",
+      "text": "Tap the heart on any event to keep it here. We'll let you know when the broadcast starts."
     }
   },
   "notFound": {
@@ -5529,16 +5405,19 @@
     "enterLive": "Watch live",
     "atTime": "AT {time}",
     "browse": {
-      "eyebrow": "Always-on streaming",
-      "subtitle": "24-hour lineups on air — jump in anytime and follow what’s playing now, with multiple cameras.",
-      "searchPlaceholder": "Search channel…",
-      "noMatches": "No channel matches the filter.",
-      "countLabel": "{count} channels",
-      "filterAll": "All",
-      "filterLive": "On air",
-      "filterFree": "Free",
-      "filterSub": "Subscription",
-      "none": "No channels on air yet."
+      "pick": "Choose a channel",
+      "onAir": "On air",
+      "free": "Free",
+      "subscription": "Subscription",
+      "progress": "Program progress",
+      "upNext": "Up next, {when}: {title}",
+      "offAir": "Off air",
+      "backAt": "Off air. Back at {time} with {title}",
+      "backOn": "Off air. Back on {day} at {time} with {title}",
+      "watch": "Watch",
+      "schedule": "See the channel schedule",
+      "none": "No channels on air yet",
+      "noneText": "In the meantime, take a look at the events."
     },
     "access": {
       "free": "Free channel",
@@ -6484,25 +6363,12 @@
   },
   "artists": {
     "listTitle": "Artists",
-    "listSubtitle": "Discover the artists and acts streaming live on showon.io.",
-    "breadcrumbRoot": "ARTISTS",
-    "aboutLabel": "ABOUT THE ARTIST",
-    "eventsHeading": "Shows from this artist",
-    "eventsCount": "{count, plural, one {# event} other {# events}}",
-    "liveNow": "LIVE NOW",
-    "follow": "Follow",
-    "seeShows": "See shows",
     "socials": {
       "instagram": "Instagram",
       "youtube": "YouTube",
       "x": "X",
       "tiktok": "TikTok",
       "site": "Official site"
-    },
-    "empty": {
-      "title": "No shows yet",
-      "description": "This artist hasn't announced any shows on the platform yet. Follow the profile to get notified as soon as the first date is set.",
-      "cta": "Follow artist"
     },
     "notFound": {
       "title": "Artist not found",
@@ -6581,7 +6447,21 @@
     },
     "badges": {
       "trending": "Trending"
-    }
+    },
+    "searchPlaceholder": "Search by name or genre",
+    "clearSearch": "Clear search",
+    "noEvents": "No events scheduled",
+    "noEventsHint": "Follow {name} to hear when the first date is set.",
+    "liveIn": "Live now, {event}",
+    "noneFound": "No artists found",
+    "noneFoundHint": "Try another name or genre.",
+    "noneYet": "The first artists will show up here soon.",
+    "applyTitle": "Do you perform live?",
+    "applyCta": "Create your artist profile",
+    "seeAll": "See artists",
+    "alsoIn": "Also in",
+    "pastEvents": "Already happened",
+    "nextEvent": "Next event"
   },
   "follows": {
     "follow": "Follow",
@@ -6590,10 +6470,8 @@
     "followersCount": "{count, plural, one {# follower} other {# followers}}",
     "loginToFollow": "Log in to follow",
     "tab": "Following",
-    "emptyTitle": "You're not following anyone yet",
-    "emptyDescription": "Follow artists and organizations to see their updates here.",
-    "artists": "Artists",
-    "organizations": "Organizations"
+    "artist": "Artist",
+    "organization": "Organization"
   },
   "unsubscribe": {
     "protectedBadge": "Signed and verified link",
@@ -7032,5 +6910,15 @@
     "colDailyCap": "Daily cap used",
     "capUsage": "{used} of {cap}",
     "meterLabel": "Daily cap used by {document}"
+  },
+  "catalog": {
+    "seeLineup": "See the lineup",
+    "clearSearch": "Clear search",
+    "startsIn": "{days, plural, =0 {Starts in {clock}} one {Starts in # day and {clock}} other {Starts in # days and {clock}}}",
+    "startingNow": "Starting any moment",
+    "viewEvent": "View event",
+    "freeTicket": "Free ticket",
+    "tickets": "Tickets for {price}",
+    "ticketsFrom": "Tickets from {price}"
   }
 }
