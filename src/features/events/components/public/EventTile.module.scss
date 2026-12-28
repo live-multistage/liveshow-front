@@ -1,0 +1,183 @@
+@use '../../../../styles/_variables' as *;
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cover {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  // One or two tiles share a whole row on wide screens; keep them from
+  // filling the viewport.
+  max-height: 420px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: $surface-card;
+}
+
+.image {
+  object-fit: cover;
+  transition: opacity 0.15s;
+}
+
+.tile:hover .image {
+  opacity: 0.82;
+}
+
+// ── Over the cover ────────────────────────────────────────────────
+
+.live,
+.tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.live {
+  background: $action;
+  color: $ink;
+}
+
+.tag {
+  background: rgba($bg, 0.85);
+  color: $text-primary;
+}
+
+.chip {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: rgba($bg, 0.85);
+  color: $text-primary;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.chipAboveBar {
+  bottom: 14px;
+}
+
+.progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.progressFill {
+  height: 100%;
+  background: $action;
+}
+
+// ── Text ──────────────────────────────────────────────────────────
+
+.when,
+.place {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: $text-secondary;
+}
+
+.when {
+  margin-top: 12px;
+  font-weight: 500;
+}
+
+.place {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title {
+  margin: 3px 0 4px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+  color: $text-primary;
+}
+
+.price {
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: $text-primary;
+}
+
+// The link covers the tile, so the whole of it is clickable while screen
+// readers hear only the title.
+.link {
+  color: inherit;
+  text-decoration: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 12px;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    outline: 2px solid $action;
+    outline-offset: -2px;
+  }
+}
+
+.tile:hover .link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+// ── Controls above the link ───────────────────────────────────────
+
+// Scoped under .tile so they beat the design-system Button and the
+// WishlistButton single-class rules regardless of stylesheet order.
+.tile .watch {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  height: 44px;
+  margin-top: 12px;
+  padding: 0 22px;
+  font-size: 15px;
+}
+
+.tile .wishlist {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+
+  // 36px circle, 44px touch target.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+  }
+}

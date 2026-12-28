@@ -450,20 +450,14 @@ describe('inactive slide accessibility', () => {
   });
 });
 
-describe('i18n: cameras count plural', () => {
-  it('renders singular for 1 camera and plural for 3 cameras', () => {
-    const oneCam = makeShow({ id: 'one-cam', cameras: [cameras[0]] });
-    const threeCams = makeShow({
-      id: 'three-cam',
-      cameras: [cameras[0], cameras[0], cameras[0]],
-    });
-
-    const { unmount } = render(<EditorialHero slides={[oneCam]} />);
-    expect(screen.getByText('1 câmera')).toBeInTheDocument();
+describe('cameras line', () => {
+  it('invites to pick an angle only when there is more than one camera', () => {
+    const { unmount } = render(<EditorialHero slides={[makeShow({ id: 'one', cameras: [cameras[0]] })]} />);
+    expect(screen.queryByText(/câmera/)).not.toBeInTheDocument();
     unmount();
 
-    render(<EditorialHero slides={[threeCams]} />);
-    expect(screen.getByText('3 câmeras')).toBeInTheDocument();
+    render(<EditorialHero slides={[makeShow({ id: 'three', cameras: [cameras[0], cameras[0], cameras[0]] })]} />);
+    expect(screen.getByText('3 câmeras, você escolhe o ângulo')).toBeInTheDocument();
   });
 });
 
@@ -521,6 +515,5 @@ describe('hero meta: location', () => {
   it('omits the location entirely for an event with no venue or city', () => {
     render(<EditorialHero slides={[makeShow({ id: 'online', venue: '', city: '' })]} />);
     expect(screen.queryByText(/Arena|City/)).not.toBeInTheDocument();
-    expect(screen.getByText('1 câmera')).toBeInTheDocument();
   });
 });

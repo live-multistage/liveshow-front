@@ -23,6 +23,9 @@ vi.mock('@/features/advertisements', () => ({
   AdBanner: () => null,
 }));
 
+vi.mock('./EventTile', () => ({
+  EventTile: ({ show }: { show: { id: string; title: string } }) => <div>{show.title}</div>,
+}));
 vi.mock('./ShowCard', () => ({
   ShowCard: ({ show }: { show: { id: string; title: string } }) => <div>{show.title}</div>,
 }));

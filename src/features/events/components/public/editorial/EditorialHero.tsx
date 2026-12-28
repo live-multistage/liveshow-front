@@ -13,7 +13,7 @@ import type {
 } from 'react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
-import { Pause, Play } from 'lucide-react';
+import { Pause, Play, Video } from 'lucide-react';
 import { Button } from '@live-show/design-system';
 import type { Show } from '@/features/events/types/show';
 import { MediaWithTeaserVideo, type TeaserVideoPhase } from '@/shared/components/MediaWithTeaserVideo';
@@ -142,14 +142,14 @@ function SlideContent({ show }: { show: Show }) {
             {place}
           </span>
         )}
-        <span className={styles.heroV2MetaItem}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="m16 13 5.2 3A1 1 0 0 0 22 15V9a1 1 0 0 0-1.5-.9L16 11" />
-            <rect x="2" y="6" width="14" height="12" rx="2" />
-          </svg>
-          {tCameras('cameras', { count: show.cameras.length })}
-        </span>
       </div>
+
+      {show.cameras.length > 1 && (
+        <p className={styles.heroV2Cameras}>
+          <Video size={18} aria-hidden="true" />
+          {tCameras('pickAngle', { count: show.cameras.length })}
+        </p>
+      )}
 
       <div className={styles.heroV2Actions}>
         {show.isLive ? (

@@ -470,10 +470,11 @@
       "play": "Reanudar el cambio automático"
     },
     "rails": {
-      "end": "Llegaste al final",
       "loadError": "No se pudieron cargar más filas",
       "retry": "Intentar de nuevo",
-      "seeAllEvents": "Ver toda la programación"
+      "seeAllEvents": "Ver toda la programación",
+      "camerasTitle": "Tú eliges la cámara",
+      "camerasText": "En los eventos con más de una cámara, cambia de ángulo cuando quieras durante la transmisión."
     },
     "comingSoon": {
       "label": "Programación en preparación",
@@ -522,7 +523,8 @@
         "text": "Transmite en vivo y vende entradas en showon.io.",
         "cta": "Hazte socio"
       }
-    }
+    },
+    "pickAngle": "{count} cámaras, tú eliges el ángulo"
   },
   "language": {
     "select": "Idioma",
@@ -536,13 +538,15 @@
     "requestId": "Código: {id}"
   },
   "showCard": {
-    "live": "En Vivo",
+    "live": "En vivo",
     "purchased": "Comprado",
     "replay": "Repetición",
     "watch": "Ver",
     "details": "Ver más",
     "showTag": "Evento",
-    "remaining": "QUEDAN {minutes} MIN"
+    "remaining": "Quedan {minutes} min",
+    "priceFrom": "Desde {price}",
+    "startedAt": "Empezó a las {time}"
   },
   "liveGate": {
     "checkingAccess": "Verificando acceso",

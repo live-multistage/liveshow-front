@@ -127,21 +127,20 @@ describe('HomeRails', () => {
     expect(fetchNextPage).not.toHaveBeenCalled();
   });
 
-  it('shows the end marker with a link to the full listing when there is no next page', () => {
+  it('ends with a link to the full listing when there is no next page', () => {
     setQuery({ ...pages(['a']), hasNextPage: false });
 
     render(<HomeRails />);
 
-    expect(screen.getByText('end')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'seeAllEvents' })).toHaveAttribute('href', '/events');
   });
 
-  it('does not show the end marker while there are more pages', () => {
+  it('does not show the closing link while there are more pages', () => {
     setQuery(pages(['a']));
 
     render(<HomeRails />);
 
-    expect(screen.queryByText('end')).not.toBeInTheDocument();
+    expect(screen.queryByText('seeAllEvents')).not.toBeInTheDocument();
   });
 
   it('fetches the next page when the sentinel intersects', () => {
@@ -236,5 +235,31 @@ describe('HomeRails', () => {
     render(<HomeRails />);
 
     expect(screen.getAllByTestId('rail-skeleton')).toHaveLength(2);
+  });
+
+  describe('"you pick the camera" band', () => {
+    const withCameras = (key: string, camerasCount: number): HomeRail => ({
+      ...rail(key),
+      items: [{ id: key, camerasCount } as HomeRail['items'][number]],
+    });
+    const setPages = (...rails: HomeRail[][]) =>
+      setQuery({ data: { pages: rails.map((r) => ({ rails: r, nextCursor: null, snapshotAt: '' })), pageParams: [] } });
+
+    it('follows the trending rail when an event has angles to pick from', () => {
+      setPages([withCameras('curated:live', 1), withCameras('recommended', 3), withCameras('category:MUSIC', 1)]);
+
+      render(<HomeRails />);
+
+      const band = screen.getByRole('region', { name: 'camerasTitle' });
+      expect(band.previousElementSibling).toHaveTextContent('recommended');
+    });
+
+    it('stays out while every event has a single camera', () => {
+      setPages([withCameras('recommended', 1)], [withCameras('category:MUSIC', 4)]);
+
+      render(<HomeRails />);
+
+      expect(screen.queryByText('camerasTitle')).not.toBeInTheDocument();
+    });
   });
 });

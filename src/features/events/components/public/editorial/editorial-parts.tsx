@@ -1,8 +1,7 @@
 // Shared (server-renderable) presentation for the editorial home. No 'use
 // client', no hooks — these render on the server when called from a server
 // component, and ride into the client bundle where a client island (the hero
-// carousel) imports the helpers. Cards are ShowCard (size="compact"), the
-// same one the Programação grid uses.
+// carousel) imports the helpers.
 import { watchPath } from '@/features/streaming/utils/watch-route';
 import type { Show } from '@/features/events/types/show';
 import { formatPriceRange } from '@/features/events/utils/event-formatters';

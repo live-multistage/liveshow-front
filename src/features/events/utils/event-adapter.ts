@@ -21,6 +21,8 @@ const CAMERA_COLORS = [
 export const EVENT_TIME_ZONE = 'America/Sao_Paulo';
 // en-CA formats as YYYY-MM-DD.
 const eventDayFormatter = new Intl.DateTimeFormat('en-CA', { timeZone: EVENT_TIME_ZONE });
+/** The event-zone calendar day of an instant, as YYYY-MM-DD (same shape as Show.date). */
+export const eventDay = (at: Date): string => eventDayFormatter.format(at);
 const eventTimeFormatter = new Intl.DateTimeFormat('pt-BR', { timeZone: EVENT_TIME_ZONE, hour: '2-digit', minute: '2-digit' });
 
 function buildCameras(count: number): Camera[] {
@@ -62,7 +64,7 @@ export function eventToShow(event: EventResponse): Show {
     venue: event.venue ?? '',
     city: event.city ?? '',
     country: event.country ?? '',
-    date: eventDayFormatter.format(startsAt),
+    date: eventDay(startsAt),
     time: eventTimeFormatter.format(startsAt),
     duration: durationLabel,
     image: event.thumbnailUrl ?? event.bannerUrl ?? FALLBACK_IMAGE,

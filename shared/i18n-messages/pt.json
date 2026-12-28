@@ -470,10 +470,11 @@
       "play": "Retomar a troca automática"
     },
     "rails": {
-      "end": "Você chegou ao fim",
       "loadError": "Não foi possível carregar mais trilhos",
       "retry": "Tentar de novo",
-      "seeAllEvents": "Ver toda a programação"
+      "seeAllEvents": "Ver toda a programação",
+      "camerasTitle": "Você escolhe a câmera",
+      "camerasText": "Nos eventos com mais de uma câmera, troque de ângulo quando quiser durante a transmissão."
     },
     "comingSoon": {
       "label": "Programação em preparação",
@@ -522,7 +523,8 @@
         "text": "Transmita ao vivo e venda ingressos no showon.io.",
         "cta": "Seja um parceiro"
       }
-    }
+    },
+    "pickAngle": "{count} câmeras, você escolhe o ângulo"
   },
   "language": {
     "select": "Idioma",
@@ -536,13 +538,15 @@
     "requestId": "Código: {id}"
   },
   "showCard": {
-    "live": "Ao Vivo",
+    "live": "Ao vivo",
     "purchased": "Comprado",
     "replay": "Reprise",
     "watch": "Assistir",
     "details": "Ver mais",
     "showTag": "Evento",
-    "remaining": "RESTAM {minutes} MIN"
+    "remaining": "Restam {minutes} min",
+    "priceFrom": "A partir de {price}",
+    "startedAt": "Começou às {time}"
   },
   "liveGate": {
     "checkingAccess": "Verificando acesso",

@@ -470,10 +470,11 @@
       "play": "Resume slideshow"
     },
     "rails": {
-      "end": "You've reached the end",
       "loadError": "Couldn't load more rails",
       "retry": "Try again",
-      "seeAllEvents": "See the full schedule"
+      "seeAllEvents": "See the full schedule",
+      "camerasTitle": "You pick the camera",
+      "camerasText": "In events with more than one camera, switch angles whenever you like during the stream."
     },
     "comingSoon": {
       "label": "Lineup in the works",
@@ -522,7 +523,8 @@
         "text": "Stream live and sell tickets on showon.io.",
         "cta": "Become a partner"
       }
-    }
+    },
+    "pickAngle": "{count} cameras, you pick the angle"
   },
   "language": {
     "select": "Language",
@@ -542,7 +544,9 @@
     "watch": "Watch",
     "details": "See more",
     "showTag": "Event",
-    "remaining": "{minutes} MIN LEFT"
+    "remaining": "{minutes} min left",
+    "priceFrom": "From {price}",
+    "startedAt": "Started at {time}"
   },
   "liveGate": {
     "checkingAccess": "Checking access",

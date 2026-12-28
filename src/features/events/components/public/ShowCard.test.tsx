@@ -95,23 +95,6 @@ describe('ShowCard click tracking', () => {
   });
 });
 
-describe('ShowCard compact', () => {
-  // Under vitest CSS modules yield class names but no real CSS, so the compact
-  // treatment (3/4 image, hidden tag chips, full-width CTA) can only be
-  // asserted through the class the component applies — read from the module
-  // so the test is independent of the class-name strategy.
-  it('applies the compact class only when size="compact"', () => {
-    const { container: base, unmount } = render(<ShowCard show={makeShow()} />);
-    expect(base.firstChild).not.toHaveClass(styles.cardCompact);
-    expect(screen.getByText('showTag')).toBeInTheDocument();
-    unmount();
-
-    const { container } = render(<ShowCard show={makeShow()} size="compact" />);
-    expect(container.firstChild).toHaveClass(styles.cardCompact);
-    expect(screen.getByText('Episódio 3')).toBeInTheDocument();
-  });
-});
-
 describe('ShowCard category label', () => {
   it('shows the category label for a real category', () => {
     render(<ShowCard show={makeShow({ category: 'Rock', categoryKey: 'MUSIC' })} />);
@@ -153,7 +136,6 @@ describe('ShowCard watch progress', () => {
     render(
       <ShowCard
         show={makeShow()}
-        size="compact"
         progress={{ positionSeconds: 600, durationSeconds: 3600 }}
       />
     );

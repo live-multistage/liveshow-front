@@ -2,17 +2,21 @@
 
 .section {
   padding: 0.5rem 0;
+  // --carousel-bleed: page gutter the track may scroll through, so cards leave
+  // at the screen edge instead of at the text margin.
+  margin-inline: calc(-1 * var(--carousel-bleed, 0px));
   position: relative;
 }
 
 // Scroll container
 .track {
   display: flex;
-  gap: 12px;
+  gap: var(--carousel-gap, 12px);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  padding: 4px 0 16px;
+  padding: 4px var(--carousel-bleed, 0px) 16px;
+  scroll-padding-inline: var(--carousel-bleed, 0px);
   -webkit-overflow-scrolling: touch;
 
   &::-webkit-scrollbar { display: none; }

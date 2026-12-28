@@ -19,10 +19,6 @@ interface ShowCardProps {
   show: Show;
   purchased?: boolean;
   layout?: 'vertical' | 'horizontal';
-  // 'compact' = the dense 6-per-row poster card of the Programação grid:
-  // 3/4 image, tighter type, no tag chips, full-width CTA. Default is the
-  // wider card used by the home rails, artist page and my-list.
-  size?: 'default' | 'compact';
   // "Continue assistindo" watch progress. Renders a progress bar + remaining
   // time chip over the cover. Omitted or a non-positive duration renders nothing.
   progress?: { positionSeconds: number; durationSeconds: number };
@@ -36,7 +32,7 @@ interface ShowCardProps {
   priority?: boolean;
 }
 
-export function ShowCard({ show, purchased = false, layout = 'vertical', size = 'default', progress, list, position, priority = false }: ShowCardProps) {
+export function ShowCard({ show, purchased = false, layout = 'vertical', progress, list, position, priority = false }: ShowCardProps) {
   const t = useTranslations('showCard');
   const locale = useLocale();
   const localeCode = LOCALE_CODE[locale] ?? 'pt-BR';
@@ -79,7 +75,6 @@ export function ShowCard({ show, purchased = false, layout = 'vertical', size = 
       className={[
         styles.card,
         layout === 'horizontal' ? styles.cardHorizontal : '',
-        size === 'compact' ? styles.cardCompact : '',
       ].join(' ')}
     >
       <Link href={cardHref} className={styles.cardLink}>
@@ -89,9 +84,8 @@ export function ShowCard({ show, purchased = false, layout = 'vertical', size = 
             alt={show.title}
             fill
             priority={priority}
-            // Compact cards sit two-up on phones (see .recommendedItem); full
-            // cards span the viewport minus the 20px page gutters.
-            sizes={size === 'compact' ? '(max-width: 640px) 50vw, 320px' : '(max-width: 640px) calc(100vw - 40px), 320px'}
+            // Spans the viewport minus the 20px page gutters on phones.
+            sizes="(max-width: 640px) calc(100vw - 40px), 320px"
             className={styles.image}
           />
           <div className={styles.imageScrim} />

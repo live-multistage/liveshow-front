@@ -18,14 +18,14 @@ function rail(key: string, items: HomeRailItem[], kind: HomeRail['kind'] = 'even
 }
 
 describe('pickHeroSlides', () => {
-  it('returns the items of the first eligible rail in server order', () => {
+  it('joins the eligible rails in server order', () => {
     const slides = pickHeroSlides([
       rail('category:MUSIC', [item('cat-1')]),
       rail('curated:weekend', [item('weekend-1')]),
       rail('curated:live', [item('live-1')]),
     ]);
 
-    expect(slides.map((s) => s.id)).toEqual(['weekend-1']);
+    expect(slides.map((s) => s.id)).toEqual(['weekend-1', 'live-1']);
   });
 
   it('skips an eligible rail that has no items', () => {
