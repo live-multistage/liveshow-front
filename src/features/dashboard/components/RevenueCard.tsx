@@ -23,9 +23,9 @@ export function RevenueCard({ range }: { range: OverviewRange }) {
     <div className={styles.finCard}>
       <div className={styles.finHeader}>
         <div>
-          <div className={styles.finEyebrow}>FINANCEIRO · LEDGER</div>
+          <div className={styles.finEyebrow}>FINANCEIRO</div>
           <div className={styles.finTitle}>Receita da plataforma</div>
-          <div className={styles.finSub}>Comissões (SALE) sobre o GMV · {data?.rangeDays ?? '—'} dias</div>
+          <div className={styles.finSub}>Comissões sobre as vendas · {data?.rangeDays ?? '—'} dias</div>
         </div>
         {single && <RevenueHeadline c={single} />}
       </div>

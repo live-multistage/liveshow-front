@@ -33,7 +33,7 @@ export function LiveViewersCard() {
 
   return (
     <div className={styles.viewersCard}>
-      <div className={styles.viewersEyebrow}>VIEWER-TRACKING</div>
+      <div className={styles.viewersEyebrow}>AUDIÊNCIA</div>
       <div className={styles.viewersTitle}>Espectadores agora</div>
 
       {isLoading ? (

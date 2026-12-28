@@ -71,7 +71,7 @@ export function StreamHealthCard() {
   const stats: { key: Panel; label: string; value: number; sub: string; danger?: boolean }[] = [
     { key: 'active', label: t('transcodeJobs'), value: data?.transcodeActive ?? 0, sub: t('jobsActive') },
     { key: 'ingest', label: t('ingestSessions'), value: data?.ingestConnected ?? 0, sub: t('ingestConnected') },
-    { key: 'failed', label: t('failedJobs'), value: data?.transcodeFailed ?? 0, sub: t('last24h'), danger: true },
+    { key: 'failed', label: t('failedJobs'), value: data?.transcodeFailed ?? 0, sub: t('last24h'), danger: (data?.transcodeFailed ?? 0) > 0 },
   ];
 
   const panels: Record<Panel, { rows: number; content: ReactNode }> = {
@@ -134,7 +134,7 @@ export function StreamHealthCard() {
         </div>
       ) : (
         <div className={styles.opsNote}>
-          Clique num contador para ver o detalhe. Bitrate por variante chega na próxima fase.
+          Clique em um número acima de zero para ver os detalhes.
         </div>
       )}
     </div>

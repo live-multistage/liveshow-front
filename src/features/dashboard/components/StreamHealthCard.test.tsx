@@ -83,7 +83,16 @@ describe('StreamHealthCard', () => {
   it('renders zero-value cards as inert (not buttons)', () => {
     renderCard({ ...health, transcodeActive: 0, activeJobs: [] });
 
-    expect(screen.queryByRole('button', { name: /TRANSCODE JOBS/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /transcodeJobs/i })).not.toBeInTheDocument();
+  });
+
+  it('paints the failure count red only when there are failures', () => {
+    const { container, rerender } = renderCard({ ...health, transcodeFailed: 0, failedJobs: [] });
+    expect(container.querySelector('[class*="Danger"]')).toBeNull();
+
+    mockedQuery.mockReturnValue({ data: health } as ReturnType<typeof useStreamHealthQuery>);
+    rerender(<StreamHealthCard />);
+    expect(container.querySelector('[class*="Danger"]')).not.toBeNull();
   });
 
   it('shows a fallback when the counter is > 0 but the list is empty (cache skew)', async () => {

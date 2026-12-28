@@ -29,7 +29,7 @@ export function CatalogCards() {
       ],
     },
     {
-      icon: Megaphone, title: t('catAds'), tag: 'ADVERTISEMENTS', href: config.adsManagerUrl, external: true, cta: t('catAdsCta'),
+      icon: Megaphone, title: t('catAds'), tag: t('catAdsTag'), href: config.adsManagerUrl, external: true, cta: t('catAdsCta'),
       stats: [
         { label: t('lblActive'), value: compact(data?.ads.active ?? 0), color: '#c7c7cd' },
         { label: t('lblImpressions30d'), value: compact(data?.ads.impressions30d ?? 0), color: '#c7c7cd' },
@@ -63,7 +63,7 @@ export function CatalogCards() {
               {c.stats.map((s) => (
                 <div key={s.label} className={styles.catalogStat}>
                   <span className={styles.catalogStatLabel}>{s.label}</span>
-                  <span className={styles.catalogStatValue} style={{ color: s.color }}>{s.value}</span>
+                  <span className={styles.catalogStatValue} style={{ color: s.value === '0' ? '#c7c7cd' : s.color }}>{s.value}</span>
                 </div>
               ))}
             </div>

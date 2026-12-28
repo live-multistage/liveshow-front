@@ -73,13 +73,12 @@ export function ImpersonationCard() {
           <div className={`${styles.finEyebrow} ${styles.sensitiveEyebrow}`}>
             <ShieldAlert size={12} /> GOVERNANÇA · SENSÍVEL
           </div>
-          <div className={styles.finTitle}>Impersonar (somente leitura)</div>
+          <div className={styles.finTitle}>Ver como usuário (somente leitura)</div>
         </div>
       </div>
 
       <p className={styles.sensitiveNote}>
         {t.rich('impersonateDesc', { b: (c) => <b>{c}</b> })}
-        Escrita é bloqueada no backend; início e fim são auditados.
       </p>
 
       <form className={styles.impSearchRow} onSubmit={submit}>

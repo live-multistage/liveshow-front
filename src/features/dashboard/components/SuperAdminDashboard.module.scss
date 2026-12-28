@@ -96,19 +96,19 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  background: rgba(255, 209, 102, .06);
-  border: 1px solid rgba(255, 209, 102, .28);
+  background: #101013;
+  border: 1px solid rgba(255, 255, 255, .07);
   border-radius: 13px;
   padding: 14px 18px;
   font-size: 13px;
-  color: #e7d9b0;
+  color: #b9b9c0;
   line-height: 1.5;
 
-  b { color: #ffd166; }
+  b { color: #f4f4f5; }
 }
 
 .bannerIcon {
-  color: #ffd166;
+  color: #8f8f97;
   flex-shrink: 0;
   margin-top: 1px;
 }

@@ -22,7 +22,7 @@ export function ApprovalQueueCard() {
     <div className={styles.finCard}>
       <div className={styles.finHeader}>
         <div>
-          <div className={styles.finEyebrow}>ONBOARDING</div>
+          <div className={styles.finEyebrow}>ORGANIZAÇÕES</div>
           <div className={styles.finTitle}>Fila de aprovação</div>
         </div>
         {pending.length > 0 && <span className={styles.queueBadge}>{data?.total ?? pending.length}</span>}

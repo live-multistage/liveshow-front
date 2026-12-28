@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import Link from 'next/link';
-import { Building2, Users, Radio, CalendarDays, Ticket, DollarSign, AlertTriangle } from 'lucide-react';
+import { Building2, Users, Radio, CalendarDays, Ticket, DollarSign, Info } from 'lucide-react';
 import { Skeleton } from '@live-show/design-system';
 import {
   usePlatformOverviewQuery,
@@ -44,7 +44,7 @@ export function SuperAdminDashboard() {
 
   const kpis = data
     ? [
-        { label: 'ORGS', icon: Building2, color: '#ff5fb4', value: compact(data.orgs.total),
+        { label: 'ORGANIZAÇÕES', icon: Building2, color: '#ff5fb4', value: compact(data.orgs.total),
           delta: `${data.orgs.active} ativas · ${data.orgs.pending} pendentes`, deltaColor: '#8f8f97' },
         { label: 'USUÁRIOS', icon: Users, color: '#9b7bff', value: compact(data.users.total),
           delta: `+${compact(data.users.newInRange)} no período`, deltaColor: '#7fe0a0' },
@@ -89,10 +89,9 @@ export function SuperAdminDashboard() {
       </div>
 
       <div className={styles.banner}>
-        <AlertTriangle size={17} className={styles.bannerIcon} />
+        <Info size={17} className={styles.bannerIcon} />
         <span>
           {t.rich('globalScope', { b: (c) => <b>{c}</b> })}
-          não os eventos escopados às suas organizações.
         </span>
       </div>
 
@@ -133,9 +132,9 @@ export function SuperAdminDashboard() {
           moved to their own page (D7); this is now just a link out. */}
       <div className={styles.row}>
         <div className={styles.finCard}>
-          <div className={styles.finEyebrow}>CONFIGURAÇÕES · PLATFORM-SETTINGS</div>
-          <div className={styles.finTitle}>Taxas & flags globais</div>
-          <p className={styles.finSub}>Taxa default, taxa do comprador e feature flags globais, com audit log.</p>
+          <div className={styles.finEyebrow}>CONFIGURAÇÕES</div>
+          <div className={styles.finTitle}>Taxas e recursos</div>
+          <p className={styles.finSub}>Taxa padrão, taxa do comprador e recursos ligados ou desligados. Toda mudança fica registrada.</p>
           <Link href="/dashboard/platform/settings" className={styles.settingsCardLink}>
             Abrir configurações →
           </Link>
