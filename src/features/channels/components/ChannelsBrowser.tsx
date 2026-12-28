@@ -95,7 +95,7 @@ export function ChannelsBrowser({ channels }: Props) {
       </div>
 
       {shown.length === 0 ? (
-        <p className={styles.empty}>{t('browse.noMatches')}</p>
+        <p className={styles.empty}>{channels.length === 0 ? t('browse.none') : t('browse.noMatches')}</p>
       ) : (
         <div className={styles.grid}>
           {shown.map((channel) => (

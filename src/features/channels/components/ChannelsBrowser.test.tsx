@@ -53,6 +53,12 @@ describe('ChannelsBrowser', () => {
     expect(screen.getByText('Backstage')).toBeInTheDocument();
   });
 
+  it('does not blame a filter when there is no channel at all', () => {
+    render(<ChannelsBrowser channels={[]} />);
+    expect(screen.getByText('browse.none')).toBeInTheDocument();
+    expect(screen.queryByText('browse.noMatches')).not.toBeInTheDocument();
+  });
+
   it('filters to on-air channels', () => {
     render(<ChannelsBrowser channels={channels} />);
     fireEvent.click(screen.getByText(/browse\.filterLive/));

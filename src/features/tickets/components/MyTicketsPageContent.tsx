@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Button } from '@live-show/design-system';
 import { ShoppingBag } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useListEventsQuery, eventToShow, ShowCard } from '@/features/events';
+import { useRecommendedEventsQuery, eventToShow, ShowCard } from '@/features/events';
 import { useAnalytics } from '@/lib/analytics/tracking';
 import { TicketList } from './TicketList';
 import { useTickets } from '../hooks/use-tickets';
@@ -14,7 +14,7 @@ import styles from '../../../app/(user)/tickets/page.module.scss';
 export function MyTicketsPageContent() {
   const t = useTranslations('tickets');
   const { tickets, withReplay, withoutReplay, withCamera, isLoading } = useTickets();
-  const { data: events = [] } = useListEventsQuery('all');
+  const { data: recommended } = useRecommendedEventsQuery();
   const analytics = useAnalytics();
 
   const viewedRef = useRef(false);
@@ -27,7 +27,7 @@ export function MyTicketsPageContent() {
   }, [isLoading]);
 
   const ticketIds = tickets.map((t) => t.event.id);
-  const upcomingShows = events
+  const upcomingShows = (recommended?.items ?? [])
     .map(eventToShow)
     .filter((s) => !ticketIds.includes(s.id))
     .slice(0, 3);
@@ -95,7 +95,6 @@ export function MyTicketsPageContent() {
                 <div className={styles.recoHeader}>
                   <div>
                     <div className={styles.recoLabel}>{t('recommendations.title')}</div>
-                    <p className={styles.recoSub}>{t('recommendations.subtitle')}</p>
                   </div>
                   <Link href="/" className={styles.recoLink}>
                     VER TODOS →

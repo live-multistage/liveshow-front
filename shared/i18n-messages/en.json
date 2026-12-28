@@ -299,8 +299,7 @@
           "dateAsc": "DATE (SOONEST)",
           "dateDesc": "DATE (LATEST)",
           "nameAsc": "NAME (A → Z)",
-          "nameDesc": "NAME (Z → A)",
-          "liveFirst": "LIVE FIRST"
+          "nameDesc": "NAME (Z → A)"
         },
         "chips": {
           "all": "ALL",
@@ -415,7 +414,6 @@
     },
     "recommendations": {
       "title": "You might also like",
-      "subtitle": "Selected based on your history",
       "seeAll": "See all →"
     },
     "sections": {
@@ -546,7 +544,8 @@
     "showTag": "Event",
     "remaining": "{minutes} min left",
     "priceFrom": "From {price}",
-    "startedAt": "Started at {time}"
+    "startedAt": "Started at {time}",
+    "ticketsSoon": "Tickets coming soon"
   },
   "liveGate": {
     "checkingAccess": "Checking access",
@@ -4939,7 +4938,8 @@
       "live": "LIVE NOW",
       "upcoming": "UPCOMING EVENTS",
       "replays": "AVAILABLE REPLAYS",
-      "continueWatching": "CONTINUE WATCHING"
+      "continueWatching": "CONTINUE WATCHING",
+      "past": "PAST EVENTS"
     },
     "liveBadge": "LIVE",
     "startedAt": "Started at {time} · your ticket covers the live stream and the replay",
@@ -4962,7 +4962,7 @@
       "upcoming": {
         "badge": "NO UPCOMING EVENTS",
         "title": "Nothing scheduled for now",
-        "text": "Tickets for events that haven't happened yet live here, with a reminder before they start."
+        "text": "Tickets for events that haven't happened yet live here."
       },
       "replays": {
         "badge": "NO REPLAYS",
@@ -5005,7 +5005,7 @@
   "wishlist": {
     "eyebrow": "SAVED",
     "title": "Wishlist",
-    "subtitle": "The events you want to watch. We'll let you know when tickets open or it starts.",
+    "subtitle": "The events you want to watch. We'll let you know when the broadcast starts.",
     "emptyCta": "Explore the lineup",
     "loadError": "We couldn't load your wishlist.",
     "retry": "Try again",
@@ -5014,7 +5014,7 @@
     "removeAria": "Remove from wishlist",
     "saveAria": "Save to wishlist",
     "errorToast": "Couldn't update your wishlist.",
-    "savedToast": "Saved to your wishlist. We'll let you know when tickets open.",
+    "savedToast": "Saved to your wishlist. We'll let you know when the broadcast starts.",
     "removedToast": "Removed from your wishlist.",
     "kindsLabel": "HOW IT WORKS",
     "tabs": {
@@ -5027,12 +5027,12 @@
       "all": {
         "badge": "NO FAVORITES",
         "title": "You haven't saved any events yet",
-        "text": "Tap the heart on any event to keep it here. We'll let you know when tickets open and when the broadcast starts."
+        "text": "Tap the heart on any event to keep it here. We'll let you know when the broadcast starts."
       },
       "upcoming": {
         "badge": "NOTHING COMING UP",
         "title": "No favorites scheduled",
-        "text": "Saved events that haven't happened yet show up here, with a reminder before they start."
+        "text": "Saved events that haven't happened yet show up here."
       },
       "live": {
         "badge": "NOTHING LIVE",
@@ -5057,7 +5057,7 @@
       },
       "notify": {
         "title": "Get notified",
-        "text": "Ticket sales opening, a reminder on the day, and the broadcast starting."
+        "text": "We'll let you know when a favorite's broadcast starts."
       },
       "buy": {
         "title": "Buy whenever you want",
@@ -5537,7 +5537,8 @@
       "filterAll": "All",
       "filterLive": "On air",
       "filterFree": "Free",
-      "filterSub": "Subscription"
+      "filterSub": "Subscription",
+      "none": "No channels on air yet."
     },
     "access": {
       "free": "Free channel",

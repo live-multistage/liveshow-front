@@ -34,7 +34,8 @@ export function formatPriceRange(
   currency = 'BRL',
 ): string {
   if (!priceRange) {
-    if (fallbackPrice === undefined || fallbackPrice === 0) return 'Grátis';
+    if (fallbackPrice === undefined) return '';
+    if (fallbackPrice === 0) return 'Grátis';
     return formatPrice(fallbackPrice, currency);
   }
   const { min, max } = priceRange;

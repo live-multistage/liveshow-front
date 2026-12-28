@@ -12,6 +12,8 @@ export interface GroupedEvents {
   continueWatching: AccessibleEvent[];
   upcoming: AccessibleEvent[];
   replays: AccessibleEvent[];
+  /** Já aconteceu e o ingresso não dá replay. */
+  past: AccessibleEvent[];
 }
 
 /** Progresso por id de evento, para o chamador não refazer o índice a cada render. */
@@ -46,16 +48,19 @@ function matchesQuery(event: AccessibleEvent, query: string): boolean {
  *
  * A ordem importa e espelha `eventAction`: o que dá para assistir agora ganha
  * de tudo, replay vem depois, e o resto — futuro, cancelado, ingresso
- * presencial — cai em "próximos", que é a única seção que não promete
- * playback. Manter a mesma precedência das duas funções é o que impede a
+ * presencial — cai em "próximos" ou, se a data já passou, em "encerrados": as
+ * duas seções que não prometem playback. LIVE nunca é encerrado, porque a
+ * transmissão pode passar do horário previsto. Manter a mesma precedência das duas funções é o que impede a
  * página de listar um evento numa seção cujo botão ela não oferece.
  */
-function bucketOf(event: AccessibleEvent, progress?: ProgressByEvent): keyof GroupedEvents {
+function bucketOf(event: AccessibleEvent, now: Date, progress?: ProgressByEvent): keyof GroupedEvents {
   if (event.status === 'LIVE' && event.canWatchLive) return 'live';
   if (event.canWatchReplay) {
     return isInProgress(event, progress) ? 'continueWatching' : 'replays';
   }
-  return 'upcoming';
+  if (event.status === 'LIVE') return 'upcoming';
+  const ended = event.status === 'FINISHED' || Date.parse(event.endsAt) < now.getTime();
+  return ended ? 'past' : 'upcoming';
 }
 
 function byStartAsc(a: AccessibleEvent, b: AccessibleEvent): number {
@@ -68,14 +73,15 @@ export function groupAccessibleEvents(
     query = '',
     filter = 'all',
     progress,
-  }: { query?: string; filter?: MyListFilter; progress?: ProgressByEvent } = {},
+    now = new Date(),
+  }: { query?: string; filter?: MyListFilter; progress?: ProgressByEvent; now?: Date } = {},
 ): GroupedEvents {
   const normalized = query.trim().toLowerCase();
-  const grouped: GroupedEvents = { live: [], continueWatching: [], upcoming: [], replays: [] };
+  const grouped: GroupedEvents = { live: [], continueWatching: [], upcoming: [], replays: [], past: [] };
 
   for (const event of events) {
     if (!matchesQuery(event, normalized)) continue;
-    grouped[bucketOf(event, progress)].push(event);
+    grouped[bucketOf(event, now, progress)].push(event);
   }
 
   grouped.live.sort(byStartAsc);
@@ -83,6 +89,7 @@ export function groupAccessibleEvents(
   // Replays vão do mais recente ao mais antigo: o que a pessoa acabou de
   // perder é o que ela mais provavelmente quer rever.
   grouped.replays.sort((a, b) => byStartAsc(b, a));
+  grouped.past.sort((a, b) => byStartAsc(b, a));
   // "Continuar assistindo" ordena pelo que foi visto por último, não pela data
   // do evento: retomar é sobre a sessão que acabou de ser interrompida.
   grouped.continueWatching.sort((a, b) => {
@@ -91,18 +98,19 @@ export function groupAccessibleEvents(
     return ub.localeCompare(ua);
   });
 
-  if (filter === 'live') return { ...grouped, continueWatching: [], upcoming: [], replays: [] };
-  if (filter === 'upcoming') return { ...grouped, live: [], continueWatching: [], replays: [] };
+  if (filter === 'live') return { ...grouped, continueWatching: [], upcoming: [], replays: [], past: [] };
+  if (filter === 'upcoming') return { ...grouped, live: [], continueWatching: [], replays: [], past: [] };
   // O que está pela metade é replay também, então o filtro de replays mostra os dois.
-  if (filter === 'replays') return { ...grouped, live: [], upcoming: [] };
+  if (filter === 'replays') return { ...grouped, live: [], upcoming: [], past: [] };
   if (filter === 'venue') {
     // Um ingresso presencial nunca dá playback, então ele só pode estar em
-    // "próximos" — filtrar as outras seções seria procurar onde não há.
+    // "próximos" ou "encerrados" — filtrar as outras seções seria procurar onde não há.
     return {
       live: [],
       continueWatching: [],
       replays: [],
       upcoming: grouped.upcoming.filter(isVenueOnly),
+      past: grouped.past.filter(isVenueOnly),
     };
   }
   return grouped;
@@ -113,6 +121,7 @@ export function isEmptyGroup(grouped: GroupedEvents): boolean {
     !grouped.live.length &&
     !grouped.continueWatching.length &&
     !grouped.upcoming.length &&
-    !grouped.replays.length
+    !grouped.replays.length &&
+    !grouped.past.length
   );
 }

@@ -246,6 +246,17 @@ export function MyListPageContent() {
             </section>
           )}
 
+          {grouped.past.length > 0 && (
+            <section className={styles.section}>
+              <h2 className={styles.sectionTitle}>{t('sections.past')}</h2>
+              <div className={styles.rows}>
+                {grouped.past.map((event) => (
+                  <UpcomingEventRow key={event.id} event={event} ended />
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* Vazio POR FILTRO, não vazio de conta: o usuário tem eventos, só
               nenhum que case com o que ele pediu. Dizer "você não tem acesso a
               nada" aqui seria mentira. */}

@@ -16,6 +16,8 @@ export type EventCategory =
   | 'FOOTBALL' | 'MOTORSPORT' | 'CORPORATE'
   | 'TALK' | 'RELIGIOUS' | 'EDUCATION' | 'OTHER';
 
+export type ListEventsSort = 'date-desc' | 'name-asc' | 'name-desc';
+
 // Server-side filters for GET /events (all optional, AND-ed).
 export interface ListEventsParams {
   filter?: ListEventsFilter;
@@ -27,6 +29,8 @@ export interface ListEventsParams {
   /** Free-text search on title, city or venue. */
   q?: string;
   free?: boolean;
+  /** Omitted = live now, then the soonest, then finished. */
+  sort?: ListEventsSort;
   page?: number;
   pageSize?: number;
 }

@@ -1,9 +1,10 @@
 import type { ReadonlyURLSearchParams } from 'next/navigation';
 import { EVENT_CATEGORIES } from '../types/event.types';
-import type { EventCategory, ListEventsFilter, ListEventsParams, ListEventsWhen } from '../types/event.types';
+import type { EventCategory, ListEventsFilter, ListEventsParams, ListEventsSort, ListEventsWhen } from '../types/event.types';
 
 const FILTERS: ListEventsFilter[] = ['upcoming', 'live', 'finished', 'all'];
 const WHEN_VALUES: ListEventsWhen[] = ['today', 'weekend'];
+const SORTS: ListEventsSort[] = ['date-desc', 'name-asc', 'name-desc'];
 const MAX_LENGTH = 120;
 
 function trimmedParam(value: string | null): string | undefined {
@@ -41,6 +42,9 @@ export function parseListParams(
   const freeRaw = sp.get('free');
   const free = freeRaw === '1' || freeRaw === 'true' ? true : undefined;
 
+  const sortRaw = sp.get('sort');
+  const sort = (SORTS as string[]).includes(sortRaw ?? '') ? (sortRaw as ListEventsSort) : undefined;
+
   const rawPage = Number(sp.get('page'));
   const page = Number.isFinite(rawPage) && rawPage >= 1 ? Math.floor(rawPage) : 1;
 
@@ -52,6 +56,7 @@ export function parseListParams(
   if (city) params.city = city;
   if (q) params.q = q;
   if (free) params.free = free;
+  if (sort) params.sort = sort;
   return params;
 }
 
@@ -78,6 +83,23 @@ export function hrefForSearch(sp: URLSearchParams | ReadonlyURLSearchParams, ter
     next.set('q', q);
   } else {
     next.delete('q');
+  }
+  const qs = next.toString();
+  return qs ? `/events?${qs}` : '/events';
+}
+
+// Href for a sort choice: resets page, keeps every filter. Undefined is the
+// default order and leaves the URL clean.
+export function hrefForSort(
+  sp: URLSearchParams | ReadonlyURLSearchParams,
+  sort: ListEventsSort | undefined,
+): string {
+  const next = new URLSearchParams(sp.toString());
+  next.delete('page');
+  if (sort) {
+    next.set('sort', sort);
+  } else {
+    next.delete('sort');
   }
   const qs = next.toString();
   return qs ? `/events?${qs}` : '/events';

@@ -51,8 +51,12 @@ export function ShowCard({ show, purchased = false, layout = 'vertical', progres
   const formatPrice = (price: number) =>
     price.toLocaleString(localeCode, { style: 'currency', currency: 'BRL' });
 
-  const isFree = show.priceRange ? show.priceRange.min === 0 && show.priceRange.max === 0 : show.price === 0;
-  const priceLabel = purchased ? '—' : formatPriceRange(show.priceRange, show.price);
+  const awaitingTickets = show.price === undefined && !show.isLive && !show.hasReplay;
+  const priceLabel = purchased
+    ? '—'
+    : awaitingTickets
+    ? t('ticketsSoon')
+    : formatPriceRange(show.priceRange, show.price);
   const cta = purchased ? t('watch') : show.isLive ? t('watch') : t('details');
 
   const cardHref = eventHref(show);

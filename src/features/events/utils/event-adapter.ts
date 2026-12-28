@@ -44,13 +44,13 @@ export function eventToShow(event: EventResponse): Show {
       ? `${Math.floor(durationMin / 60)}h${durationMin % 60 > 0 ? ` ${durationMin % 60}min` : ''}`
       : `${durationMin}min`;
 
-  // priceFromCents/priceToCents are only present when the event has at
-  // least one ticket product (see GetFeedUseCase, live-show-orchestrator) —
-  // absent means "no ticket data," rendered the same as free (price: 0),
-  // matching this component's pre-existing behavior for that case.
-  const price = event.priceFromCents !== undefined ? event.priceFromCents / 100 : 0;
+  // priceFromCents/priceToCents are only present when the event has at least
+  // one ticket. Without one the price is unknown, not zero: only `isFree` may
+  // call such an event free.
+  const price =
+    event.priceFromCents !== undefined ? event.priceFromCents / 100 : event.isFree ? 0 : undefined;
   const priceRange =
-    event.priceToCents !== undefined && event.priceToCents !== event.priceFromCents
+    price !== undefined && event.priceToCents !== undefined && event.priceToCents !== event.priceFromCents
       ? { min: price, max: event.priceToCents / 100 }
       : undefined;
 

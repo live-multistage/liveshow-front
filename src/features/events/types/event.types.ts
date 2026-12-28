@@ -5,6 +5,7 @@ export type {
   EventFormat,
   ListEventsFilter,
   ListEventsWhen,
+  ListEventsSort,
   ListEventsParams,
   EventFacetCounts,
   EventCategory,

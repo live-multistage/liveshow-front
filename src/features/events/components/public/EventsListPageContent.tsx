@@ -17,8 +17,9 @@ import { TrackFeature } from '@live-show/analytics-sdk/react';
 import { useListEventsPageQuery, useEventCountsQuery, eventToShow } from '@/features/events';
 import type { PaginatedEventsResponse, EventFacetCounts } from '@/features/events';
 import { EVENT_CATEGORY_LABELS } from '../../types/event.types';
+import type { ListEventsSort } from '../../types/event.types';
 import { AdBanner } from '@/features/advertisements';
-import { parseListParams, hrefForPage, hrefForChip, hrefForSearch, hrefForClearedSearch, chipFromParams } from '../../utils/list-params-from-search';
+import { parseListParams, hrefForPage, hrefForChip, hrefForSearch, hrefForSort, hrefForClearedSearch, chipFromParams } from '../../utils/list-params-from-search';
 import { useUrlSearchInput } from '../../hooks/use-url-search-input';
 import type { ChipId } from '../../utils/list-params-from-search';
 import { useAnalytics } from '@/lib/analytics/tracking';
@@ -36,7 +37,6 @@ const SORT_OPTIONS = [
   { id: 'date-desc',  labelKey: 'dateDesc' },
   { id: 'name-asc',   labelKey: 'nameAsc' },
   { id: 'name-desc',  labelKey: 'nameDesc' },
-  { id: 'live-first', labelKey: 'liveFirst' },
 ] as const;
 
 function capitalize(value: string): string {
@@ -80,8 +80,6 @@ export function EventsListPageContent({
   const events = data?.items ?? [];
   const total = data?.total ?? initialPage.total;
   const pageCount = Math.max(1, Math.ceil(total / pageSize));
-  // NOTE: chips and text search are server-driven (URL → backend); only the
-  // sort below is page-local, applied over this page's items.
   const SHOWS = useMemo(() => events.map(eventToShow), [events]);
 
   const { category, subtype, tag, city, q } = params;
@@ -109,7 +107,6 @@ export function EventsListPageContent({
   const [search, setSearch] = useUrlSearchInput(q ?? '', (term) => {
     router.replace(hrefForSearch(searchParams, term), { scroll: false });
   });
-  const [sort, setSort]     = useState('date-asc');
   const [view, setView]     = useState<ViewMode>('grid');
 
   const CHIPS: { id: ChipId; label: string; icon: React.ReactNode }[] = [
@@ -160,15 +157,6 @@ export function EventsListPageContent({
     },
   ];
 
-  const sortedShows = [...SHOWS].sort((a, b) => {
-    if (sort === 'date-asc')   return new Date(a.date).getTime() - new Date(b.date).getTime();
-    if (sort === 'date-desc')  return new Date(b.date).getTime() - new Date(a.date).getTime();
-    if (sort === 'name-asc')   return a.title.localeCompare(b.title, locale);
-    if (sort === 'name-desc')  return b.title.localeCompare(a.title, locale);
-    if (sort === 'live-first') return (b.isLive ? 1 : 0) - (a.isLive ? 1 : 0);
-    return 0;
-  });
-
   // The URL term and its results commit together, so `total` here is this search's.
   useEffect(() => {
     if (!q) return;
@@ -182,7 +170,8 @@ export function EventsListPageContent({
   };
 
   const handleSortChange = (nextSort: string) => {
-    setSort(nextSort);
+    const isDefault = nextSort === 'date-asc';
+    router.push(hrefForSort(searchParams, isDefault ? undefined : (nextSort as ListEventsSort)), { scroll: false });
     analytics.track('events_filtered', { filter: 'sort', value: nextSort, resultCount: total });
   };
 
@@ -249,7 +238,7 @@ export function EventsListPageContent({
           </div>
 
           <div className={styles.sort}>
-            <CustomSelect value={sort} onValueChange={handleSortChange}>
+            <CustomSelect value={params.sort ?? 'date-asc'} onValueChange={handleSortChange}>
               <CustomSelectTrigger
                 aria-label={tPage('sortAria')}
                 leadingIcon={
@@ -345,7 +334,7 @@ export function EventsListPageContent({
         )}
 
         {/* Empty state */}
-        {!isLoading && !isError && sortedShows.length === 0 && (
+        {!isLoading && !isError && SHOWS.length === 0 && (
           <div className={styles.empty}>
             <p className={styles.emptyTitle}>{t('noResults')}</p>
             <p className={styles.emptySubtitle}>{tPage('emptySubtitle')}</p>
@@ -359,9 +348,9 @@ export function EventsListPageContent({
         <AdBanner placement="FEED" className={styles.feedAd} />
 
         {/* Grid */}
-        {!isLoading && !isError && sortedShows.length > 0 && (
+        {!isLoading && !isError && SHOWS.length > 0 && (
           <div className={view === 'grid' ? styles.cardGrid : styles.cardList}>
-            {sortedShows.map((show, index) => {
+            {SHOWS.map((show, index) => {
               const card = {
                 show,
                 list: 'events_list',

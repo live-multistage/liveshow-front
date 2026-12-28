@@ -9,7 +9,13 @@ import { countdownLabel, dayLabel, timeLabel } from '../utils/format';
 import type { AccessibleEvent } from '../types/my-list.types';
 import styles from './UpcomingEventRow.module.scss';
 
-export function UpcomingEventRow({ event }: { event: AccessibleEvent }) {
+interface Props {
+  event: AccessibleEvent;
+  /** Já aconteceu: sem contagem e sem prometer transmissão. */
+  ended?: boolean;
+}
+
+export function UpcomingEventRow({ event, ended = false }: Props) {
   const t = useTranslations('myList');
   const locale = useLocale();
   const { day, month } = dayLabel(event.startsAt, locale);
@@ -29,7 +35,7 @@ export function UpcomingEventRow({ event }: { event: AccessibleEvent }) {
           <h3 className={styles.title}>{event.title}</h3>
           {cancelled && <span className={styles.tagMuted}>{t('badges.cancelled')}</span>}
           {!cancelled && venueOnly && <span className={styles.tagMuted}>{t('badges.venue')}</span>}
-          {!cancelled && !venueOnly && (
+          {!cancelled && !venueOnly && !ended && (
             <span className={styles.tagAccent}>{t('badges.stream')}</span>
           )}
         </div>
@@ -43,7 +49,7 @@ export function UpcomingEventRow({ event }: { event: AccessibleEvent }) {
       </div>
 
       <div className={styles.side}>
-        {!cancelled && (
+        {!cancelled && !ended && (
           <span className={styles.countdown}>{countdownLabel(event.startsAt, locale)}</span>
         )}
         <Link href={eventHref(event)} className={styles.details}>

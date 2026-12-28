@@ -58,6 +58,8 @@ export function EventTile({ show, progress, list, position, priority = false }: 
   const price =
     priceRange && priceRange.min > 0 && priceRange.max > priceRange.min
       ? t('priceFrom', { price: formatPrice(priceRange.min) })
+      : show.price === undefined && !show.hasReplay
+      ? t('ticketsSoon')
       : formatPriceRange(priceRange, show.price);
   const place = [show.venue, show.city].filter(Boolean).join(', ');
   const when =
@@ -129,7 +131,7 @@ export function EventTile({ show, progress, list, position, priority = false }: 
           </Link>
         </Button>
       ) : (
-        <p className={styles.price}>{price}</p>
+        price && <p className={styles.price}>{price}</p>
       )}
       <WishlistButton eventId={show.id} variant="overlay" className={styles.wishlist} />
     </article>

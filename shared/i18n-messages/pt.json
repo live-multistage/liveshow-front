@@ -299,8 +299,7 @@
           "dateAsc": "DATA (MAIS PRÓXIMA)",
           "dateDesc": "DATA (MAIS DISTANTE)",
           "nameAsc": "NOME (A → Z)",
-          "nameDesc": "NOME (Z → A)",
-          "liveFirst": "AO VIVO PRIMEIRO"
+          "nameDesc": "NOME (Z → A)"
         },
         "chips": {
           "all": "TODOS",
@@ -415,7 +414,6 @@
     },
     "recommendations": {
       "title": "Você também pode gostar",
-      "subtitle": "Selecionado a partir do seu histórico",
       "seeAll": "Ver todos →"
     },
     "sections": {
@@ -546,7 +544,8 @@
     "showTag": "Evento",
     "remaining": "Restam {minutes} min",
     "priceFrom": "A partir de {price}",
-    "startedAt": "Começou às {time}"
+    "startedAt": "Começou às {time}",
+    "ticketsSoon": "Ingressos em breve"
   },
   "liveGate": {
     "checkingAccess": "Verificando acesso",
@@ -4939,7 +4938,8 @@
       "live": "AO VIVO AGORA",
       "upcoming": "PRÓXIMOS EVENTOS",
       "replays": "REPLAYS DISPONÍVEIS",
-      "continueWatching": "CONTINUAR ASSISTINDO"
+      "continueWatching": "CONTINUAR ASSISTINDO",
+      "past": "ENCERRADOS"
     },
     "liveBadge": "AO VIVO",
     "startedAt": "Começou às {time} · seu ingresso dá acesso ao vivo e ao replay",
@@ -4962,7 +4962,7 @@
       "upcoming": {
         "badge": "NENHUM EVENTO PRÓXIMO",
         "title": "Nada agendado por enquanto",
-        "text": "Ingressos para eventos que ainda vão acontecer ficam aqui, com lembrete antes de começar."
+        "text": "Ingressos para eventos que ainda vão acontecer ficam aqui."
       },
       "replays": {
         "badge": "NENHUM REPLAY",
@@ -5005,7 +5005,7 @@
   "wishlist": {
     "eyebrow": "SALVOS",
     "title": "Favoritos",
-    "subtitle": "Os eventos que você quer assistir. Avisamos quando abrir venda ou começar.",
+    "subtitle": "Os eventos que você quer assistir. Avisamos quando a transmissão começar.",
     "emptyCta": "Explorar programação",
     "loadError": "Não foi possível carregar seus favoritos.",
     "retry": "Tentar novamente",
@@ -5014,7 +5014,7 @@
     "removeAria": "Remover dos favoritos",
     "saveAria": "Salvar nos favoritos",
     "errorToast": "Não foi possível atualizar seus favoritos.",
-    "savedToast": "Salvo nos favoritos. Avisamos quando abrir venda.",
+    "savedToast": "Salvo nos favoritos. Avisamos quando a transmissão começar.",
     "removedToast": "Removido dos favoritos.",
     "kindsLabel": "COMO FUNCIONA",
     "tabs": {
@@ -5027,12 +5027,12 @@
       "all": {
         "badge": "NENHUM FAVORITO",
         "title": "Você ainda não salvou nenhum evento",
-        "text": "Toque no coração em qualquer evento para guardá-lo aqui. A gente avisa quando os ingressos abrirem e quando a transmissão começar."
+        "text": "Toque no coração em qualquer evento para guardá-lo aqui. Avisamos quando a transmissão começar."
       },
       "upcoming": {
         "badge": "NADA POR VIR",
         "title": "Nenhum favorito agendado",
-        "text": "Eventos salvos que ainda vão acontecer aparecem aqui, com lembrete antes de começar."
+        "text": "Eventos salvos que ainda vão acontecer aparecem aqui."
       },
       "live": {
         "badge": "NADA AO VIVO",
@@ -5057,7 +5057,7 @@
       },
       "notify": {
         "title": "Receba o aviso",
-        "text": "Abertura de venda, lembrete no dia e início da transmissão."
+        "text": "Avisamos quando a transmissão de um favorito começar."
       },
       "buy": {
         "title": "Compre quando quiser",
@@ -5537,7 +5537,8 @@
       "filterAll": "Todos",
       "filterLive": "No ar",
       "filterFree": "Grátis",
-      "filterSub": "Assinatura"
+      "filterSub": "Assinatura",
+      "none": "Nenhum canal no ar por enquanto."
     },
     "access": {
       "free": "Canal aberto",

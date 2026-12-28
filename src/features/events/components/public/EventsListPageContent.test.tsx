@@ -326,6 +326,17 @@ describe('EventsListPageContent tracking', () => {
     expect(trackMock).toHaveBeenCalledWith('events_filtered', { filter: 'chip', value: 'live', resultCount: 33 });
   });
 
+  it('keeps the order the server sent', () => {
+    currentSearchParams = new URLSearchParams({ sort: 'name-desc' });
+    const initialPage = makePage({ items: [makeEvent('Z'), makeEvent('A')], total: 2 });
+    listEventsPageQueryMock.mockReturnValue({ data: initialPage, isError: false, refetch: vi.fn() });
+
+    render(<EventsListPageContent initialPage={initialPage} pageSize={24} />);
+
+    expect(screen.getAllByText(/^Show /).map((el) => el.textContent)).toEqual(['Show Z', 'Show A']);
+    expect(listEventsPageQueryMock).toHaveBeenCalledWith(expect.objectContaining({ sort: 'name-desc' }), initialPage);
+  });
+
   it('tracks events_filtered when the sort select changes', async () => {
     const initialPage = makePage({ page: 1, total: 2 });
     listEventsPageQueryMock.mockReturnValue({ data: initialPage, isError: false, refetch: vi.fn() });
@@ -335,6 +346,8 @@ describe('EventsListPageContent tracking', () => {
     await userEvent.click(screen.getByRole('option', { name: 'sort.nameAsc' }));
 
     expect(trackMock).toHaveBeenCalledWith('events_filtered', { filter: 'sort', value: 'name-asc', resultCount: 2 });
+    // The server sorts the whole catalogue; sorting here would only cover one page.
+    expect(push).toHaveBeenCalledWith('/events?sort=name-asc', { scroll: false });
   });
 
   it('tracks search_performed for the committed term with the server total', () => {

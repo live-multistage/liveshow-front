@@ -65,6 +65,16 @@ describe('EventTile', () => {
     expect(screen.getByText(/^priceFrom R\$\s39,90$/)).toBeInTheDocument();
   });
 
+  it('never calls an event without tickets free', () => {
+    const { rerender } = render(<EventTile show={makeShow({ price: undefined })} />);
+    expect(screen.getByText('ticketsSoon')).toBeInTheDocument();
+    expect(screen.queryByText('Grátis')).not.toBeInTheDocument();
+    rerender(<EventTile show={makeShow({ price: undefined, hasReplay: true })} />);
+    expect(screen.queryByText('ticketsSoon')).not.toBeInTheDocument();
+    rerender(<EventTile show={makeShow({ price: 0 })} />);
+    expect(screen.getByText('Grátis')).toBeInTheDocument();
+  });
+
   it('counts cameras only when there is more than one to pick from', () => {
     const { rerender } = render(<EventTile show={makeShow()} />);
     expect(screen.queryByText(/^cameras/)).not.toBeInTheDocument();
