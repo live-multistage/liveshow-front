@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo } from 'react';
+import { useMemo, type CSSProperties } from 'react';
 import { useTranslations } from 'next-intl';
 import { PlusIcon } from 'lucide-react';
 import { Button, Skeleton } from '@live-show/design-system';
@@ -26,6 +26,7 @@ export function OrganizerDashboard({ revenueShareEnabled = true }: Props) {
   const { totalEvents, liveNow, upcoming, drafts, finished, events, recentEvents, isLoading, dataUpdatedAt, isFetching, refetch } =
     useDashboardStats();
   const revenue = useRevenueSummary();
+  const revenueLabel = formatRevenue(revenue.total, revenue.currency);
 
   // Ad partnerships are requested per-org — same "first org I can manage"
   // pick CouponsDashboard uses, since this overview isn't scoped to one org.
@@ -87,7 +88,14 @@ export function OrganizerDashboard({ revenueShareEnabled = true }: Props) {
         <div className={styles.card}>
           {revenue.isLoading
             ? <Skeleton className={styles.valueSkeleton} />
-            : <p className={styles.cardValue}>{formatRevenue(revenue.total, revenue.currency)}</p>}
+            : (
+              <p
+                className={`${styles.cardValue} ${styles.cardValueFit}`}
+                style={{ '--chars': revenueLabel.length } as CSSProperties}
+              >
+                {revenueLabel}
+              </p>
+            )}
           <p className={styles.cardLabel}>{t('revenue')}</p>
           <p className={styles.cardHint}>{t('organizer.revenueHint')}</p>
         </div>

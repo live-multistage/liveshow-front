@@ -31,14 +31,20 @@ export function useDashboardStats(): DashboardStats {
       .sort((a, b) => new Date(b.startsAt).getTime() - new Date(a.startsAt).getTime())
       .slice(0, 5);
 
+    const liveNow = events.filter((e) => e.status === 'LIVE').length;
+    const upcoming = events.filter(
+      (e) => (e.status === 'PUBLISHED' || e.status === 'SCHEDULED') && new Date(e.endsAt) > now,
+    ).length;
+    const drafts = events.filter((e) => e.status === 'DRAFT').length;
+
     return {
       totalEvents: events.length,
-      liveNow: events.filter((e) => e.status === 'LIVE').length,
-      upcoming: events.filter(
-        (e) => (e.status === 'PUBLISHED' || e.status === 'SCHEDULED') && new Date(e.startsAt) > now,
-      ).length,
-      drafts: events.filter((e) => e.status === 'DRAFT').length,
-      finished: events.filter((e) => e.status === 'FINISHED').length,
+      liveNow,
+      upcoming,
+      drafts,
+      // Everything else is over: finished, cancelled, or published with a past
+      // date. Taking the remainder keeps the cards adding up to the total.
+      finished: events.length - liveNow - upcoming - drafts,
       events,
       recentEvents,
       isLoading,
