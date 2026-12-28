@@ -2,57 +2,33 @@ const MS_PER_MINUTE = 60_000;
 const MS_PER_HOUR = 3_600_000;
 const MS_PER_DAY = 86_400_000;
 
-export function dayLabel(iso: string, locale: string): { day: string; month: string } {
-  const date = new Date(iso);
-  return {
-    day: new Intl.DateTimeFormat(locale, { day: '2-digit' }).format(date),
-    month: new Intl.DateTimeFormat(locale, { month: 'short' })
-      .format(date)
-      .replace('.', '')
-      .toUpperCase(),
-  };
-}
-
-export function timeLabel(iso: string, locale: string): string {
-  return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(
-    new Date(iso),
-  );
-}
-
-export function dateLabel(iso: string, locale: string): string {
-  return new Intl.DateTimeFormat(locale, {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  }).format(new Date(iso));
-}
-
 /**
  * "em 18 dias", "in 3 hours" — traduzido pelo próprio Intl, para não manter
- * uma tabela de plurais por idioma que já existe pronta na plataforma.
+ * uma tabela de plurais por idioma que já existe pronta na plataforma. Vem em
+ * duas partes porque a tela escreve "em" pequeno e "18 dias" grande.
  */
-export function countdownLabel(iso: string, locale: string, now: Date = new Date()): string {
+export function countdownParts(
+  iso: string,
+  locale: string,
+  now: Date = new Date(),
+): { lead: string; value: string } {
   const diff = new Date(iso).getTime() - now.getTime();
-  const format = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
-
   const days = Math.round(diff / MS_PER_DAY);
-  if (Math.abs(days) >= 1) return format.format(days, 'day');
-
   const hours = Math.round(diff / MS_PER_HOUR);
-  if (Math.abs(hours) >= 1) return format.format(hours, 'hour');
+  const [amount, unit]: [number, Intl.RelativeTimeFormatUnit] =
+    Math.abs(days) >= 1
+      ? [days, 'day']
+      : Math.abs(hours) >= 1
+      ? [hours, 'hour']
+      : [Math.round(diff / MS_PER_MINUTE), 'minute'];
 
-  return format.format(Math.round(diff / MS_PER_MINUTE), 'minute');
-}
-
-/** "1h 52min" — null quando o evento não tem fim definido ou é degenerado. */
-export function durationLabel(startsAt: string, endsAt: string | null): string | null {
-  if (!endsAt) return null;
-  const ms = new Date(endsAt).getTime() - new Date(startsAt).getTime();
-  if (!Number.isFinite(ms) || ms <= 0) return null;
-
-  const hours = Math.floor(ms / MS_PER_HOUR);
-  const minutes = Math.round((ms % MS_PER_HOUR) / MS_PER_MINUTE);
-  return hours ? `${hours}h ${minutes.toString().padStart(2, '0')}min` : `${minutes}min`;
+  const parts = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).formatToParts(amount, unit);
+  // "amanhã" has no number to set apart, and in some languages the number comes first.
+  const [first, ...rest] = parts;
+  if (rest.length === 0 || first.type !== 'literal') {
+    return { lead: '', value: parts.map((p) => p.value).join('') };
+  }
+  return { lead: first.value.trim(), value: rest.map((p) => p.value).join('') };
 }
 
 /**

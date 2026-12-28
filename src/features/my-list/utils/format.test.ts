@@ -1,35 +1,23 @@
 import { describe, it, expect } from 'vitest';
-import { countdownLabel, durationLabel, watchedSummary } from './format';
+import { countdownParts, watchedSummary } from './format';
 
-describe('durationLabel', () => {
-  it('formats hours and minutes', () => {
-    expect(durationLabel('2026-08-01T20:00:00.000Z', '2026-08-01T21:52:00.000Z')).toBe('1h 52min');
-  });
-
-  it('drops the hour part under an hour', () => {
-    expect(durationLabel('2026-08-01T20:00:00.000Z', '2026-08-01T20:45:00.000Z')).toBe('45min');
-  });
-
-  /** Sem fim definido, ou fim antes do início, é ausência de dado — não "0min". */
-  it('returns null when there is no usable end', () => {
-    expect(durationLabel('2026-08-01T20:00:00.000Z', null)).toBeNull();
-    expect(durationLabel('2026-08-01T20:00:00.000Z', '2026-08-01T19:00:00.000Z')).toBeNull();
-  });
-});
-
-describe('countdownLabel', () => {
+describe('countdownParts', () => {
   const now = new Date('2026-08-17T12:00:00.000Z');
 
-  it('counts in days when the event is days away', () => {
-    expect(countdownLabel('2026-09-04T12:00:00.000Z', 'pt-BR', now)).toBe('em 18 dias');
+  it('counts in days when the event is days away, apart from the small word', () => {
+    expect(countdownParts('2026-09-04T12:00:00.000Z', 'pt-BR', now)).toEqual({ lead: 'em', value: '18 dias' });
   });
 
   it('falls back to hours within the same day', () => {
-    expect(countdownLabel('2026-08-17T15:00:00.000Z', 'pt-BR', now)).toBe('em 3 horas');
+    expect(countdownParts('2026-08-17T15:00:00.000Z', 'pt-BR', now)).toEqual({ lead: 'em', value: '3 horas' });
+  });
+
+  it('has nothing to set apart when there is no number', () => {
+    expect(countdownParts('2026-08-18T12:00:00.000Z', 'pt-BR', now)).toEqual({ lead: '', value: 'amanhã' });
   });
 
   it('follows the requested locale', () => {
-    expect(countdownLabel('2026-09-04T12:00:00.000Z', 'en-US', now)).toBe('in 18 days');
+    expect(countdownParts('2026-09-04T12:00:00.000Z', 'en-US', now)).toEqual({ lead: 'in', value: '18 days' });
   });
 });
 

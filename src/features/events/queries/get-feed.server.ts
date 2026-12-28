@@ -37,6 +37,7 @@ function buildQuery(params: ListEventsParams): string {
   if (params.city) sp.set('city', params.city);
   if (params.q) sp.set('q', params.q);
   if (params.free) sp.set('free', '1');
+  if (params.sort) sp.set('sort', params.sort);
   if (params.page) sp.set('page', String(params.page));
   if (params.pageSize) sp.set('pageSize', String(params.pageSize));
   return sp.toString();

@@ -1,0 +1,254 @@
+@use '../../../../styles/_variables' as *;
+
+.wall {
+  display: flex;
+  gap: 8px;
+  height: 480px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.poster {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: $surface-card;
+  transition: flex-grow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: rise 0.6s both cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation-delay: calc(var(--n) * 40ms);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 35%, rgba(0, 0, 0, 0.85));
+    pointer-events: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+.open {
+  flex-grow: 6;
+
+  &::after {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), transparent 38%, rgba(0, 0, 0, 0.85));
+  }
+}
+
+.image {
+  object-fit: cover;
+}
+
+// Opens a closed poster; once open, the cover link takes its place.
+.opener {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $action;
+    outline-offset: -4px;
+  }
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: none;
+}
+
+.open .cover {
+  display: block;
+}
+
+.date {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 18px;
+  left: 0;
+  font-size: 44px;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  text-align: center;
+  pointer-events: none;
+
+  small {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 0.95;
+  }
+}
+
+.open .date {
+  top: 20px;
+  right: auto;
+  bottom: auto;
+  left: 26px;
+  font-size: 92px;
+  text-align: left;
+
+  small {
+    margin-top: 4px;
+    font-size: 19px;
+  }
+}
+
+.live {
+  position: absolute;
+  z-index: 3;
+  top: 16px;
+  right: 16px;
+}
+
+// A strip is narrower than the badge; the button already says it is live.
+.poster:not(.open) .live {
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.info {
+  position: absolute;
+  z-index: 3;
+  bottom: 24px;
+  left: 26px;
+  width: 460px;
+  max-width: calc(100% - 52px);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+
+  a {
+    pointer-events: auto;
+  }
+
+  h2 {
+    margin: 0 0 6px;
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  p {
+    margin: 0 0 16px;
+    font-size: 16px;
+    line-height: 1.45;
+    color: #e8e8ec;
+  }
+}
+
+.open .info {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.3s 0.22s;
+}
+
+// Below this width eleven strips get thinner than their own date.
+@container (min-width: 820px) and (max-width: 1100px) {
+  .poster:nth-child(n + 9) {
+    display: none;
+  }
+}
+
+@container (max-width: 819px) {
+  .wall {
+    gap: 10px;
+    height: 430px;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 0 var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: var(--gutter);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .poster,
+  .open {
+    flex: 0 0 272px;
+    scroll-snap-align: start;
+
+    &::after {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), transparent 38%, rgba(0, 0, 0, 0.85));
+    }
+  }
+
+  .opener {
+    display: none;
+  }
+
+  .cover {
+    display: block;
+  }
+
+  .poster .date {
+    top: 16px;
+    right: auto;
+    bottom: auto;
+    left: 18px;
+    font-size: 72px;
+    text-align: left;
+
+    small {
+      margin-top: 4px;
+      font-size: 16px;
+    }
+  }
+
+  .poster:not(.open) .live {
+    right: 16px;
+    left: auto;
+    transform: none;
+  }
+
+  .poster .info {
+    bottom: 18px;
+    left: 18px;
+    max-width: calc(100% - 36px);
+    visibility: visible;
+    opacity: 1;
+
+    h2 {
+      font-size: 29px;
+    }
+
+    p {
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster {
+    transition: none;
+    animation: none;
+  }
+
+  .open .info {
+    transition: none;
+  }
+}

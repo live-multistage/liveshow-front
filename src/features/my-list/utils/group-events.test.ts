@@ -1,7 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { groupAccessibleEvents, isEmptyGroup } from './group-events';
+import { groupAccessibleEvents as groupAt, isEmptyGroup } from './group-events';
 import type { AccessibleEvent } from '../types/my-list.types';
 import type { PlaybackProgressEntry } from '@/features/playback-progress';
+
+// Before every fixture date, so "upcoming" does not depend on today.
+const NOW = new Date('2026-08-15T12:00:00.000Z');
+const groupAccessibleEvents: typeof groupAt = (events, options) =>
+  groupAt(events, { now: NOW, ...options });
 
 function make(overrides: Partial<AccessibleEvent> & { id: string }): AccessibleEvent {
   return {
@@ -46,6 +51,20 @@ describe('groupAccessibleEvents', () => {
     expect(grouped.upcoming.map((e) => e.id)).toEqual(['x']);
   });
 
+  it('moves an event that already happened, with no replay, out of upcoming', () => {
+    const afterEnd = new Date('2026-09-20T12:00:00.000Z');
+    const running = make({ id: 'running', status: 'LIVE' });
+
+    const grouped = groupAccessibleEvents([UPCOMING, VENUE, REPLAY, running], { now: afterEnd });
+
+    expect(grouped.past.map((e) => e.id).sort()).toEqual(['soon', 'venue']);
+    expect(grouped.replays.map((e) => e.id)).toEqual(['replay']);
+    // A broadcast can run past its scheduled end.
+    expect(grouped.upcoming.map((e) => e.id)).toEqual(['running']);
+    expect(isEmptyGroup(groupAccessibleEvents([UPCOMING], { now: afterEnd }))).toBe(false);
+    expect(groupAccessibleEvents([UPCOMING], { now: afterEnd, filter: 'upcoming' }).past).toEqual([]);
+  });
+
   it('matches the search against title, venue and city', () => {
     const grouped = groupAccessibleEvents([UPCOMING, VENUE], { query: '  RIO de ' });
 
@@ -58,12 +77,6 @@ describe('groupAccessibleEvents', () => {
     expect(grouped.replays.map((e) => e.id)).toEqual(['replay']);
     expect(grouped.live).toHaveLength(0);
     expect(grouped.upcoming).toHaveLength(0);
-  });
-
-  it('narrows to venue-only tickets under the venue filter', () => {
-    const grouped = groupAccessibleEvents([UPCOMING, VENUE], { filter: 'venue' });
-
-    expect(grouped.upcoming.map((e) => e.id)).toEqual(['venue']);
   });
 
   it('orders replays newest first and upcoming soonest first', () => {

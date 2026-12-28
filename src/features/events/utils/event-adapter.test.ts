@@ -23,3 +23,15 @@ describe('eventToShow', () => {
     expect(show.time).toBe('22:30');
   });
 });
+
+describe('eventToShow price', () => {
+  it('is unknown without tickets, and zero only when the event is free', () => {
+    expect(eventToShow({ ...event, isFree: false }).price).toBeUndefined();
+    expect(eventToShow({ ...event, isFree: true }).price).toBe(0);
+    expect(eventToShow({ ...event, priceFromCents: 0, priceToCents: 0 }).price).toBe(0);
+    expect(eventToShow({ ...event, priceFromCents: 3990, priceToCents: 7990 }).priceRange).toEqual({
+      min: 39.9,
+      max: 79.9,
+    });
+  });
+});

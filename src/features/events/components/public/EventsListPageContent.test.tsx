@@ -23,11 +23,16 @@ vi.mock('@/features/advertisements', () => ({
   AdBanner: () => null,
 }));
 
-vi.mock('./EventTile', () => ({
-  EventTile: ({ show }: { show: { id: string; title: string } }) => <div>{show.title}</div>,
-}));
-vi.mock('./ShowCard', () => ({
-  ShowCard: ({ show }: { show: { id: string; title: string } }) => <div>{show.title}</div>,
+vi.mock('../../queries/use-lineup', () => ({ useLineup: () => [] }));
+vi.mock('./LineupStage', () => ({ LineupStage: ({ title }: { title: string }) => <h1>{title}</h1> }));
+vi.mock('./EventMosaic', () => ({
+  EventMosaic: ({ shows }: { shows: { id: string; title: string }[] }) => (
+    <>
+      {shows.map((show) => (
+        <div key={show.id}>{show.title}</div>
+      ))}
+    </>
+  ),
 }));
 
 // Radix Select (DS CustomSelect) needs these pointer/scroll APIs jsdom lacks.
@@ -217,7 +222,7 @@ describe('EventsListPageContent pagination', () => {
     render(<EventsListPageContent initialPage={initialPage} pageSize={24} />);
 
     const liveChip = screen.getByRole('button', { name: /chips\.live/ });
-    expect(liveChip.className).toMatch(/chipActive/);
+    expect(liveChip).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('shows an active-filter pill with a clear link when category is set', () => {
@@ -277,10 +282,10 @@ describe('EventsListPageContent server-side chips', () => {
     expect(screen.getByRole('button', { name: /chips\.free/ })).toHaveTextContent('99');
   });
 
-  it('shows a dash while counts are loading', () => {
+  it('offers every filter, without a number, while counts load', () => {
     eventCountsQueryMock.mockReturnValue({ data: undefined });
     setup();
-    expect(screen.getByRole('button', { name: /chips\.today/ })).toHaveTextContent('—');
+    expect(screen.getByRole('button', { name: /chips\.today/ })).toHaveTextContent(/^chips\.today$/);
   });
 
   it('pushes filter=live when AO VIVO is clicked', () => {
@@ -297,13 +302,18 @@ describe('EventsListPageContent server-side chips', () => {
 
   it('derives the active chip from the URL', () => {
     setup('when=weekend');
-    expect(screen.getByRole('button', { name: /chips\.weekend/ }).className).toMatch(/chipActive/);
-    expect(screen.getByRole('button', { name: /chips\.all/ }).className).not.toMatch(/chipActive/);
+    expect(screen.getByRole('button', { name: /chips\.weekend/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: /chips\.all/ })).toHaveAttribute('aria-pressed', 'false');
   });
 
-  it('shows the server total in the count label', () => {
-    setup('', 48);
-    expect(screen.getByRole('heading', { name: /found/ })).toHaveTextContent('48');
+  it('groups the whole calendar by month', () => {
+    setup();
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(/setembro/i);
+  });
+
+  it('shows the server total instead of months once something is filtered', () => {
+    setup('filter=live', 48);
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('count:{"count":48}');
   });
 });
 
@@ -326,6 +336,17 @@ describe('EventsListPageContent tracking', () => {
     expect(trackMock).toHaveBeenCalledWith('events_filtered', { filter: 'chip', value: 'live', resultCount: 33 });
   });
 
+  it('keeps the order the server sent', () => {
+    currentSearchParams = new URLSearchParams({ sort: 'name-desc' });
+    const initialPage = makePage({ items: [makeEvent('Z'), makeEvent('A')], total: 2 });
+    listEventsPageQueryMock.mockReturnValue({ data: initialPage, isError: false, refetch: vi.fn() });
+
+    render(<EventsListPageContent initialPage={initialPage} pageSize={24} />);
+
+    expect(screen.getAllByText(/^Show /).map((el) => el.textContent)).toEqual(['Show Z', 'Show A']);
+    expect(listEventsPageQueryMock).toHaveBeenCalledWith(expect.objectContaining({ sort: 'name-desc' }), initialPage);
+  });
+
   it('tracks events_filtered when the sort select changes', async () => {
     const initialPage = makePage({ page: 1, total: 2 });
     listEventsPageQueryMock.mockReturnValue({ data: initialPage, isError: false, refetch: vi.fn() });
@@ -335,6 +356,8 @@ describe('EventsListPageContent tracking', () => {
     await userEvent.click(screen.getByRole('option', { name: 'sort.nameAsc' }));
 
     expect(trackMock).toHaveBeenCalledWith('events_filtered', { filter: 'sort', value: 'name-asc', resultCount: 2 });
+    // The server sorts the whole catalogue; sorting here would only cover one page.
+    expect(push).toHaveBeenCalledWith('/events?sort=name-asc', { scroll: false });
   });
 
   it('tracks search_performed for the committed term with the server total', () => {
@@ -411,7 +434,7 @@ describe('EventsListPageContent server-side search', () => {
   it('shows the server total and every returned item, without filtering them again', () => {
     renderPage('q=recife', makePage({ total: 137 }));
 
-    expect(screen.getByRole('heading', { name: /137 found/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /137/ })).toBeInTheDocument();
     expect(screen.getByText('Show 1')).toBeInTheDocument();
     expect(screen.getByText('Show 2')).toBeInTheDocument();
   });

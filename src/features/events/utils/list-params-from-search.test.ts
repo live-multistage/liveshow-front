@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseListParams, hrefForPage, chipFromParams, hrefForChip, hrefForSearch } from './list-params-from-search';
+import { parseListParams, hrefForPage, chipFromParams, hrefForChip, hrefForSearch, hrefForSort } from './list-params-from-search';
 
 describe('parseListParams', () => {
   it('defaults to filter=all, page=1 with no params', () => {
@@ -146,5 +146,18 @@ describe('search param', () => {
 
   it('keeps q when switching chips', () => {
     expect(hrefForChip(new URLSearchParams('q=rock&page=2'), 'live')).toBe('/events?q=rock&filter=live');
+  });
+});
+
+describe('sort', () => {
+  it('reads a known sort and drops anything else', () => {
+    expect(parseListParams(new URLSearchParams('sort=name-asc'), 24).sort).toBe('name-asc');
+    expect(parseListParams(new URLSearchParams('sort=bogus'), 24).sort).toBeUndefined();
+  });
+
+  it('keeps the filters, resets the page and leaves the default out of the URL', () => {
+    const sp = new URLSearchParams('filter=live&page=3&sort=date-desc');
+    expect(hrefForSort(sp, 'name-asc')).toBe('/events?filter=live&sort=name-asc');
+    expect(hrefForSort(sp, undefined)).toBe('/events?filter=live');
   });
 });

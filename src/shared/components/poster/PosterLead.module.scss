@@ -1,0 +1,101 @@
+@use '../../../styles/_variables' as *;
+
+.lead {
+  position: relative;
+  height: 540px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #131317;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 25%, rgba(0, 0, 0, 0.88));
+    pointer-events: none;
+  }
+}
+
+.tall {
+  height: 600px;
+}
+
+.image {
+  object-fit: cover;
+  animation: settle 14s both ease-out;
+}
+
+@keyframes settle {
+  from { transform: scale(1.1); }
+}
+
+.off .image {
+  filter: grayscale(1) brightness(0.75);
+}
+
+.live {
+  position: absolute;
+  z-index: 1;
+  top: 24px;
+  right: 24px;
+  padding: 6px 14px;
+  font-size: 15px;
+}
+
+.text {
+  position: absolute;
+  z-index: 1;
+  right: 36px;
+  bottom: 34px;
+  left: 36px;
+
+  p {
+    margin: 0 0 18px;
+    font-size: 17px;
+    line-height: 1.45;
+    color: #ececf0;
+  }
+}
+
+.title {
+  max-width: 12ch;
+  margin: 0 0 10px;
+  font-size: clamp(38px, 7.4cqw, 108px);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+@container (max-width: 819px) {
+  .lead {
+    height: 440px;
+  }
+
+  .live {
+    top: 16px;
+    right: 16px;
+  }
+
+  .text {
+    right: 20px;
+    bottom: 20px;
+    left: 20px;
+
+    p {
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+  }
+
+  .title {
+    font-size: 12cqw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    animation: none;
+  }
+}

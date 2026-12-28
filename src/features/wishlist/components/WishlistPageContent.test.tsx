@@ -15,32 +15,18 @@ vi.mock('../queries/get-wishlist', () => ({
   useWishlistQuery: () => useWishlistQuery(),
 }));
 
-const useRecommendedEventsQuery = vi.fn();
-vi.mock('@/features/events/queries/use-recommended-events', () => ({
-  useRecommendedEventsQuery: () => useRecommendedEventsQuery(),
-}));
+const useAuth = vi.fn(() => ({ isLoading: false }));
+vi.mock('@/features/account/hooks/use-auth', () => ({ useAuth: () => useAuth() }));
 
-const useNotificationPreferencesQuery = vi.fn();
-const updateMutate = vi.fn();
-vi.mock('@/features/account/queries/get-notification-preferences', () => ({
-  useNotificationPreferencesQuery: () => useNotificationPreferencesQuery(),
-  useUpdateNotificationPreferencesMutation: () => ({ mutate: updateMutate, isPending: false }),
+vi.mock('@/features/events/queries/use-lineup', () => ({ useLineup: () => [] }));
+vi.mock('@/features/events/components/public/LineupStage', () => ({
+  LineupStage: ({ children }: { children: React.ReactNode }) => <div data-testid="empty">{children}</div>,
 }));
 
 vi.mock('./WishlistButton', () => ({
   WishlistButton: ({ eventId }: { eventId: string }) => (
     <button type="button">wishlist-{eventId}</button>
   ),
-}));
-
-vi.mock('@/features/events/components/public/ShowCard', () => ({
-  ShowCard: ({ show, list, position }: { show: { id: string; title: string }; list?: string; position?: number }) => (
-    <div data-list={list} data-position={position}>show-card-{show.id}</div>
-  ),
-}));
-
-vi.mock('@/features/events/utils/event-adapter', () => ({
-  eventToShow: (event: { id: string }) => ({ id: event.id, title: `event-${event.id}` }),
 }));
 
 import { render, screen, fireEvent } from '@testing-library/react';
@@ -90,114 +76,50 @@ function wishlistState(overrides: Record<string, unknown> = {}) {
 
 beforeEach(() => {
   useWishlistQuery.mockReset();
-  useRecommendedEventsQuery.mockReset();
-  useNotificationPreferencesQuery.mockReset();
-  updateMutate.mockReset();
-
-  useRecommendedEventsQuery.mockReturnValue({ data: undefined, isError: false });
-  useNotificationPreferencesQuery.mockReturnValue({ data: { NEWS_PROMOS: false }, isLoading: false });
+  useAuth.mockReturnValue({ isLoading: false });
 });
 
 describe('WishlistPageContent', () => {
-  it('lists the saved events once loaded, each linking to its event and its own wishlist button', () => {
-    wishlistState({ data: [LIVE_ITEM] });
+  it('puts what is on air first and what is over last, each with its own heart', () => {
+    wishlistState({ data: [FINISHED_ITEM, UPCOMING_ITEM, LIVE_ITEM] });
     render(<WishlistPageContent />);
 
-    expect(screen.getByText('Rock in Rio')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Rock in Rio/ })).toHaveAttribute(
-      'href',
-      '/events/ev-live',
-    );
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
+      'Rock in Rio',
+      'Show Futuro',
+      'Show Encerrado',
+    ]);
+    expect(screen.getByRole('link', { name: /Rock in Rio/ })).toHaveAttribute('href', '/events/ev-live');
     expect(screen.getByText('wishlist-ev-live')).toBeInTheDocument();
+    expect(screen.getByText('over')).toBeInTheDocument();
   });
 
-  it('shows the empty state for the active tab (all) when there are no favorites', () => {
+  it.each([
+    ['no ticket on sale yet', {}, 'ticketsSoon'],
+    ['a free event', { isFree: true }, 'free'],
+    ['one price', { priceFromCents: 5000, priceToCents: 5000 }, /50,00/],
+    ['a price range', { priceFromCents: 5000, priceToCents: 9000 }, 'priceFrom'],
+  ])('tells the price of %s', (_label, price, text) => {
+    wishlistState({ data: [{ ...UPCOMING_ITEM, ...price }] });
+    render(<WishlistPageContent />);
+
+    expect(screen.getByText(text)).toBeInTheDocument();
+  });
+
+  it('explains the heart and leads to the lineup when nothing is saved', () => {
     wishlistState({ data: [] });
     render(<WishlistPageContent />);
 
-    expect(screen.getByText('empty.all.badge')).toBeInTheDocument();
-    expect(screen.getByText('empty.all.title')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'emptyCta' })).toHaveAttribute('href', '/events');
+    expect(screen.getByText('empty.title')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'seeLineup' })).toHaveAttribute('href', '/events');
   });
 
-  it('switches to the live tab copy when "AO VIVO" is selected', () => {
-    wishlistState({ data: [] });
+  it('waits for the session before saying nothing is saved', () => {
+    useAuth.mockReturnValue({ isLoading: true });
+    wishlistState();
     render(<WishlistPageContent />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'tabs.live' }));
-
-    expect(screen.getByText('empty.live.badge')).toBeInTheDocument();
-    expect(screen.getByText('empty.live.title')).toBeInTheDocument();
-  });
-
-  it('filters out a finished item under the upcoming tab', () => {
-    wishlistState({ data: [FINISHED_ITEM, UPCOMING_ITEM] });
-    render(<WishlistPageContent />);
-
-    fireEvent.click(screen.getByRole('button', { name: 'tabs.upcoming' }));
-
-    expect(screen.getByText('Show Futuro')).toBeInTheDocument();
-    expect(screen.queryByText('Show Encerrado')).not.toBeInTheDocument();
-  });
-
-  it('toggles the notification preference mutation with NEWS_PROMOS', () => {
-    wishlistState({ data: [] });
-    render(<WishlistPageContent />);
-
-    fireEvent.click(screen.getByRole('button', { name: /notify.off/ }));
-
-    expect(updateMutate).toHaveBeenCalledWith(
-      { NEWS_PROMOS: true },
-      expect.objectContaining({ onSuccess: expect.any(Function) }),
-    );
-  });
-
-  it('disables the notify button while preferences are loading', () => {
-    useNotificationPreferencesQuery.mockReturnValue({ data: undefined, isLoading: true });
-    wishlistState({ data: [] });
-    render(<WishlistPageContent />);
-
-    expect(screen.getByRole('button', { name: /notify.off/ })).toBeDisabled();
-  });
-
-  it('renders a teaser of 4 recommended shows when the wishlist is empty', () => {
-    useRecommendedEventsQuery.mockReturnValue({
-      data: { items: [{ id: '1' }, { id: '2' }, { id: '3' }, { id: '4' }, { id: '5' }] },
-      isError: false,
-    });
-    wishlistState({ data: [] });
-    render(<WishlistPageContent />);
-
-    expect(screen.getAllByText(/show-card-/)).toHaveLength(4);
-  });
-
-  it('tags teaser ShowCards with the wishlist list name and their position', () => {
-    useRecommendedEventsQuery.mockReturnValue({
-      data: { items: [{ id: '1' }, { id: '2' }] },
-      isError: false,
-    });
-    wishlistState({ data: [] });
-    render(<WishlistPageContent />);
-
-    const cards = screen.getAllByText(/show-card-/);
-    expect(cards[0]).toHaveAttribute('data-list', 'wishlist');
-    expect(cards[0]).toHaveAttribute('data-position', '0');
-    expect(cards[1]).toHaveAttribute('data-position', '1');
-  });
-
-  it('hides the teaser entirely when the recommended query fails', () => {
-    useRecommendedEventsQuery.mockReturnValue({ data: undefined, isError: true });
-    wishlistState({ data: [] });
-    render(<WishlistPageContent />);
-
-    expect(screen.queryByText(/show-card-/)).not.toBeInTheDocument();
-  });
-
-  it('shows placeholders while loading, and neither the empty nor the error state', () => {
-    wishlistState({ isLoading: true });
-    render(<WishlistPageContent />);
-
-    expect(screen.queryByText('empty.all.badge')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('empty')).not.toBeInTheDocument();
     expect(screen.queryByText('loadError')).not.toBeInTheDocument();
   });
 
@@ -206,21 +128,13 @@ describe('WishlistPageContent', () => {
    * salvou nada" a quem teve a rede falhar é uma mentira.
    */
   it('reports a load failure as an error, never as an empty list', () => {
-    wishlistState({ isError: true });
-    render(<WishlistPageContent />);
-
-    expect(screen.getByRole('alert')).toHaveTextContent('loadError');
-    expect(screen.queryByText('empty.all.badge')).not.toBeInTheDocument();
-    expect(screen.queryByText('emptyCta')).not.toBeInTheDocument();
-  });
-
-  it('lets the user retry after a failure', () => {
     const refetch = vi.fn();
     wishlistState({ isError: true, refetch });
     render(<WishlistPageContent />);
 
+    expect(screen.getByRole('alert')).toHaveTextContent('loadError');
+    expect(screen.queryByTestId('empty')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'retry' }));
-
     expect(refetch).toHaveBeenCalled();
   });
 });

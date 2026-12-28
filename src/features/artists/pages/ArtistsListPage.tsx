@@ -1,114 +1,102 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
-import { Search } from 'lucide-react';
-import type { ArtistListItem } from '@live-show/api-contracts';
-import { useArtists } from '../hooks/use-artists';
-import { ArtistCard } from '../components/ArtistCard';
 import { Skeleton } from '@live-show/design-system';
+import type { ArtistListItem } from '@live-show/api-contracts';
+import {
+  PosterCta,
+  PosterPage,
+  PosterPanel,
+  PosterPanels,
+  PosterSearch,
+  PosterStage,
+} from '@/shared/components/poster';
+import { useLocaleCode } from '@/features/events/hooks/use-show-text';
+import { toEventDate, whenLabel } from '@/features/events/utils/event-date';
+import { useArtists } from '../hooks/use-artists';
 import styles from './ArtistsListPage.module.scss';
+
+// Fewer than this and the search has nothing to narrow.
+const SEARCH_FROM = 4;
 
 interface Props {
   initialArtists?: ArtistListItem[];
 }
 
-// ponytail: no live filter chip — GET /artists (ArtistListItem) still has no
-// live flag to derive it from. Genre chips are derived client-side from the
-// loaded page's distinct genres; add server-side genre filtering if the
-// artist count ever outgrows a single page.
+function matches(artist: ArtistListItem, query: string): boolean {
+  return [artist.name, ...(artist.genres ?? [])].some((text) => text.toLowerCase().includes(query));
+}
+
 export function ArtistsListPage({ initialArtists }: Props) {
   const t = useTranslations('artists');
+  const localeCode = useLocaleCode();
   const [query, setQuery] = useState('');
-  const [genre, setGenre] = useState<string | null>(null);
-  const { data, isLoading } = useArtists();
+  const { data } = useArtists();
 
-  const artists = data?.items ?? initialArtists ?? [];
-  const genres = useMemo(
-    () => [...new Set(artists.flatMap((a) => a.genres ?? []))].sort(),
-    [artists],
-  );
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return artists.filter((a) => {
-      const matchesQuery = !q || a.name.toLowerCase().includes(q);
-      const matchesGenre = !genre || (a.genres ?? []).includes(genre);
-      return matchesQuery && matchesGenre;
-    });
-  }, [artists, query, genre]);
+  const artists = data?.items ?? initialArtists;
+  const found = artists?.filter((artist) => matches(artist, query.trim().toLowerCase())) ?? [];
+
+  const nextLine = ({ nextEvent }: ArtistListItem): string => {
+    if (!nextEvent) return t('noEvents');
+    if (nextEvent.isLive) return t('liveIn', { event: nextEvent.title });
+    const { date, time } = toEventDate(nextEvent.startsAt);
+    return `${whenLabel(date, time, localeCode)}, ${nextEvent.title}`;
+  };
 
   return (
-    <div className={styles.page}>
-      <div className={styles.head}>
-        <div className={styles.headText}>
-          <span className={styles.eyebrow}>QUEM SOBE AO PALCO</span>
-          <h1 className={styles.title}>{t('listTitle')}</h1>
-          <p className={styles.subtitle}>{t('listSubtitle')}</p>
-          <Link href="/artists/apply" className={styles.applyLink}>
-            Você é artista? Candidate-se →
-          </Link>
-        </div>
+    <PosterPage>
+      <PosterStage title={t('listTitle')}>
+        {artists && artists.length >= SEARCH_FROM && (
+          <div className={styles.search}>
+            <PosterSearch
+              value={query}
+              onChange={setQuery}
+              placeholder={t('searchPlaceholder')}
+              clearLabel={t('clearSearch')}
+            />
+          </div>
+        )}
 
-        <div className={styles.searchBox}>
-          <Search size={16} className={styles.searchIcon} />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Buscar artista…"
-            className={styles.searchInput}
-          />
-        </div>
-      </div>
+        {!artists && (
+          <div className={styles.skeletons} aria-busy="true">
+            <Skeleton className={styles.skeleton} />
+            <Skeleton className={styles.skeleton} />
+          </div>
+        )}
 
-      {genres.length > 0 && (
-        <div className={styles.genreFilterRow}>
-          <button
-            type="button"
-            onClick={() => setGenre(null)}
-            className={genre === null ? styles.genreChipActive : styles.genreChipFilter}
-          >
-            TODOS
-          </button>
-          {genres.map((g) => (
-            <button
-              key={g}
-              type="button"
-              onClick={() => setGenre(g)}
-              className={genre === g ? styles.genreChipActive : styles.genreChipFilter}
-            >
-              {g}
-            </button>
-          ))}
-        </div>
-      )}
+        {artists && found.length === 0 && (
+          <div className={styles.empty}>
+            <h2>{t('noneFound')}</h2>
+            <p>{artists.length > 0 ? t('noneFoundHint') : t('noneYet')}</p>
+          </div>
+        )}
 
-      <div className={styles.filterRow}>
-        <h2 className={styles.resultCount}>
-          {filtered.length} {filtered.length === 1 ? 'ARTISTA' : 'ARTISTAS'}
-        </h2>
-      </div>
+        {found.length > 0 && (
+          <PosterPanels items={found}>
+            {(artist, span, index) => (
+              <PosterPanel
+                key={artist.id}
+                href={`/artists/${artist.slug}`}
+                title={artist.name}
+                // No photo of the artist: the next event's cover stands in.
+                image={artist.imageUrl ?? artist.nextEvent?.imageUrl ?? null}
+                anyHost
+                span={span}
+                index={index}
+                lines={[nextLine(artist)]}
+              />
+            )}
+          </PosterPanels>
+        )}
+      </PosterStage>
 
-      {isLoading && !initialArtists ? (
-        <div className={styles.grid}>
-          {Array.from({ length: 8 }).map((_, i) => (
-            <Skeleton key={i} className={styles.skeletonCard} />
-          ))}
-        </div>
-      ) : filtered.length === 0 ? (
-        <div className={styles.empty}>
-          <Search size={28} className={styles.emptyIcon} />
-          <p className={styles.emptyTitle}>Nenhum artista encontrado</p>
-          <p className={styles.emptyHint}>Tente buscar por outro nome.</p>
-        </div>
-      ) : (
-        <div className={styles.grid}>
-          {filtered.map((artist) => (
-            <ArtistCard key={artist.id} artist={artist} />
-          ))}
-        </div>
-      )}
-    </div>
+      <section className={styles.join}>
+        <h2>{t('applyTitle')}</h2>
+        <PosterCta href="/artists/apply" outline>
+          {t('applyCta')}
+        </PosterCta>
+      </section>
+    </PosterPage>
   );
 }

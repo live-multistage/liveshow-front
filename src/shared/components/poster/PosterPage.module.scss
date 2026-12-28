@@ -1,0 +1,23 @@
+@use '../../../styles/_variables' as *;
+
+// Every size below reads the width of the page (cqw), not of the window.
+.page {
+  container-type: inline-size;
+  overflow-x: clip;
+  background: $bg;
+  color: $text-primary;
+}
+
+.inner {
+  --gutter: 40px;
+
+  padding: 0 var(--gutter) 96px;
+}
+
+@container (max-width: 819px) {
+  .inner {
+    --gutter: 20px;
+
+    padding-bottom: 72px;
+  }
+}

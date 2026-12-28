@@ -4,30 +4,15 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { CalendarDays } from 'lucide-react';
 import clsx from 'clsx';
-import type { ChannelListItem, ScheduledSlot } from '../types/channel.types';
+import type { ChannelListItem } from '../types/channel.types';
+import { slotProgress, slotTime } from '../utils/slot';
 import styles from './ChannelCard.module.scss';
 
 interface Props {
   channel: ChannelListItem;
 }
 
-function slotTime(slot: ScheduledSlot, timezone: string): string {
-  return new Intl.DateTimeFormat('pt-BR', {
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-    timeZone: timezone,
-  }).format(new Date(slot.startsAt));
-}
-
-function slotProgress(slot: ScheduledSlot, now: Date): number {
-  const start = new Date(slot.startsAt).getTime();
-  const end = new Date(slot.endsAt).getTime();
-  if (end <= start) return 0;
-  return Math.min(100, Math.max(0, Math.round(((now.getTime() - start) / (end - start)) * 100)));
-}
-
-// Cartão de canal do catálogo público (trilho da home e listagem /channels).
+// Cartão de canal do catálogo público (trilho da home).
 // Forma "TV": bug do canal com waveform sobre a arte, linha AGORA com barra de
 // progresso do bloco e A SEGUIR — nunca data nem preço de ingresso.
 export function ChannelCard({ channel }: Props) {

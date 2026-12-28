@@ -25,10 +25,8 @@ interface Props {
   slides: Show[];
 }
 
-function isFreeShow(show: Show) {
-  return show.priceRange
-    ? show.priceRange.min === 0 && show.priceRange.max === 0
-    : show.price === 0;
+function hasPaidTicket(show: Show) {
+  return show.priceRange ? show.priceRange.max > 0 : !!show.price;
 }
 
 const AUTOPLAY_MS = 7000;
@@ -86,7 +84,6 @@ function SlideContent({ show }: { show: Show }) {
   const tCameras = useTranslations('home');
   const localeCode = LOCALE_CODE[useLocale()] ?? 'pt-BR';
   const priceLabel = fmtPrice(show);
-  const isFree = isFreeShow(show);
   // Online-only events arrive with empty venue/city; joining here keeps the
   // whole location item (icon included) out of the row when there is none.
   const place = [show.venue, show.city].filter(Boolean).join(', ');
@@ -175,7 +172,7 @@ function SlideContent({ show }: { show: Show }) {
         ) : (
           <Button asChild size="xl">
             <Link href={infoHref(show)}>
-              {isFree ? t('exploreEvent') : t('tickets', { price: priceLabel })}
+              {hasPaidTicket(show) ? t('tickets', { price: priceLabel }) : t('exploreEvent')}
             </Link>
           </Button>
         )}

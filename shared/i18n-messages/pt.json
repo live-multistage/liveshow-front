@@ -256,33 +256,15 @@
   "events": {
     "list": {
       "title": "Programação",
-      "subtitle": "Eventos ao vivo de todo o mundo, na palma da sua mão",
-      "searchPlaceholder": "Buscar por evento, artista ou cidade...",
+      "searchPlaceholder": "Buscar por evento, artista ou cidade",
       "all": "Todos",
-      "liveOnly": "Somente ao vivo",
-      "withReplay": "Com reprise",
-      "loading": "Carregando...",
-      "count": "{count, plural, one {# evento encontrado} other {# eventos encontrados}}",
+      "withReplay": "Com replay",
+      "count": "{count, plural, one {# evento} other {# eventos}}",
       "error": "Erro ao carregar eventos.",
       "noResults": "Nenhum evento encontrado",
       "clearFilters": "Limpar filtros",
-      "sortDate": "Data",
-      "sortPriceLow": "Menor Preço",
-      "sortPriceHigh": "Maior Preço",
-      "sortRating": "Avaliação",
-      "today": "Hoje",
-      "weekend": "Fim de semana",
-      "free": "Grátis",
-      "sortDateAsc": "Data ↑",
-      "sortDateDesc": "Data ↓",
-      "sortNameAsc": "Nome A–Z",
-      "sortNameDesc": "Nome Z–A",
-      "sortLiveFirst": "Ao vivo primeiro",
-      "eyebrow": "Catálogo",
-      "showsFound": "eventos encontrados",
-      "liveNow": "ao vivo",
       "pagination": {
-        "range": "Mostrando {from}–{to} de {total} eventos",
+        "range": "Mostrando {from} a {to} de {total}",
         "prev": "Anterior",
         "next": "Próxima",
         "nav": "Paginação",
@@ -290,33 +272,27 @@
         "nextAria": "Próxima página"
       },
       "page": {
-        "eyebrow": "CATÁLOGO",
-        "liveNow": "AO VIVO AGORA",
-        "eventsUnit": "eventos",
-        "totalUnit": "no total",
+        "clearSearch": "Limpar busca",
+        "retry": "Tentar novamente",
+        "emptySubtitle": "Tente outra busca ou remova os filtros.",
+        "filterAria": "Filtrar eventos",
         "sortAria": "Ordenar",
         "sort": {
-          "dateAsc": "DATA (MAIS PRÓXIMA)",
-          "dateDesc": "DATA (MAIS DISTANTE)",
-          "nameAsc": "NOME (A → Z)",
-          "nameDesc": "NOME (Z → A)",
-          "liveFirst": "AO VIVO PRIMEIRO"
+          "dateAsc": "Mais próximos",
+          "dateDesc": "Mais distantes",
+          "nameAsc": "Nome, A a Z",
+          "nameDesc": "Nome, Z a A"
         },
         "chips": {
-          "all": "TODOS",
-          "live": "AO VIVO",
-          "replay": "COM REPRISE",
-          "today": "HOJE",
-          "weekend": "FIM DE SEMANA",
-          "free": "GRATUITOS"
-        },
-        "clearSearch": "Limpar busca",
-        "found": "EVENTOS ENCONTRADOS",
-        "gridView": "Vista em grade",
-        "listView": "Vista em lista",
-        "retry": "Tentar novamente",
-        "emptySubtitle": "Tente outra busca ou remova os filtros."
-      }
+          "all": "Todos",
+          "live": "Ao vivo",
+          "replay": "Replay",
+          "today": "Hoje",
+          "weekend": "Fim de semana",
+          "free": "Gratuitos"
+        }
+      },
+      "noResultsFor": "Nada encontrado para \"{query}\""
     },
     "detail": {
       "notFound": "Evento não encontrado.",
@@ -415,7 +391,6 @@
     },
     "recommendations": {
       "title": "Você também pode gostar",
-      "subtitle": "Selecionado a partir do seu histórico",
       "seeAll": "Ver todos →"
     },
     "sections": {
@@ -540,13 +515,15 @@
   "showCard": {
     "live": "Ao vivo",
     "purchased": "Comprado",
-    "replay": "Reprise",
+    "replay": "Replay",
     "watch": "Assistir",
     "details": "Ver mais",
     "showTag": "Evento",
     "remaining": "Restam {minutes} min",
     "priceFrom": "A partir de {price}",
-    "startedAt": "Começou às {time}"
+    "startedAt": "Começou às {time}",
+    "ticketsSoon": "Ingressos em breve",
+    "free": "Grátis"
   },
   "liveGate": {
     "checkingAccess": "Verificando acesso",
@@ -4915,98 +4892,43 @@
   },
   "myList": {
     "title": "Minha lista",
-    "subtitle": "Os eventos a que você tem acesso, ao vivo e no replay.",
     "watchLive": "Assistir",
     "watchReplay": "Assistir replay",
     "details": "Ver detalhes",
     "cancelled": "Evento cancelado",
-    "venueOnly": "Ingresso presencial — acesso ao local do evento.",
-    "exploreEvents": "Explorar programação",
     "loadError": "Não foi possível carregar sua lista.",
     "retry": "Tentar novamente",
-    "eyebrow": "SEUS ACESSOS",
-    "totalLabel": "{count, plural, one {# evento na sua conta} other {# eventos na sua conta}} · ao vivo, replays e ingressos presenciais",
     "searchPlaceholder": "Buscar por evento, local ou cidade",
     "filtersLabel": "Filtrar acessos",
-    "filters": {
-      "all": "TODOS",
-      "live": "AO VIVO",
-      "upcoming": "EM BREVE",
-      "replays": "REPLAYS",
-      "venue": "PRESENCIAL"
-    },
-    "sections": {
-      "live": "AO VIVO AGORA",
-      "upcoming": "PRÓXIMOS EVENTOS",
-      "replays": "REPLAYS DISPONÍVEIS",
-      "continueWatching": "CONTINUAR ASSISTINDO"
-    },
-    "liveBadge": "AO VIVO",
-    "startedAt": "Começou às {time} · seu ingresso dá acesso ao vivo e ao replay",
-    "badges": {
-      "venue": "PRESENCIAL",
-      "stream": "AO VIVO + REPLAY",
-      "replay": "REPLAY",
-      "cancelled": "CANCELADO"
-    },
     "noResults": "Nenhum evento encontrado",
     "noResultsQuery": "Nada corresponde a \"{query}\". Tente outro nome, local ou cidade.",
     "noResultsFilter": "Nenhum evento neste filtro.",
-    "remaining": "Restam {time} · {percent}% assistido",
-    "emptyState": {
-      "all": {
-        "badge": "SUA LISTA ESTÁ VAZIA",
-        "title": "Nenhum evento na sua lista ainda",
-        "text": "Quando você comprar um ingresso ou resgatar um acesso, o evento aparece aqui, pronto para assistir ao vivo e no replay."
-      },
-      "upcoming": {
-        "badge": "NENHUM EVENTO PRÓXIMO",
-        "title": "Nada agendado por enquanto",
-        "text": "Ingressos para eventos que ainda vão acontecer ficam aqui, com lembrete antes de começar."
-      },
-      "replays": {
-        "badge": "NENHUM REPLAY",
-        "title": "Você ainda não tem replays",
-        "text": "Depois que um evento seu termina, a gravação aparece aqui com a linha do tempo da transmissão inteira e todas as câmeras."
-      },
-      "live": {
-        "badge": "NADA AO VIVO",
-        "title": "Nenhum acesso no ar agora",
-        "text": "Quando um evento da sua lista entrar ao vivo, ele aparece aqui em primeiro lugar."
-      },
-      "venue": {
-        "badge": "NENHUM PRESENCIAL",
-        "title": "Nenhum ingresso presencial",
-        "text": "Ingressos com QR para entrar no local do evento ficam aqui."
-      }
+    "venueOnly": "Ingresso presencial, só para entrar no local do evento",
+    "noReplay": "Este ingresso não inclui replay",
+    "startedAt": "Começou às {time}",
+    "remaining": "Restam {time}",
+    "filters": {
+      "all": "Todos",
+      "live": "Ao vivo",
+      "upcoming": "Próximos",
+      "continueWatching": "Continuar assistindo",
+      "replays": "Replay",
+      "past": "Encerrados"
     },
-    "kindsLabel": "O QUE APARECE AQUI",
-    "kinds": {
-      "purchased": {
-        "title": "Ingressos comprados",
-        "text": "Digitais ou presenciais, ao vivo e no replay."
-      },
-      "free": {
-        "title": "Eventos gratuitos",
-        "text": "Basta confirmar presença e ele entra na lista."
-      },
-      "redeemed": {
-        "title": "Acessos resgatados",
-        "text": "Códigos de convite ou cortesia do organizador."
-      }
+    "sections": {
+      "live": "Ao vivo",
+      "upcoming": "Próximos",
+      "continueWatching": "Continuar assistindo",
+      "replays": "Replay",
+      "past": "Encerrados"
     },
-    "teaser": {
-      "eyebrow": "ENQUANTO ISSO",
-      "title": "Em alta no",
-      "titleAccent": "showon.io",
-      "all": "VER TODOS"
+    "empty": {
+      "title": "Nenhum evento na sua lista ainda",
+      "text": "Quando você comprar um ingresso ou resgatar um acesso, o evento aparece aqui."
     }
   },
   "wishlist": {
-    "eyebrow": "SALVOS",
     "title": "Favoritos",
-    "subtitle": "Os eventos que você quer assistir. Avisamos quando abrir venda ou começar.",
-    "emptyCta": "Explorar programação",
     "loadError": "Não foi possível carregar seus favoritos.",
     "retry": "Tentar novamente",
     "save": "Salvar",
@@ -5014,61 +4936,15 @@
     "removeAria": "Remover dos favoritos",
     "saveAria": "Salvar nos favoritos",
     "errorToast": "Não foi possível atualizar seus favoritos.",
-    "savedToast": "Salvo nos favoritos. Avisamos quando abrir venda.",
+    "savedToast": "Salvo nos favoritos. Avisamos quando a transmissão começar.",
     "removedToast": "Removido dos favoritos.",
-    "kindsLabel": "COMO FUNCIONA",
-    "tabs": {
-      "all": "TODOS",
-      "upcoming": "PRÓXIMOS",
-      "live": "AO VIVO",
-      "finished": "ENCERRADOS"
-    },
+    "undo": "Desfazer",
+    "cancelled": "Evento cancelado",
+    "over": "Encerrado",
+    "onNow": "No ar agora",
     "empty": {
-      "all": {
-        "badge": "NENHUM FAVORITO",
-        "title": "Você ainda não salvou nenhum evento",
-        "text": "Toque no coração em qualquer evento para guardá-lo aqui. A gente avisa quando os ingressos abrirem e quando a transmissão começar."
-      },
-      "upcoming": {
-        "badge": "NADA POR VIR",
-        "title": "Nenhum favorito agendado",
-        "text": "Eventos salvos que ainda vão acontecer aparecem aqui, com lembrete antes de começar."
-      },
-      "live": {
-        "badge": "NADA AO VIVO",
-        "title": "Nenhum favorito no ar agora",
-        "text": "Quando um evento salvo entrar ao vivo, ele aparece aqui em primeiro lugar."
-      },
-      "finished": {
-        "badge": "NENHUM ENCERRADO",
-        "title": "Nenhum favorito já aconteceu",
-        "text": "Eventos salvos que terminaram ficam aqui, com acesso ao replay quando disponível."
-      }
-    },
-    "notify": {
-      "off": "Avisar sobre novos eventos",
-      "on": "Avisos ativados",
-      "toast": "Pronto. Avisamos quando entrar evento novo na programação."
-    },
-    "kinds": {
-      "save": {
-        "title": "Salve com um toque",
-        "text": "O coração aparece em todo poster e na página do evento."
-      },
-      "notify": {
-        "title": "Receba o aviso",
-        "text": "Abertura de venda, lembrete no dia e início da transmissão."
-      },
-      "buy": {
-        "title": "Compre quando quiser",
-        "text": "O favorito vira ingresso em dois cliques, sem procurar de novo."
-      }
-    },
-    "teaser": {
-      "eyebrow": "PARA COMEÇAR",
-      "title": "Salve o primeiro",
-      "titleAccent": "favorito",
-      "all": "VER TODOS"
+      "title": "Você ainda não salvou nenhum evento",
+      "text": "Toque no coração de qualquer evento para guardá-lo aqui. Avisamos quando a transmissão começar."
     }
   },
   "notFound": {
@@ -5529,15 +5405,19 @@
     "enterLive": "Entrar no ar",
     "atTime": "ÀS {time}",
     "browse": {
-      "eyebrow": "Transmissão contínua",
-      "subtitle": "Grades 24 horas no ar — entre a qualquer momento e acompanhe o que está tocando agora, com múltiplas câmeras.",
-      "searchPlaceholder": "Buscar canal…",
-      "noMatches": "Nenhum canal corresponde ao filtro.",
-      "countLabel": "{count} canais",
-      "filterAll": "Todos",
-      "filterLive": "No ar",
-      "filterFree": "Grátis",
-      "filterSub": "Assinatura"
+      "pick": "Escolher canal",
+      "onAir": "No ar",
+      "free": "Grátis",
+      "subscription": "Por assinatura",
+      "progress": "Andamento do programa",
+      "upNext": "A seguir, {when}: {title}",
+      "offAir": "Fora do ar",
+      "backAt": "Fora do ar. Volta às {time} com {title}",
+      "backOn": "Fora do ar. Volta em {day}, às {time}, com {title}",
+      "watch": "Assistir",
+      "schedule": "Ver a grade do canal",
+      "none": "Nenhum canal no ar por enquanto",
+      "noneText": "Enquanto isso, veja os eventos da programação."
     },
     "access": {
       "free": "Canal aberto",
@@ -6483,25 +6363,12 @@
   },
   "artists": {
     "listTitle": "Artistas",
-    "listSubtitle": "Descubra os artistas e atrações que transmitem ao vivo no showon.io.",
-    "breadcrumbRoot": "ARTISTAS",
-    "aboutLabel": "SOBRE O ARTISTA",
-    "eventsHeading": "Shows deste artista",
-    "eventsCount": "{count, plural, one {# evento} other {# eventos}}",
-    "liveNow": "AO VIVO AGORA",
-    "follow": "Seguir",
-    "seeShows": "Ver shows",
     "socials": {
       "instagram": "Instagram",
       "youtube": "YouTube",
       "x": "X",
       "tiktok": "TikTok",
       "site": "Site oficial"
-    },
-    "empty": {
-      "title": "Nenhum show ainda",
-      "description": "Este artista ainda não anunciou shows na plataforma. Siga o perfil para ser avisado assim que a primeira data for marcada.",
-      "cta": "Seguir artista"
     },
     "notFound": {
       "title": "Artista não encontrado",
@@ -6580,19 +6447,31 @@
     },
     "badges": {
       "trending": "Em alta"
-    }
+    },
+    "searchPlaceholder": "Buscar por nome ou gênero",
+    "clearSearch": "Limpar busca",
+    "noEvents": "Sem eventos marcados",
+    "noEventsHint": "Siga {name} para ser avisado quando a primeira data sair.",
+    "liveIn": "Ao vivo agora, {event}",
+    "noneFound": "Nenhum artista encontrado",
+    "noneFoundHint": "Tente outro nome ou gênero.",
+    "noneYet": "Os primeiros artistas aparecem aqui em breve.",
+    "applyTitle": "Você se apresenta ao vivo?",
+    "applyCta": "Cadastre seu perfil de artista",
+    "seeAll": "Ver artistas",
+    "alsoIn": "Também em",
+    "pastEvents": "Já aconteceu",
+    "nextEvent": "Próximo evento"
   },
   "follows": {
     "follow": "Seguir",
     "following": "Seguindo",
     "unfollow": "Deixar de seguir",
-    "followersCount": "{count, plural, one {# seguidor} other {# seguidores}}",
+    "followersCount": "{count, plural, =0 {# seguidores} one {# seguidor} other {# seguidores}}",
     "loginToFollow": "Entre para seguir",
     "tab": "Seguindo",
-    "emptyTitle": "Você ainda não segue ninguém",
-    "emptyDescription": "Siga artistas e organizações para ver as novidades deles aqui.",
-    "artists": "Artistas",
-    "organizations": "Organizações"
+    "artist": "Artista",
+    "organization": "Organização"
   },
   "unsubscribe": {
     "protectedBadge": "Link assinado e verificado",
@@ -7031,5 +6910,15 @@
     "colDailyCap": "Teto diário usado",
     "capUsage": "{used} de {cap}",
     "meterLabel": "Teto diário usado por {document}"
+  },
+  "catalog": {
+    "seeLineup": "Ver programação",
+    "clearSearch": "Limpar busca",
+    "startsIn": "{days, plural, =0 {Começa em {clock}} one {Começa em # dia e {clock}} other {Começa em # dias e {clock}}}",
+    "startingNow": "Começa a qualquer momento",
+    "viewEvent": "Ver evento",
+    "freeTicket": "Ingresso gratuito",
+    "tickets": "Ingressos por {price}",
+    "ticketsFrom": "Ingressos a partir de {price}"
   }
 }

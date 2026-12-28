@@ -11,9 +11,9 @@ export const eventsService = {
   },
 
   listEvents: async (params: ListEventsParams = {}): Promise<PaginatedEventsResponse> => {
-    const { filter = 'all', when, page = 1, pageSize = 50, category, subtype, tag, city, q, free } = params;
+    const { filter = 'all', when, page = 1, pageSize = 50, category, subtype, tag, city, q, free, sort } = params;
     const { data } = await httpClient.get<PaginatedEventsResponse>('/events', {
-      params: { filter, when, page, pageSize, category, subtype, tag, city, q, free },
+      params: { filter, when, page, pageSize, category, subtype, tag, city, q, free, sort },
     });
     return data;
   },

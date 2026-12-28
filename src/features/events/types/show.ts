@@ -15,7 +15,8 @@ export interface Show {
   time: string;
   duration: string;
   image: string;
-  price: number;
+  /** Lowest price in BRL; 0 is free. Absent while no ticket is on sale yet. */
+  price?: number;
   currency: string;
   isLive: boolean;
   hasReplay: boolean;

@@ -1,0 +1,144 @@
+@use '../../../styles/_variables' as *;
+
+.bar {
+  position: relative;
+  z-index: 1;
+  margin-top: 44px;
+}
+
+.tools {
+  display: flex;
+  gap: 12px;
+}
+
+.search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+
+  > svg {
+    position: absolute;
+    top: 15px;
+    left: 16px;
+    color: $text-secondary;
+    pointer-events: none;
+  }
+
+  input {
+    width: 100%;
+    height: 48px;
+    padding: 0 48px 0 44px;
+    border: 1px solid #3f3f46;
+    border-radius: 12px;
+    background: #131317;
+    color: $text-primary;
+    font: inherit;
+    font-size: 16px;
+
+    &::placeholder {
+      color: $text-secondary;
+      opacity: 1;
+    }
+
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $action;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.clear {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: $text-secondary;
+  cursor: pointer;
+
+  &:hover {
+    color: $text-primary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $action;
+    outline-offset: -2px;
+  }
+}
+
+.filters {
+  display: flex;
+  gap: 26px;
+  margin-top: 26px;
+  overflow-x: auto;
+  border-bottom: 1px solid $border;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  button {
+    flex: none;
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: $text-secondary;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      color: $text-primary;
+    }
+
+    &[aria-pressed='true'] {
+      border-color: #fff;
+      color: $text-primary;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $action;
+      outline-offset: -2px;
+    }
+  }
+
+  span {
+    margin-left: 6px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    color: $text-secondary;
+  }
+}
+
+@container (max-width: 819px) {
+  .bar {
+    margin-top: 28px;
+  }
+
+  .tools {
+    flex-wrap: wrap;
+  }
+
+  .search {
+    flex: 1 1 100%;
+  }
+
+  .filters {
+    gap: 22px;
+    margin: 14px calc(var(--gutter) * -1) 0;
+    padding: 0 var(--gutter);
+  }
+}

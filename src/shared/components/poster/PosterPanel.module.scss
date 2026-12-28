@@ -1,0 +1,289 @@
+@use '../../../styles/_variables' as *;
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 600px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #1d1d22;
+  transition: flex-grow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+  }
+}
+
+.row .panel:hover,
+.row .panel:focus-within {
+  flex-grow: 1.45;
+}
+
+.photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 25%, rgba(0, 0, 0, 0.88));
+  pointer-events: none;
+}
+
+// No photo: a flat colour is the poster.
+.yellow {
+  background: #ffd21f;
+  color: $ink;
+}
+
+.orange {
+  background: #ff5a36;
+  color: $ink;
+}
+
+.mosaic .panel {
+  grid-column: span var(--span);
+  height: 380px;
+  --cols: var(--span);
+}
+
+.text {
+  position: absolute;
+  z-index: 1;
+  right: 28px;
+  bottom: 26px;
+  left: 28px;
+
+  p {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .strong {
+    margin-top: 6px;
+    font-weight: 700;
+  }
+}
+
+.title {
+  margin: 0 0 12px;
+  font-size: clamp(34px, 7.2cqw, 104px);
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  overflow-wrap: break-word;
+}
+
+// Sized by the panel (--cols of 12) and by the name, so a long one still fits.
+.mosaic .title {
+  font-size: clamp(20px, min(1.45cqw * var(--cols), 28cqw * var(--cols) / var(--length)), var(--max, 64px));
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+
+  // Covers the panel: .text is the nearest positioned box, so reach past it.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -900px -28px -26px;
+    z-index: 1;
+  }
+
+  &:focus-visible {
+    outline: none;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+}
+
+.panel:has(.link:focus-visible) {
+  outline: 2px solid $action;
+  outline-offset: -4px;
+}
+
+.numeral {
+  position: absolute;
+  z-index: 1;
+  top: 22px;
+  left: 26px;
+  font-size: 84px;
+
+  small {
+    margin-top: 12px;
+    font-size: 17px;
+  }
+}
+
+.live {
+  position: absolute;
+  z-index: 1;
+  top: 26px;
+  left: 26px;
+}
+
+.corner {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  right: 16px;
+}
+
+.ended img {
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+
+.posters {
+  .panel {
+    height: 460px;
+  }
+
+  .photo::after {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), transparent 36%, rgba(0, 0, 0, 0.88));
+  }
+
+  .title {
+    --max: 60px;
+  }
+}
+
+@container (max-width: 819px) {
+  .row {
+    flex-direction: column;
+  }
+
+  .row .panel,
+  .row .panel:hover,
+  .row .panel:focus-within {
+    flex: none;
+    height: 320px;
+  }
+
+  .row .title {
+    font-size: 14.5cqw;
+  }
+
+  .text {
+    right: 20px;
+    bottom: 18px;
+    left: 20px;
+  }
+
+  // One wide panel, then two side by side; a lone last one takes the row.
+  .mosaic .panel {
+    --cols: 6;
+    grid-column: span 6;
+    height: 230px;
+  }
+
+  .mosaic .panel:nth-child(3n + 1) {
+    --cols: 12;
+    grid-column: span 12;
+    height: 300px;
+  }
+
+  .mosaic .panel:last-child:nth-child(3n + 2) {
+    --cols: 12;
+    grid-column: span 12;
+  }
+
+  .mosaic .title {
+    --max: 26px;
+  }
+
+  .mosaic .panel:nth-child(3n + 1) .title {
+    --max: 46px;
+  }
+
+  .mosaic .text {
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+
+    p {
+      font-size: 14px;
+    }
+  }
+
+  .posters .panel {
+    height: 260px;
+  }
+
+  .posters .panel:nth-child(3n + 1) {
+    height: 400px;
+  }
+
+  .posters .title {
+    --max: 23px;
+  }
+
+  .posters .panel:nth-child(3n + 1) .title {
+    --max: 38px;
+  }
+
+  // Keeps a long address from pushing the title into the date.
+  .posters .text p {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .numeral {
+    top: 16px;
+    left: 14px;
+    font-size: 52px;
+
+    small {
+      margin-top: 8px;
+      font-size: 14px;
+    }
+  }
+
+  .panel:nth-child(3n + 1) .numeral {
+    font-size: 80px;
+  }
+
+  .live {
+    top: 16px;
+    left: 14px;
+  }
+
+  .corner {
+    top: 10px;
+    right: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panel img {
+    transition: none;
+  }
+
+  .panel:hover img {
+    transform: none;
+  }
+}

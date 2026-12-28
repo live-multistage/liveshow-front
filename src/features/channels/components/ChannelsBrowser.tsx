@@ -1,108 +1,133 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { Search } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import clsx from 'clsx';
+import { LineupStage } from '@/features/events/components/public/LineupStage';
+import { useLocaleCode } from '@/features/events/hooks/use-show-text';
+import { useLineup } from '@/features/events/queries/use-lineup';
+import { PosterCta, PosterLead, PosterNote, PosterPage, PosterStage } from '@/shared/components/poster';
+import { coverGradient } from '@/shared/utils/event-cover';
 import type { ChannelListItem } from '../types/channel.types';
-import { ChannelCard } from './ChannelCard';
+import { slotDay, slotProgress, slotTime } from '../utils/slot';
 import styles from './ChannelsBrowser.module.scss';
-
-type FilterKey = 'all' | 'live' | 'free' | 'sub';
-
-function matchesFilter(channel: ChannelListItem, filter: FilterKey): boolean {
-  if (filter === 'all') return true;
-  if (filter === 'live') return channel.isOnAir;
-  if (filter === 'free') return channel.accessMode === 'FREE';
-  return channel.accessMode === 'SUBSCRIPTION';
-}
 
 interface Props {
   channels: ChannelListItem[];
 }
 
+/** One channel on the screen and a numbered dial to change it. */
 export function ChannelsBrowser({ channels }: Props) {
   const t = useTranslations('channels');
-  const [filter, setFilter] = useState<FilterKey>('all');
-  const [search, setSearch] = useState('');
+  // Whoever is on air goes first, so the page opens with something to watch.
+  const dial = [...channels].sort((a, b) => Number(b.isOnAir) - Number(a.isOnAir));
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const selected = dial.find((channel) => channel.id === selectedId) ?? dial[0];
 
-  const counts = useMemo(() => {
-    const c = { all: channels.length, live: 0, free: 0, sub: 0 };
-    for (const channel of channels) {
-      if (channel.isOnAir) c.live += 1;
-      if (channel.accessMode === 'FREE') c.free += 1;
-      else c.sub += 1;
-    }
-    return c;
-  }, [channels]);
-
-  const shown = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return channels.filter((channel) => {
-      if (!matchesFilter(channel, filter)) return false;
-      if (!q) return true;
-      return (
-        channel.name.toLowerCase().includes(q) || channel.slug.toLowerCase().includes(q)
-      );
-    });
-  }, [channels, filter, search]);
-
-  const filters: Array<{ key: FilterKey; label: string; count: number; dot?: boolean }> = [
-    { key: 'all', label: t('browse.filterAll'), count: counts.all },
-    { key: 'live', label: t('browse.filterLive'), count: counts.live, dot: true },
-    { key: 'free', label: t('browse.filterFree'), count: counts.free },
-    { key: 'sub', label: t('browse.filterSub'), count: counts.sub },
-  ];
+  if (!selected) return <NoChannels />;
 
   return (
-    <>
-      <div className={styles.head}>
-        <div className={styles.headText}>
-          <span className={styles.eyebrow}>{t('browse.eyebrow')}</span>
-          <h1 className={styles.title}>{t('title')}</h1>
-          <p className={styles.subtitle}>{t('browse.subtitle')}</p>
+    <PosterPage>
+      <PosterStage
+        title={t('title')}
+        ambient={dial.map(({ id, coverUrl }) => ({ id, url: coverUrl }))}
+        activeId={selected.id}
+      >
+        <div className={styles.tv}>
+          <ChannelScreen channel={selected} />
+          <div className={styles.dial} role="group" aria-label={t('browse.pick')}>
+            {dial.map((channel, index) => (
+              <button
+                key={channel.id}
+                type="button"
+                aria-pressed={channel.id === selected.id}
+                onClick={() => setSelectedId(channel.id)}
+              >
+                <b aria-hidden="true">{index + 1}</b>
+                <div>
+                  <strong>{channel.name}</strong>
+                  <span>
+                    {!channel.isOnAir
+                      ? t('offAir')
+                      : channel.current
+                      ? t('nowPlaying', { title: channel.current.name })
+                      : t('browse.onAir')}
+                  </span>
+                  <span>{channel.accessMode === 'FREE' ? t('browse.free') : t('browse.subscription')}</span>
+                </div>
+              </button>
+            ))}
+          </div>
         </div>
-        <div className={styles.searchBox}>
-          <Search size={16} className={styles.searchIcon} />
-          <input
-            type="search"
-            className={styles.searchInput}
-            placeholder={t('browse.searchPlaceholder')}
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-          />
-        </div>
-      </div>
+      </PosterStage>
+    </PosterPage>
+  );
+}
 
-      <div className={styles.filterRow}>
-        <div className={styles.filters} role="tablist">
-          {filters.map((f) => (
-            <button
-              key={f.key}
-              type="button"
-              role="tab"
-              aria-selected={filter === f.key}
-              className={clsx(styles.filter, filter === f.key && styles.filterActive)}
-              onClick={() => setFilter(f.key)}
-            >
-              {f.dot && <span className={styles.filterDot} />}
-              {f.label}
-              <span className={styles.filterCount}>{f.count}</span>
-            </button>
-          ))}
-        </div>
-        <h2 className={styles.total}>{t('browse.countLabel', { count: shown.length })}</h2>
-      </div>
+function ChannelScreen({ channel }: { channel: ChannelListItem }) {
+  const t = useTranslations('channels');
+  const localeCode = useLocaleCode();
+  const now = new Date();
+  const { isOnAir, current, next, timezone } = channel;
 
-      {shown.length === 0 ? (
-        <p className={styles.empty}>{t('browse.noMatches')}</p>
-      ) : (
-        <div className={styles.grid}>
-          {shown.map((channel) => (
-            <ChannelCard key={channel.id} channel={channel} />
-          ))}
+  const nextTime = next && slotTime(next, timezone);
+  const nextDay = next && slotDay(next, timezone, localeCode, now);
+  const progress = isOnAir && current ? slotProgress(current, now) : null;
+
+  return (
+    <PosterLead
+      title={channel.name}
+      image={channel.coverUrl}
+      fallback={coverGradient(channel.id)}
+      live={isOnAir ? t('browse.onAir') : undefined}
+      off={!isOnAir}
+      tall
+    >
+      {isOnAir && current && <p className={styles.now}>{t('nowPlaying', { title: current.name })}</p>}
+      {/* The server's clock is a little behind the reader's. */}
+      {progress !== null && (
+        <div
+          className={styles.progress}
+          role="progressbar"
+          aria-label={t('browse.progress')}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={progress}
+          suppressHydrationWarning
+        >
+          <i style={{ width: `${progress}%` }} suppressHydrationWarning />
         </div>
       )}
-    </>
+      {isOnAir && next && (
+        <p>{t('browse.upNext', { when: [nextDay, nextTime].filter(Boolean).join(', '), title: next.name })}</p>
+      )}
+      {!isOnAir && (
+        <p>
+          {!next
+            ? t('browse.offAir')
+            : nextDay
+            ? t('browse.backOn', { day: nextDay, time: nextTime ?? '', title: next.name })
+            : t('browse.backAt', { time: nextTime ?? '', title: next.name })}
+        </p>
+      )}
+      <PosterCta href={`/channels/${channel.slug}`} outline={!isOnAir}>
+        {isOnAir ? t('browse.watch') : t('browse.schedule')}
+      </PosterCta>
+    </PosterLead>
+  );
+}
+
+function NoChannels() {
+  const t = useTranslations('channels');
+  const tCatalog = useTranslations('catalog');
+  const lineup = useLineup();
+
+  return (
+    <PosterPage>
+      <LineupStage title={t('title')} shows={lineup} list="channels">
+        <PosterNote title={t('browse.none')} text={t('browse.noneText')}>
+          <PosterCta href="/events">{tCatalog('seeLineup')}</PosterCta>
+        </PosterNote>
+      </LineupStage>
+    </PosterPage>
   );
 }

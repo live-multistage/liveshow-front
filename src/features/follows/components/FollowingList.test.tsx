@@ -11,15 +11,6 @@ vi.mock('next/link', () => ({
   ),
 }));
 
-vi.mock('@/shared/components/EmptyStatePanel/EmptyStatePanel', () => ({
-  EmptyStatePanel: ({ title, text }: { title: string; text: string }) => (
-    <div data-testid="empty-panel">
-      <h2>{title}</h2>
-      <p>{text}</p>
-    </div>
-  ),
-}));
-
 const useFollowListQuery = vi.fn();
 vi.mock('../queries/get-follows', () => ({
   useFollowListQuery: (...args: unknown[]) => useFollowListQuery(...args),
@@ -67,22 +58,12 @@ beforeEach(() => {
 });
 
 describe('FollowingList', () => {
-  it('logged out: shows the login empty state instead of "you follow nobody"', () => {
-    useAuth.mockReturnValue({ isLoggedIn: false });
+  it('renders nothing when nobody is followed', () => {
     mockLists([], []);
 
-    render(<FollowingList />);
+    const { container } = render(<FollowingList />);
 
-    expect(screen.getByTestId('empty-panel')).toBeInTheDocument();
-    expect(screen.getByText('follows.loginToFollow')).toBeInTheDocument();
-  });
-
-  it('renders the empty state panel when nothing is followed', () => {
-    mockLists([], []);
-
-    render(<FollowingList />);
-
-    expect(screen.getByTestId('empty-panel')).toBeInTheDocument();
+    expect(container).toBeEmptyDOMElement();
   });
 
   it('renders followed artists and organizations, each linking to their public page', () => {

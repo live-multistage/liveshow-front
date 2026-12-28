@@ -1,0 +1,72 @@
+@use '../../../styles/_variables' as *;
+
+// Beats the design-system button's own size whatever the stylesheet order.
+.cta.cta {
+  height: 44px;
+  padding: 0 22px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cta.outline {
+  border-color: rgba(255, 255, 255, 0.32);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.heading {
+  margin: 72px 0 22px -0.03em;
+  font-size: clamp(36px, 5cqw, 68px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.month {
+  margin: 72px 0 24px -0.03em;
+  font-size: clamp(48px, 8cqw, 112px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
+
+  span {
+    margin-left: 0.12em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.5);
+  }
+}
+
+.numeral {
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+
+  small {
+    display: block;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+}
+
+.live {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: $action;
+  color: $ink;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@container (max-width: 819px) {
+  .heading {
+    margin: 48px 0 14px;
+  }
+
+  .month {
+    margin: 48px 0 16px;
+  }
+}

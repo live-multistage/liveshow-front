@@ -14,9 +14,9 @@ vi.mock('../hooks/use-tickets', () => ({ useTickets: () => useTickets() }));
 const track = vi.fn();
 vi.mock('@/lib/analytics/tracking', () => ({ useAnalytics: () => ({ track }) }));
 
-const useListEventsQuery = vi.fn();
+const useRecommendedEventsQuery = vi.fn();
 vi.mock('@/features/events', () => ({
-  useListEventsQuery: () => useListEventsQuery(),
+  useRecommendedEventsQuery: () => useRecommendedEventsQuery(),
   eventToShow: (event: { id: string; title: string }) => ({ id: event.id, title: event.title }),
   ShowCard: ({ show, list, position }: { show: { id: string; title: string }; list?: string; position?: number }) => (
     <div data-testid="show-card" data-list={list} data-position={position}>{show.title}</div>
@@ -36,12 +36,14 @@ beforeEach(() => {
     withCamera: [],
     isLoading: false,
   });
-  useListEventsQuery.mockReturnValue({
-    data: [
-      { id: 'owned-1', title: 'Already owned' },
-      { id: 'reco-1', title: 'Reco 1' },
-      { id: 'reco-2', title: 'Reco 2' },
-    ],
+  useRecommendedEventsQuery.mockReturnValue({
+    data: {
+      items: [
+        { id: 'owned-1', title: 'Already owned' },
+        { id: 'reco-1', title: 'Reco 1' },
+        { id: 'reco-2', title: 'Reco 2' },
+      ],
+    },
   });
 });
 

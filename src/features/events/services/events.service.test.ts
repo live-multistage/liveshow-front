@@ -44,3 +44,13 @@ describe('eventsService.setOverlayAds', () => {
     expect(put).toHaveBeenCalledWith('/events/evt-1/overlay-ads', { allowed: false, onReplay: true });
   });
 });
+
+describe('eventsService.listEvents', () => {
+  it('sends the chosen sort to the API', async () => {
+    get.mockResolvedValueOnce({ data: { items: [], page: 1, pageSize: 24, total: 0 } });
+    await eventsService.listEvents({ page: 1, pageSize: 24, sort: 'name-asc' });
+    expect(get).toHaveBeenCalledWith('/events', {
+      params: expect.objectContaining({ sort: 'name-asc' }),
+    });
+  });
+});

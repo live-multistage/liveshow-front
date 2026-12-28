@@ -2,20 +2,17 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { Video } from 'lucide-react';
 import { Button } from '@live-show/design-system';
 import { WishlistButton } from '@/features/wishlist/components/WishlistButton';
 import { watchPath } from '@/features/streaming/utils/watch-route';
 import { useAnalytics } from '@/lib/analytics/tracking';
+import { useShowText } from '../../hooks/use-show-text';
 import { useTrackImpression } from '../../hooks/use-track-impression';
 import type { Show } from '../../types/show';
-import { eventDay } from '../../utils/event-adapter';
-import { formatPrice, formatPriceRange } from '../../utils/event-formatters';
 import { eventHref } from '../../utils/slug';
 import styles from './EventTile.module.scss';
-
-const LOCALE_CODE: Record<string, string> = { pt: 'pt-BR', en: 'en-US', es: 'es-ES' };
 
 interface EventTileProps {
   show: Show;
@@ -28,42 +25,17 @@ interface EventTileProps {
   priority?: boolean;
 }
 
-/** "sáb., 23 jan, 20:00". A replay may be from another year, so it says which. */
-function formatWhen(show: Show, localeCode: string): string {
-  const day = new Date(`${show.date}T00:00:00`)
-    .toLocaleDateString(localeCode, {
-      weekday: 'short',
-      day: 'numeric',
-      month: 'short',
-      ...(show.hasReplay ? { year: 'numeric' } : {}),
-    })
-    .replace(/ de /g, ' ')
-    .replace(/\.$/, '');
-  return `${day}, ${show.time}`;
-}
-
 /**
- * The event as it appears in the home rails and in the Programação grid: no
+ * The event as it appears in the home rails: no
  * frame, and the whole tile opens the event. Only a live event gets a button,
  * because watching now is a different destination.
  */
 export function EventTile({ show, progress, list, position, priority = false }: EventTileProps) {
   const t = useTranslations('showCard');
   const tHome = useTranslations('home');
-  const localeCode = LOCALE_CODE[useLocale()] ?? 'pt-BR';
+  const { when, place, price } = useShowText()(show);
   const impressionRef = useTrackImpression<HTMLElement>(show.id, list, position);
   const analytics = useAnalytics();
-
-  const { priceRange } = show;
-  const price =
-    priceRange && priceRange.min > 0 && priceRange.max > priceRange.min
-      ? t('priceFrom', { price: formatPrice(priceRange.min) })
-      : formatPriceRange(priceRange, show.price);
-  const place = [show.venue, show.city].filter(Boolean).join(', ');
-  const when =
-    show.isLive && show.date === eventDay(new Date())
-      ? t('startedAt', { time: show.time })
-      : formatWhen(show, localeCode);
 
   const duration = progress?.durationSeconds ?? 0;
   const watched = progress?.positionSeconds ?? 0;
@@ -129,7 +101,7 @@ export function EventTile({ show, progress, list, position, priority = false }: 
           </Link>
         </Button>
       ) : (
-        <p className={styles.price}>{price}</p>
+        price && <p className={styles.price}>{price}</p>
       )}
       <WishlistButton eventId={show.id} variant="overlay" className={styles.wishlist} />
     </article>

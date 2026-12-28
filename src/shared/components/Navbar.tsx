@@ -19,14 +19,17 @@ const NavbarUserActions = dynamic(() =>
   import('./NavbarUserActions').then((m) => m.NavbarUserActions),
 );
 
+const IMMERSIVE_PATHS = new Set(['/', '/be-partner', '/events', '/artists', '/channels', '/my-list', '/wishlist']);
+
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  // Immersive routes render a full-bleed hero the nav floats over: home, the
-  // organizers landing page, and the public event detail page (but not its /checkout subroutes).
-  const isImmersive = pathname === '/' || pathname === '/be-partner' || /^\/events\/[^/]+$/.test(pathname);
+  // Immersive routes render a full-bleed top the nav floats over: home, the
+  // organizers landing page, the poster pages (listings, my list, wishlist), and the
+  // public event and artist pages (but not their subroutes).
+  const isImmersive = IMMERSIVE_PATHS.has(pathname) || /^\/(events|artists)\/(?!apply$)[^/]+$/.test(pathname);
 
   useEffect(() => {
     if (!isImmersive) { setScrolled(false); return; }

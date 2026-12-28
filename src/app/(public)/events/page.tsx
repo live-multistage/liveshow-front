@@ -4,6 +4,7 @@ import { PageJsonLd } from '@/features/seo/components/PageJsonLd';
 import { Suspense } from 'react';
 import { EventsListPageContent } from '@/features/events';
 import { fetchFeedPage, fetchEventCounts } from '@/features/events/queries/get-feed.server';
+import { LINEUP_PARAMS } from '@/features/events/utils/lineup';
 import { parseListParams } from '@/features/events/utils/list-params-from-search';
 
 const TITLE = 'Programação';
@@ -48,9 +49,11 @@ export default async function Shows({
   // catalog is in the initial HTML and the client query skips its first
   // refetch — matches the home feed's caching.
   const { category, subtype, tag, city, q } = params;
-  let [initialPage, initialCounts] = await Promise.all([
+  let [initialPage, initialCounts, live, upcoming] = await Promise.all([
     fetchFeedPage(params),
     fetchEventCounts({ category, subtype, tag, city, q }),
+    fetchFeedPage(LINEUP_PARAMS.live),
+    fetchFeedPage(LINEUP_PARAMS.upcoming),
   ]);
 
   // Out-of-range page (e.g. ?page=999): clamp to the last real page.
@@ -65,7 +68,12 @@ export default async function Shows({
     <>
       <PageJsonLd pageKey="events.list" path="/events" />
       <Suspense>
-        <EventsListPageContent initialPage={initialPage} initialCounts={initialCounts} pageSize={PAGE_SIZE} />
+        <EventsListPageContent
+          initialPage={initialPage}
+          initialCounts={initialCounts}
+          lineup={{ live, upcoming }}
+          pageSize={PAGE_SIZE}
+        />
       </Suspense>
     </>
   );

@@ -84,7 +84,26 @@ describe('useToggleWishlistMutation', () => {
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(mockedRemove).toHaveBeenCalledWith('b');
-    expect(toast.success).toHaveBeenCalledWith('removedToast');
+    expect(toast.success).toHaveBeenCalledWith(
+      'removedToast',
+      expect.objectContaining({ action: expect.objectContaining({ label: 'undo' }) }),
+    );
     expect(trackMock).toHaveBeenCalledWith('event_unsaved', { eventId: 'b' });
+  });
+
+  it('puts the event back when the removal is undone', async () => {
+    mockedRemove.mockResolvedValue(undefined);
+    mockedAdd.mockResolvedValue(undefined);
+    const { wrapper } = makeWrapper();
+    // The heart is gone with the event by the time the toast is used.
+    const { result, unmount } = renderHook(() => useToggleWishlistMutation(), { wrapper });
+
+    result.current.mutate({ eventId: 'b', saved: true });
+    await waitFor(() => expect(toast.success).toHaveBeenCalled());
+    unmount();
+    const options = vi.mocked(toast.success).mock.calls[0][1] as unknown as { action: { onClick: () => void } };
+    options.action.onClick();
+
+    await waitFor(() => expect(mockedAdd).toHaveBeenCalledWith('b'));
   });
 });
