@@ -9,6 +9,16 @@ export interface ArtistListItem {
   imageUrl?: string;
   eventCount?: number;
   genres?: string[];
+  /** Live now, or the soonest still to come. Absent when nothing is scheduled. */
+  nextEvent?: ArtistNextEvent;
+}
+
+export interface ArtistNextEvent {
+  title: string;
+  slug: string;
+  startsAt: string;
+  isLive: boolean;
+  imageUrl: string | null;
 }
 
 export interface ArtistResponse extends ArtistListItem {

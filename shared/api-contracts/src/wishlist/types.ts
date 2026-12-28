@@ -13,5 +13,9 @@ export interface WishlistItem {
   bannerUrl: string | null;
   venue: string | null;
   city: string | null;
+  isFree?: boolean;
+  // Absent while no ticket is on sale yet.
+  priceFromCents?: number;
+  priceToCents?: number;
   savedAt: string; // ISO
 }
