@@ -790,15 +790,6 @@
       "finished": "Encerrados",
       "drafts": "Rascunhos",
       "total": "Total",
-      "organizer": {
-        "heading": "Painel do Organizador",
-        "totalHint": "Todos os seus eventos",
-        "liveHint": "Transmitindo agora",
-        "upcomingHint": "Publicados e agendados",
-        "draftsHint": "Eventos não publicados",
-        "finishedHint": "Concluídos, passados ou cancelados",
-        "revenueHint": "Últimos 6 meses"
-      },
       "artist": {
         "heading": "Painel do Artista",
         "totalLabel": "Total de Streams",
@@ -883,6 +874,146 @@
     "guard": {
       "loadError": "Não foi possível carregar o painel.",
       "retry": "Tentar de novo"
+    },
+    "organizerHome": {
+      "heading": "Painel",
+      "newEvent": "Novo evento",
+      "loadError": "Não foi possível carregar seus eventos.",
+      "retry": "Tentar de novo",
+      "when": {
+        "today": "Hoje, {date}, às {time}",
+        "tomorrow": "Amanhã, {date}, às {time}",
+        "other": "{date}, às {time}",
+        "draft": "Rascunho, marcado para {date}",
+        "live": "Ao vivo",
+        "startedAt": "Começou às {time}",
+        "startedOn": "Começou em {date}"
+      },
+      "empty": {
+        "firstTitle": "Crie seu primeiro evento",
+        "nextTitle": "Crie o próximo evento",
+        "text": "Comece com nome, data e ingressos. Você pode salvar como rascunho e publicar quando estiver tudo pronto.",
+        "cta": "Criar evento"
+      },
+      "featured": {
+        "label": "Evento em destaque",
+        "addCover": "Adicionar capa",
+        "openEvent": "Abrir evento",
+        "openStream": "Abrir transmissão",
+        "watch": "Ver como o público",
+        "continueDraft": "Continuar rascunho",
+        "reviewDraft": "Revisar e publicar",
+        "readyTitle": "Tudo pronto",
+        "readyText": "Abra a transmissão um pouco antes do horário para conferir o sinal.",
+        "readyVodText": "O evento está publicado e com ingressos.",
+        "draftTitle": "{count, plural, one {Falta # item para publicar} other {Faltam # itens para publicar}}",
+        "draftText": "O evento só aparece para o público depois de publicado.",
+        "draftReadyTitle": "Pronto para publicar",
+        "readOnlyTitle": "Situação do evento",
+        "readOnlyText": "Quem administra a organização pode fazer alterações.",
+        "signalError": "Não foi possível verificar a transmissão.",
+        "liveOk": "Todas as câmeras com sinal",
+        "liveOkText": "A transmissão está chegando normalmente.",
+        "liveSome": "{count, plural, one {Uma câmera está sem sinal} other {# câmeras estão sem sinal}}",
+        "liveSomeText": "{count, plural, one {O público continua assistindo pela outra câmera.} other {O público continua assistindo pelas outras # câmeras.}}",
+        "liveNone": "Nenhuma câmera com sinal",
+        "liveNoneText": "O público não está recebendo imagem.",
+        "liveEmpty": "Nenhuma câmera nesta transmissão",
+        "liveEmptyText": "Adicione uma câmera para o público assistir.",
+        "moreCameras": "{count, plural, one {Mais # câmera com sinal} other {Mais # câmeras com sinal}}",
+        "withSignal": "Com sinal",
+        "noSignal": "Sem sinal",
+        "quality": "Qualidade do envio",
+        "health": {
+          "OTIMA": "Ótima",
+          "ATENCAO": "Requer atenção",
+          "CRITICA": "Ruim"
+        }
+      },
+      "steps": {
+        "name": {
+          "label": "Nome e categoria",
+          "missing": "Falta preencher",
+          "done": "Pronto"
+        },
+        "description": {
+          "label": "Descrição",
+          "missing": "Falta preencher",
+          "done": "Pronta"
+        },
+        "date": {
+          "label": "Data e horário",
+          "missing": "Já passou",
+          "done": "Definidos"
+        },
+        "tickets": {
+          "label": "Ingressos",
+          "missing": "Falta criar",
+          "onSale": "À venda",
+          "free": "Grátis",
+          "title": "Falta criar os ingressos",
+          "text": "Sem ingresso, ninguém consegue comprar o acesso.",
+          "cta": "Criar ingressos",
+          "done": "Criados"
+        },
+        "cover": {
+          "label": "Capa",
+          "missing": "Falta enviar",
+          "title": "Falta a capa",
+          "text": "A capa aparece na home e na página do evento.",
+          "cta": "Adicionar capa",
+          "done": "Pronta"
+        },
+        "stream": {
+          "label": "Transmissão",
+          "missing": "Falta criar",
+          "draft": "Falta preparar",
+          "done": "Preparada",
+          "title": "Falta preparar a transmissão",
+          "text": "Prepare a transmissão para poder testar as câmeras.",
+          "cta": "Preparar transmissão"
+        },
+        "cameras": {
+          "label": "Câmeras",
+          "tested": "{done} de {total, plural, one {# testada} other {# testadas}}",
+          "none": "Nenhuma",
+          "title": "Falta conectar as câmeras",
+          "text": "Conecte e teste o sinal antes do evento começar.",
+          "cta": "Conectar câmeras"
+        }
+      },
+      "sales": {
+        "title": "Vendas",
+        "days": "30 dias",
+        "months": "6 meses",
+        "period": "Período",
+        "revenue": "Receita",
+        "orders": "Vendas",
+        "count": "{count, plural, one {# venda} other {# vendas}}",
+        "empty": "As vendas aparecem aqui depois que o primeiro ingresso for vendido.",
+        "emptyPeriod": "Nenhuma venda neste período.",
+        "error": "Não foi possível carregar as vendas.",
+        "chart": "Receita por período",
+        "byEvent": "Ver vendas por evento",
+        "otherCurrencies": "Só vendas em {currency}. As outras moedas estão em Vendas."
+      },
+      "others": {
+        "title": "Outros eventos",
+        "all": "Ver todos",
+        "next": "Próximos",
+        "nextLive": "Ao vivo e próximos",
+        "draft": "Rascunhos",
+        "past": "Encerrados",
+        "filter": "Filtrar eventos",
+        "unpublished": "Não publicado",
+        "noSales": "Nenhuma venda",
+        "titleAll": "Seus eventos"
+      },
+      "ads": {
+        "title": "Ganhe com anúncios",
+        "missing": "Para pedir a parceria, a organização precisa de mais {buyers, plural, =0 {} one {# comprador} other {# compradores}}{both, select, true { e } other {}}{views, plural, =0 {} one {# visualização ao vivo} other {# visualizações ao vivo}}, contando os últimos {days} dias.",
+        "details": "Ver detalhes"
+      }
     }
   },
   "eventsPage": {

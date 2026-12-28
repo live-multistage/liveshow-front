@@ -1,0 +1,149 @@
+@use '../../../styles/_variables' as *;
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+  overflow: hidden;
+  border: 1px solid $border;
+  border-radius: 16px;
+  background: $surface;
+
+  @media (max-width: 1180px) { grid-template-columns: minmax(0, 1fr); }
+}
+
+// ── Cover ─────────────────────────────────────────────────────────
+.cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 400px;
+  padding: 28px;
+
+  > * { position: relative; z-index: 1; }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba($bg, 0.95) 8%, rgba($bg, 0.72) 42%, rgba($bg, 0.1) 80%);
+  }
+
+  @media (max-width: 1180px) { min-height: 330px; }
+  @media (max-width: $dashboard-mobile-max) { min-height: 300px; padding: 20px; }
+}
+
+.cover > .image {
+  position: absolute;
+  z-index: 0;
+  object-fit: cover;
+}
+
+.bare {
+  border-right: 1px solid $border;
+
+  &::after { display: none; }
+
+  @media (max-width: 1180px) { min-height: 220px; border-right: 0; border-bottom: 1px solid $border; }
+}
+
+.addCover {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  margin-bottom: auto;
+  font-size: 15px;
+  font-weight: 600;
+  color: $text-primary;
+
+  &:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+.when {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: $text-primary;
+
+  @media (max-width: $dashboard-mobile-max) { font-size: 16px; }
+}
+
+.live {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: $action;
+  color: $ink;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.title {
+  margin: 8px 0 10px;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: $text-primary;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+
+  @media (max-width: $dashboard-mobile-max) { font-size: 32px; }
+}
+
+.place { margin: 0; font-size: 16px; color: #d4d4da; }
+
+// ── What is missing ───────────────────────────────────────────────
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
+
+  @media (max-width: $dashboard-mobile-max) { padding: 20px; }
+}
+
+.next { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.25; color: $text-primary; }
+.text { margin: -10px 0 0; font-size: 16px; line-height: 1.45; color: $text-secondary; }
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 24px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    border-top: 1px solid $border;
+    font-size: 16px;
+    color: $text-primary;
+
+    &:first-child { border-top: 0; }
+  }
+}
+
+.stepValue { font-size: 15px; color: $text-secondary; text-align: right; }
+.ok svg { color: $success-light; }
+
+.missing {
+  svg, .stepValue { color: $warning; }
+  .stepName { font-weight: 600; }
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+
+.action {
+  min-height: 46px;
+  font-size: 16px;
+
+  @media (max-width: $dashboard-mobile-max) { flex: 1 1 100%; }
+}
+
+.loading { display: flex; flex-direction: column; gap: 14px; }
+.skTitle { width: 60%; height: 26px; margin-bottom: 12px; }
+.skRow { height: 32px; }

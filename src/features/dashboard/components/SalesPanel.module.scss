@@ -1,0 +1,94 @@
+@use '../../../styles/_variables' as *;
+
+$bar: #8b5cf6; // $violet is too dark for a bar on this background
+
+.skeleton { height: 220px; margin-top: 12px; }
+
+.panel {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px 40px;
+  margin-top: 12px;
+
+  @media (max-width: $dashboard-mobile-max) { grid-template-columns: minmax(0, 1fr); }
+}
+
+.totals {
+  display: grid;
+  gap: 20px;
+  margin: 0;
+
+  dt { font-size: 15px; color: $text-secondary; }
+
+  dd {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: $text-primary;
+    overflow-wrap: anywhere;
+  }
+
+  .small { font-size: 22px; }
+
+  @media (max-width: $dashboard-mobile-max) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px 32px;
+
+    dd { font-size: 26px; }
+  }
+}
+
+.plot {
+  display: flex;
+  height: 190px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid $border;
+
+  li { position: relative; display: flex; flex: 1; align-items: flex-end; justify-content: center; min-width: 0; }
+
+  @media (max-width: $dashboard-mobile-max) { height: 150px; }
+}
+
+.bar {
+  // Leaves room above the tallest bar for its tooltip.
+  width: 78%;
+  max-width: 96px;
+  height: calc(var(--h) * 0.66);
+  min-height: 3px;
+  border-radius: 4px 4px 0 0;
+  background: $bar;
+
+  li:hover > & { background: #a78bfa; }
+}
+
+// Always in the page, so the values are readable without a mouse.
+.tip {
+  position: absolute;
+  bottom: calc(var(--h) * 0.66 + 8px);
+  left: var(--at);
+  z-index: 1;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: $bg-hover;
+  color: $text-secondary;
+  font-size: 14px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  // Centred in the middle of the plot, flush with it at both ends.
+  transform: translateX(calc(-1 * var(--at)));
+
+  b { display: block; color: $text-primary; }
+  li:hover > & { opacity: 1; }
+}
+
+.axis { display: flex; justify-content: space-between; margin-top: 8px; font-size: 13px; color: $text-secondary; }
+.months span { flex: 1; text-align: center; }
+.note { margin: 12px 0 0; font-size: 14px; color: $text-secondary; }

@@ -790,15 +790,6 @@
       "finished": "Finished",
       "drafts": "Drafts",
       "total": "Total",
-      "organizer": {
-        "heading": "Organizer Overview",
-        "totalHint": "All your events",
-        "liveHint": "Currently streaming",
-        "upcomingHint": "Published & scheduled",
-        "draftsHint": "Unpublished events",
-        "finishedHint": "Completed, past or cancelled",
-        "revenueHint": "Last 6 months"
-      },
       "artist": {
         "heading": "Artist Overview",
         "totalLabel": "Total Streams",
@@ -883,6 +874,146 @@
     "guard": {
       "loadError": "We couldn't load the dashboard.",
       "retry": "Try again"
+    },
+    "organizerHome": {
+      "heading": "Dashboard",
+      "newEvent": "New event",
+      "loadError": "Your events could not be loaded.",
+      "retry": "Try again",
+      "when": {
+        "today": "Today, {date}, at {time}",
+        "tomorrow": "Tomorrow, {date}, at {time}",
+        "other": "{date}, at {time}",
+        "draft": "Draft, set for {date}",
+        "live": "Live",
+        "startedAt": "Started at {time}",
+        "startedOn": "Started on {date}"
+      },
+      "empty": {
+        "firstTitle": "Create your first event",
+        "nextTitle": "Create your next event",
+        "text": "Start with a name, a date and tickets. You can save a draft and publish when everything is ready.",
+        "cta": "Create event"
+      },
+      "featured": {
+        "label": "Featured event",
+        "addCover": "Add cover",
+        "openEvent": "Open event",
+        "openStream": "Open stream",
+        "watch": "View as audience",
+        "continueDraft": "Continue draft",
+        "reviewDraft": "Review and publish",
+        "readyTitle": "All set",
+        "readyText": "Open the stream a little before the start to check the signal.",
+        "readyVodText": "The event is published and has tickets.",
+        "draftTitle": "{count, plural, one {# item left to publish} other {# items left to publish}}",
+        "draftText": "The audience only sees the event after it is published.",
+        "draftReadyTitle": "Ready to publish",
+        "readOnlyTitle": "Event status",
+        "readOnlyText": "The people who manage the organization can make changes.",
+        "signalError": "The stream could not be checked.",
+        "liveOk": "All cameras have signal",
+        "liveOkText": "The stream is arriving normally.",
+        "liveSome": "{count, plural, one {One camera has no signal} other {# cameras have no signal}}",
+        "liveSomeText": "{count, plural, one {The audience is still watching on the other camera.} other {The audience is still watching on the other # cameras.}}",
+        "liveNone": "No camera has signal",
+        "liveNoneText": "The audience is not receiving any image.",
+        "liveEmpty": "This stream has no cameras",
+        "liveEmptyText": "Add a camera so the audience can watch.",
+        "moreCameras": "{count, plural, one {# more camera with signal} other {# more cameras with signal}}",
+        "withSignal": "Receiving signal",
+        "noSignal": "No signal",
+        "quality": "Upload quality",
+        "health": {
+          "OTIMA": "Great",
+          "ATENCAO": "Needs attention",
+          "CRITICA": "Poor"
+        }
+      },
+      "steps": {
+        "name": {
+          "label": "Name and category",
+          "missing": "To fill in",
+          "done": "Done"
+        },
+        "description": {
+          "label": "Description",
+          "missing": "To fill in",
+          "done": "Done"
+        },
+        "date": {
+          "label": "Date and time",
+          "missing": "Already passed",
+          "done": "Set"
+        },
+        "tickets": {
+          "label": "Tickets",
+          "missing": "To create",
+          "onSale": "On sale",
+          "free": "Free",
+          "title": "Tickets are missing",
+          "text": "Without a ticket, nobody can buy access.",
+          "cta": "Create tickets",
+          "done": "Created"
+        },
+        "cover": {
+          "label": "Cover",
+          "missing": "To upload",
+          "title": "The cover is missing",
+          "text": "The cover appears on the home page and on the event page.",
+          "cta": "Add cover",
+          "done": "Done"
+        },
+        "stream": {
+          "label": "Stream",
+          "missing": "To create",
+          "draft": "To prepare",
+          "done": "Prepared",
+          "title": "The stream is not prepared",
+          "text": "Prepare the stream so you can test the cameras.",
+          "cta": "Prepare stream"
+        },
+        "cameras": {
+          "label": "Cameras",
+          "tested": "{done} of {total} tested",
+          "none": "None",
+          "title": "Cameras are not connected",
+          "text": "Connect them and test the signal before the event starts.",
+          "cta": "Connect cameras"
+        }
+      },
+      "sales": {
+        "title": "Sales",
+        "days": "30 days",
+        "months": "6 months",
+        "period": "Period",
+        "revenue": "Revenue",
+        "orders": "Sales",
+        "count": "{count, plural, one {# sale} other {# sales}}",
+        "empty": "Sales appear here after the first ticket is sold.",
+        "emptyPeriod": "No sales in this period.",
+        "error": "Sales could not be loaded.",
+        "chart": "Revenue by period",
+        "byEvent": "See sales by event",
+        "otherCurrencies": "Sales in {currency} only. Other currencies are in Sales."
+      },
+      "others": {
+        "title": "Other events",
+        "all": "See all",
+        "next": "Upcoming",
+        "nextLive": "Live and upcoming",
+        "draft": "Drafts",
+        "past": "Past",
+        "filter": "Filter events",
+        "unpublished": "Not published",
+        "noSales": "No sales",
+        "titleAll": "Your events"
+      },
+      "ads": {
+        "title": "Earn with ads",
+        "missing": "To apply for the partnership, the organization needs {buyers, plural, =0 {} one {# more buyer} other {# more buyers}}{both, select, true { and } other {}}{views, plural, =0 {} one {# more live view} other {# more live views}}, counting the last {days} days.",
+        "details": "See details"
+      }
     }
   },
   "eventsPage": {

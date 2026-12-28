@@ -142,13 +142,6 @@
   margin: 0;
 }
 
-// Money can be long: shrink it to the card instead of clipping it. --chars is
-// the text length; .56em is this face's average glyph width at this weight.
-.cardValueFit {
-  font-size: min(clamp(24px, 7vw, 42px), calc(100cqi / (var(--chars) * .56)));
-  line-height: clamp(24px, 7vw, 42px); // keeps the labels aligned across cards
-}
-
 .cardValueLive  { color: #ff2e9e; }
 .cardValueMuted { color: #5a5a62; }
 

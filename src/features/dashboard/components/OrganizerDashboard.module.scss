@@ -1,0 +1,109 @@
+@use '../../../styles/_variables' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  max-width: 1240px;
+
+  @media (max-width: $dashboard-mobile-max) { gap: 40px; }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 46px;
+  margin-bottom: -16px;
+
+  h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: $text-primary;
+
+    @media (max-width: $dashboard-mobile-max) { font-size: 26px; }
+  }
+}
+
+.cta {
+  min-height: 46px;
+  font-size: 16px;
+
+  @media (max-width: $dashboard-mobile-max) { min-height: 44px; padding: 0 16px; font-size: 15px; }
+}
+
+// ── Shared by the sections below ──────────────────────────────────
+.sectionHeader { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+
+.sectionTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: $text-primary;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  color: $text-primary;
+
+  &:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+.filters { display: flex; flex-wrap: wrap; gap: 4px; }
+
+.filter {
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+
+  &[aria-pressed='false'] { color: $text-secondary; }
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  padding: 20px 0;
+  font-size: 16px;
+  color: $text-secondary;
+
+  p { margin: 0; }
+}
+
+// ── No event yet ──────────────────────────────────────────────────
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 56px 40px;
+  border: 1px solid $border;
+  border-radius: 16px;
+  background: $surface;
+
+  h2 { margin: 0; font-size: 34px; font-weight: 900; line-height: 1.1; letter-spacing: -0.025em; color: $text-primary; }
+  p { max-width: 52ch; margin: 0 0 12px; font-size: 17px; line-height: 1.45; color: $text-secondary; }
+
+  @media (max-width: $dashboard-mobile-max) {
+    padding: 36px 20px;
+
+    h2 { font-size: 28px; }
+    .cta { width: 100%; }
+  }
+}
+
+.loading { display: flex; flex-direction: column; gap: 44px; }
+.skFeatured { height: 400px; border-radius: 16px; }
+.skList { height: 180px; }
