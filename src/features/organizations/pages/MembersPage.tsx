@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { UserPlus } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { useAuth } from '@/features/account';
 import { OrganizationHeader } from '../components/OrganizationHeader';
 import { MembersTable } from '../components/MembersTable';
@@ -76,10 +77,10 @@ export function MembersPage({ organizationId }: Props) {
         <div className={styles.sectionHeader}>
           <h2 className={styles.sectionTitle}>Membros ({members.length})</h2>
           {canManage && (
-            <button className={styles.inviteBtn} onClick={() => setInviteOpen(true)}>
+            <Button onClick={() => setInviteOpen(true)}>
               <UserPlus size={14} />
               Convidar
-            </button>
+            </Button>
           )}
         </div>
 

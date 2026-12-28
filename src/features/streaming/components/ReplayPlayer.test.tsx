@@ -235,12 +235,13 @@ describe('ReplayPlayer — header stays clear of the camera drawer', () => {
   });
 
   it('keeps the drawer close button reachable through the (offset) header bar', () => {
-    const { container, getByTitle, getByLabelText, queryByLabelText } = render(
+    const { container, getByTitle, getByLabelText, getByRole, queryByLabelText } = render(
       <ReplayPlayer cameras={[camA, camB]} title="Show" eventId="evt-1" timeline={timeline} />,
     );
 
     fireEvent.click(getByTitle('toggleCameras'));
     expect(container.querySelector('[class*="drawer"]')).not.toBeNull();
+    expect(getByRole('button', { name: 'closeCameras' })).toBeInTheDocument();
 
     fireEvent.click(getByLabelText('closeCameras'));
     expect(queryByLabelText('closeCameras')).toBeNull();

@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { X, Check, Ban } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { useAdDetailQuery, useReviewAdMutation } from '../queries/get-platform-directory';
 import { usePlatformSettingsQuery } from '../queries/get-settings';
 import type { AdDestination, AdReviewRecord, PlatformSettingsView } from '../types/platform-admin.types';
@@ -117,7 +118,7 @@ export function AdDetailDrawer({ adId, orgName, onClose }: Props) {
             <div className={styles.eyebrow}>ANÚNCIO</div>
             <h2 className={styles.title}>{ad?.title ?? 'Carregando…'}</h2>
           </div>
-          <button className={styles.close} onClick={onClose} aria-label="Fechar"><X size={18} /></button>
+          <Button variant="ghost" size="icon" onClick={onClose} aria-label="Fechar"><X size={18} /></Button>
         </div>
 
         {isLoading && <div className={styles.empty}>Carregando…</div>}
@@ -214,9 +215,9 @@ export function AdDetailDrawer({ adId, orgName, onClose }: Props) {
                   </label>
                 )}
                 {isVitrine && (
-                  <button type="button" className={styles.reasonPreset} onClick={() => setReason(OVERLAY_DEFAULT_REASON)}>
+                  <Button type="button" variant="outline" size="sm" onClick={() => setReason(OVERLAY_DEFAULT_REASON)}>
                     Usar motivo padrão
-                  </button>
+                  </Button>
                 )}
                 <textarea
                   className={styles.reason}
@@ -227,22 +228,22 @@ export function AdDetailDrawer({ adId, orgName, onClose }: Props) {
                 />
                 {review.isError && <div className={styles.err}>{review.error.message}</div>}
                 <div className={styles.reviewActions}>
-                  <button
-                    className={styles.approve}
+                  <Button
                     onClick={() => review.mutate({ id: adId, decision: 'APPROVE', reason: reason.trim() || undefined })}
                     disabled={review.isPending || approveLocked}
                     title={approveLocked ? approveHint : undefined}
                   >
                     <Check size={15} /> {t('approve')}
-                  </button>
-                  <button
+                  </Button>
+                  <Button
+                    variant="outline"
                     className={styles.reject}
                     onClick={() => review.mutate({ id: adId, decision: 'REJECT', reason: reason.trim() })}
                     disabled={review.isPending || !reason.trim()}
                     title={!reason.trim() ? t('adReasonRequired') : undefined}
                   >
                     <Ban size={15} /> {isVitrine ? 'Pedir ajuste' : t('reject')}
-                  </button>
+                  </Button>
                 </div>
               </div>
             )}

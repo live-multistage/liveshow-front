@@ -6,6 +6,7 @@ import { useRouter, usePathname } from 'next/navigation';
 import { useTranslations, useLocale } from 'next-intl';
 import clsx from 'clsx';
 import { ArrowLeft, ArrowRight, Camera, Check, Clock, Lock, Monitor, RotateCcw, ShieldCheck, Zap } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { formatPrice } from '@/features/events/utils/event-formatters';
 import { useSubscribeChannelMutation } from '../mutations/channel.mutations';
 import type { PublicChannel, SubscriptionInterval } from '../types/channel.types';
@@ -184,15 +185,16 @@ export function ChannelPaywall({ channel, isLoggedIn }: Props) {
                 )}
               </div>
 
-              <button
+              <Button
                 type="button"
+                size="xl"
                 className={styles.cta}
-                disabled={subscribe.isPending}
+                loading={subscribe.isPending}
                 onClick={handleSubscribe}
               >
                 {t('cta', { plan: selectedLabel })}
                 <ArrowRight size={16} strokeWidth={2.6} />
-              </button>
+              </Button>
 
               <div className={styles.reassure}>
                 <span className={styles.reassureItem}>

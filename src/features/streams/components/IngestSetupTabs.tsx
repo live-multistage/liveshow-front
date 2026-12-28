@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Check, Copy, Info } from 'lucide-react';
-import { SimpleCustomSelect } from '@live-show/design-system';
+import { Button, SimpleCustomSelect } from '@live-show/design-system';
 import { useObsMultitrackConfigQuery } from '../queries/ingest.queries';
 import { useCopyToClipboard } from '../hooks/use-copy-to-clipboard';
 import { maskPublishSecret } from '../utils/mask-publish-secret';
@@ -17,9 +17,16 @@ function CopyButton({ text, label, primary, disabled }: { text: string; label: s
   const { copied, copy } = useCopyToClipboard();
   const variant = primary ? styles.btnPrimary : styles.btnGhost;
   return (
-    <button type="button" className={`${variant} ${copied ? styles.btnDone : ''}`} disabled={disabled} onClick={() => copy(text)}>
+    <Button
+      type="button"
+      variant={primary ? 'default' : 'outline'}
+      size="sm"
+      className={`${variant} ${copied ? styles.btnDone : ''}`}
+      disabled={disabled}
+      onClick={() => copy(text)}
+    >
       {copied ? <Check size={13} aria-hidden /> : <Copy size={13} aria-hidden />} {copied ? t('copied') : label}
-    </button>
+    </Button>
   );
 }
 

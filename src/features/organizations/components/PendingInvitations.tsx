@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { MailPlus } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { useOrganizationInvitations, useRevokeInvitation } from '../hooks/use-organization-invitations';
 import { revokeErrorKey } from '../utils/invitation-errors';
 import { RemoveMemberDialog } from './RemoveMemberDialog';
@@ -70,13 +71,15 @@ export function PendingInvitations({ organizationId, canManage }: Props) {
                   date: new Date(invitation.expiresAt).toLocaleDateString('pt-BR'),
                 })}
               </span>
-              <button
+              <Button
+                variant="ghost"
+                size="sm"
                 className={styles.revokeBtn}
                 onClick={() => setRevokingId(invitation.id)}
                 disabled={revokeMutation.isPending}
               >
                 {t('revokeBtn')}
-              </button>
+              </Button>
             </li>
           ))}
         </ul>

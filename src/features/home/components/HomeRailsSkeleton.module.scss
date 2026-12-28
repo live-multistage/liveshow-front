@@ -1,7 +1,7 @@
-@use '../../../styles/_variables' as *;
 @use 'rail-card' as *;
 
 .rail {
+  @include rail-container;
   display: flex;
   flex-direction: column;
   // Matches SectionHeader's margin-bottom (real rail's title-to-track gap).
@@ -19,7 +19,7 @@
 
 .track {
   display: flex;
-  gap: 12px;
+  gap: $rail-gap;
   overflow: hidden;
   // Matches Carousel's .track padding.
   padding: 4px 0 16px;
@@ -36,8 +36,8 @@
 
 .poster {
   width: 100%;
-  aspect-ratio: 3 / 4;
-  border-radius: $card-radius;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
 }
 
 .lineShort {

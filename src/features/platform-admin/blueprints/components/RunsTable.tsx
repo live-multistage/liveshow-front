@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { ChevronDown, ChevronRight, Clock } from 'lucide-react';
-import { Skeleton } from '@live-show/design-system';
+import { Button, Skeleton } from '@live-show/design-system';
 import type { BlueprintRunDto, BlueprintRunStatus } from '@live-show/api-contracts';
 import { useBlueprintRunChildrenQuery, useBlueprintRunsQuery } from '../queries/blueprints.queries';
 import styles from './RunsTable.module.scss';
@@ -96,7 +96,7 @@ function ChildRows({ blueprintId, runId, onSelectRun, t, format, childCounts }: 
         <td colSpan={4}>
           <div className={styles.childrenError}>
             <span>{t('runs.children.error')}</span>
-            <button className={styles.loadMore} onClick={() => refetch()}>{t('runs.children.retry')}</button>
+            <Button variant="outline" size="sm" onClick={() => refetch()}>{t('runs.children.retry')}</Button>
           </div>
         </td>
       </tr>
@@ -127,9 +127,9 @@ function ChildRows({ blueprintId, runId, onSelectRun, t, format, childCounts }: 
         <tr className={styles.childRow}>
           <td colSpan={4}>
             <div className={styles.loadMoreRow}>
-              <button className={styles.loadMore} disabled={isFetchingNextPage} onClick={() => fetchNextPage()}>
+              <Button variant="outline" size="sm" disabled={isFetchingNextPage} onClick={() => fetchNextPage()}>
                 {t('runs.children.loadMore')}
-              </button>
+              </Button>
             </div>
           </td>
         </tr>
@@ -244,9 +244,9 @@ export function RunsTable({ blueprintId, onSelectRun, expandedRunId = null, onTo
           </table>
           {hasNextPage && (
             <div className={styles.loadMoreRow}>
-              <button className={styles.loadMore} disabled={isFetchingNextPage} onClick={() => fetchNextPage()}>
+              <Button variant="outline" size="sm" disabled={isFetchingNextPage} onClick={() => fetchNextPage()}>
                 {t('detail.loadMore')}
-              </button>
+              </Button>
             </div>
           )}
         </>

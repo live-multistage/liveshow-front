@@ -168,6 +168,25 @@
 .chevron { composes: iconBtn; }
 .chevronSpacer { flex: none; width: 22px; }
 
+// Layer move and save actions: the Button ghost icon keeps this 22px box and tone.
+button.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: $text-secondary;
+  cursor: pointer;
+  svg { width: 13px; height: 13px; }
+  &:hover:not(:disabled) { background: $bg-hover; color: $text-primary; }
+  &:disabled { opacity: 0.3; cursor: not-allowed; }
+  &:focus-visible { outline: 2px solid $action; outline-offset: 1px; }
+}
+
 // Save as block
 .summary { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid $border; border-radius: 10px; font-size: 13px; }
 .note { margin: 0; font-size: 12px; color: $text-muted; }

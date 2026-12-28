@@ -13,10 +13,8 @@ vi.mock('next-intl', () => ({
 vi.mock('../../queries/get-plan', () => ({ useTrackingPlanQuery: vi.fn() }));
 vi.mock('../../queries/get-reports', () => ({ useFunnelReportQuery: vi.fn() }));
 
-vi.mock('@live-show/design-system', () => ({
-  Button: ({ children, disabled, onClick }: { children: React.ReactNode; disabled?: boolean; onClick?: () => void }) => (
-    <button disabled={disabled} onClick={onClick}>{children}</button>
-  ),
+vi.mock('@live-show/design-system', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@live-show/design-system')>()),
   Input: (props: React.InputHTMLAttributes<HTMLInputElement>) => <input {...props} />,
   SimpleCustomSelect: ({ value, onValueChange, options }: {
     value: string;

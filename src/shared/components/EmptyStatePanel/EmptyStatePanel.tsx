@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
+import { Button } from '@live-show/design-system';
 import styles from './EmptyStatePanel.module.scss';
 
 export interface EmptyStatePanelKind {
@@ -50,10 +51,12 @@ export function EmptyStatePanel({
         <p className={styles.text}>{text}</p>
 
         <div className={styles.ctas}>
-          <Link href={primaryCta.href} className={styles.primaryCta}>
-            {primaryCta.icon}
-            {primaryCta.label}
-          </Link>
+          <Button asChild size="xl">
+            <Link href={primaryCta.href}>
+              {primaryCta.icon}
+              {primaryCta.label}
+            </Link>
+          </Button>
           {secondary}
         </div>
 

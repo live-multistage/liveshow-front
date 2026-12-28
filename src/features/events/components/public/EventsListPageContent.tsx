@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import {
+  Button,
   CustomSelect,
   CustomSelectContent,
   CustomSelectItem,
@@ -21,6 +22,7 @@ import { parseListParams, hrefForPage, hrefForChip, hrefForSearch, hrefForCleare
 import { useUrlSearchInput } from '../../hooks/use-url-search-input';
 import type { ChipId } from '../../utils/list-params-from-search';
 import { useAnalytics } from '@/lib/analytics/tracking';
+import { EventTile } from './EventTile';
 import { ShowCard } from './ShowCard';
 import styles from '../../../../app/(public)/events/page.module.scss';
 import { formatCount } from '@/shared/utils/format-count';
@@ -336,9 +338,9 @@ export function EventsListPageContent({
         {isError && (
           <div className={styles.empty}>
             <p className={styles.emptyTitle}>{t('error')}</p>
-            <button onClick={() => refetch()} className={styles.clearBtn}>
+            <Button variant="outline" size="sm" onClick={() => refetch()} className={styles.clearBtn}>
               {tPage('retry')}
-            </button>
+            </Button>
           </div>
         )}
 
@@ -347,9 +349,9 @@ export function EventsListPageContent({
           <div className={styles.empty}>
             <p className={styles.emptyTitle}>{t('noResults')}</p>
             <p className={styles.emptySubtitle}>{tPage('emptySubtitle')}</p>
-            <button onClick={() => router.push(hrefForClearedSearch(searchParams), { scroll: false })} className={styles.clearBtn}>
+            <Button variant="outline" size="sm" onClick={() => router.push(hrefForClearedSearch(searchParams), { scroll: false })} className={styles.clearBtn}>
               {t('clearFilters')}
-            </button>
+            </Button>
           </div>
         )}
 
@@ -359,17 +361,19 @@ export function EventsListPageContent({
         {/* Grid */}
         {!isLoading && !isError && sortedShows.length > 0 && (
           <div className={view === 'grid' ? styles.cardGrid : styles.cardList}>
-            {sortedShows.map((show, index) => (
-              <ShowCard
-                key={show.id}
-                show={show}
-                layout={view === 'list' ? 'horizontal' : 'vertical'}
-                size={view === 'grid' ? 'compact' : 'default'}
-                list="events_list"
-                position={(page - 1) * pageSize + index}
-                priority={index < 2}
-              />
-            ))}
+            {sortedShows.map((show, index) => {
+              const card = {
+                show,
+                list: 'events_list',
+                position: (page - 1) * pageSize + index,
+                priority: index < 2,
+              };
+              return view === 'grid' ? (
+                <EventTile key={show.id} {...card} />
+              ) : (
+                <ShowCard key={show.id} {...card} layout="horizontal" />
+              );
+            })}
           </div>
         )}
 

@@ -13,6 +13,7 @@ import {
 } from '../queries/get-platform-directory';
 import type { PlatformEventRow } from '../types/platform-admin.types';
 import styles from './EventDetailDrawer.module.scss';
+import { Button } from '@live-show/design-system';
 
 const fmtDate = (iso: string) =>
   new Date(iso).toLocaleString('pt-BR', {
@@ -73,7 +74,7 @@ export function EventDetailDrawer({ event: row, onClose }: Props) {
             <h2 className={styles.title}>{event?.title ?? row.title}</h2>
             <div className={styles.org}>{row.orgName}</div>
           </div>
-          <button className={styles.close} onClick={onClose} aria-label="Fechar"><X size={18} /></button>
+          <Button variant="ghost" size="icon" onClick={onClose} aria-label="Fechar"><X size={18} /></Button>
         </div>
 
         <div className={styles.body}>
@@ -126,9 +127,9 @@ export function EventDetailDrawer({ event: row, onClose }: Props) {
                 </li>
               </ul>
               {!row.accessibilityApproved && row.hasLibrasCamera && (
-                <button className={styles.btn} disabled={busy} onClick={() => approveA11y.mutate(row.id)}>
+                <Button disabled={busy} onClick={() => approveA11y.mutate(row.id)}>
                   {t('approveAccessibility')}
-                </button>
+                </Button>
               )}
             </div>
           )}
@@ -146,23 +147,23 @@ export function EventDetailDrawer({ event: row, onClose }: Props) {
                   autoFocus
                 />
                 <div className={styles.actions}>
-                  <button
-                    className={`${styles.btn} ${styles.btnDanger}`}
+                  <Button
+                    variant="destructive"
                     disabled={busy || !reason.trim()}
                     onClick={() => moderate.mutate({ id: row.id, action: 'REJECT', reason: reason.trim() }, { onSuccess: () => { setRejecting(false); setReason(''); } })}
                   >
                     Confirmar rejeição
-                  </button>
-                  <button className={styles.btn} onClick={() => { setRejecting(false); setReason(''); }}>Cancelar</button>
+                  </Button>
+                  <Button variant="outline" onClick={() => { setRejecting(false); setReason(''); }}>Cancelar</Button>
                 </div>
               </div>
             ) : (
               <div className={styles.actions}>
-                {canPublish && <button className={styles.btn} disabled={busy} onClick={() => moderate.mutate({ id: row.id, action: 'PUBLISH' })}>{t('publish')}</button>}
-                {canUnpublish && <button className={styles.btn} disabled={busy} onClick={() => moderate.mutate({ id: row.id, action: 'UNPUBLISH' })}>{t('unpublish')}</button>}
-                <button className={styles.btn} disabled={busy || row.moderationStatus === 'APPROVED'} onClick={() => moderate.mutate({ id: row.id, action: 'APPROVE' })}>{t('approve')}</button>
-                <button className={styles.btn} disabled={busy} onClick={() => setRejecting(true)}>{t('reject')}</button>
-                <button className={`${styles.btn} ${styles.btnDanger}`} disabled={busy || !canCancel} onClick={() => moderate.mutate({ id: row.id, action: 'CANCEL' })}>Remover</button>
+                {canPublish && <Button disabled={busy} onClick={() => moderate.mutate({ id: row.id, action: 'PUBLISH' })}>{t('publish')}</Button>}
+                {canUnpublish && <Button variant="outline" disabled={busy} onClick={() => moderate.mutate({ id: row.id, action: 'UNPUBLISH' })}>{t('unpublish')}</Button>}
+                <Button disabled={busy || row.moderationStatus === 'APPROVED'} onClick={() => moderate.mutate({ id: row.id, action: 'APPROVE' })}>{t('approve')}</Button>
+                <Button variant="outline" className={styles.btnDanger} disabled={busy} onClick={() => setRejecting(true)}>{t('reject')}</Button>
+                <Button variant="destructive" disabled={busy || !canCancel} onClick={() => moderate.mutate({ id: row.id, action: 'CANCEL' })}>Remover</Button>
               </div>
             )}
           </div>
@@ -185,20 +186,20 @@ export function EventDetailDrawer({ event: row, onClose }: Props) {
                     </div>
                     {report.detail && <p className={styles.reportDetail}>{report.detail}</p>}
                     <div className={styles.actions}>
-                      <button
-                        className={styles.btn}
+                      <Button
+                        variant="outline"
                         disabled={resolveReport.isPending}
                         onClick={() => handleResolve(report.id, 'REVIEWED')}
                       >
                         {t('resolveReviewed')}
-                      </button>
-                      <button
-                        className={styles.btn}
+                      </Button>
+                      <Button
+                        variant="outline"
                         disabled={resolveReport.isPending}
                         onClick={() => handleResolve(report.id, 'DISMISSED')}
                       >
                         {t('resolveDismissed')}
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 ))}

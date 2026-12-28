@@ -217,6 +217,15 @@ $popover-bg: #141417;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
+.sbHead .sbNew {
+  gap: 4px;
+  margin-right: -4px;
+  padding: 4px 6px;
+  font-size: 12px;
+
+  :global(svg) { width: 12px; height: 12px; }
+}
+
 .sbTitle {
   font-family: $mono;
   font-size: 11px;
@@ -324,52 +333,19 @@ $popover-bg: #141417;
 }
 
 // ── Buttons ───────────────────────────────────────────────────────
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  height: 36px;
-  padding: 0 14px;
-  border-radius: 10px;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  border: 1px solid transparent;
-  cursor: pointer;
-
-  &:disabled { opacity: 0.8; cursor: default; }
-}
-
-.btnP { background: $action; color: $ink; &:hover:not(:disabled) { background: #ff4aab; } }
-.btnG { border-color: $border; background: $surface-dark; color: #c7c7cd; &:hover:not(:disabled) { background: $bg-hover; } }
-.btnT { background: none; color: $accent-text; height: auto; padding: 4px 2px; font-size: 12.5px; }
-.btnLg { height: 46px; padding: 0 20px; font-size: 14.5px; border-radius: 12px; }
-.btnSm { height: 30px; padding: 0 10px; font-size: 12px; border-radius: 8px; }
-.btnDanger { background: $danger; color: #fff; }
+// Button comes from the design system; only layout lives here.
 .wFull { width: 100%; }
 
-.iconB {
-  width: 32px;
-  height: 32px;
-  display: inline-grid;
-  place-items: center;
-  border-radius: 8px;
-  border: 1px solid $border-hairline;
-  background: $surface-dark;
-  color: $text-secondary;
-  flex: none;
-  cursor: pointer;
-
-  &:hover { color: $text-primary; background: $bg-hover; }
+// Dense rows keep the 32px icon button (the design-system icon size is 36px).
+.camActs, .stageHd, .wsActions, .dHead {
+  .iconB { width: 32px; height: 32px; }
 }
 
 .splitBtn {
   display: inline-flex;
 
-  > .btn:first-child { border-radius: 12px 0 0 12px; }
-  > .btn:last-child { border-radius: 0 12px 12px 0; border-left: 1px solid rgba(0, 0, 0, 0.25); padding: 0 12px; }
+  > :first-child { border-radius: $radius-btn 0 0 $radius-btn; }
+  > :last-child { border-radius: 0 $radius-btn $radius-btn 0; border-left: 1px solid rgba(0, 0, 0, 0.25); padding: 0 12px; }
 }
 
 // ── Empty state / quick create ────────────────────────────────────
@@ -654,22 +630,16 @@ $popover-bg: #141417;
 }
 
 .addBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: $mono;
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: $text-secondary;
-  padding: 6px 10px;
-  border: 1px dashed $border;
-  border-radius: 8px;
-  background: none;
   cursor: pointer;
 
-  &:hover:not(:disabled) { color: $text-primary; border-color: $text-muted; }
-  &:disabled { opacity: 0.5; cursor: default; }
+  &:hover:not(:disabled) {
+    border-color: $text-muted;
+  }
+}
+
+// The Button's border shorthand would reset the dashed style; button.addBtn (0,1,1) beats it.
+button.addBtn {
+  border-style: dashed;
 }
 
 // Name edited in place: looks like text until hovered/focused.
@@ -971,13 +941,13 @@ $popover-bg: #141417;
   color: $text-muted;
 }
 
-.dBack {
+.dHead .dBack {
   display: none;
 
   @media (max-width: $sm) { display: inline-grid; }
 }
 
-.dClose {
+.dHead .dClose {
   @media (max-width: $sm) { display: none; }
 }
 

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { SlidersHorizontal } from 'lucide-react';
-import { Skeleton, Tabs } from '@live-show/design-system';
+import { Button, Skeleton, Tabs } from '@live-show/design-system';
 import { useCameraIngestQuery } from '../queries/ingest.queries';
 import { useUpdateIngestProfileMutation } from '../mutations/camera.mutations';
 import type { IngestProfile } from '../types/stream.types';
@@ -56,7 +56,7 @@ export function IngestSetupPanel({ cameraId, feedId, profile }: Props) {
       <div className={styles.panel}>
         <p className={styles.error} role="alert">
           {t('loadError')}
-          <button type="button" className={styles.btnGhost} onClick={() => refetch()}>{t('retry')}</button>
+          <Button type="button" variant="outline" size="sm" className={styles.btnGhost} onClick={() => refetch()}>{t('retry')}</Button>
         </p>
       </div>
     );

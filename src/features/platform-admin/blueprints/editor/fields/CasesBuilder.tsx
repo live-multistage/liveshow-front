@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { X } from 'lucide-react';
 import type { BlueprintFieldType, BlueprintSwitchCase } from '@live-show/api-contracts';
-import { Input, cn } from '@live-show/design-system';
+import { Button, Input, cn } from '@live-show/design-system';
 import { ChoiceSelect } from '../../../mailing/components/BlockInspector';
 import { isCase } from '../expr-builders';
 import styles from '../Inspector.module.scss';
@@ -118,9 +118,9 @@ export function CasesBuilder({ id, label, value, maxCases, valueType, onChange }
                   value={port}
                   onChange={(e) => update(index, { port: e.target.value })}
                 />
-                <button type="button" className={styles.iconBtn} aria-label={t('editor.fields.removeRow')} onClick={() => remove(index)}>
+                <Button type="button" variant="ghost" size="icon" className={styles.removeBtn} aria-label={t('editor.fields.removeRow')} onClick={() => remove(index)}>
                   <X size={13} />
-                </button>
+                </Button>
               </div>
               {hasError && (
                 <p id={errorId} className={styles.stale}>

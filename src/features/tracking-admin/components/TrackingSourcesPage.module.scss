@@ -121,15 +121,6 @@ $warn-text: #e9d38a;
   color: var(--muted-foreground);
 }
 
-.rotateButton {
-  background: none;
-  border: none;
-  color: var(--muted-foreground);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-}
-
 .statusCell {
   display: flex;
   align-items: center;

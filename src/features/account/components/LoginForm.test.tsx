@@ -174,3 +174,18 @@ describe('LoginForm — unknown error', () => {
     expect(screen.queryByText('Unexpected end of JSON input')).not.toBeInTheDocument();
   });
 });
+
+describe('LoginForm — submit while pending', () => {
+  beforeEach(() => {
+    mockedResend.mockReturnValue({ mutate: vi.fn(), isPending: false, error: null } as never);
+  });
+
+  it('marks the submit button busy and disabled while the login request is pending', () => {
+    mockedLogin.mockReturnValue({ mutate: vi.fn(), isPending: true, error: null } as never);
+    render(<LoginForm />);
+
+    const submit = screen.getByRole('button', { name: 'submitting' });
+    expect(submit).toHaveAttribute('aria-busy', 'true');
+    expect(submit).toBeDisabled();
+  });
+});

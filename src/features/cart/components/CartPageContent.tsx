@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useState, useMemo, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { Button } from '@live-show/design-system';
 import { toast } from 'sonner';
 import { ArrowLeft, CreditCard, Lock, RotateCcw, ShoppingCart, Trash2, Undo2, Zap } from 'lucide-react';
 import { useNavigate } from '@/shared/hooks/use-navigate';
@@ -156,13 +157,15 @@ export function CartPageContent({ initialCart, couponsEnabled = true }: Props) {
             onKeyDown={(e) => e.key === 'Enter' && applyPromo()}
             disabled={isApplying}
           />
-          <button
-            className={styles.couponApply}
+          <Button
+            variant="outline"
+            size="lg"
             onClick={applyPromo}
+            loading={isApplying}
             disabled={isApplying || !promoCode.trim() || items.length === 0}
           >
-            {isApplying ? '...' : t('couponApply')}
-          </button>
+            {t('couponApply')}
+          </Button>
         </div>
         {promoState === 'error' && (
           <p className={styles.couponError} role="alert">
@@ -185,9 +188,11 @@ export function CartPageContent({ initialCart, couponsEnabled = true }: Props) {
               </span>
               <h2 className={styles.emptyTitle}>{t('empty')}</h2>
               <p className={styles.emptySubtitle}>{t('emptyHint')}</p>
-              <Link href="/events" className={styles.emptyCta}>
-                {t('emptyCta')}
-              </Link>
+              <Button asChild size="xl">
+                <Link href="/events">
+                  {t('emptyCta')}
+                </Link>
+              </Button>
             </div>
           </div>
         </div>
@@ -214,14 +219,15 @@ export function CartPageContent({ initialCart, couponsEnabled = true }: Props) {
                   <span>{t('barTotalLabel')}</span>
                   <strong>{formatPrice(total, currency)}</strong>
                 </div>
-                <button
+                <Button
+                  size="xl"
                   className={styles.checkoutBtn}
                   onClick={() => navigate.push('/checkout')}
                   disabled={items.length === 0}
                 >
                   <CreditCard size={17} aria-hidden />
                   {t('goToPayment')}
-                </button>
+                </Button>
               </div>
               <p className={styles.secure}>
                 <Lock size={13} aria-hidden />
@@ -325,14 +331,16 @@ function CartRow({
       </div>
       <div className={styles.rowAside}>
         <span className={styles.rowPrice}>{formatPrice(item.price, item.currency ?? 'BRL')}</span>
-        <button
+        <Button
+          size="icon"
+          variant="outline"
           className={styles.removeBtn}
           onClick={onRemove}
           disabled={isRemoving}
           aria-label={t('removeItem', { title: item.eventTitle })}
         >
           <Trash2 size={15} aria-hidden />
-        </button>
+        </Button>
       </div>
     </li>
   );

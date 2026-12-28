@@ -3,6 +3,7 @@
 import { isAxiosError } from 'axios';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
+import { Button } from '@live-show/design-system';
 import {
   useAdPartnershipQuery,
   useApplyForPartnershipMutation,
@@ -94,7 +95,7 @@ export function MonetizationCard({ organizationId, revenueShareEnabled = true }:
       {data.status !== 'APPROVED' && data.status !== 'APPLIED' && data.status !== 'SUSPENDED' && (
         revenueShareEnabled ? (
           <>
-            <button
+            <Button
               type="button"
               className={styles.apply}
               disabled={!canApply || apply.isPending}
@@ -103,7 +104,7 @@ export function MonetizationCard({ organizationId, revenueShareEnabled = true }:
               }
             >
               {t('apply')}
-            </button>
+            </Button>
             {!data.eligible && data.connectReady && <p className={styles.warning}>{t('applyHint')}</p>}
           </>
         ) : (

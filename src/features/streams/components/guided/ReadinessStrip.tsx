@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useState, type ReactNode } from 'react';
 import { AlertTriangle, Check, ChevronDown, ChevronRight, Play, Send } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { Button } from '@live-show/design-system';
 import type { StreamStatus } from '../../types/stream.types';
 import type { NextStep, Readiness, ReadinessStep, ReadinessStepKey } from '../../utils/readiness';
 import type { TreeCamera } from '../../queries/stream-tree.queries';
@@ -150,33 +151,34 @@ function NextButton({ next, full, camName, actions }: {
   actions: ReadinessActions;
 }) {
   const t = useTranslations('streamsGuided');
-  const size = full ? `${styles.btnLg} ${styles.wFull}` : '';
+  const size = full ? 'lg' : 'default';
+  const fullWidth = full ? styles.wFull : undefined;
   if (next.kind === 'waiting' || next.kind === 'waitingPartial') {
     return (
-      <button type="button" className={`${styles.btn} ${styles.btnG} ${size}`} disabled aria-live="polite">
+      <Button type="button" variant="outline" size={size} className={fullWidth} disabled aria-live="polite">
         <Spinner />
         {next.kind === 'waiting' ? t('nextWaiting') : t('nextWaitingPartial', { n: next.live, total: next.total })}
-      </button>
+      </Button>
     );
   }
   if (next.kind === 'prepare') {
     return (
-      <button type="button" className={`${styles.btn} ${styles.btnP} ${size}`} onClick={actions.prepare} disabled={actions.preparing} aria-busy={actions.preparing}>
-        {actions.preparing && <Spinner />} {t('nextPrepare')}
-      </button>
+      <Button type="button" size={size} className={fullWidth} onClick={actions.prepare} loading={actions.preparing}>
+        {t('nextPrepare')}
+      </Button>
     );
   }
   if (next.kind === 'configure') {
     return (
-      <button type="button" className={`${styles.btn} ${styles.btnP} ${size}`} onClick={() => actions.configure(next.camera.id)}>
+      <Button type="button" size={size} className={fullWidth} onClick={() => actions.configure(next.camera.id)}>
         <Send size={13} aria-hidden /> {t('nextConfigure', { camera: camName(next.camera) })}
-      </button>
+      </Button>
     );
   }
   return (
-    <button type="button" className={`${styles.btn} ${styles.btnP} ${size}`} onClick={actions.start} disabled={actions.starting} aria-busy={actions.starting}>
-      {actions.starting ? <Spinner /> : <Play size={13} aria-hidden />} {t('nextStart')}
-    </button>
+    <Button type="button" size={size} className={fullWidth} onClick={actions.start} loading={actions.starting}>
+      <Play size={13} aria-hidden /> {t('nextStart')}
+    </Button>
   );
 }
 
@@ -201,9 +203,9 @@ function StepPanel({ step, status, readiness, cameras, camName, summary, actions
         <span className={styles.note}>{t('createdText', { summary })}</span>
         {readiness.canUndo ? (
           <>
-            <button type="button" className={`${styles.btn} ${styles.btnG} ${styles.btnSm}`} onClick={actions.undo} disabled={actions.undoing} aria-busy={actions.undoing}>
-              {actions.undoing && <Spinner />} {t('undoCreation')}
-            </button>
+            <Button type="button" variant="outline" size="sm" onClick={actions.undo} loading={actions.undoing}>
+              {t('undoCreation')}
+            </Button>
             <span className={styles.note}>{t('undoCreationHint')}</span>
           </>
         ) : (
@@ -228,9 +230,9 @@ function StepPanel({ step, status, readiness, cameras, camName, summary, actions
               {c.ever ? (
                 <StatusPill kind="ok">{t('configured')}</StatusPill>
               ) : (
-                <button type="button" className={`${styles.btn} ${styles.btnG} ${styles.btnSm}`} onClick={() => actions.configure(c.camera.id)}>
+                <Button type="button" variant="outline" size="sm" onClick={() => actions.configure(c.camera.id)}>
                   <Send size={12} aria-hidden /> {t('configureSend')}
-                </button>
+                </Button>
               )}
             </li>
           ))}
@@ -244,9 +246,9 @@ function StepPanel({ step, status, readiness, cameras, camName, summary, actions
       <>
         <h4 className={styles.rdyPanelTitle}>{t('prepTitle')}</h4>
         <span className={styles.note}>{t('prepText')}</span>
-        <button type="button" className={`${styles.btn} ${styles.btnP} ${styles.btnSm}`} onClick={actions.prepare} disabled={actions.preparing} aria-busy={actions.preparing}>
-          {actions.preparing && <Spinner />} {t('nextPrepare')}
-        </button>
+        <Button type="button" size="sm" onClick={actions.prepare} loading={actions.preparing}>
+          {t('nextPrepare')}
+        </Button>
       </>
     ) : (
       <div className={`${styles.alert} ${styles.aOk}`}>

@@ -98,3 +98,19 @@ describe('ReportButton', () => {
     expect(localStorage.getItem('report:key')).toBeNull();
   });
 });
+
+describe('ReportButton icon-only trigger', () => {
+  it('is a named button that opens the report form', async () => {
+    const user = userEvent.setup();
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
+    render(
+      <QueryClientProvider client={queryClient}>
+        <ReportButton eventId="evt-1" className="iconBtnProbe" iconOnly />
+      </QueryClientProvider>,
+    );
+
+    await user.click(screen.getByRole('button', { name: 'trigger' }));
+
+    expect(screen.getByRole('combobox')).toBeInTheDocument();
+  });
+});

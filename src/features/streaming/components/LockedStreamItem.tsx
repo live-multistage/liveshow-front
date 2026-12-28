@@ -1,6 +1,7 @@
 'use client';
 
 import { Lock, Ticket } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { useTranslations } from 'next-intl';
 import { formatPrice } from '@/features/events/utils/event-formatters';
 import type { LockedStreamOffer } from '../types/live.types';
@@ -32,10 +33,10 @@ export function LockedStreamItem({ locked, siblings, status, pending, onUnlock }
         </span>
         <span className={styles.price}>{formatPrice(locked.offer.priceCents / 100, locked.offer.currency)}</span>
       </div>
-      <button type="button" className={styles.unlockBtn} disabled={pending} aria-busy={pending} onClick={() => onUnlock(locked)}>
+      <Button type="button" className={styles.unlockBtn} disabled={pending} aria-busy={pending} onClick={() => onUnlock(locked)}>
         <Ticket size={15} aria-hidden />
         {t('unlockFullEvent')}
-      </button>
+      </Button>
     </div>
   );
 }

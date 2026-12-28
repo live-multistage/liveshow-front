@@ -2,6 +2,7 @@
 
 import { watchPath } from '@/features/streaming/utils/watch-route';
 import Link from 'next/link';
+import { Button } from '@live-show/design-system';
 import { Maximize2, Volume2, VolumeX } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { LivePlaybackResponse } from '../types/live.types';
@@ -46,10 +47,12 @@ export function LivePreview({ eventId, title, playback }: Props) {
         >
           {globalMuted ? <VolumeX size={18} aria-hidden /> : <Volume2 size={18} aria-hidden />}
         </button>
-        <Link href={watchPath(eventId)} className={styles.openBtn}>
-          <Maximize2 size={15} aria-hidden />
-          {t('openPlayer')}
-        </Link>
+        <Button asChild variant="outline" className={styles.openBtn}>
+          <Link href={watchPath(eventId)}>
+            <Maximize2 size={15} aria-hidden />
+            {t('openPlayer')}
+          </Link>
+        </Button>
       </div>
     </div>
   );

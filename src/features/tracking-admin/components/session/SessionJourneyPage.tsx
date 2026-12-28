@@ -62,10 +62,10 @@ function JourneyBody({ journey }: { journey: SessionJourney }) {
     <>
       <div className={styles.idRow}>
         <span className={styles.sessionId} title={journey.sessionId}>{journey.sessionId}</span>
-        <button type="button" className={styles.copyBtn} onClick={copy}>
+        <Button type="button" variant="ghost" size="sm" onClick={copy}>
           <Copy size={12} />
           {copied ? t('journey.copied') : t('journey.copyId')}
-        </button>
+        </Button>
       </div>
 
       <div className={styles.metaBar}>

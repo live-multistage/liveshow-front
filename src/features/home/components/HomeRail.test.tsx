@@ -12,9 +12,9 @@ vi.mock('next/link', () => ({
     <a href={href} {...rest}>{children}</a>
   ),
 }));
-vi.mock('../../events/components/public/ShowCard', () => ({
-  ShowCard: ({ show, progress }: { show: { id: string; title: string }; progress?: unknown }) => (
-    <div data-testid="show-card" data-progress={progress ? JSON.stringify(progress) : ''}>{show.title}</div>
+vi.mock('../../events/components/public/EventTile', () => ({
+  EventTile: ({ show, progress }: { show: { id: string; title: string }; progress?: unknown }) => (
+    <div data-testid="event-tile" data-progress={progress ? JSON.stringify(progress) : ''}>{show.title}</div>
   ),
 }));
 vi.mock('@/features/channels/components/ChannelCard', () => ({
@@ -100,12 +100,12 @@ describe('HomeRailSection', () => {
     expect(container.querySelector('p')).not.toBeInTheDocument();
   });
 
-  it('renders one ShowCard per item for an events rail', () => {
+  it('renders one EventTile per item for an events rail', () => {
     render(<HomeRailSection rail={makeRail({ items: [makeItem({ id: 'a' }), makeItem({ id: 'b' }), makeItem({ id: 'c' })] })} />);
-    expect(screen.getAllByTestId('show-card')).toHaveLength(3);
+    expect(screen.getAllByTestId('event-tile')).toHaveLength(3);
   });
 
-  it('renders one ChannelCard per channel and zero ShowCards for a channels rail', () => {
+  it('renders one ChannelCard per channel and zero EventTiles for a channels rail', () => {
     render(
       <HomeRailSection
         rail={makeRail({
@@ -116,10 +116,10 @@ describe('HomeRailSection', () => {
       />,
     );
     expect(screen.getAllByTestId('channel-card')).toHaveLength(2);
-    expect(screen.queryAllByTestId('show-card')).toHaveLength(0);
+    expect(screen.queryAllByTestId('event-tile')).toHaveLength(0);
   });
 
-  it('passes progress through to ShowCard for personal:continue items', () => {
+  it('passes progress through to EventTile for personal:continue items', () => {
     const progress = { positionSeconds: 30, durationSeconds: 120 };
     render(
       <HomeRailSection
@@ -130,21 +130,28 @@ describe('HomeRailSection', () => {
         })}
       />,
     );
-    const card = screen.getByTestId('show-card');
+    const card = screen.getByTestId('event-tile');
     expect(card.dataset.progress).toBe(JSON.stringify(progress));
   });
 
-  it('renders the pulsing live dot only for the curated:live rail', () => {
-    render(<HomeRailSection rail={makeRail({ key: 'curated:live', dimension: 'curated' })} />);
-    const dot = screen.getByTestId('rail-live-dot');
-    // Beside the title, not on an eyebrow line above it.
-    expect(dot.closest('h2')).not.toBeNull();
-    expect(screen.queryByTestId('section-eyebrow')).not.toBeInTheDocument();
+  it('sizes the row to its events, between two and five columns', () => {
+    const items = (n: number) => Array.from({ length: n }, (_, i) => makeItem({ id: `e${i}` }));
+    const columns = (n: number) => {
+      const { container, unmount } = render(<HomeRailSection rail={makeRail({ items: items(n) })} />);
+      const value = container.querySelector('section')!.style.getPropertyValue('--rail-columns');
+      unmount();
+      return value;
+    };
+    expect([1, 3, 4, 9].map(columns)).toEqual(['2', '3', '4', '5']);
   });
 
-  it('does not render the live dot for a non-live rail', () => {
-    render(<HomeRailSection rail={makeRail({ key: 'category:music' })} />);
-    expect(screen.queryByTestId('rail-live-dot')).not.toBeInTheDocument();
+  it('offers no see-all link when the rail already shows everything it stands for', () => {
+    const { unmount } = render(<HomeRailSection rail={makeRail({ key: 'catalog:more' })} />);
+    expect(screen.queryByText('seeAll')).not.toBeInTheDocument();
+    unmount();
+
+    render(<HomeRailSection rail={makeRail({ key: 'curated:live' })} />);
+    expect(screen.queryByText('seeAll')).not.toBeInTheDocument();
   });
 
   it('renders the see-all link with rail.seeAllHref', () => {

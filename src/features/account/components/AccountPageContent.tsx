@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Ticket, ShoppingBag, Settings, LogOut, ChevronRight } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { useAuth } from '../hooks/use-auth';
 import styles from './AccountPageContent.module.scss';
 
@@ -57,10 +58,10 @@ export function AccountPageContent() {
           </div>
         </section>
 
-        <button className={styles.logout} onClick={logout}>
+        <Button variant="outline" className={styles.logout} onClick={logout}>
           <LogOut size={16} />
           {t('logout')}
-        </button>
+        </Button>
       </div>
     </div>
   );

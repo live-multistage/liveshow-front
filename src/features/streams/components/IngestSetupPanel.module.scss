@@ -73,15 +73,16 @@ $r-sm: map.get($radius, sm);
 .encoderRow { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
 .encoderField { display: flex; flex-direction: column; gap: 3px; flex: 0 1 240px; min-width: 0; }
 
-.btnPrimary, .btnGhost {
+// button.* (0,1,1) beats the Button variant; the pill radius and tones are the action's own.
+button.btnPrimary, button.btnGhost {
   display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 $md;
-  border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; border: 1px solid;
+  border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer; border: 1px solid;
   &:focus-visible { outline: 2px solid $action; outline-offset: 1px; }
   &:disabled { opacity: 0.5; cursor: not-allowed; }
 }
-.btnPrimary { background: $action; border-color: $action; color: $ink; }
-.btnGhost { background: transparent; border-color: $border-hairline; color: $text-secondary; &:hover { color: $text-primary; border-color: rgba($action, 0.4); } }
-.btnDone { background: rgba($success-light, 0.14); border-color: rgba($success-light, 0.4); color: $success-light; }
+button.btnPrimary { background: $action; border-color: $action; color: $ink; }
+button.btnGhost { background: transparent; border-color: $border-hairline; color: $text-secondary; &:hover { color: $text-primary; border-color: rgba($action, 0.4); } }
+button.btnDone { background: rgba($success-light, 0.14); border-color: rgba($success-light, 0.4); color: $success-light; }
 
 .details summary { cursor: pointer; font-size: 11px; color: $text-secondary; }
 .code {
@@ -125,10 +126,12 @@ $r-sm: map.get($radius, sm);
   padding-top: $md; border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 .meta { display: flex; gap: $md; flex-wrap: wrap; font-size: 11px; color: $text-secondary; }
-.regenBtn {
-  font-size: 11px; padding: map.get($space, xs) 10px; border-radius: $r-sm; cursor: pointer;
-  border: 1px solid rgba($danger, 0.3); background: $danger-bg; color: $error;
-  &:hover { background: rgba($danger, 0.2); }
+// Red is the only local style: size, radius and font come from the Button (outline, sm).
+// button.regenBtn (0,1,1) beats the variant's colour rules; the hover rule beats .outline:hover.
+button.regenBtn {
+  cursor: pointer;
+  border-color: rgba($danger, 0.3); background-color: $danger-bg; color: $error;
+  &:hover { background-color: rgba($danger, 0.2); }
 }
 .error { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0; font-size: 12px; color: $error; }
 

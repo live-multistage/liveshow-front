@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { Logo } from '@live-show/design-system';
+import { Button, Logo } from '@live-show/design-system';
 import styles from './EmailStatusCard.module.scss';
 
 export type EmailStatusVariant = 'loading' | 'success' | 'expired' | 'pending';
@@ -61,7 +61,17 @@ function StatusIcon({ variant }: { variant: EmailStatusVariant }) {
   );
 }
 
-function ActionButton({ action, className, withArrow }: { action: EmailStatusAction; className: string; withArrow?: boolean }) {
+function ActionButton({
+  action,
+  className,
+  buttonVariant = 'default',
+  withArrow,
+}: {
+  action: EmailStatusAction;
+  className: string;
+  buttonVariant?: 'default' | 'secondary';
+  withArrow?: boolean;
+}) {
   const content = (
     <>
       {action.label}
@@ -70,13 +80,17 @@ function ActionButton({ action, className, withArrow }: { action: EmailStatusAct
   );
 
   if ('href' in action) {
-    return <Link href={action.href} className={className}>{content}</Link>;
+    return (
+      <Button asChild size="xl" variant={buttonVariant} className={className}>
+        <Link href={action.href}>{content}</Link>
+      </Button>
+    );
   }
 
   return (
-    <button type="button" className={className} onClick={action.onClick} disabled={action.disabled}>
+    <Button type="button" size="xl" variant={buttonVariant} className={className} onClick={action.onClick} disabled={action.disabled}>
       {content}
-    </button>
+    </Button>
   );
 }
 
@@ -131,7 +145,7 @@ export function EmailStatusCard({
         {(primaryAction || secondaryAction) && (
           <div className={styles.actions}>
             {primaryAction && <ActionButton action={primaryAction} className={styles.primary} withArrow={variant !== 'loading'} />}
-            {secondaryAction && <ActionButton action={secondaryAction} className={styles.secondary} />}
+            {secondaryAction && <ActionButton action={secondaryAction} className={styles.secondary} buttonVariant="secondary" />}
           </div>
         )}
 

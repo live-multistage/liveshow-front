@@ -38,11 +38,8 @@ export const viewerTrackingService = {
   },
 
   async getViewers(eventId: string, streamId?: string | null): Promise<{ currentViewers: number; totalViews: number }> {
-    try {
-      const res = await httpClient.get(`/events/${eventId}/viewers${streamId ? `?streamId=${streamId}` : ''}`);
-      return res.data;
-    } catch {
-      return { currentViewers: 0, totalViews: 0 };
-    }
+    // Fails loudly: useViewerCount tells "nobody watching" from "not known".
+    const res = await httpClient.get(`/events/${eventId}/viewers${streamId ? `?streamId=${streamId}` : ''}`);
+    return res.data;
   },
 };

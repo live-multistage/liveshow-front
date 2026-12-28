@@ -241,16 +241,6 @@ $enum-purple: #b9a6ff;
 
 .editorEventName { font-size: 16px; font-weight: 700; margin-top: 4px; }
 
-.iconButton {
-  background: transparent;
-  border: none;
-  color: var(--muted-foreground);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .editorBody {
   flex: 1;
   min-height: 0;

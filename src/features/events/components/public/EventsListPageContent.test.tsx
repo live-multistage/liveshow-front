@@ -23,6 +23,9 @@ vi.mock('@/features/advertisements', () => ({
   AdBanner: () => null,
 }));
 
+vi.mock('./EventTile', () => ({
+  EventTile: ({ show }: { show: { id: string; title: string } }) => <div>{show.title}</div>,
+}));
 vi.mock('./ShowCard', () => ({
   ShowCard: ({ show }: { show: { id: string; title: string } }) => <div>{show.title}</div>,
 }));
@@ -153,6 +156,18 @@ describe('EventsListPageContent pagination', () => {
     render(<EventsListPageContent initialPage={initialPage} pageSize={24} />);
 
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+  });
+
+  it('clears the filters from the empty state through the router, without scrolling', () => {
+    const initialPage = makePage({ items: [], page: 1, total: 0 });
+    listEventsPageQueryMock.mockReturnValue({ data: initialPage, isError: false, refetch: vi.fn() });
+    push.mockClear();
+
+    render(<EventsListPageContent initialPage={initialPage} pageSize={24} />);
+    fireEvent.click(screen.getByRole('button', { name: 'clearFilters' }));
+
+    expect(push).toHaveBeenCalledTimes(1);
+    expect(push).toHaveBeenCalledWith(expect.stringMatching(/^\/events/), { scroll: false });
   });
 
   it('renders the last page content when a URL page beyond the clamped total is requested', () => {

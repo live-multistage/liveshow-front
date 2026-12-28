@@ -278,7 +278,7 @@
     background: none;
     color: $muted;
   }
-  border-radius: 5px;
+  border-radius: 999px;
   background: none;
   border: none;
   color: $muted;
@@ -294,10 +294,11 @@
   color: $text-primary;
 }
 
-.drawerClose {
+// button.cls (0,1,1) beats the Button ghost and size classes (0,1,0); the X keeps its 13px drawing.
+button.drawerClose {
   width: 1.5rem;
   height: 1.5rem;
-  border-radius: 5px;
+  border-radius: 999px;
   background: rgba(255, 255, 255, 0.05);
   border: none;
   color: $muted;
@@ -307,6 +308,7 @@
   cursor: pointer;
 
   &:hover { color: $text-primary; background-color: rgba(255, 255, 255, 0.12); }
+  svg { width: 13px; height: 13px; }
 }
 
 .stripAdd {

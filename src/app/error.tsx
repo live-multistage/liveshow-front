@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
+import { Button } from '@live-show/design-system';
 import { reportError } from '@/lib/error-reporting';
 import styles from './error.module.scss';
 
@@ -30,7 +31,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
         <h2 className={styles.title}>{t('title')}</h2>
         <p className={styles.message}>{error.message}</p>
         {displayId ? <p className={styles.requestId}>{t('requestId', { id: displayId })}</p> : null}
-        <button onClick={reset} className={styles.btn}>{t('retry')}</button>
+        <Button size="lg" onClick={reset}>{t('retry')}</Button>
       </div>
     </div>
   );

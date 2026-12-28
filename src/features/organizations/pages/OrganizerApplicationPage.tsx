@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { Button } from '@live-show/design-system';
 import {
   ArrowRight,
   Check,
@@ -106,10 +107,12 @@ export function OrganizerApplicationContent() {
             aprovação.
           </p>
           <div className={styles.gateActions}>
-            <Link href={REGISTER_HREF} className={styles.primaryLink}>
-              Criar conta e continuar
-              <ArrowRight size={16} />
-            </Link>
+            <Button asChild size="lg">
+              <Link href={REGISTER_HREF}>
+                Criar conta e continuar
+                <ArrowRight size={16} />
+              </Link>
+            </Button>
             <Link href={LOGIN_HREF} className={styles.secondaryLink}>
               Já tenho conta →
             </Link>
@@ -221,8 +224,9 @@ export function OrganizerApplicationContent() {
                   Preparar o encoder (OBS, vMix, SRT) →
                 </Link>
               </div>
-              <button
+              <Button
                 type="button"
+                variant="outline"
                 className={styles.resetButton}
                 onClick={() => {
                   setSubmitted(false);
@@ -234,7 +238,7 @@ export function OrganizerApplicationContent() {
                 }}
               >
                 Enviar outra candidatura
-              </button>
+              </Button>
             </div>
           ) : (
             <form className={styles.card} onSubmit={handleSubmit}>
@@ -337,10 +341,10 @@ export function OrganizerApplicationContent() {
               {mutation.error && <p className={styles.error}>{mutation.error.message}</p>}
 
               <div className={styles.submitArea}>
-                <button type="submit" className={styles.submit} disabled={!canSubmit}>
+                <Button type="submit" size="lg" className={styles.submit} disabled={!canSubmit}>
                   {canSubmit ? 'Enviar candidatura' : 'Preencha os campos obrigatórios'}
                   {canSubmit && <ArrowRight size={18} />}
-                </button>
+                </Button>
                 <div className={styles.trust}>
                   {TRUST_CHIPS.map((chip) => (
                     <span key={chip} className={styles.trustChip}>

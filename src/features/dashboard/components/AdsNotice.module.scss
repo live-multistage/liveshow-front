@@ -1,0 +1,23 @@
+@use '../../../styles/_variables' as *;
+
+.notice {
+  padding-top: 28px;
+  border-top: 1px solid $border;
+
+  h2 { margin: 0; font-size: 18px; font-weight: 800; color: $text-primary; }
+  p { max-width: 62ch; margin: 4px 0 0; font-size: 16px; line-height: 1.45; color: $text-secondary; }
+
+  details[open] summary { margin-bottom: 12px; }
+
+  summary {
+    width: fit-content;
+    padding: 11px 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: $text-primary;
+    cursor: pointer;
+
+    &:hover { text-decoration: underline; text-underline-offset: 4px; }
+    &:focus-visible { outline: 2px solid $action; outline-offset: 2px; }
+  }
+}

@@ -207,26 +207,15 @@ $mobile-max: 820px;
   color: $text-primary;
 }
 
-.removeBtn {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border: 1px solid rgba(255, 255, 255, .14);
-  border-radius: map-get($radius, md);
-  background: rgba(255, 255, 255, .03);
+// Hover turns the remove icon red. The descendant selector beats the outline
+// variant's own colours without !important.
+.rowAside .removeBtn {
   color: $text-muted;
-  cursor: pointer;
+  border-color: rgba(255, 255, 255, .14);
 
   &:hover:not(:disabled) {
     color: $error;
     border-color: rgba(248, 113, 113, .4);
-  }
-
-  &:disabled {
-    opacity: .5;
-    cursor: not-allowed;
   }
 }
 
@@ -281,22 +270,6 @@ $mobile-max: 820px;
   letter-spacing: .08em;
 }
 
-.couponApply {
-  height: 40px;
-  padding: 0 14px;
-  border: 1px solid rgba(255, 255, 255, .14);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, .06);
-  color: $text-primary;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-
-  &:disabled {
-    opacity: .5;
-    cursor: not-allowed;
-  }
-}
 
 .couponApplied {
   display: flex;
@@ -341,32 +314,7 @@ $mobile-max: 820px;
 }
 
 .checkoutBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
   width: 100%;
-  height: 56px;
-  border: 0;
-  border-radius: 16px;
-  background: $action;
-  color: $ink;
-  font-size: 16px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 10px 30px rgba(255, 46, 158, .25);
-
-  &:disabled {
-    background: #2a2a30;
-    color: $text-muted;
-    box-shadow: none;
-    cursor: not-allowed;
-  }
-
-  &:focus-visible {
-    outline: 2px solid $action;
-    outline-offset: 2px;
-  }
 }
 
 .secure {
@@ -436,8 +384,10 @@ $mobile-max: 820px;
   }
 
   .checkoutBtn {
-    height: 50px;
-    font-size: 15px;
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    padding-inline: 16px;
   }
 }
 
@@ -469,15 +419,3 @@ $mobile-max: 820px;
   color: $text-muted;
 }
 
-.emptyCta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 56px;
-  padding: 0 28px;
-  border-radius: 16px;
-  background: $action;
-  color: $ink;
-  font-weight: 800;
-  text-decoration: none;
-}

@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
+import { Button } from '@live-show/design-system';
 import { useTranslations } from 'next-intl';
 import { AlertTriangle, ArrowLeft, Check, Clock, Copy, RefreshCw } from 'lucide-react';
 import { useCountdown } from '../hooks/use-countdown';
@@ -38,10 +39,10 @@ export function PixPaymentPanel({ state, amountLabel, orderCode, orderExpiresAt,
       {state.kind === 'loading' && <PixLoading />}
       {state.kind === 'error' && (
         <PixMessage title={t('pix.errorTitle')} description={t('pix.errorDesc')} tone="error">
-          <button type="button" className={styles.primaryButton} onClick={onRetry}>
+          <Button type="button" size="xl" className={styles.primaryButton} onClick={onRetry}>
             <RefreshCw size={16} aria-hidden />
             {t('pix.retryButton')}
-          </button>
+          </Button>
         </PixMessage>
       )}
       {state.kind === 'unavailable' && <PixMessage title={state.message} tone="warning" />}
@@ -93,10 +94,12 @@ function PixReady({ action, orderExpiresAt }: { action: PixQrAction; orderExpire
         <h2 className={styles.expiredTitle}>{t('pix.expiredTitle')}</h2>
         <p className={styles.expiredDesc}>{t('pix.expiredDesc')}</p>
         {/* A new QR only comes from a new order: re-reading this one returns the same expired code. */}
-        <Link href="/checkout" className={styles.primaryButton}>
-          <RefreshCw size={16} aria-hidden />
-          {t('pix.regenerate')}
-        </Link>
+        <Button asChild size="xl" className={styles.primaryButton}>
+          <Link href="/checkout">
+            <RefreshCw size={16} aria-hidden />
+            {t('pix.regenerate')}
+          </Link>
+        </Button>
       </>
     );
   }
@@ -117,11 +120,16 @@ function PixReady({ action, orderExpiresAt }: { action: PixQrAction; orderExpire
         <img className={styles.qrImage} src={qrSrc(action)} alt={t('pix.qrAlt')} />
       </div>
 
-      <div aria-live="polite">
-        <button type="button" className={copied ? styles.copiedButton : styles.copyButton} onClick={copyCode}>
+      <div aria-live="polite" className={styles.copyArea}>
+        <Button
+          type="button"
+          size="xl"
+          className={copied ? `${styles.copyButton} ${styles.copiedButton}` : styles.copyButton}
+          onClick={copyCode}
+        >
           {copied ? <Check size={17} aria-hidden /> : <Copy size={17} aria-hidden />}
           {copied ? t('pix.copied') : t('pix.copyButton')}
-        </button>
+        </Button>
         {copyFailed && <p className={styles.copyError}>{t('pix.copyError')}</p>}
       </div>
 

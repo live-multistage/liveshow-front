@@ -151,9 +151,11 @@ function PagesTable({ pages }: { pages: PageSummary[] }) {
               </td>
               <td role="cell" className={styles.actions}>
                 {p.status === 'PUBLISHED' && (
-                  <a href={`/p/${p.slug}`} target="_blank" rel="noopener noreferrer" className={styles.iconBtn} aria-label={t('openPublic', { title: p.title })} onClick={(e) => e.stopPropagation()}>
-                    <ExternalLink size={15} />
-                  </a>
+                  <Button asChild variant="ghost" size="icon" className={styles.iconBtn}>
+                    <a href={`/p/${p.slug}`} target="_blank" rel="noopener noreferrer" aria-label={t('openPublic', { title: p.title })} onClick={(e) => e.stopPropagation()}>
+                      <ExternalLink size={15} />
+                    </a>
+                  </Button>
                 )}
               </td>
             </tr>

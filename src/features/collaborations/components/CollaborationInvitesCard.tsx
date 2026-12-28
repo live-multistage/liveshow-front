@@ -1,8 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Badge } from '@live-show/design-system';
-import { Button } from '@/shared/components/Button';
+import { Badge, Button } from '@live-show/design-system';
 import { useMyOrganizationsQuery } from '@/features/organizations/queries/get-my-organizations';
 import { canManageOrg } from '@/features/organizations/types/organization.types';
 import { useOrgCollaborationInvitesQuery } from '../queries/collaborations.queries';
@@ -42,7 +41,6 @@ export function CollaborationInvitesCard({ organizationId }: Props) {
               <div className={styles.actions}>
                 <Button
                   size="sm"
-                  variant="primary"
                   disabled={isPending}
                   onClick={() => mutate({ id: invite.id, action: 'accept' })}
                 >

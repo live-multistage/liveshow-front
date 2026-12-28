@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Pencil, Trash2, Plus } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { useEventMetadataQuery } from '../queries/use-event-metadata';
 import { useAddMetadataMutation } from '../mutations/add-metadata.mutation';
 import { useUpdateMetadataMutation } from '../mutations/update-metadata.mutation';
@@ -76,16 +77,17 @@ function AddForm({
       </div>
       {error && <p className={styles.error}>{error}</p>}
       <div className={styles.formActions}>
-        <button className={styles.btnCancel} onClick={onCancel} disabled={isPending}>
+        <Button variant="outline" size="sm" onClick={onCancel} disabled={isPending}>
           Cancelar
-        </button>
-        <button
-          className={styles.btnSave}
+        </Button>
+        <Button
+          size="sm"
+          loading={isPending}
           disabled={isPending || !form.key.trim() || !form.value.trim()}
           onClick={() => onSave(form)}
         >
           {isPending ? 'Salvando…' : 'Adicionar'}
-        </button>
+        </Button>
       </div>
     </div>
   );
@@ -144,16 +146,17 @@ function EditForm({
       </div>
       {error && <p className={styles.error}>{error}</p>}
       <div className={styles.formActions}>
-        <button className={styles.btnCancel} onClick={onCancel} disabled={isPending}>
+        <Button variant="outline" size="sm" onClick={onCancel} disabled={isPending}>
           Cancelar
-        </button>
-        <button
-          className={styles.btnSave}
+        </Button>
+        <Button
+          size="sm"
+          loading={isPending}
           disabled={isPending || !form.value.trim()}
           onClick={() => onSave(form)}
         >
           {isPending ? 'Salvando…' : 'Salvar'}
-        </button>
+        </Button>
       </div>
     </div>
   );
@@ -197,9 +200,9 @@ export function EventMetadataSection({ eventId, readOnly = false }: Props) {
       <div className={styles.header}>
         <h2 className={styles.title}>Metadados</h2>
         {!showAddForm && !readOnly && (
-          <button className={styles.btnAdd} onClick={() => setShowAddForm(true)}>
+          <Button variant="outline" size="sm" onClick={() => setShowAddForm(true)}>
             <Plus size={12} /> Adicionar
-          </button>
+          </Button>
         )}
       </div>
 
@@ -250,21 +253,25 @@ export function EventMetadataSection({ eventId, readOnly = false }: Props) {
                   <td className={styles.td}>
                     {!readOnly && (
                       <div className={styles.actions}>
-                        <button
+                        <Button
+                          variant="ghost"
+                          size="icon"
                           className={styles.iconBtn}
                           onClick={() => setEditingId(entry.id)}
                           title="Editar"
                         >
                           <Pencil size={13} />
-                        </button>
-                        <button
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
                           className={`${styles.iconBtn} ${styles.danger}`}
                           onClick={() => handleDelete(entry.id)}
                           disabled={deleteMutation.isPending}
                           title="Remover"
                         >
                           <Trash2 size={13} />
-                        </button>
+                        </Button>
                       </div>
                     )}
                   </td>

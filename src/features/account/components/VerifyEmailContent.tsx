@@ -132,7 +132,7 @@ function ResendConfirmationForm() {
         <p id="resend-email-error" className={styles.error} role="alert">{t('expired.invalidEmail')}</p>
       )}
 
-      <Button type="submit" className={styles.submit} disabled={resend.isPending || resent}>
+      <Button type="submit" size="xl" loading={resend.isPending} className={styles.submit} disabled={resend.isPending || resent}>
         {t('expired.submit')}
       </Button>
 

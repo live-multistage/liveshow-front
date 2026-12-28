@@ -1,18 +1,26 @@
-@use '../../../styles/_variables' as *;
-
-// Shared by the real rail card (HomeRail) and its skeleton (HomeRailsSkeleton):
+// Shared by the real rail tile (HomeRail) and its skeleton (HomeRailsSkeleton):
 // both must be the same width or the list jumps when a page resolves.
-// 6 cards visible at 1280px (the design's reference width) with 32px side
-// gutters and 16px gaps; the 189px ceiling holds on wider viewports, where the
-// full-bleed rail just fits more cards, and it shrinks proportionally below.
+$rail-gap: 20px;
+
+// The rail is the size container, so tiles measure the row itself instead of
+// the viewport (whose width includes the scrollbar).
+@mixin rail-container {
+  container-type: inline-size;
+  --carousel-gap: #{$rail-gap};
+}
+
+// --rail-columns tiles fill the row; further ones scroll. On phones the next
+// tile always peeks from the edge.
 @mixin rail-card-width {
-  width: clamp(150px, calc((min(100vw, 1280px) - 64px - 5 * 16px) / 6), 189px);
+  $columns: var(--rail-columns, 5);
+
+  width: calc((100cqi - #{$rail-gap} * (#{$columns} - 1)) / #{$columns});
 
   @media (max-width: 820px) {
-    width: calc((100vw - 48px - 2 * 12px) / 2.3);
+    width: 46cqi;
   }
 
-  @media (max-width: $sm) {
-    width: calc((100vw - 32px - 10px) / 1.6);
+  @media (max-width: 559px) {
+    width: 82cqi;
   }
 }

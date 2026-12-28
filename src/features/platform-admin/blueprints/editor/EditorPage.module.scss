@@ -28,8 +28,6 @@ $mono: var(--font-space-mono), 'Space Mono', monospace;
   background: $bg;
 }
 
-.back { display: flex; background: none; border: none; padding: 0; color: #8f8f97; cursor: pointer; &:hover { color: $text-primary; } }
-
 .titleBlock { min-width: 0; }
 .titleRow { display: flex; align-items: center; gap: 10px; }
 .title { margin: 0; font-size: 17px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

@@ -161,14 +161,15 @@ export function TrackingUserProfilePage({ userId, trackingEnabled }: Props) {
           {user.anonymousIds.map((id) => (
             <div key={id} className={styles.anonymousRow}>
               <span className={styles.anonymousId} title={id}>{id}</span>
-              <button
+              <Button
                 type="button"
-                className={styles.copyBtn}
+                variant="ghost"
+                size="icon"
                 aria-label={id}
                 onClick={() => copyToClipboard(id)}
               >
                 <Copy size={12} />
-              </button>
+              </Button>
               <Link href={`/dashboard/platform/tracking/debugger?anonymousId=${encodeURIComponent(id)}`} className={styles.link}>
                 {t('user.viewAsAnonymous')}
               </Link>

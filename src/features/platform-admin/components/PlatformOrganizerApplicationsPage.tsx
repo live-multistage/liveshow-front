@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Button } from '@live-show/design-system';
 import { useOrganizerApplicationsQuery } from '../queries/get-organizer-applications';
 import { useApproveOrganizerApplicationMutation } from '../mutations/approve-organizer-application.mutation';
 import { useRejectOrganizerApplicationMutation } from '../mutations/reject-organizer-application.mutation';
@@ -178,31 +179,38 @@ function ApplicationCard({ app }: { app: OrganizerApplicationAdmin }) {
                 onChange={(e) => setReason(e.target.value)}
                 aria-label="Motivo da recusa"
               />
-              <button
+              <Button
                 type="button"
-                className={`${styles.btn} ${styles.btnDanger}`}
+                variant="destructive"
                 disabled={busy || reason.trim().length === 0}
+                loading={reject.isPending}
                 onClick={() => reject.mutate({ id: app.id, reason: reason.trim() })}
               >
                 {reject.isPending ? '…' : 'Confirmar recusa'}
-              </button>
-              <button type="button" className={styles.btn} disabled={busy} onClick={() => setRejecting(false)}>
+              </Button>
+              <Button type="button" variant="outline" disabled={busy} onClick={() => setRejecting(false)}>
                 Cancelar
-              </button>
+              </Button>
             </>
           ) : (
             <>
-              <button
+              <Button
                 type="button"
-                className={`${styles.btn} ${styles.btnApprove}`}
                 disabled={busy}
+                loading={approve.isPending}
                 onClick={() => approve.mutate(app.id)}
               >
                 {approve.isPending ? '…' : 'Aprovar'}
-              </button>
-              <button type="button" className={`${styles.btn} ${styles.btnDanger}`} disabled={busy} onClick={() => setRejecting(true)}>
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                className={styles.btnDanger}
+                disabled={busy}
+                onClick={() => setRejecting(true)}
+              >
                 Recusar
-              </button>
+              </Button>
             </>
           )}
         </div>

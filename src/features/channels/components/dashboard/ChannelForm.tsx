@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Clock, Info, Lock, Pencil, Upload } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import {
   useUpdateChannelMutation,
   useUploadChannelCoverMutation,
@@ -206,15 +207,16 @@ export function ChannelForm({ initial, onDone, onCancel }: Props) {
               )}
             </span>
             <div className={styles.dropzoneText}>
-              <button
+              <Button
                 type="button"
-                className={styles.coverButton}
+                variant="outline"
+                size="sm"
                 onClick={() => fileRef.current?.click()}
                 disabled={uploadCover.isPending}
               >
                 <Upload size={14} strokeWidth={2} aria-hidden="true" />
                 {tEdit('coverChange')}
-              </button>
+              </Button>
               <span className={styles.hint}>{t('dashboard.coverHint')}</span>
             </div>
             <input
@@ -316,12 +318,12 @@ export function ChannelForm({ initial, onDone, onCancel }: Props) {
 
       <footer className={styles.footer}>
         <span className={`${styles.status} ${status.tone}`}>{tEdit(`status.${status.key}`)}</span>
-        <button type="button" className={styles.cancel} onClick={onCancel}>
+        <Button type="button" variant="outline" onClick={onCancel}>
           {t('dashboard.cancel')}
-        </button>
-        <button type="submit" className={styles.save} disabled={!canSubmit || update.isPending}>
+        </Button>
+        <Button type="submit" disabled={!canSubmit || update.isPending} loading={update.isPending}>
           {t('dashboard.save')}
-        </button>
+        </Button>
       </footer>
     </form>
   );

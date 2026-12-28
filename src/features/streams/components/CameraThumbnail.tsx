@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { Image as ImageIcon, X } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { useUploadCameraThumbnailMutation, useClearCameraThumbnailMutation } from '../mutations/camera.mutations';
 import ingestStyles from './IngestCredentials.module.scss';
 import styles from './CameraThumbnail.module.scss';
@@ -50,14 +51,17 @@ export function CameraThumbnail({ cameraId, feedId, thumbnailUrl }: Props) {
               {upload.isPending ? 'Enviando...' : 'Clique para enviar (máx 5MB)'}
             </span>
             {thumbnailUrl && (
-              <button
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
                 className={ingestStyles.iconBtn}
                 title="Remover thumbnail"
                 disabled={clear.isPending}
                 onClick={(e) => { e.stopPropagation(); clear.mutate(); }}
               >
                 <X size={13} />
-              </button>
+              </Button>
             )}
           </div>
           <span className={ingestStyles.muted}>

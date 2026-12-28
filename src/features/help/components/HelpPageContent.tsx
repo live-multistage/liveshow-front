@@ -3,7 +3,7 @@
 import { useId, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Search } from 'lucide-react';
-import { Chip } from '@live-show/design-system';
+import { Button, Chip } from '@live-show/design-system';
 import { FAQS, FAQ_FILTERS } from '../data/faqs';
 import { filterFaqs, type SearchableFaq } from '../utils/filter-faqs';
 import type { FaqFilter } from '../types/faq.types';
@@ -109,9 +109,9 @@ export function HelpPageContent() {
           <h2 className={styles.ctaTitle}>{t('ctaTitle')}</h2>
           <p className={styles.ctaSubtitle}>{t('ctaSubtitle')}</p>
         </div>
-        <a href={`mailto:${SUPPORT_EMAIL}`} className={styles.ctaAction}>
-          {t('ctaAction')}
-        </a>
+        <Button asChild size="xl">
+          <a href={`mailto:${SUPPORT_EMAIL}`}>{t('ctaAction')}</a>
+        </Button>
       </section>
     </main>
   );

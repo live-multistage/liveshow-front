@@ -41,9 +41,9 @@ const update = vi.fn();
 const unpublish = vi.fn();
 const onClose = vi.fn();
 
-function setup(overrides: Partial<PageDetail> = {}) {
+function setup(overrides: Partial<PageDetail> = {}, savePending = false) {
   const idle = { isPending: false };
-  vi.mocked(mutations.useUpdatePageSettingsMutation).mockReturnValue({ ...idle, mutateAsync: update } as never);
+  vi.mocked(mutations.useUpdatePageSettingsMutation).mockReturnValue({ isPending: savePending, mutateAsync: update } as never);
   vi.mocked(mutations.useUnpublishPageMutation).mockReturnValue({ ...idle, mutateAsync: unpublish } as never);
   vi.mocked(mutations.useArchivePageMutation).mockReturnValue({ ...idle, mutateAsync: vi.fn() } as never);
   vi.mocked(mutations.useUnarchivePageMutation).mockReturnValue({ ...idle, mutateAsync: vi.fn() } as never);
@@ -55,6 +55,13 @@ const save = () => screen.getByRole('button', { name: 'Salvar configurações' }
 beforeEach(() => { vi.clearAllMocks(); });
 
 describe('PageSettingsDrawer', () => {
+  it('marks the save button busy and disabled while saving', () => {
+    setup({}, true);
+    const button = screen.getByRole('button', { name: /Salvando/ });
+    expect(button).toHaveAttribute('aria-busy', 'true');
+    expect(button).toBeDisabled();
+  });
+
   it('sends only the changed fields', async () => {
     update.mockResolvedValue({});
     const user = setup();

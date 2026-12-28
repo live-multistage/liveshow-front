@@ -78,16 +78,17 @@ function DeliveriesLog({ destination }: { destination: TrackingDestination }) {
         ))}
       </div>
       <div className={styles.loadMoreRow}>
-        <button
+        <Button
           type="button"
-          className={styles.loadMoreLink}
+          variant="outline"
+          size="sm"
           onClick={() => {
             setLimit((l) => l + 50);
             refetch();
           }}
         >
           {t('loadMore')}
-        </button>
+        </Button>
       </div>
     </div>
   );

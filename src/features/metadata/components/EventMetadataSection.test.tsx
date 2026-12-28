@@ -1,4 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+
+const mocks = vi.hoisted(() => ({ updatePending: false }));
 
 vi.mock('../queries/use-event-metadata', () => ({
   useEventMetadataQuery: vi.fn(),
@@ -8,13 +10,13 @@ vi.mock('../mutations/add-metadata.mutation', () => ({
   useAddMetadataMutation: vi.fn(() => ({ isPending: false, error: null, mutate: vi.fn() })),
 }));
 vi.mock('../mutations/update-metadata.mutation', () => ({
-  useUpdateMetadataMutation: vi.fn(() => ({ isPending: false, error: null, mutate: vi.fn() })),
+  useUpdateMetadataMutation: vi.fn(() => ({ isPending: mocks.updatePending, error: null, mutate: vi.fn() })),
 }));
 vi.mock('../mutations/delete-metadata.mutation', () => ({
   useDeleteMetadataMutation: vi.fn(() => ({ isPending: false, mutate: vi.fn() })),
 }));
 
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { EventMetadataSection } from './EventMetadataSection';
 import { useEventMetadataQuery } from '../queries/use-event-metadata';
 import type { MetadataResponse } from '../types/metadata.types';
@@ -57,5 +59,29 @@ describe('EventMetadataSection readOnly', () => {
     expect(screen.queryByTitle('Remover')).not.toBeInTheDocument();
     expect(screen.getByText('ticket_limit')).toBeInTheDocument();
     expect(screen.getByText('500')).toBeInTheDocument();
+  });
+});
+
+describe('EventMetadataSection save feedback', () => {
+  beforeEach(() => {
+    vi.mocked(useEventMetadataQuery).mockReturnValue({
+      data: [makeEntry()],
+      isLoading: false,
+    } as unknown as ReturnType<typeof useEventMetadataQuery>);
+  });
+
+  afterEach(() => {
+    mocks.updatePending = false;
+  });
+
+  it('marks the save button busy while an edit is saving', () => {
+    mocks.updatePending = true;
+    render(<EventMetadataSection eventId="evt-1" />);
+
+    fireEvent.click(screen.getByTitle('Editar'));
+
+    const save = screen.getByRole('button', { name: 'Salvando…' });
+    expect(save).toHaveAttribute('aria-busy', 'true');
+    expect(save).toBeDisabled();
   });
 });

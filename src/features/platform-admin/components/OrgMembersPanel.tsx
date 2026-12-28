@@ -3,12 +3,7 @@
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { UserPlus, ChevronDown, Check } from 'lucide-react';
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-} from '@live-show/design-system';
+import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@live-show/design-system';
 import { RolePill, ROLE_COLORS } from './RolePill';
 import { AddOrgMemberDialog } from './AddOrgMemberDialog';
 import { useOrganizationMembersQuery } from '../queries/get-organization-members';
@@ -39,9 +34,9 @@ export function OrgMembersPanel({ organizationId }: { organizationId: string }) 
   return (
     <div className={styles.panel}>
       <div className={styles.toolbar}>
-        <button className={styles.addButton} onClick={() => setAddOpen(true)}>
+        <Button onClick={() => setAddOpen(true)}>
           <UserPlus size={15} /> Adicionar membro
-        </button>
+        </Button>
       </div>
 
       {isLoading && <div className={styles.empty}>Carregando membros...</div>}

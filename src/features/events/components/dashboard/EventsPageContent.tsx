@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import Link from 'next/link';
+import { Button } from '@live-show/design-system';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Plus, CalendarDays, Radio, CheckCircle2, Clock } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -58,10 +59,12 @@ export function EventsPageContent() {
           <h1 className={styles.heading}>{t('heading')}</h1>
           <p className={styles.subheading}>{t('subheading')}</p>
         </div>
-        <Link href="/dashboard/events/new" className={styles.createBtn}>
-          <Plus size={16} />
-          {t('createBtn')}
-        </Link>
+        <Button asChild size="lg">
+          <Link href="/dashboard/events/new">
+            <Plus size={16} />
+            {t('createBtn')}
+          </Link>
+        </Button>
       </div>
 
       <EventStats counts={counts} />
@@ -89,9 +92,11 @@ export function EventsPageContent() {
         <div className={styles.empty}>
           <CalendarDays size={40} className={styles.emptyIcon} />
           <p>{t('empty')}</p>
-          <Link href="/dashboard/events/new" className={styles.createBtn}>
-            <Plus size={14} /> {t('createFirst')}
-          </Link>
+          <Button asChild>
+            <Link href="/dashboard/events/new">
+              <Plus size={14} /> {t('createFirst')}
+            </Link>
+          </Button>
         </div>
       )}
 
@@ -99,9 +104,11 @@ export function EventsPageContent() {
         <div className={styles.empty}>
           <CalendarDays size={40} className={styles.emptyIcon} />
           <p>{t('emptyFilter')}</p>
-          <Link href={hrefForMyEvents({ page: 1 })} className={styles.filterBtn}>
-            {t('showAll')}
-          </Link>
+          <Button asChild variant="outline">
+            <Link href={hrefForMyEvents({ page: 1 })}>
+              {t('showAll')}
+            </Link>
+          </Button>
         </div>
       )}
 

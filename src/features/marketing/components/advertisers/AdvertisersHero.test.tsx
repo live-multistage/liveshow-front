@@ -45,6 +45,14 @@ describe('AdvertisersHero', () => {
     expect(screen.getByRole('link', { name: /cta/ })).toHaveAttribute('href', ADS_SIGNUP_URL);
   });
 
+  it('keeps the tracking attributes on the primary CTA link', () => {
+    mockMatchMedia();
+    render(<AdvertisersHero />);
+    const link = screen.getByRole('link', { name: /cta/ });
+    expect(link).toHaveAttribute('data-track', 'advertiser_cta_clicked');
+    expect(link).toHaveAttribute('data-track-props', '{"placement":"hero_signup"}');
+  });
+
   it('anchors the secondary CTA to #posicoes', () => {
     mockMatchMedia();
     render(<AdvertisersHero />);

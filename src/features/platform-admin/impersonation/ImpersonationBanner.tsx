@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Eye, X } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { platformAdminService } from '../services/platform-admin.service';
 import { useImpersonationStore } from './impersonation.store';
 import { useAuth } from '@/features/account/hooks/use-auth';
@@ -57,10 +58,10 @@ export function ImpersonationBanner() {
         <b>{target.displayName}</b> ({target.email}). Escrita bloqueada.
       </span>
       <span className={styles.roPill}>READ-ONLY</span>
-      <button type="button" className={styles.endBtn} onClick={() => void end()} disabled={ending}>
+      <Button type="button" variant="outline" size="sm" className={styles.endBtn} onClick={() => void end()} disabled={ending}>
         <X size={13} />
         {ending ? 'Encerrando…' : 'Encerrar'}
-      </button>
+      </Button>
     </div>
   );
 }

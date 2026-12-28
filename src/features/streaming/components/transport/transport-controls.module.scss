@@ -234,7 +234,9 @@
   color: $text-muted;
 }
 
-.panelScrim, .panelHandle, .panelClose { display: none; }
+.panelScrim, .panelHandle { display: none; }
+// button.cls (0,1,1) beats the Button display and size classes (0,1,0).
+button.panelClose { display: none; }
 
 .panelHeader {
   display: flex;
@@ -266,14 +268,14 @@
   .panelHeader { padding: 0 4px 8px; }
   .panelHeader .panelEyebrow { padding: 0; }
 
-  .panelClose {
+  button.panelClose {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 44px;
     height: 44px;
     border: 0;
-    border-radius: 50%;
+    border-radius: 999px;
     background: transparent;
     color: $text-muted;
     cursor: pointer;

@@ -1,0 +1,85 @@
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+
+  @media (max-width: 820px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.kpi {
+  background: #101013;
+  border: 1px solid rgba(255, 255, 255, .07);
+  border-radius: 16px;
+  padding: 18px;
+  min-width: 0;
+}
+
+.kpiLabel {
+  display: block;
+  font-family: var(--font-space-mono), 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #8f8f97;
+  margin-bottom: 10px;
+}
+
+.kpiValue {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: #f4f4f5;
+}
+
+.kpiOk .kpiValue { color: #4ade80; }
+.kpiBad .kpiValue { color: #f87171; }
+
+.alert {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(248, 113, 113, .10);
+  border: 1px solid rgba(248, 113, 113, .35);
+  color: #fecaca;
+  font-size: 14px;
+  line-height: 1.45;
+
+  svg { color: #f87171; margin-top: 2px; }
+}
+
+.alertText {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.sectionTitle {
+  font-family: var(--font-space-mono), 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #8f8f97;
+  margin: 0 0 12px;
+}
+
+.meter {
+  position: relative;
+  height: 6px;
+  width: 160px;
+  max-width: 100%;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  overflow: hidden;
+}
+
+.meterFill {
+  display: block;
+  height: 100%;
+  background: #ff2e9e;
+}

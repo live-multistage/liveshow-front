@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { X, User, ArrowLeft, ExternalLink, Loader2 } from 'lucide-react';
+import { X, User, ArrowLeft, ExternalLink } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { toast } from 'sonner';
 import type { ExternalArtistCandidate } from '@live-show/api-contracts';
 import { useExternalArtistSearch } from '../hooks/use-artists';
@@ -89,9 +90,9 @@ export function ExternalArtistSearchModal({ eventId, initialQuery, open, onClose
             <span className={styles.title}>Buscar artista</span>
             <span className={styles.badge}>FONTES EXTERNAS</span>
           </div>
-          <button className={styles.closeBtn} onClick={handleClose} type="button" aria-label="Fechar">
+          <Button variant="ghost" size="icon" onClick={handleClose} type="button" aria-label="Fechar">
             <X size={16} />
-          </button>
+          </Button>
         </div>
 
         {selected ? (
@@ -190,14 +191,16 @@ function SearchPhase({
                   </span>
                 )}
                 <span className={styles.localName}>{artist.name}</span>
-                <button
+                <Button
                   type="button"
+                  variant="outline"
+                  size="sm"
                   className={styles.useLocalBtn}
                   onClick={() => onUseLocal(artist)}
                   disabled={isInviting}
                 >
                   Usar este
-                </button>
+                </Button>
               </div>
             ))}
           </div>
@@ -278,9 +281,9 @@ function CandidateCard({ candidate, onAdd }: { candidate: ExternalArtistCandidat
         ) : (
           <span />
         )}
-        <button type="button" className={styles.addBtn} onClick={onAdd}>
+        <Button type="button" size="sm" onClick={onAdd}>
           Adicionar
-        </button>
+        </Button>
       </div>
     </div>
   );
@@ -371,15 +374,9 @@ function ConfirmPhase({
       </div>
 
       <div className={styles.footer}>
-        <button type="button" className={styles.confirmBtn} onClick={onConfirm} disabled={isPending}>
-          {isPending ? (
-            <>
-              <Loader2 size={14} className={styles.spin} /> Criando…
-            </>
-          ) : (
-            'Criar e convidar'
-          )}
-        </button>
+        <Button type="button" loading={isPending} onClick={onConfirm} disabled={isPending}>
+          {isPending ? 'Criando…' : 'Criar e convidar'}
+        </Button>
       </div>
     </>
   );

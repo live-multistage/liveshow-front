@@ -252,13 +252,14 @@ export function TrackingDebuggerPage({ trackingEnabled }: Props) {
                   <div>
                     <div className={styles.inspectorRow}>
                       <span className={styles.sectionLabel}>{t('debugger.inspector.messageTitle')}</span>
-                      <button
+                      <Button
                         type="button"
-                        className={styles.copyBtn}
+                        variant="ghost"
+                        size="sm"
                         onClick={() => { void navigator.clipboard?.writeText(JSON.stringify(selected.message, null, 2)); }}
                       >
                         {t('debugger.inspector.copyJson')}
-                      </button>
+                      </Button>
                     </div>
                     <pre className={styles.rawBlock}>{JSON.stringify(selected.message, null, 2)}</pre>
                   </div>

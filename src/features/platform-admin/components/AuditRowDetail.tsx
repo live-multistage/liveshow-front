@@ -4,6 +4,7 @@ import { useState } from 'react';
 import type { AuditLogEntry } from '../types/platform-admin.types';
 import { auditChanges, auditFieldLabel } from '../utils/audit-format';
 import styles from './PlatformAuditPage.module.scss';
+import { Button } from '@live-show/design-system';
 
 function CopyableRequestId({ requestId }: { requestId: string }) {
   const [copied, setCopied] = useState(false);
@@ -21,9 +22,9 @@ function CopyableRequestId({ requestId }: { requestId: string }) {
   return (
     <span className={styles.copyRow}>
       <code className={styles.code}>{requestId}</code>
-      <button type="button" className={styles.copyBtn} onClick={copy}>
+      <Button type="button" variant="ghost" size="sm" onClick={copy}>
         Copiar requestId
-      </button>
+      </Button>
       {copied && <span role="status" className={styles.copied}>Copiado</span>}
     </span>
   );

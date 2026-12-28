@@ -181,44 +181,7 @@
 
 .btnWatch {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: #ff2e9e;
-  color: #0a0a0b;
-  font-weight: 700;
-  font-size: 14px;
-  border: none;
-  padding: 13px 18px;
-  border-radius: 11px;
-  cursor: pointer;
   text-decoration: none;
-  transition: filter 0.15s;
-  white-space: nowrap;
 
   &:hover:not(:disabled) { filter: brightness(1.08); }
-  &:disabled { opacity: 0.4; cursor: not-allowed; }
-}
-
-.btnDetails {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: transparent;
-  color: #e7e7ea;
-  font-weight: 600;
-  font-size: 13.5px;
-  border: 1px solid rgba(255, 255, 255, .16);
-  padding: 11px 18px;
-  border-radius: 11px;
-  cursor: pointer;
-  text-decoration: none;
-  transition: border-color 0.15s, color 0.15s;
-  white-space: nowrap;
-
-  &:hover {
-    border-color: rgba(255, 46, 158, .45);
-    color: #fff;
-  }
 }

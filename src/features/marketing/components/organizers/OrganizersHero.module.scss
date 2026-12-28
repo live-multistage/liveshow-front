@@ -120,7 +120,8 @@
   display: flex;
   gap: 14px;
   justify-content: center;
-  align-items: center;
+  // The primary has a hint below it: align the buttons, not the groups.
+  align-items: flex-start;
   flex-wrap: wrap;
 }
 
@@ -135,18 +136,4 @@
   margin: 0;
   font-size: 13px;
   color: $text-secondary;
-}
-
-.secondaryLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: $text-primary;
-  font-weight: 600;
-  font-size: 15px;
-  padding: 15px 18px;
-
-  &:hover {
-    color: $text-primary;
-  }
 }

@@ -187,52 +187,6 @@
 
 // ── Ações ───────────────────────────────────────────────────────────
 
-.ghostAction {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.05);
-  color: #b9b9c0;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-
-  &:hover {
-    color: $text-primary;
-  }
-
-  &:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-  }
-}
-
-.primaryAction {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 20px;
-  border: 0;
-  border-radius: 999px;
-  background: $action;
-  color: $bg;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-
-  &:disabled {
-    background: rgba(255, 255, 255, 0.08);
-    color: $text-muted;
-    cursor: not-allowed;
-  }
-}
-
 .dangerLink {
   align-self: flex-start;
   padding: 0;
@@ -553,26 +507,6 @@
   gap: 4px;
 }
 
-.weekNavButton,
-.weekNavLabel {
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.04);
-  color: $text-secondary;
-  font-family: $mono;
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
-  border-radius: 8px;
-  padding: 6px 10px;
-  display: inline-flex;
-  align-items: center;
-
-  &:hover {
-    color: $text-primary;
-  }
-}
-
 .gridScroll {
   overflow-x: auto;
 }
@@ -681,15 +615,21 @@
   text-overflow: ellipsis;
 }
 
-.blockDelete {
+button.blockDelete {
   flex: 0 0 auto;
+  width: auto;
+  height: auto;
   padding: 5px 5px 0 0;
+  border-radius: 999px;
   border: 0;
   background: none;
   color: rgba(255, 255, 255, 0.4);
   cursor: pointer;
 
+  svg { width: 12px; height: 12px; }
+
   &:hover {
+    background: none;
     color: $error;
   }
 }
@@ -828,23 +768,6 @@
   font-size: 11px;
   color: $text-primary;
   text-align: right;
-}
-
-.railAction {
-  padding: 9px 14px;
-  border-radius: 999px;
-  border: 1px solid $accent-tint-border;
-  background: $accent-tint;
-  color: $accent-bright;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
 }
 
 .cameraList {

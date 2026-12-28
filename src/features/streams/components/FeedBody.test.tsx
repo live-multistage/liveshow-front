@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import type { CameraResponse, FeedResponse, TranscodeJobResponse } from '../types/stream.types';
 
 vi.mock('next-intl', () => {
@@ -26,7 +26,8 @@ vi.mock('@/features/events/queries/get-accessibility', () => ({
 vi.mock('./IngestCredentials', () => ({ IngestCredentials: () => <button>Credenciais OBS</button> }));
 vi.mock('./IngestSetupPanel', () => ({ CameraIngestSetup: ({ profile }: { profile: string }) => <button>Configurar envio {profile}</button> }));
 vi.mock('./CameraThumbnail', () => ({ CameraThumbnail: () => null }));
-vi.mock('./HlsPreview', () => ({ HlsPreview: () => null }));
+const hlsPreview = vi.hoisted(() => vi.fn());
+vi.mock('./HlsPreview', () => ({ HlsPreview: (props: unknown) => { hlsPreview(props); return null; } }));
 
 import { FeedBody } from './FeedBody';
 import { EdgeLadderFlagProvider } from '../context/EdgeLadderFlagContext';
@@ -57,5 +58,16 @@ describe('FeedBody camera row', () => {
     expect(screen.queryByText('Credenciais OBS')).toBeNull();
     expect(document.body.textContent).toContain('modeRejected');
     expect(document.body.textContent).toContain('ruleKeyframes');
+  });
+});
+
+describe('FeedBody preview button', () => {
+  it('is a named button that opens the preview of the running package', () => {
+    job = rejectedJob;
+    render(<FeedBody feed={feed} streamStatus="LIVE" eventId={null} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Pré-visualizar' }));
+
+    expect(hlsPreview).toHaveBeenLastCalledWith(expect.objectContaining({ packageId: 'p' }));
   });
 });

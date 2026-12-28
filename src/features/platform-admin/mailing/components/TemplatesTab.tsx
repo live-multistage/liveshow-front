@@ -75,12 +75,15 @@ export function TemplatesTab() {
                   </td>
                   <td>
                     <div className={tableStyles.actions}>
-                      <Link className={tableStyles.actionBtn} href={`/dashboard/platform/mailing/templates/${template.id}`}>
-                        {t('templates.edit')}
-                      </Link>
-                      <button
+                      <Button asChild variant="outline" size="sm">
+                        <Link href={`/dashboard/platform/mailing/templates/${template.id}`}>
+                          {t('templates.edit')}
+                        </Link>
+                      </Button>
+                      <Button
                         type="button"
-                        className={tableStyles.actionBtn}
+                        variant="outline"
+                        size="sm"
                         disabled={duplicate.isPending}
                         onClick={() => duplicate.mutate(template.id, {
                           onSuccess: () => setActionError(false),
@@ -88,14 +91,16 @@ export function TemplatesTab() {
                         })}
                       >
                         {t('templates.duplicate')}
-                      </button>
-                      <button
+                      </Button>
+                      <Button
                         type="button"
-                        className={`${tableStyles.actionBtn} ${tableStyles.actionDanger}`}
+                        variant="outline"
+                        size="sm"
+                        className={tableStyles.actionDanger}
                         onClick={() => openArchiveDialog({ id: template.id, name: template.name })}
                       >
                         {t('templates.archive')}
-                      </button>
+                      </Button>
                     </div>
                   </td>
                 </tr>

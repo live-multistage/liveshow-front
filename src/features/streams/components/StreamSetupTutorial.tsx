@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { X, Radio, Layers, Rss, Camera, Plug, ChevronRight, ArrowLeft } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { useCreateStreamMutation } from '../mutations/stream.mutations';
 import { useCreateStageMutation } from '../mutations/stage.mutations';
 import { useCreateFeedMutation } from '../mutations/feed.mutations';
@@ -263,15 +264,15 @@ export function StreamSetupTutorial({ eventId, onClose, onComplete }: Props) {
         <div className={styles.modalHeader}>
           <div className={styles.headerLeft}>
             {stepIndex > 0 && (
-              <button className={styles.backBtn} onClick={handleBack} disabled={isPending}>
+              <Button variant="ghost" size="icon" className={styles.backBtn} onClick={handleBack} aria-label="Voltar" disabled={isPending}>
                 <ArrowLeft size={14} />
-              </button>
+              </Button>
             )}
             <span className={styles.headerLabel}>TUTORIAL DE STREAM</span>
           </div>
-          <button className={styles.closeBtn} onClick={onClose}>
+          <Button variant="ghost" size="icon" className={styles.closeBtn} onClick={onClose} aria-label="Fechar">
             <X size={16} />
-          </button>
+          </Button>
         </div>
 
         {/* Progress (skip welcome step 0) */}
@@ -370,17 +371,18 @@ export function StreamSetupTutorial({ eventId, onClose, onComplete }: Props) {
 
         {/* Footer */}
         <div className={styles.footer}>
-          <button
+          <Button
+            size="lg"
             className={styles.btnNext}
             onClick={handleNext}
             disabled={!canProceed || isPending}
           >
             {nextLabel}
-          </button>
+          </Button>
           {stepIndex === 0 && (
-            <button className={styles.btnSkip} onClick={onClose}>
+            <Button variant="ghost" size="sm" className={styles.btnSkip} onClick={onClose}>
               Pular tutorial
-            </button>
+            </Button>
           )}
         </div>
       </div>

@@ -8,6 +8,7 @@ import type { FlagMeta } from '../data/flag-catalog';
 import type { AuditLogEntry } from '../types/platform-admin.types';
 import { formatAuditWhen } from '../utils/format';
 import styles from './PlatformSettingsPage.module.scss';
+import { Button } from '@live-show/design-system';
 
 interface Props {
   flagKey: string;
@@ -116,9 +117,9 @@ export function FlagRow({ flagKey, enabled, meta, lastChange }: Props) {
             {t(enabled ? 'confirm.offText' : 'confirm.onText', { name })}
           </div>
           <div className={styles.confirmActions}>
-            <button type="button" className={styles.btnOutlineSm} onClick={() => setPending(false)}>
+            <Button variant="outline" size="sm" onClick={() => setPending(false)}>
               {t('confirm.cancel')}
-            </button>
+            </Button>
             <button
               ref={confirmButtonRef}
               type="button"

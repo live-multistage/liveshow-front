@@ -11,7 +11,7 @@ import { useServiceFeeRateQuery, useMyEventTicketsQuery } from '../../queries/ge
 import type { EventResponse, TicketProductResponse } from '../../types/event.types';
 import { useTranslations } from 'next-intl';
 import { useAddToCartMutation, useCartQuery } from '@/features/cart';
-import { Button } from '@/shared/components/Button';
+import { Button } from '@live-show/design-system';
 import { useAuth } from '@/features/account';
 import { useAnalytics } from '@/lib/analytics/tracking';
 import {
@@ -162,27 +162,21 @@ export function TicketPanel({ event, tickets }: Props) {
           {soleFreeTicket && <TicketCapabilityChips ticket={soleFreeTicket} />}
           {liveNow ? (
             <>
-              <Button
-                variant="primary"
-                fullWidth
-                icon={<Tv2 size={16} />}
-                className={styles.ticketAction}
-                href={watchPath(event.id)}
-              >
-                {t('watchNow')}
+              <Button asChild size="xl" className={styles.ticketAction}>
+                <Link href={watchPath(event.id)}>
+                  <Tv2 size={16} />
+                  {t('watchNow')}
+                </Link>
               </Button>
               <p className={styles.ownedNote}>{t('streamIsLive')}</p>
             </>
           ) : (isFinished || isVod) && ownsReplay ? (
             <>
-              <Button
-                variant="primary"
-                fullWidth
-                icon={isVod ? <Play size={16} /> : <RotateCcw size={16} />}
-                className={styles.ticketAction}
-                href={watchPath(event.id)}
-              >
-                {isVod ? t('watch') : t('watchReplay')}
+              <Button asChild size="xl" className={styles.ticketAction}>
+                <Link href={watchPath(event.id)}>
+                  {isVod ? <Play size={16} /> : <RotateCcw size={16} />}
+                  {isVod ? t('watch') : t('watchReplay')}
+                </Link>
               </Button>
               <p className={styles.ownedNote}>{t('replayAvailable')}</p>
             </>
@@ -221,13 +215,9 @@ export function TicketPanel({ event, tickets }: Props) {
           <h2 className={styles.panelLabel}>{t('freeEvent')}</h2>
           <TicketCapabilityChips ticket={soleFreeTicket} />
           <Button
-            variant="primary"
-            fullWidth
-            icon={<Tv2 size={16} />}
+            size="xl"
             className={styles.ticketAction}
-            isLoading={claimFreeTicket.isPending}
-            loadingLabel={t('adding')}
-            disabled={claimFreeTicket.isPending}
+            loading={claimFreeTicket.isPending}
             onClick={() => {
               if (!isLoggedIn) {
                 router.push(`/login?redirect=${encodeURIComponent(eventHref(event))}`);
@@ -241,7 +231,8 @@ export function TicketPanel({ event, tickets }: Props) {
               });
             }}
           >
-            {t('watch')}
+            {!claimFreeTicket.isPending && <Tv2 size={16} />}
+            {claimFreeTicket.isPending ? t('adding') : t('watch')}
           </Button>
           <p className={styles.totalNote}>{t('validFor')}</p>
         </div>
@@ -315,9 +306,10 @@ export function TicketPanel({ event, tickets }: Props) {
         )}
 
         {ticket && ticket.price === 0 ? (
-          <button
+          <Button
+            size="xl"
             className={styles.buyBtn}
-            disabled={claimFreeTicket.isPending}
+            loading={claimFreeTicket.isPending}
             onClick={() => {
               if (!isLoggedIn) {
                 router.push(`/login?redirect=${encodeURIComponent(eventHref(event))}`);
@@ -327,17 +319,15 @@ export function TicketPanel({ event, tickets }: Props) {
               claimFreeTicket.mutate(ticket.id);
             }}
           >
-            {claimFreeTicket.isPending ? (
-              <><span className={styles.btnSpinner} />{t('adding')}</>
-            ) : (
-              t('claimFree')
-            )}
-          </button>
+            {claimFreeTicket.isPending ? t('adding') : t('claimFree')}
+          </Button>
         ) : (
           <>
-        <button
+        <Button
+          size="xl"
           className={styles.buyBtn}
-          disabled={pendingAction === 'buy' || soldOut}
+          loading={pendingAction === 'buy'}
+          disabled={soldOut}
           onClick={() => {
             if (!ticket || soldOut) return;
             if (!isLoggedIn) {
@@ -366,7 +356,7 @@ export function TicketPanel({ event, tickets }: Props) {
           }}
         >
           {pendingAction === 'buy' ? (
-            <><span className={styles.btnSpinner} />{t('adding')}</>
+            t('adding')
           ) : soldOut ? (
             t('soldOut')
           ) : (
@@ -377,15 +367,20 @@ export function TicketPanel({ event, tickets }: Props) {
               {isFinished ? t('buyReplay') : t('buyTicket')}
             </>
           )}
-        </button>
+        </Button>
 
         {isInCart ? (
-          <Link href="/checkout" className={styles.cartLink}>
-            {t('inCartGoToCheckout')}
-          </Link>
+          <Button asChild size="xl" variant="outline" className={styles.cartLink}>
+            <Link href="/checkout">
+              {t('inCartGoToCheckout')}
+            </Link>
+          </Button>
         ) : (
-          <button
+          <Button
+            size="xl"
+            variant="outline"
             className={styles.cartBtn}
+            loading={pendingAction === 'cart'}
             disabled={addToCart.isPending || soldOut}
             onClick={() => {
               if (!ticket || soldOut) return;
@@ -407,7 +402,7 @@ export function TicketPanel({ event, tickets }: Props) {
             }}
           >
             {pendingAction === 'cart' ? (
-              <><span className={styles.btnSpinner} />{t('adding')}</>
+              t('adding')
             ) : (
               <>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -418,24 +413,28 @@ export function TicketPanel({ event, tickets }: Props) {
                 {t('addToCart')}
               </>
           )}
-        </button>
+        </Button>
         )}
           </>
         )}
 
         {hasDemo && (
           <div className={styles.demoLink}>
-            <Link href={watchPath(event.id)} className={styles.demoBtn}>
-              {t('freePreview')}
-            </Link>
+            <Button asChild variant="ghost" className={styles.demoBtn}>
+              <Link href={watchPath(event.id)}>
+                {t('freePreview')}
+              </Link>
+            </Button>
           </div>
         )}
 
         {isLive && (
           <div className={styles.demoLink}>
-            <Link href={watchPath(event.id)} className={styles.demoBtn}>
-              {t('freePreview')}
-            </Link>
+            <Button asChild variant="ghost" className={styles.demoBtn}>
+              <Link href={watchPath(event.id)}>
+                {t('freePreview')}
+              </Link>
+            </Button>
           </div>
         )}
 
@@ -455,9 +454,9 @@ export function TicketPanel({ event, tickets }: Props) {
             <span className={styles.mobileBarLabel}>{isFinished ? t('mobileReplay') : t('mobileTicket')}</span>
             <span className={styles.mobileBarAmount}>{ticket.price === 0 ? t('free') : formatPrice(ticket.price, ticket.currency)}</span>
           </div>
-          <button className={styles.mobileBarBtn} onClick={scrollToPanel}>
+          <Button size="xl" onClick={scrollToPanel}>
             {t('mobileBuy')}
-          </button>
+          </Button>
         </div>
       )}
     </div>

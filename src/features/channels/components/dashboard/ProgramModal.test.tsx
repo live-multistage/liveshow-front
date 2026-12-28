@@ -10,8 +10,9 @@ vi.mock('next-intl', () => ({
 
 const upsertMutate = vi.fn();
 const deleteMutate = vi.fn();
+const upsertState = vi.hoisted(() => ({ isPending: false }));
 vi.mock('../../mutations/channel.mutations', () => ({
-  useUpsertProgramMutation: () => ({ mutate: upsertMutate, isPending: false }),
+  useUpsertProgramMutation: () => ({ mutate: upsertMutate, isPending: upsertState.isPending }),
   useDeleteProgramMutation: () => ({ mutate: deleteMutate, isPending: false }),
 }));
 
@@ -56,8 +57,18 @@ describe('ProgramModal', () => {
   beforeEach(() => {
     upsertMutate.mockReset();
     deleteMutate.mockReset();
+    upsertState.isPending = false;
     onDone.mockReset();
     onOpenChange.mockReset();
+  });
+
+  it('marks the save button busy while the program is saving', () => {
+    upsertState.isPending = true;
+    renderModal();
+
+    const saving = screen.getByText('saving');
+    expect(saving).toHaveAttribute('aria-busy', 'true');
+    expect(saving).toBeDisabled();
   });
 
   it('submits the program with the weekdays composed into an RRULE', () => {

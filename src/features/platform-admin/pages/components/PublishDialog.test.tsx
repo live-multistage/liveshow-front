@@ -35,9 +35,9 @@ const mutateAsync = vi.fn();
 const diff = { added: 2, removed: 0, edited: 3, hidden: 1, hasChanges: true, nextVersionNumber: 4 };
 const callbacks = { onClose: vi.fn(), onPublished: vi.fn(), onConflict: vi.fn() };
 
-function setup(props: { settled?: boolean; data?: typeof diff; isFetching?: boolean } = {}) {
+function setup(props: { settled?: boolean; data?: typeof diff; isFetching?: boolean; isPending?: boolean } = {}) {
   vi.mocked(usePublishDiffQuery).mockReturnValue({ data: props.data ?? diff, isFetching: props.isFetching ?? false } as never);
-  vi.mocked(usePublishPageMutation).mockReturnValue({ mutateAsync, isPending: false } as never);
+  vi.mocked(usePublishPageMutation).mockReturnValue({ mutateAsync, isPending: props.isPending ?? false } as never);
   render(<PublishDialog page={page} revision={5} settled={props.settled ?? true} {...callbacks} />);
   return userEvent.setup();
 }
@@ -76,6 +76,13 @@ describe('PublishDialog', () => {
     await user.type(screen.getByLabelText(/Resumo da mudança/), 'Algo');
     expect(screen.getByText('Salvando o rascunho…')).toBeInTheDocument();
     expect(confirm()).toBeDisabled();
+  });
+
+  it('marks the publish button busy and disabled while publishing', () => {
+    setup({ isPending: true });
+    const button = screen.getByRole('button', { name: /Publicando/ });
+    expect(button).toHaveAttribute('aria-busy', 'true');
+    expect(button).toBeDisabled();
   });
 
   it('publishes with the summary and the current revision, then reports the version', async () => {

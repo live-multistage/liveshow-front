@@ -13,7 +13,8 @@ vi.mock('next-intl', () => ({
     return copy[key] ?? key;
   },
 }));
-vi.mock('@live-show/design-system', () => ({
+vi.mock('@live-show/design-system', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@live-show/design-system')>()),
   Chip: ({ children, ...props }: { children: React.ReactNode }) => <button {...props}>{children}</button>,
 }));
 

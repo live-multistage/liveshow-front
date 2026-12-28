@@ -2,10 +2,14 @@
 
 import { useState } from 'react';
 import { ChevronRight, Tv, Trash2 } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
+import { Button } from '@live-show/design-system';
 import { useStreamStagesQuery } from '../queries/streams.queries';
 import { useCreateStageMutation, useDeleteStageMutation } from '../mutations/stage.mutations';
 import { StageBody } from './StageBody';
 import { InlineAddForm } from './InlineAddForm';
+import { ConfirmDialog } from './guided/ConfirmDialog';
 import styles from './StreamBuilder.module.scss';
 
 interface Props {
@@ -19,6 +23,11 @@ export function StageList({ streamId, streamStatus, eventId }: Props) {
   const createStage = useCreateStageMutation(streamId);
   const deleteStage = useDeleteStageMutation(streamId);
   const [expandedStages, setExpandedStages] = useState<Set<string>>(new Set());
+  // The target outlives the dialog's close animation, so the title keeps the name while it fades.
+  const [stageToDelete, setStageToDelete] = useState<{ id: string; name: string } | null>(null);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const t = useTranslations('streamsGuided');
+  const fail = () => toast.error(t('actionFailed'));
 
   const isLive = streamStatus === 'LIVE';
   const isTerminal = streamStatus === 'ENDED' || streamStatus === 'CANCELLED';
@@ -63,19 +72,35 @@ export function StageList({ streamId, streamStatus, eventId }: Props) {
               <ChevronRight size={14} className={`${styles.stageChevron} ${open ? styles.open : ''}`} />
               <p className={styles.stageName}>{stage.name}</p>
               {canDelete && (
-                <button
-                  className={`${styles.iconBtn} ${styles.danger}`}
-                  onClick={(e) => { e.stopPropagation(); deleteStage.mutate(stage.id); }}
-                  title="Remover palco"
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className={styles.deleteBtn}
+                  aria-label={t('menuRemoveStage')}
+                  title={t('menuRemoveStage')}
+                  onClick={(e) => { e.stopPropagation(); setStageToDelete({ id: stage.id, name: stage.name }); setConfirmingDelete(true); }}
                 >
                   <Trash2 size={12} />
-                </button>
+                </Button>
               )}
             </div>
             {open && <StageBody stage={stage} streamStatus={streamStatus} eventId={eventId} />}
           </div>
         );
       })}
+
+      <ConfirmDialog
+        open={confirmingDelete}
+        title={t('confirmRemoveStageTitle', { stage: stageToDelete?.name ?? '' })}
+        text={t('confirmRemoveStageText')}
+        pending={deleteStage.isPending}
+        onCancel={() => setConfirmingDelete(false)}
+        onConfirm={() => {
+          if (!stageToDelete) return;
+          deleteStage.mutate(stageToDelete.id, { onSuccess: () => setConfirmingDelete(false), onError: fail });
+        }}
+      />
     </div>
   );
 }

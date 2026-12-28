@@ -74,8 +74,10 @@ function NotificationRow({ notification, onOpen, onDismiss, t }: RowProps) {
           {safe && <span className={styles.open}>{notification.type === 'CHAT_MENTION' ? t('openTransmission') : t('open')} →</span>}
         </div>
       </div>
-      <button
+      <Button
         type="button"
+        variant="ghost"
+        size="icon"
         className={styles.dismiss}
         title={t('dismiss')}
         aria-label={t('dismiss')}
@@ -85,7 +87,7 @@ function NotificationRow({ notification, onOpen, onDismiss, t }: RowProps) {
         }}
       >
         <X size={14} />
-      </button>
+      </Button>
     </div>
   );
 }

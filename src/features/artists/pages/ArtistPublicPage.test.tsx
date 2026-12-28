@@ -53,3 +53,11 @@ describe('ArtistPublicPage', () => {
     expect(trackMock).not.toHaveBeenCalled();
   });
 });
+
+describe('ArtistPublicPage see-shows action', () => {
+  it('keeps the see-shows action as an in-page anchor to the events list', () => {
+    withArtist();
+    render(<ArtistPublicPage slugOrId="anitta" />);
+    expect(screen.getByRole('link', { name: /seeShows/ })).toHaveAttribute('href', '#events');
+  });
+});

@@ -39,10 +39,10 @@ const application: OrganizerApplicationAdmin = {
   updatedAt: '2026-09-01T00:00:00.000Z',
 };
 
-function stubMutation<T>(overrides: Partial<{ mutate: ReturnType<typeof vi.fn> }> = {}): T {
+function stubMutation<T>(overrides: Partial<{ mutate: ReturnType<typeof vi.fn> }> = {}, isPending = false): T {
   return {
     mutate: overrides.mutate ?? vi.fn(),
-    isPending: false,
+    isPending,
     error: null,
   } as unknown as T;
 }
@@ -75,5 +75,32 @@ describe('PlatformOrganizerApplicationsPage', () => {
     await user.click(screen.getByRole('button', { name: 'Aprovar' }));
 
     expect(approveMutate).toHaveBeenCalledWith('app-1');
+  });
+
+  it('keeps Aprovar busy and disabled while the approval is sending', () => {
+    mockedQuery.mockReturnValue({ data: [application], isLoading: false } as ReturnType<typeof useOrganizerApplicationsQuery>);
+    mockedApprove.mockReturnValue(stubMutation<ReturnType<typeof useApproveOrganizerApplicationMutation>>({}, true));
+
+    render(<PlatformOrganizerApplicationsPage />);
+
+    const approve = screen.getByRole('button', { name: '…' });
+    expect(approve).toHaveAttribute('aria-busy', 'true');
+    expect(approve).toBeDisabled();
+  });
+
+  it('keeps Confirmar recusa busy and disabled while the rejection is sending', async () => {
+    mockedQuery.mockReturnValue({ data: [application], isLoading: false } as ReturnType<typeof useOrganizerApplicationsQuery>);
+    mockedApprove.mockReturnValue(stubMutation<ReturnType<typeof useApproveOrganizerApplicationMutation>>());
+    const user = userEvent.setup();
+
+    render(<PlatformOrganizerApplicationsPage />);
+    await user.click(screen.getByRole('button', { name: 'Recusar' }));
+    // Set the pending state after the reason box opens: busy disables Recusar.
+    mockedReject.mockReturnValue(stubMutation<ReturnType<typeof useRejectOrganizerApplicationMutation>>({}, true));
+    await user.type(screen.getByLabelText('Motivo da recusa'), 'Spam');
+
+    const confirm = screen.getByRole('button', { name: '…' });
+    expect(confirm).toHaveAttribute('aria-busy', 'true');
+    expect(confirm).toBeDisabled();
   });
 });

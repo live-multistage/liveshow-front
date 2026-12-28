@@ -197,13 +197,10 @@ describe('viewerTrackingService', () => {
       expect(mockGet).toHaveBeenCalledWith('/events/event123/viewers');
     });
 
-    it('returns zeros on error', async () => {
-      const mockGet = vi.fn().mockRejectedValue(new Error('Network error'));
-      vi.mocked(httpClient.get).mockImplementation(mockGet);
+    it('lets a failure through instead of reporting zero viewers', async () => {
+      vi.mocked(httpClient.get).mockRejectedValue(new Error('Network error'));
 
-      const result = await viewerTrackingService.getViewers('event123');
-
-      expect(result).toEqual({ currentViewers: 0, totalViews: 0 });
+      await expect(viewerTrackingService.getViewers('event123')).rejects.toThrow('Network error');
     });
   });
 });

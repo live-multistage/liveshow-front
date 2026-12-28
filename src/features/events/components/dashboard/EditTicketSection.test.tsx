@@ -1,10 +1,13 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { EditTicketSection } from './EditTicketSection';
 
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
 
-vi.mock('@live-show/design-system', () => ({
+const mocks = vi.hoisted(() => ({ createPending: false }));
+
+vi.mock('@live-show/design-system', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@live-show/design-system')>()),
   Select: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
   SelectTrigger: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
   SelectContent: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
@@ -42,7 +45,7 @@ const deleteEventMutate = vi.fn();
 vi.mock('../../mutations/ticket-product.mutation', () => ({
   useCreateTicketProductMutation: () => ({
     mutate: createEventMutate,
-    isPending: false,
+    isPending: mocks.createPending,
     isError: false,
   }),
   useUpdateTicketProductMutation: () => ({
@@ -342,5 +345,20 @@ describe('EditTicketSection — transmissions', () => {
     render(<EditTicketSection eventId="evt-1" tickets={[]} />);
     fireEvent.click(screen.getByLabelText('liveView'));
     expect(screen.getByRole('group', { name: 'VIP' })).toBeTruthy();
+  });
+});
+
+describe('EditTicketSection — save feedback', () => {
+  afterEach(() => {
+    mocks.createPending = false;
+  });
+
+  it('marks the add button busy while the create request is pending', () => {
+    mocks.createPending = true;
+    render(<EditTicketSection eventId="evt-1" tickets={[]} />);
+
+    const addButton = screen.getByRole('button', { name: 'adding' });
+    expect(addButton).toHaveAttribute('aria-busy', 'true');
+    expect(addButton).toBeDisabled();
   });
 });

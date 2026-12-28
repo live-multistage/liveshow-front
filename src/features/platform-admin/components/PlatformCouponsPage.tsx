@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Button } from '@live-show/design-system';
 import { usePlatformCouponsQuery, useDeactivateCouponMutation } from '../queries/get-platform-directory';
 import type { PlatformCouponRow } from '../types/platform-admin.types';
 import { PlatformPageShell } from './PlatformPageShell';
@@ -85,11 +86,19 @@ function CouponRow({ c }: { c: PlatformCouponRow }) {
         {c.isActive ? (
           confirm ? (
             <>
-              <button className={`${table.actionBtn} ${table.actionDanger}`} onClick={() => deactivate.mutate(c.id)} disabled={deactivate.isPending}>{deactivate.isPending ? '…' : 'Confirmar'}</button>
-              <button className={table.actionBtn} onClick={() => setConfirm(false)}>Não</button>
+              <Button
+                variant="destructive"
+                size="sm"
+                onClick={() => deactivate.mutate(c.id)}
+                disabled={deactivate.isPending}
+                loading={deactivate.isPending}
+              >
+                {deactivate.isPending ? '…' : 'Confirmar'}
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => setConfirm(false)}>Não</Button>
             </>
           ) : (
-            <button className={`${table.actionBtn} ${table.actionDanger}`} onClick={() => setConfirm(true)}>Desativar</button>
+            <Button variant="outline" size="sm" className={table.actionDanger} onClick={() => setConfirm(true)}>Desativar</Button>
           )
         ) : (
           <span className={table.sub}>—</span>

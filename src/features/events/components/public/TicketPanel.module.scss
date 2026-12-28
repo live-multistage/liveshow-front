@@ -1,9 +1,5 @@
 @use '../../../../styles/_variables' as *;
 
-$cart-accent: #ff5fb4;
-
-@keyframes spin { to { transform: rotate(360deg); } }
-
 // ── Panel container ──────────────────────────────────────────────
 .panel {
   position: sticky;
@@ -74,10 +70,7 @@ $cart-accent: #ff5fb4;
 }
 
 .ticketAction {
-  padding: .875rem;
-  font-size: .9rem;
-  font-weight: 700;
-  border-radius: 14px;
+  width: 100%;
 }
 
 // ── Ticket options ────────────────────────────────────────────────
@@ -197,67 +190,26 @@ $cart-accent: #ff5fb4;
 // ── Buttons ───────────────────────────────────────────────────────
 .buyBtn {
   width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  background: $action;
-  color: #0a0a0b;
-  font-weight: 700;
-  font-size: 15px;
-  border: none;
-  padding: 16px;
-  border-radius: 14px;
-  cursor: pointer;
   margin-bottom: 11px;
-  font-family: var(--font-archivo), 'Archivo', sans-serif;
-  transition: filter .15s;
-
-  &:hover { filter: brightness(1.08); }
-  svg { flex-shrink: 0; }
 }
 
 .cartBtn {
   width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  background: transparent;
-  color: $text-primary;
-  font-weight: 600;
-  font-size: 14px;
-  border: 1px solid rgba(255, 255, 255, .18);
-  padding: 14px;
-  border-radius: 14px;
-  cursor: pointer;
-  font-family: var(--font-archivo), 'Archivo', sans-serif;
-  transition: border-color .15s, color .15s;
-
-  &:hover:not(:disabled) { border-color: $action; color: $cart-accent; }
-  &:disabled { opacity: .5; cursor: not-allowed; }
-  svg { flex-shrink: 0; }
 }
 
-.btnSpinner {
-  width: 14px;
-  height: 14px;
-  border: 2px solid rgba(255, 255, 255, .2);
-  border-top-color: currentColor;
-  border-radius: 50%;
-  animation: spin .7s linear infinite;
-  flex-shrink: 0;
-}
 
 // ── Demo / free preview ──────────────────────────────────────────
 .demoLink { text-align: center; margin-top: 10px; }
 
-.demoBtn {
-  display: inline-block;
+// A text link, not a pill: a.cls (0,1,1) beats the Button ghost and size classes.
+a.demoBtn {
+  height: auto;
+  padding: 0;
   background: none;
   border: none;
   color: $text-muted;
   font-size: .8rem;
+  font-weight: 400;
   cursor: pointer;
   text-decoration: none;
   transition: color .15s;
@@ -360,18 +312,6 @@ $cart-accent: #ff5fb4;
   color: $text-primary;
 }
 
-.mobileBarBtn {
-  background: $action;
-  color: #0a0a0b;
-  font-family: var(--font-archivo), 'Archivo', sans-serif;
-  font-weight: 700;
-  font-size: 14px;
-  border: none;
-  padding: 12px 22px;
-  border-radius: 999px;
-  cursor: pointer;
-  white-space: nowrap;
-}
 
 // Owned product (amendment 2026-10-18): listed, never selectable.
 .ticketOptionOwned {
@@ -394,15 +334,5 @@ $cart-accent: #ff5fb4;
 }
 
 .cartLink {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 14px;
-  border: 1px solid $action;
-  border-radius: 14px;
-  color: $cart-accent;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
+  width: 100%;
 }

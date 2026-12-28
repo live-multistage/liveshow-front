@@ -205,32 +205,6 @@
   flex: 1;
 }
 
-.coverButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4375rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: $text-primary;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  border-radius: 0.5625rem;
-  padding: 0.5rem 0.8125rem;
-  cursor: pointer;
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease;
-
-  &:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.25);
-  }
-  &:disabled {
-    opacity: 0.6;
-    cursor: default;
-  }
-}
-
 .fileHidden {
   position: absolute;
   width: 1px;
@@ -465,45 +439,6 @@
 
 .statusWarn {
   color: #f0a04b;
-}
-
-.cancel {
-  cursor: pointer;
-  font-size: 0.875rem;
-  font-weight: 600;
-  padding: 0.75rem 1.25rem;
-  border-radius: 0.6875rem;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #d4d4d8;
-  transition:
-    background 0.15s ease,
-    color 0.15s ease;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.06);
-    color: #fff;
-  }
-}
-
-.save {
-  cursor: pointer;
-  font-size: 0.875rem;
-  font-weight: 700;
-  padding: 0.75rem 1.625rem;
-  border-radius: 0.6875rem;
-  background: $action;
-  border: 1px solid $action;
-  color: #0a0a0b;
-  transition: filter 0.15s ease;
-
-  &:hover:not(:disabled) {
-    filter: brightness(1.08);
-  }
-  &:disabled {
-    opacity: 0.5;
-    cursor: default;
-  }
 }
 
 @media (max-width: 520px) {

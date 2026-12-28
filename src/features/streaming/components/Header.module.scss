@@ -41,10 +41,11 @@
 // module <Player.Header> hands to <Header className={...}>; only it applies
 // the class (see that file's comment for why).
 
-.backBtn {
+// button.cls (0,1,1) beats the Button ghost and size classes (0,1,0).
+button.backBtn {
   width: 2.125rem;
   height: 2.125rem;
-  border-radius: 50%;
+  border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid $border;
   color: $text-primary;
@@ -204,7 +205,7 @@
   align-items: center;
   gap: 0.4375rem;
   padding: 0.4375rem 0.75rem;
-  border-radius: 20px;
+  border-radius: 999px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid $border;
   color: $text-secondary;
@@ -233,10 +234,12 @@
   border-radius: 3px;
 }
 
-.iconBtn {
+// button.cls (0,1,1) beats the Button ghost and size classes (0,1,0). The share icon keeps 14px.
+// ReportButton (iconOnly) also gets this class and draws its icon at 14px, so the size is unchanged there.
+button.iconBtn {
   width: 2.125rem;
   height: 2.125rem;
-  border-radius: 50%;
+  border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid $border;
   color: $text-secondary;
@@ -247,6 +250,7 @@
   transition: color 0.15s, background-color 0.15s;
 
   &:hover { color: $text-primary; background-color: rgba(255, 255, 255, 0.12); }
+  svg { width: 14px; height: 14px; }
 }
 
 // ≤820px the chapters pill collapses to a 44px icon button (design 3a).

@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { Button } from '@live-show/design-system';
 import styles from './RemoveMemberDialog.module.scss';
 
 interface Props {
@@ -43,12 +44,12 @@ export function RemoveMemberDialog({
           )}
         </p>
         <div className={styles.actions}>
-          <button className={styles.cancelBtn} onClick={onCancel} disabled={isPending}>
+          <Button variant="outline" onClick={onCancel} disabled={isPending}>
             Cancelar
-          </button>
-          <button className={styles.confirmBtn} onClick={onConfirm} disabled={isPending}>
+          </Button>
+          <Button variant="destructive" onClick={onConfirm} loading={isPending} disabled={isPending}>
             {isPending ? (pendingLabel ?? t('removing')) : (confirmLabel ?? t('removeBtn'))}
-          </button>
+          </Button>
         </div>
       </div>
     </div>

@@ -34,7 +34,9 @@ describe('home page message catalogs', () => {
       // New keys
       'nav.artists',
       'home.headline',
-      'home.rails.end',
+      'home.rails.camerasTitle',
+      'home.rails.camerasText',
+      'home.pickAngle',
       'home.rails.loadError',
       'home.rails.retry',
       'home.rails.seeAllEvents',

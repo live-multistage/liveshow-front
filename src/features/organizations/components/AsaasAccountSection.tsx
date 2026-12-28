@@ -4,6 +4,7 @@ import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { CheckCircle2, Clock, LifeBuoy, Plus, QrCode, XCircle } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import type { AsaasSubaccountResponse, AsaasSubaccountStatus } from '@live-show/api-contracts';
 import { useAsaasSubaccount } from '../hooks/use-asaas-subaccount';
 import { useCreateAsaasSubaccount } from '../hooks/use-create-asaas-subaccount';
@@ -41,10 +42,10 @@ export function AsaasAccountSection({ orgId }: Props) {
         ) : (
           <>
             <p className={styles.description}>{t('asaas.emptyDescription')}</p>
-            <button type="button" className={styles.primary} onClick={() => setCreating(true)}>
+            <Button type="button" className={styles.cta} onClick={() => setCreating(true)}>
               <Plus size={16} aria-hidden />
               {t('asaas.ctaConnect')}
-            </button>
+            </Button>
           </>
         )}
       </AccountCard>
@@ -94,10 +95,12 @@ function SubaccountStatusCard({ subaccount, locale }: { subaccount: AsaasSubacco
         </div>
       </dl>
       {status === 'REJECTED' && (
-        <Link href="/help" className={styles.ghost}>
-          <LifeBuoy size={16} aria-hidden />
-          {t('asaas.contactSupport')}
-        </Link>
+        <Button asChild variant="outline" className={styles.cta}>
+          <Link href="/help">
+            <LifeBuoy size={16} aria-hidden />
+            {t('asaas.contactSupport')}
+          </Link>
+        </Button>
       )}
     </AccountCard>
   );

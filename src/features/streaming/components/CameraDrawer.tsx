@@ -2,6 +2,7 @@
 
 import { playerCameraName } from '../utils/player-labels';
 import { X, Square, PanelRight, LayoutGrid, Minus } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { useTranslations } from 'next-intl';
 import type { LiveCamera } from '../types/live.types';
 import type { ViewMode } from './camera-layout';
@@ -73,14 +74,16 @@ export function CameraDrawer({
               })}
             </div>
           )}
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="icon"
             className={styles.drawerClose}
             onClick={onClose}
             aria-label={t('closeCameras')}
           >
             <X size={13} />
-          </button>
+          </Button>
         </div>
       </div>
       <div className={styles.drawerRows}>

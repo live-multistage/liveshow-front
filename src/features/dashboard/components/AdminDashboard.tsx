@@ -3,13 +3,12 @@
 import Link from 'next/link';
 import { useNavigate } from '@/shared/hooks/use-navigate';
 import { useTranslations } from 'next-intl';
-import { Skeleton } from '@live-show/design-system';
+import { Button, Skeleton } from '@live-show/design-system';
 import { EventDashboardCard } from '@/features/events';
 import { useDashboardStats } from '../hooks/use-dashboard-stats';
 import { DashboardCharts } from './DashboardCharts';
 import { UpdatedIndicator } from './UpdatedIndicator';
 import styles from './RoleDashboard.module.scss';
-import { Button } from '@/shared/components/Button';
 import { PlusIcon } from 'lucide-react';
 
 export function AdminDashboard() {
@@ -27,11 +26,8 @@ export function AdminDashboard() {
         </div>
         <div className={styles.headerRight}>
           <UpdatedIndicator updatedAt={dataUpdatedAt} isFetching={isFetching} onRefresh={refetch} />
-          <Button
-            variant="primary"
-            icon={<PlusIcon />}
-            onClick={() => navigate.push('/dashboard/events/new')}
-          >
+          <Button size="lg" onClick={() => navigate.push('/dashboard/events/new')}>
+            <PlusIcon />
             Novo evento
           </Button>
         </div>

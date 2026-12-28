@@ -92,7 +92,7 @@
 .heroV2Scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, $bg 0%, rgba(8, 8, 10, .75) 30%, rgba(8, 8, 10, .15) 55%, transparent 75%);
+  background: linear-gradient(90deg, $bg 0%, rgba(8, 8, 10, .88) 25%, rgba(8, 8, 10, .5) 52%, transparent 78%);
 }
 
 .heroV2Content {
@@ -159,8 +159,8 @@
   align-items: center;
   gap: 20px;
   font-size: 14px;
-  color: $text-secondary;
-  margin-bottom: 32px;
+  color: #d4d4da;
+  margin-bottom: 16px;
   flex-wrap: wrap;
 }
 
@@ -175,45 +175,34 @@
   }
 }
 
+.heroV2MetaWhen {
+  color: $text-primary;
+  font-weight: 600;
+}
+
+.heroV2Cameras {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: $text-primary;
+}
+
 .heroV2Actions {
+  margin-top: 12px;
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
   margin-bottom: 28px;
 }
 
-.heroV2PrimaryBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  background: $action;
-  color: $ink;
-  font-weight: 700;
-  font-size: 14px;
-  border: none;
-  padding: 13px 22px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: filter .15s;
-  text-decoration: none;
-
-  &:hover { filter: brightness(1.08); }
-}
-
-.heroV2SecondaryBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+// Over the hero photo the secondary keeps its translucent fill; the rest of the
+// button comes from the design-system Button (variant secondary, size xl).
+.heroV2Actions .heroV2SecondaryBtn {
   background: rgba(20, 18, 24, .7);
-  border: 1px solid rgba(255, 255, 255, .15);
-  color: $text-primary;
-  font-weight: 600;
-  font-size: 14px;
-  padding: 13px 22px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background .15s;
-  text-decoration: none;
+  border-color: rgba(255, 255, 255, .15);
 
   &:hover { background: rgba(255, 255, 255, .1); }
 }
@@ -263,5 +252,19 @@
 
 .heroV2DotActive {
   background-color: $action;
+}
+
+.heroV2Pause {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 43px; // same height as a dot's touch target
+  padding: 0;
+  border: none;
+  background: none;
+  color: $text-secondary;
+  cursor: pointer;
+
+  &:hover { color: $text-primary; }
 }
 

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { Pencil, Video } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { useTranslations } from 'next-intl';
 import { publicOrigin } from '@/features/events/utils/slug';
 import type { PublicChannel } from '../../types/channel.types';
@@ -67,30 +68,29 @@ export function ChannelHeader({ channel, canPublish, isPublishing, onEdit, onPub
       <div className={styles.headerActions}>
         {/* O container do canal não aparece em /events (é format=CHANNEL), então
             o seletor de streams não sabe o nome dele — mandamos junto na URL. */}
-        <Link
-          className={styles.ghostAction}
-          href={`/dashboard/streams?eventId=${channel.broadcastEventId}&title=${encodeURIComponent(channel.name)}`}
-        >
-          <Video size={14} aria-hidden="true" />
-          {t('cameras')}
-        </Link>
+        <Button asChild variant="outline">
+          <Link href={`/dashboard/streams?eventId=${channel.broadcastEventId}&title=${encodeURIComponent(channel.name)}`}>
+            <Video size={14} aria-hidden="true" />
+            {t('cameras')}
+          </Link>
+        </Button>
 
-        <button type="button" className={styles.ghostAction} onClick={onEdit}>
+        <Button type="button" variant="outline" onClick={onEdit}>
           <Pencil size={14} aria-hidden="true" />
           {t('edit')}
-        </button>
+        </Button>
 
         {/* Não existe rota de despublicar: um canal publicado só sai do ar
             arquivando (link no card de detalhes). */}
         {!isPublished && (
-          <button
+          <Button
             type="button"
-            className={styles.primaryAction}
             disabled={!canPublish || isPublishing}
+            loading={isPublishing}
             onClick={onPublish}
           >
             {t(isPublishing ? 'publishing' : 'publish')}
-          </button>
+          </Button>
         )}
       </div>
     </header>

@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { Plus, Building2, Users } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { useAuth } from '@/features/account';
 import { useMyOrganizationsQuery } from '../queries/get-my-organizations';
 import styles from './OrganizationsPageContent.module.scss';
@@ -21,10 +22,12 @@ export function OrganizationsPageContent() {
           <p className={styles.subheading}>{t('subheading')}</p>
         </div>
         {isAdmin && (
-          <Link href="/dashboard/organizations/new" className={styles.createBtn}>
-            <Plus size={16} />
-            Nova Organização
-          </Link>
+          <Button asChild size="lg">
+            <Link href="/dashboard/organizations/new">
+              <Plus size={16} />
+              Nova Organização
+            </Link>
+          </Button>
         )}
       </div>
 
@@ -36,9 +39,11 @@ export function OrganizationsPageContent() {
           <Building2 size={40} className={styles.emptyIcon} />
           <p>{t('empty')}</p>
           {isAdmin && (
-            <Link href="/dashboard/organizations/new" className={styles.createBtn}>
-              <Plus size={14} /> Criar primeira organização
-            </Link>
+            <Button asChild>
+              <Link href="/dashboard/organizations/new">
+                <Plus size={14} /> Criar primeira organização
+              </Link>
+            </Button>
           )}
         </div>
       )}

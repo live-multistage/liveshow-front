@@ -30,29 +30,6 @@
   margin: 0.25rem 0 0;
 }
 
-.createBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background-color: $action;
-  color: $text-primary;
-  border: none;
-  border-radius: 6px;
-  padding: 0.625rem 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: opacity 0.15s, transform 0.1s;
-  flex-shrink: 0;
-
-  &:hover {
-    opacity: 0.88;
-    transform: translateY(-1px);
-  }
-}
-
 // ── Stats ─────────────────────────────────────────────────────────
 .stats {
   display: grid;

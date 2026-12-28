@@ -110,7 +110,7 @@ export function NewPageDialog({ open, onOpenChange, pages }: Props) {
 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>{t('cancel')}</Button>
-            <Button type="submit" disabled={!canSubmit}>{create.isPending ? t('creating') : t('create')}</Button>
+            <Button type="submit" loading={create.isPending} disabled={!canSubmit}>{create.isPending ? t('creating') : t('create')}</Button>
           </DialogFooter>
         </form>
       </DialogContent>

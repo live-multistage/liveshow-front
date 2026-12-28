@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { ShowCard } from './ShowCard';
 import type { Show } from '../../types/show';
 import styles from './ShowCard.module.scss';
+import { eventHref } from '../../utils/slug';
 
 vi.mock('next-intl', () => ({
   useTranslations: () => (key: string) => key,
@@ -50,6 +51,15 @@ describe('ShowCard', () => {
     expect(screen.getByText('Episódio 3')).toBeInTheDocument();
   });
 
+  it('keeps the CTA as its own link to the show page, outside the card link', () => {
+    const show = makeShow();
+    render(<ShowCard show={show} />);
+
+    const cta = screen.getByRole('link', { name: 'details' });
+    expect(cta).toHaveAttribute('href', eventHref(show));
+    expect(cta.parentElement?.closest('a')).toBeNull();
+  });
+
   it('lazy-loads the cover by default and loads it eagerly when it is the LCP card', () => {
     const { unmount } = render(<ShowCard show={makeShow()} />);
     expect(screen.getByRole('img')).toHaveAttribute('loading', 'lazy');
@@ -82,23 +92,6 @@ describe('ShowCard click tracking', () => {
     screen.getByText('Episódio 3').click();
 
     expect(trackMock).not.toHaveBeenCalled();
-  });
-});
-
-describe('ShowCard compact', () => {
-  // Under vitest CSS modules yield class names but no real CSS, so the compact
-  // treatment (3/4 image, hidden tag chips, full-width CTA) can only be
-  // asserted through the class the component applies — read from the module
-  // so the test is independent of the class-name strategy.
-  it('applies the compact class only when size="compact"', () => {
-    const { container: base, unmount } = render(<ShowCard show={makeShow()} />);
-    expect(base.firstChild).not.toHaveClass(styles.cardCompact);
-    expect(screen.getByText('showTag')).toBeInTheDocument();
-    unmount();
-
-    const { container } = render(<ShowCard show={makeShow()} size="compact" />);
-    expect(container.firstChild).toHaveClass(styles.cardCompact);
-    expect(screen.getByText('Episódio 3')).toBeInTheDocument();
   });
 });
 
@@ -143,7 +136,6 @@ describe('ShowCard watch progress', () => {
     render(
       <ShowCard
         show={makeShow()}
-        size="compact"
         progress={{ positionSeconds: 600, durationSeconds: 3600 }}
       />
     );

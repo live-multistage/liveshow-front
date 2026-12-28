@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState, type KeyboardEvent } from 'react';
+import { Button } from '@live-show/design-system';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
   usePlatformAdsQuery,
@@ -158,7 +159,7 @@ export function PlatformAdsPage() {
               <option value="">Todas as prioridades</option>
               {HOUSE_AD_PRIORITIES.map((p) => <option key={p} value={p}>{HOUSE_AD_PRIORITY_LABEL[p]}</option>)}
             </select>
-            <button className={styles.primary} onClick={openCreateWizard}>+ Novo anúncio</button>
+            <Button onClick={openCreateWizard}>+ Novo anúncio</Button>
           </div>
         )
       }
@@ -238,15 +239,15 @@ function AdRow({ a, onOpen }: { a: PlatformAdRow; onOpen: () => void }) {
       <span className={`${table.mono} ${table.right}`}>{brlCompact(a.spend)}</span>
       <span className={table.actions}>
         {a.status === 'REVIEW' && (
-          <button className={`${table.actionBtn} ${table.actionGreen}`} onClick={onOpen}>Revisar</button>
+          <Button size="sm" onClick={onOpen}>Revisar</Button>
         )}
         {a.status === 'ACTIVE' && (
-          <button className={table.actionBtn} onClick={() => pauseResume.mutate({ id: a.id, action: 'pause' })} disabled={pauseResume.isPending}>Pausar</button>
+          <Button variant="outline" size="sm" onClick={() => pauseResume.mutate({ id: a.id, action: 'pause' })} disabled={pauseResume.isPending}>Pausar</Button>
         )}
         {a.status === 'PAUSED' && (
-          <button className={`${table.actionBtn} ${table.actionGreen}`} onClick={() => pauseResume.mutate({ id: a.id, action: 'resume' })} disabled={pauseResume.isPending}>Retomar</button>
+          <Button size="sm" onClick={() => pauseResume.mutate({ id: a.id, action: 'resume' })} disabled={pauseResume.isPending}>Retomar</Button>
         )}
-        <button className={table.actionBtn} onClick={onOpen}>Detalhes</button>
+        <Button variant="outline" size="sm" onClick={onOpen}>Detalhes</Button>
       </span>
     </div>
   );

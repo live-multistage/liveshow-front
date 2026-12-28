@@ -3,8 +3,9 @@
 import { Fragment, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { AlertCircle, ArrowRight, RotateCcw } from 'lucide-react';
+import { AlertCircle, RotateCcw } from 'lucide-react';
 import type { HomeRailsResponse } from '@live-show/api-contracts';
+import { Button } from '@live-show/design-system';
 import { AdBanner } from '@/features/advertisements/components/AdBanner';
 import { useHomeRailsQuery } from '../queries/get-home-rails';
 import { HomeRailSection } from './HomeRail';
@@ -15,6 +16,7 @@ import styles from './HomeRails.module.scss';
 // would be the same creative anyway, since AdBanner serves per placement).
 const AD_AFTER_RAIL_INDEX = 2;
 const SKELETON_RAILS = 2;
+const CAMERAS_TITLE_ID = 'home-cameras';
 
 export function HomeRails({ initialPage }: { initialPage?: HomeRailsResponse }) {
   const t = useTranslations('home.rails');
@@ -27,6 +29,13 @@ export function HomeRails({ initialPage }: { initialPage?: HomeRailsResponse }) 
     return (q.data?.pages ?? [])
       .flatMap((page) => page.rails)
       .filter((r) => (seen.has(r.key) ? false : (seen.add(r.key), true)));
+  }, [q.data]);
+  // Decided by the first page alone, so the band never pops in mid-scroll. It
+  // only appears when some event on it really has angles to pick from.
+  const camerasAfterKey = useMemo(() => {
+    const first = (q.data?.pages[0]?.rails ?? []).filter((r) => r.kind === 'events');
+    if (!first.some((r) => r.items.some((item) => item.camerasCount > 1))) return null;
+    return (first.find((r) => r.key === 'recommended') ?? first[0]).key;
   }, [q.data]);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
@@ -46,7 +55,7 @@ export function HomeRails({ initialPage }: { initialPage?: HomeRailsResponse }) 
   }, [q.hasNextPage, q.isFetchingNextPage, q.fetchNextPage]);
 
   // Zero rails with a cursor still pending is documented backend behaviour
-  // (rails with <4 items are skipped server-side) — only render the empty
+  // (rails with too few items are skipped server-side) — only render the empty
   // state once there is truly no next page left to try. The empty state is the
   // organizer invitation in HomeHeroFallback, so there is nothing to add here.
   if (!q.isFetching && rails.length === 0 && !q.isError && !q.hasNextPage) return null;
@@ -56,6 +65,12 @@ export function HomeRails({ initialPage }: { initialPage?: HomeRailsResponse }) 
       {rails.map((rail, index) => (
         <Fragment key={rail.key}>
           <HomeRailSection rail={rail} position={index} />
+          {rail.key === camerasAfterKey && (
+            <section aria-labelledby={CAMERAS_TITLE_ID} className={styles.cameras}>
+              <h2 id={CAMERAS_TITLE_ID}>{t('camerasTitle')}</h2>
+              <p>{t('camerasText')}</p>
+            </section>
+          )}
           {index === AD_AFTER_RAIL_INDEX && <AdBanner placement="FEED" className={styles.ad} />}
         </Fragment>
       ))}
@@ -74,24 +89,23 @@ export function HomeRails({ initialPage }: { initialPage?: HomeRailsResponse }) 
           </div>
           {/* Nothing loaded yet means the first page itself failed — retrying a
               "next" page there would do nothing. */}
-          <button
+          <Button
             type="button"
-            className={styles.retry}
+            variant="outline"
+            size="sm"
             onClick={() => void (rails.length > 0 ? q.fetchNextPage() : q.refetch())}
           >
             <RotateCcw size={14} aria-hidden />
             {t('retry')}
-          </button>
+          </Button>
         </div>
       )}
 
       {!q.hasNextPage && rails.length > 0 && (
         <div className={styles.end}>
-          <span className={styles.endLabel}>{t('end')}</span>
-          <Link href="/events" className={styles.endLink}>
-            {t('seeAllEvents')}
-            <ArrowRight size={16} aria-hidden />
-          </Link>
+          <Button asChild variant="outline" size="lg">
+            <Link href="/events">{t('seeAllEvents')}</Link>
+          </Button>
         </div>
       )}
 

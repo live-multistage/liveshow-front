@@ -6,7 +6,7 @@ import axios from 'axios';
 import { useTranslations } from 'next-intl';
 import { useAuth } from '@/features/account';
 import { useAuthCheck } from '@/features/account';
-import { Button } from '@/shared/components/Button';
+import { Button } from '@live-show/design-system';
 import { DashboardLoading } from './DashboardLoading';
 import styles from './DashboardGuard.module.scss';
 
@@ -39,7 +39,7 @@ export function DashboardGuard({ children }: { children: React.ReactNode }) {
     return (
       <div className={styles.loadError} role="alert">
         <p>{t('loadError')}</p>
-        <Button onClick={() => refetch()}>{t('retry')}</Button>
+        <Button variant="outline" onClick={() => refetch()}>{t('retry')}</Button>
       </div>
     );
   }

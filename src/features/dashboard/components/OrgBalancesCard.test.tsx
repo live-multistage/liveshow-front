@@ -1,11 +1,12 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+const payoutState = vi.hoisted(() => ({ isPending: false }));
 vi.mock('next-intl', () => ({
   useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
     vars ? `${key}:${vars.from}-${vars.to}/${vars.total}` : key,
 }));
 vi.mock('@/features/platform-admin/queries/get-finance', () => ({ useOrgBalancesQuery: vi.fn() }));
 vi.mock('@/features/platform-admin/mutations/payout-org.mutation', () => ({
-  usePayoutOrgMutation: () => ({ mutate: vi.fn(), isPending: false }),
+  usePayoutOrgMutation: () => ({ mutate: vi.fn(), isPending: payoutState.isPending }),
 }));
 vi.mock('@/features/platform-admin/mutations/set-org-fee-override.mutation', () => ({
   useSetOrgFeeOverrideMutation: () => ({ mutate: vi.fn(), isPending: false }),
@@ -34,6 +35,24 @@ function mockBalances(count: number) {
     isLoading: false,
   } as ReturnType<typeof useOrgBalancesQuery>);
 }
+
+describe('OrgBalancesCard — payout confirm step', () => {
+  beforeEach(() => {
+    payoutState.isPending = false;
+  });
+
+  it('keeps the confirm button busy and disabled while the payout is sending', async () => {
+    payoutState.isPending = true;
+    mockBalances(3);
+    render(<OrgBalancesCard />);
+
+    await userEvent.click(screen.getAllByRole('button', { name: 'PAGAR' })[0]);
+
+    const confirm = screen.getByRole('button', { name: 'Confirmar' });
+    expect(confirm).toHaveAttribute('aria-busy', 'true');
+    expect(confirm).toBeDisabled();
+  });
+});
 
 describe('OrgBalancesCard — pagination', () => {
   it('renders one page of rows instead of the whole list', () => {

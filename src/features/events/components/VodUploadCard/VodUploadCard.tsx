@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Film, UploadCloud, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { useVodAsset, vodAssetKey } from '../../hooks/useVodAsset';
 import { requestVodUpload, uploadVodSourceDirect, uploadVodSourceToS3, completeVodUpload } from '../../services/vod.service';
 import styles from './VodUploadCard.module.scss';
@@ -84,9 +85,9 @@ export function VodUploadCard({ eventId }: Props) {
       ) : error ? (
         <div className={styles.errorState}>
           <p className={styles.errorMessage}><AlertTriangle size={14} /> {error}</p>
-          <button type="button" className={styles.btn} onClick={() => inputRef.current?.click()}>
+          <Button type="button" variant="outline" size="sm" onClick={() => inputRef.current?.click()}>
             Tentar novamente
-          </button>
+          </Button>
         </div>
       ) : !asset || asset.status === 'AWAITING_UPLOAD' ? (
         <button type="button" className={styles.uploadZone} onClick={() => inputRef.current?.click()}>
@@ -104,9 +105,9 @@ export function VodUploadCard({ eventId }: Props) {
       ) : (
         <div className={styles.errorState}>
           <p className={styles.errorMessage}><AlertTriangle size={14} /> {asset.error ?? t('vodError')}</p>
-          <button type="button" className={styles.btn} onClick={() => inputRef.current?.click()}>
+          <Button type="button" variant="outline" size="sm" onClick={() => inputRef.current?.click()}>
             Tentar novamente
-          </button>
+          </Button>
         </div>
       )}
     </div>

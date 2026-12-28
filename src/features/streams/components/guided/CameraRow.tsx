@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { MoreHorizontal, Send } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
+import { Button } from '@live-show/design-system';
 import {
   Dialog, DialogContent, DialogTitle,
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
@@ -73,18 +74,19 @@ export function CameraRow({
         {!camera.enabled && <StatusPill kind="draft">{t('disabled')}</StatusPill>}
       </div>
       <div className={styles.camActs}>
-        <button
+        <Button
           type="button"
-          className={`${styles.btn} ${styles.btnSm} ${highlight ? styles.btnP : styles.btnG}`}
+          size="sm"
+          variant={highlight ? 'default' : 'outline'}
           onClick={() => onConfigure(item)}
         >
           <Send size={12} aria-hidden /> {t('configureSend')}
-        </button>
+        </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button type="button" className={styles.iconB} aria-label={t('cameraMenu', { camera: label })}>
+            <Button type="button" variant="ghost" size="icon" className={styles.iconB} aria-label={t('cameraMenu', { camera: label })}>
               <MoreHorizontal size={16} aria-hidden />
-            </button>
+            </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem onSelect={() => setSheet('preview')}>{t('menuPreview')}</DropdownMenuItem>

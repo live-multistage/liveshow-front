@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Home, Search } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import styles from './NotFoundContent.module.scss';
 
 /** Alturas das barras do equalizador, em px — o desenho é simétrico. */
@@ -34,14 +35,18 @@ export function NotFoundContent() {
         <p className={styles.description}>{t('description')}</p>
 
         <div className={styles.actions}>
-          <Link href="/" className={styles.primary}>
-            <Home size={14} strokeWidth={2.4} aria-hidden="true" />
-            {t('goHome')}
-          </Link>
-          <Link href="/events" className={styles.secondary}>
-            <Search size={14} strokeWidth={2.2} aria-hidden="true" />
-            {t('seeSchedule')}
-          </Link>
+          <Button asChild size="xl">
+            <Link href="/">
+              <Home size={14} strokeWidth={2.4} aria-hidden="true" />
+              {t('goHome')}
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="xl">
+            <Link href="/events">
+              <Search size={14} strokeWidth={2.2} aria-hidden="true" />
+              {t('seeSchedule')}
+            </Link>
+          </Button>
         </div>
 
         {/* A pergunta que traz mais gente ao 404 do que qualquer link quebrado:

@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { Button } from '@live-show/design-system';
 import { usePlatformEventsQuery, useApproveAccessibilityMutation } from '../queries/get-platform-directory';
 import type { PlatformEventRow } from '../types/platform-admin.types';
 import { PlatformPageShell } from './PlatformPageShell';
@@ -116,14 +117,15 @@ function AccessibilityCell({ e }: { e: PlatformEventRow }) {
   if (e.accessibilityApproved) return <span className={`${table.badge} ${table.badgeGreen}`}>Aprovado</span>;
   if (!e.hasLibrasCamera) return <span className={table.badge} title="Organizador ainda não marcou a Janela de Libras">Sem Libras</span>;
   return (
-    <button
-      className={table.actionBtn}
+    <Button
+      size="sm"
       onClick={() => approve.mutate(e.id)}
       disabled={approve.isPending}
+      loading={approve.isPending}
       title="Aprovar acessibilidade (NBR 15290)"
     >
       {approve.isPending ? '…' : 'Aprovar Libras'}
-    </button>
+    </Button>
   );
 }
 
@@ -159,7 +161,7 @@ function EventRow({ e, onOpen }: { e: PlatformEventRow; onOpen: () => void }) {
       <span><AccessibilityCell e={e} /></span>
       <span><ModerationSeal e={e} /></span>
       <span className={`${table.actions} ${styles.actions}`}>
-        <button className={table.actionBtn} onClick={onOpen}>Detalhes</button>
+        <Button variant="outline" size="sm" onClick={onOpen}>Detalhes</Button>
       </span>
     </div>
   );
@@ -172,8 +174,8 @@ export function Pager({ page, totalPages, total, limit, onPage }: {
     <div className={table.pager}>
       <span className={table.pagerInfo}>{(page - 1) * limit + 1}–{Math.min(page * limit, total)} de {total}</span>
       <div className={table.pagerBtns}>
-        <button className={table.pagerBtn} onClick={() => onPage(Math.max(1, page - 1))} disabled={page <= 1}>← Anterior</button>
-        <button className={table.pagerBtn} onClick={() => onPage(Math.min(totalPages, page + 1))} disabled={page >= totalPages}>Próxima →</button>
+        <Button variant="outline" size="sm" onClick={() => onPage(Math.max(1, page - 1))} disabled={page <= 1}>← Anterior</Button>
+        <Button variant="outline" size="sm" onClick={() => onPage(Math.min(totalPages, page + 1))} disabled={page >= totalPages}>Próxima →</Button>
       </div>
     </div>
   );

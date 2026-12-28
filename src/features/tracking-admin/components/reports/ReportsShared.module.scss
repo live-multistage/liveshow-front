@@ -186,19 +186,6 @@ $error-border: #f87171;
   font-weight: 700;
 }
 
-.removeStep {
-  background: none;
-  border: none;
-  color: $dim;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-
-  &:hover {
-    color: var(--foreground);
-  }
-}
-
 .addStepLink {
   background: none;
   border: none;

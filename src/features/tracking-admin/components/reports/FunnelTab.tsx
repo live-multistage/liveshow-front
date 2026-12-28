@@ -91,9 +91,9 @@ export function FunnelTab() {
                 options={plannedEvents.map((name) => ({ value: name, label: name }))}
               />
               {steps.length > MIN_STEPS && (
-                <button type="button" className={styles.removeStep} onClick={() => removeStep(step.id)} aria-label="remove">
+                <Button type="button" variant="ghost" size="icon" onClick={() => removeStep(step.id)} aria-label="remove">
                   <X size={14} />
-                </button>
+                </Button>
               )}
             </div>
           ))}

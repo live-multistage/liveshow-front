@@ -10,8 +10,9 @@ vi.mock('next-intl', () => ({
 
 const updateMutate = vi.fn();
 const uploadMutate = vi.fn();
+const updateState = vi.hoisted(() => ({ isPending: false }));
 vi.mock('../../mutations/channel.mutations', () => ({
-  useUpdateChannelMutation: () => ({ mutate: updateMutate, isPending: false }),
+  useUpdateChannelMutation: () => ({ mutate: updateMutate, isPending: updateState.isPending }),
   useUploadChannelCoverMutation: () => ({ mutate: uploadMutate, isPending: false }),
 }));
 
@@ -39,6 +40,16 @@ describe('ChannelForm — edit', () => {
   beforeEach(() => {
     updateMutate.mockReset();
     uploadMutate.mockReset();
+    updateState.isPending = false;
+  });
+
+  it('marks the save button busy while the update is pending', () => {
+    updateState.isPending = true;
+    render(<ChannelForm initial={channel()} />);
+
+    const save = screen.getByRole('button', { name: 'dashboard.save' });
+    expect(save).toHaveAttribute('aria-busy', 'true');
+    expect(save).toBeDisabled();
   });
 
   it('prefills the form from the channel and freezes the slug', () => {

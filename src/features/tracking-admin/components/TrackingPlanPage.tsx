@@ -334,9 +334,9 @@ export function TrackingPlanPage({ trackingEnabled }: Props) {
                 </div>
                 <div className={`${styles.mono} ${styles.editorEventName}`}>{editor.name || '—'}</div>
               </div>
-              <button type="button" className={styles.iconButton} onClick={closeEditor} aria-label={t('plan.editor.cancel')}>
+              <Button type="button" variant="ghost" size="icon" onClick={closeEditor} aria-label={t('plan.editor.cancel')}>
                 <X size={18} />
-              </button>
+              </Button>
             </div>
 
             <div className={styles.editorBody}>
@@ -414,14 +414,15 @@ export function TrackingPlanPage({ trackingEnabled }: Props) {
                             options={PROPERTY_TYPES.map((typeName) => ({ value: typeName, label: typeName }))}
                           />
                           <Switch checked={p.required} onCheckedChange={(checked) => updateProperty(p.key, { required: checked })} />
-                          <button
+                          <Button
                             type="button"
-                            className={styles.iconButton}
+                            variant="ghost"
+                            size="icon"
                             onClick={() => removeProperty(p.key)}
                             aria-label={t('plan.editor.cancel')}
                           >
                             <Trash2 size={14} />
-                          </button>
+                          </Button>
                         </div>
                         {err && <div className={styles.fieldError}>{err}</div>}
                         {p.type === 'enum' && (

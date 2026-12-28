@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key, useLocale: () => 'pt' }));
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { toast } from 'sonner';
@@ -10,6 +10,9 @@ import { useWithdrawLedgerBalance } from '../hooks/use-withdraw-ledger-balance';
 import type { OrganizationLedgerResponse, OrganizationPayoutResult } from '../types/organization.types';
 import type { AppError } from '@/lib/http/errors';
 import { formatPrice } from '@/features/events/utils/event-formatters';
+import pt from '../../../../shared/i18n-messages/pt.json';
+import en from '../../../../shared/i18n-messages/en.json';
+import es from '../../../../shared/i18n-messages/es.json';
 
 // testing-library normalizes DOM whitespace (including the non-breaking
 // space Intl inserts after "R$"/"US$") to a plain space before comparing.
@@ -225,6 +228,32 @@ describe('LedgerBalanceSection', () => {
     buttons.forEach((button) => expect(button).toBeDisabled());
   });
 
+  it('marks the confirm withdraw action busy while the withdrawal is pending', async () => {
+    const user = userEvent.setup();
+    mockedLedger.mockReturnValue({
+      data: ledger,
+      isLoading: false,
+      isError: false,
+    } as ReturnType<typeof useOrganizationLedger>);
+    const mutate = vi.fn();
+    mockedWithdraw.mockReturnValue({ mutate, isPending: false } as unknown as ReturnType<
+      typeof useWithdrawLedgerBalance
+    >);
+
+    const { rerender } = render(<LedgerBalanceSection orgId="org-1" />);
+    await user.click(screen.getAllByText('withdrawButton')[0]);
+    const dialog = await screen.findByRole('dialog');
+
+    mockedWithdraw.mockReturnValue({ mutate, isPending: true } as unknown as ReturnType<
+      typeof useWithdrawLedgerBalance
+    >);
+    rerender(<LedgerBalanceSection orgId="org-1" />);
+
+    const confirm = within(dialog).getByText('withdrawing').closest('button');
+    expect(confirm).toHaveAttribute('aria-busy', 'true');
+    expect(confirm).toBeDisabled();
+  });
+
   describe('settlement hold', () => {
     const AVAILABLE = 400;
     const PENDING = 600;
@@ -334,6 +363,90 @@ describe('LedgerBalanceSection', () => {
 
       expect(screen.queryByText('SOMETHING_NEW')).not.toBeInTheDocument();
       expect(screen.getByText('ledgerOTHER')).toBeInTheDocument();
+    });
+
+    it.each([
+      ['RESERVE_HOLD', 'ledgerRESERVE_HOLD'],
+      ['RESERVE_RELEASE', 'ledgerRESERVE_RELEASE'],
+    ])('labels a %s reserve entry as a reserve, not as a generic adjustment', (type, label) => {
+      mockedLedger.mockReturnValue({
+        data: { balances: ledger.balances, entries: [entry('e1', type, -11.57)] },
+        isLoading: false,
+        isError: false,
+      } as ReturnType<typeof useOrganizationLedger>);
+
+      render(<LedgerBalanceSection orgId="org-1" />);
+
+      expect(screen.getByText(label)).toBeInTheDocument();
+      expect(screen.queryByText('ledgerOTHER')).not.toBeInTheDocument();
+    });
+
+    // Backend contract: sale writes RESERVE_HOLD with availableAt null and RESERVE_RELEASE
+    // with the future release instant. The release date belongs to the RELEASE row only.
+    it('shows a RELEASE with a future release date as pending, not already credited', () => {
+      const availableAt = new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString();
+      mockedLedger.mockReturnValue({
+        data: { balances: ledger.balances, entries: [{ ...entry('e1', 'RESERVE_RELEASE', 11.57), availableAt }] },
+        isLoading: false,
+        isError: false,
+      } as ReturnType<typeof useOrganizationLedger>);
+
+      render(<LedgerBalanceSection orgId="org-1" />);
+
+      expect(screen.getByText('ledgerReserveReleasesOn')).toBeInTheDocument();
+      expect(screen.queryByText('ledgerRESERVE_RELEASE')).not.toBeInTheDocument();
+      expect(screen.getByText(normalized(formatPrice(11.57, 'BRL')))).toHaveAttribute('data-pending');
+    });
+
+    it('keeps a HOLD labelled as held when the backend leaves its release date empty', () => {
+      mockedLedger.mockReturnValue({
+        data: { balances: ledger.balances, entries: [{ ...entry('e1', 'RESERVE_HOLD', -11.57), availableAt: null }] },
+        isLoading: false,
+        isError: false,
+      } as ReturnType<typeof useOrganizationLedger>);
+
+      render(<LedgerBalanceSection orgId="org-1" />);
+
+      expect(screen.getByText('ledgerRESERVE_HOLD')).toBeInTheDocument();
+      expect(screen.queryByText('ledgerReserveReleasesOn')).not.toBeInTheDocument();
+      expect(screen.getByText(normalized(formatPrice(-11.57, 'BRL')))).not.toHaveAttribute('data-pending');
+    });
+
+    it('keeps the plain release label once the release date has passed', () => {
+      const availableAt = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+      mockedLedger.mockReturnValue({
+        data: { balances: ledger.balances, entries: [{ ...entry('e1', 'RESERVE_RELEASE', 11.57), availableAt }] },
+        isLoading: false,
+        isError: false,
+      } as ReturnType<typeof useOrganizationLedger>);
+
+      render(<LedgerBalanceSection orgId="org-1" />);
+
+      expect(screen.getByText('ledgerRESERVE_RELEASE')).toBeInTheDocument();
+      expect(screen.queryByText('ledgerReserveReleasesOn')).not.toBeInTheDocument();
+      expect(screen.getByText(normalized(formatPrice(11.57, 'BRL')))).not.toHaveAttribute('data-pending');
+    });
+  });
+
+  describe('funding footer copy', () => {
+    it.each([
+      [
+        'pt',
+        pt.organizations.ledgerFundingFooter,
+        'Pix e cartão liberam 2 dias depois do crédito do Asaas ou do fim do evento, o que vier por último.',
+      ],
+      [
+        'en',
+        en.organizations.ledgerFundingFooter,
+        'Pix and card funds are released 2 days after the Asaas credit or the end of the event, whichever comes last.',
+      ],
+      [
+        'es',
+        es.organizations.ledgerFundingFooter,
+        'Pix y tarjeta se liberan 2 días después del crédito de Asaas o del fin del evento, lo que ocurra último.',
+      ],
+    ])('%s says the release waits for the Asaas credit or the end of the event', (_locale, actual, expected) => {
+      expect(actual).toBe(expected);
     });
   });
 

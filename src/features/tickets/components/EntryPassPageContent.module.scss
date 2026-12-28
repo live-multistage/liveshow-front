@@ -34,23 +34,6 @@
   &:hover { color: #fff; }
 }
 
-.printBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: #ff2e9e;
-  color: #0a0a0b;
-  font-weight: 700;
-  font-size: 13px;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: filter .15s;
-
-  &:hover { filter: brightness(1.08); }
-}
-
 // Light card on purpose — this is the printable surface (dark bg wastes ink
 // and some printers drop it entirely).
 .pass {

@@ -107,10 +107,10 @@ $danger: #ef4444;
   font-family: $mono; font-size: 10px; font-weight: 700; color: #0a0a0b; background: $accent;
 }
 
-.logout {
-  display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%;
-  background: transparent; border: 1px solid rgba(239, 68, 68, 0.4); color: $danger;
-  padding: 12px; border-radius: 12px; font-family: $sans; font-size: 14px; font-weight: 600; cursor: pointer;
+.logout.logout {
+  width: 100%;
+  border-color: rgba(239, 68, 68, 0.4);
+  color: $danger;
   &:hover { background: rgba(239, 68, 68, 0.08); }
 }
 

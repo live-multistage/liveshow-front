@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Clock } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { PlatformPageShell } from './PlatformPageShell';
 import { FeesSection } from './FeesSection';
 import { AdPauseMinimumsSection } from './AdPauseMinimumsSection';
@@ -31,9 +32,11 @@ export function PlatformSettingsPage() {
             <span className={styles.envDot} />
             {t('env', { env: (process.env.NEXT_PUBLIC_ENV ?? process.env.NODE_ENV ?? '').toUpperCase() })}
           </span>
-          <Link href="/dashboard/platform/audit" className={styles.btnOutline}>
-            <Clock size={13} /> {t('auditLink')}
-          </Link>
+          <Button asChild variant="outline" size="sm" className={styles.btnOutline}>
+            <Link href="/dashboard/platform/audit">
+              <Clock size={13} /> {t('auditLink')}
+            </Link>
+          </Button>
         </>
       }
     >

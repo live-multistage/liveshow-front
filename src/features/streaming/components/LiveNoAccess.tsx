@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { Button } from '@live-show/design-system';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Lock, Ticket, Camera, ArrowRight, ShieldCheck, Zap } from 'lucide-react';
@@ -71,20 +72,21 @@ export function LiveNoAccess({ eventId, eventTitle, isLoggedIn }: Props) {
           </div>
 
           <div className={styles.actions}>
-            <Link href={buyHref} className={styles.primaryBtn}>
-              <Ticket size={16} aria-hidden="true" />
-              {t('buyTicket')}
-            </Link>
+            <Button asChild className={styles.primaryBtn}>
+              <Link href={buyHref}>
+                <Ticket size={16} aria-hidden="true" />
+                {t('buyTicket')}
+              </Link>
+            </Button>
             {/* Carry the stream they were trying to reach: a viewer who
                 already owns a ticket on this account lands straight in it. */}
             {!isLoggedIn && (
-              <Link
-                href={`/login?redirect=${encodeURIComponent(pathname)}`}
-                className={styles.secondaryBtn}
-              >
-                {t('login')}
-                <ArrowRight size={14} aria-hidden="true" />
-              </Link>
+              <Button asChild variant="outline" className={styles.secondaryBtn}>
+                <Link href={`/login?redirect=${encodeURIComponent(pathname)}`}>
+                  {t('login')}
+                  <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              </Button>
             )}
           </div>
 
@@ -147,10 +149,12 @@ export function LiveNoAccess({ eventId, eventTitle, isLoggedIn }: Props) {
                     <div className={styles.priceLabel}>{t('startingFrom')}</div>
                     <div className={styles.priceValue}>{priceRange && priceRange.min === priceRange.max ? formatPrice(priceRange.min, ticketsCurrency) : priceLabel}</div>
                   </div>
-                  <Link href={buyHref} className={styles.priceBtn}>
-                    {t('viewTickets')}
-                    <ArrowRight size={14} aria-hidden="true" />
-                  </Link>
+                  <Button asChild className={styles.priceBtn}>
+                    <Link href={buyHref}>
+                      {t('viewTickets')}
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </Link>
+                  </Button>
                 </div>
               )}
             </div>

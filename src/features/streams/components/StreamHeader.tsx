@@ -3,8 +3,10 @@
 import { useEffect, useState } from 'react';
 import { ChevronDown, ChevronUp, Pencil, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { Button } from '@/shared/components/Button';
+import { toast } from 'sonner';
+import { Button } from '@live-show/design-system';
 import { useDeleteStreamMutation } from '../mutations/stream.mutations';
+import { ConfirmDialog } from './guided/ConfirmDialog';
 import type { StreamResponse } from '../types/stream.types';
 import { useStreamTitle } from '../queries/streams.queries';
 import styles from './StreamBuilder.module.scss';
@@ -54,6 +56,9 @@ export function StreamHeader({
   const [description, setDescription] = useState(stream.description ?? '');
   const [renameError, setRenameError] = useState<string | null>(null);
   const del = useDeleteStreamMutation(stream.eventId, onDeleted);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const tGuided = useTranslations('streamsGuided');
+  const fail = () => toast.error(tGuided('actionFailed'));
 
   // Builder stays mounted across stream selection changes (no key), so re-seed
   // the edit inputs when a different stream is selected to avoid stale values.
@@ -77,7 +82,7 @@ export function StreamHeader({
             onChange={(e) => setDescription(e.target.value)}
           />
           <Button
-            size="sm" variant="success" isLoading={isRenaming}
+            size="sm" loading={isRenaming}
             onClick={async () => {
               setRenameError(null);
               try {
@@ -91,7 +96,7 @@ export function StreamHeader({
           >
             Salvar
           </Button>
-          <Button size="sm" variant="subtle" onClick={() => setEditing(false)}>Cancelar</Button>
+          <Button size="sm" variant="outline" onClick={() => setEditing(false)}>Cancelar</Button>
           {renameError && <span className={styles.streamDesc}>{renameError}</span>}
         </div>
       </div>
@@ -110,31 +115,31 @@ export function StreamHeader({
         <div className={styles.streamActionsWrap}>
           {onMove && (
             <>
-              <button className={styles.headerIconBtn} title={t('moveUp')} aria-label={t('moveUp')} disabled={!canMoveUp} onClick={() => onMove(-1)}>
+              <Button variant="ghost" size="icon" className={styles.headerIconBtn} title={t('moveUp')} aria-label={t('moveUp')} disabled={!canMoveUp} onClick={() => onMove(-1)}>
                 <ChevronUp size={13} />
-              </button>
-              <button className={styles.headerIconBtn} title={t('moveDown')} aria-label={t('moveDown')} disabled={!canMoveDown} onClick={() => onMove(1)}>
+              </Button>
+              <Button variant="ghost" size="icon" className={styles.headerIconBtn} title={t('moveDown')} aria-label={t('moveDown')} disabled={!canMoveDown} onClick={() => onMove(1)}>
                 <ChevronDown size={13} />
-              </button>
+              </Button>
             </>
           )}
           {canEdit && (
-            <button className={styles.headerIconBtn} title="Editar" onClick={() => setEditing(true)}>
+            <Button variant="ghost" size="icon" className={styles.headerIconBtn} title="Editar" onClick={() => setEditing(true)}>
               <Pencil size={13} />
-            </button>
+            </Button>
           )}
           {canEdit && (
-            <button
-              className={styles.headerIconBtn}
-              title="Excluir"
-              onClick={() => {
-                if (confirm('Excluir esta stream? Esta ação não pode ser desfeita.')) {
-                  del.mutate(stream.id);
-                }
-              }}
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className={styles.headerDeleteBtn}
+              aria-label={tGuided('menuRemoveStream')}
+              title={tGuided('menuRemoveStream')}
+              onClick={() => setConfirmingDelete(true)}
             >
               <Trash2 size={13} />
-            </button>
+            </Button>
           )}
         </div>
       </div>
@@ -142,32 +147,41 @@ export function StreamHeader({
       {showLifecycle && !isTerminal && (
         <div className={styles.lifecycle}>
           {status === 'DRAFT' && (
-            <Button variant="info" size="sm" uppercase isLoading={prepare.isPending} onClick={prepare.onClick}>
+            <Button size="sm" loading={prepare.isPending} onClick={prepare.onClick}>
               Preparar
             </Button>
           )}
           {status === 'READY' && (
-            <Button variant="success" size="sm" uppercase isLoading={start.isPending} onClick={start.onClick}>
+            <Button size="sm" loading={start.isPending} onClick={start.onClick}>
               Iniciar
             </Button>
           )}
           {status === 'LIVE' && (
             <>
-              <Button variant="danger" size="sm" uppercase isLoading={end.isPending} onClick={end.onClick}>
+              <Button variant="destructive" size="sm" loading={end.isPending} onClick={end.onClick}>
                 Encerrar
               </Button>
-              <Button variant="subtle" size="sm" uppercase isLoading={rollback.isPending} onClick={rollback.onClick}>
+              <Button variant="outline" size="sm" loading={rollback.isPending} onClick={rollback.onClick}>
                 Pausar
               </Button>
             </>
           )}
           {(status === 'DRAFT' || status === 'READY') && (
-            <Button variant="subtle" size="sm" uppercase isLoading={cancel.isPending} onClick={cancel.onClick}>
+            <Button variant="outline" size="sm" loading={cancel.isPending} onClick={cancel.onClick}>
               Cancelar
             </Button>
           )}
         </div>
       )}
+
+      <ConfirmDialog
+        open={confirmingDelete}
+        title={tGuided('confirmRemoveStreamTitle')}
+        text={tGuided('confirmRemoveStreamText')}
+        pending={del.isPending}
+        onCancel={() => setConfirmingDelete(false)}
+        onConfirm={() => del.mutate(stream.id, { onSuccess: () => setConfirmingDelete(false), onError: fail })}
+      />
     </div>
   );
 }

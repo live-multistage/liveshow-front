@@ -6,6 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Html5Qrcode } from 'html5-qrcode';
 import { ScanLine, WifiOff, CheckCircle2, XCircle, AlertTriangle } from 'lucide-react';
 import { ticketingService } from '../services/ticketing.service';
+import { Button } from '@live-show/design-system';
 import {
   cachePublicKey,
   parseQrToken,
@@ -192,9 +193,9 @@ export function CheckInPageContent() {
       <div className={styles.scannerCard}>
         <div id={SCANNER_ID} className={styles.scannerViewport} />
         {!scannerOn && (
-          <button type="button" className={styles.scanBtn} onClick={() => void startScanner()}>
+          <Button type="button" className={styles.scanBtn} onClick={() => void startScanner()}>
             <ScanLine size={17} /> Ativar scanner
-          </button>
+          </Button>
         )}
       </div>
 
@@ -207,9 +208,9 @@ export function CheckInPageContent() {
           className={styles.manualInput}
           aria-label="Código de entrada manual"
         />
-        <button type="submit" className={styles.manualBtn} disabled={checking}>
+        <Button type="submit" variant="outline" disabled={checking} loading={checking}>
           {checking ? 'Validando…' : 'Validar'}
-        </button>
+        </Button>
       </form>
 
       <p className={styles.hint}>

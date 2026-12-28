@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { Send } from 'lucide-react';
 import Link from 'next/link';
+import { Button } from '@live-show/design-system';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useAuth } from '@/features/account/hooks/use-auth';
@@ -104,14 +105,15 @@ export function ChatInput({ eventId, streamId, onSend, me }: Props) {
         className={styles.input}
         disabled={blocked}
       />
-      <button
+      <Button
         type="submit"
+        size="icon"
         className={styles.sendBtn}
         aria-label={t('send')}
         disabled={blocked || !value.trim()}
       >
         <Send size={13} />
-      </button>
+      </Button>
     </form>
   );
 }

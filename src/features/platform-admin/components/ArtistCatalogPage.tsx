@@ -80,45 +80,49 @@ export function ArtistCatalogPage() {
               <Badge variant={artist.status === 'ACTIVE' ? 'default' : 'secondary'}>{artist.status}</Badge>
             </div>
             <div className={styles.actionsCell}>
-              <button
+              <Button
                 type="button"
-                className={styles.iconButton}
+                variant="ghost"
+                size="icon"
                 onClick={() => setEditingId(artist.id)}
                 aria-label={tProfile('edit')}
               >
                 <Pencil size={15} />
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
-                className={styles.iconButton}
+                variant="ghost"
+                size="icon"
                 onClick={() => setDeleteTarget(artist)}
                 aria-label={tProfile('delete')}
               >
                 <Trash2 size={15} />
-              </button>
+              </Button>
             </div>
           </div>
         ))}
 
         {data && totalPages > 1 && (
           <div className={styles.pagination}>
-            <button
+            <Button
               type="button"
-              className={styles.pageButton}
+              variant="outline"
+              size="sm"
               disabled={page <= 1}
               onClick={() => setPage((p) => p - 1)}
             >
               ‹
-            </button>
+            </Button>
             <span className={styles.pageInfo}>{page} / {totalPages}</span>
-            <button
+            <Button
               type="button"
-              className={styles.pageButton}
+              variant="outline"
+              size="sm"
               disabled={page >= totalPages}
               onClick={() => setPage((p) => p + 1)}
             >
               ›
-            </button>
+            </Button>
           </div>
         )}
       </div>

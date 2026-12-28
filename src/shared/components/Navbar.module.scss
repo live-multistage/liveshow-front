@@ -130,7 +130,10 @@
   &::placeholder { color: $muted; }
 }
 
-.iconBtn {
+// a.cls (0,1,1) beats the Button ghost and size classes (0,1,0); the icon keeps its 19px drawing.
+a.iconBtn {
+  width: auto;
+  height: auto;
   padding: 0.5rem;
   color: $text-primary;
   background: none;
@@ -142,6 +145,7 @@
   transition: color 0.15s;
 
   &:hover { color: $text-primary; }
+  svg { width: 19px; height: 19px; }
 }
 
 .bellBtn {
@@ -150,12 +154,14 @@
   @media (min-width: $sm) { display: flex; }
 }
 
-.ticketsBtn {
+// a.cls (0,1,1) beats the Button outline and size classes (0,1,0).
+a.ticketsBtn {
   display: none;
   align-items: center;
   gap: 8px;
   border: 1px solid $action;
   color: $action;
+  height: auto;
   padding: 9px 16px;
   font-family: var(--font-space-mono), 'Space Mono', monospace;
   font-size: 12px;
@@ -172,6 +178,7 @@
   }
 
   @media (min-width: $lg) { display: flex; }
+  svg { width: 15px; height: 15px; }
 }
 
 // ─── Avatar / user ────────────────────────────────────────────
@@ -260,38 +267,20 @@
 }
 
 // ─── Auth buttons ─────────────────────────────────────────────
-.loginLink {
+// Entrar/Cadastrar: the Button's own display would beat a plain class, so the
+// visibility rule is scoped under .actions to win without !important.
+.actions .authBtn {
   display: none;
-  color: $muted;
-  font-size: 0.875rem;
-  padding: 0.5rem 0.75rem;
-  text-decoration: none;
-  transition: color 0.15s;
-
-  &:hover { color: $text-primary; }
-
-  @media (min-width: $sm) { display: inline-flex; }
-}
-
-.registerBtn {
-  display: none;
-  background-color: $action;
-  color: $text-primary;
-  padding: 0.5rem 1rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  text-decoration: none;
-  border-radius: 8px;
-  transition: background-color 0.15s;
-
-  &:hover { background-color: darken($action, 8%); }
 
   @media (min-width: $sm) { display: inline-flex; }
 }
 
 // ─── Cart ─────────────────────────────────────────────────────
-.cartBtn {
+// a.cls (0,1,1) beats the Button ghost and size classes (0,1,0); the icon keeps its 19px drawing.
+a.cartBtn {
   position: relative;
+  width: auto;
+  height: auto;
   padding: 0.5rem;
   color: $text-primary;
   display: flex;
@@ -300,6 +289,7 @@
   transition: color 0.15s;
 
   &:hover { color: $text-primary; }
+  svg { width: 19px; height: 19px; }
 }
 
 .cartBadge {
@@ -321,8 +311,11 @@
 }
 
 // ─── Mobile ───────────────────────────────────────────────────
-.menuToggle {
+button.menuToggle {
   display: flex;
+  width: auto;
+  height: auto;
+  border-radius: 999px;
   padding: 0.5rem;
   color: $text-primary;
   background: none;
@@ -333,7 +326,9 @@
   justify-content: center;
   transition: color 0.15s;
 
-  &:hover { color: $text-primary; }
+  svg { width: 16px; height: 16px; }
+
+  &:hover { background: none; color: $text-primary; }
 
   @media (min-width: $lg) { display: none; }
 }
@@ -341,7 +336,7 @@
 .mobileMenu {
   background-color: $surface;
   border-top: 1px solid $border;
-  padding: 0.5rem 1.5rem;
+  padding: 0.5rem 1.5rem 1.5rem;
   display: flex;
   flex-direction: column;
 
@@ -359,10 +354,12 @@
   &:hover { color: $text-primary; }
 }
 
-.mobileLogout {
+// Same height as the mobile auth buttons (size xl); the row is a text action, not a pill.
+button.mobileLogout {
+  width: 100%;
+  justify-content: flex-start;
   color: $action;
-  font-size: 0.875rem;
-  padding: 0.75rem 0;
+  padding: 0;
   background: none;
   border: none;
   cursor: pointer;
@@ -372,10 +369,7 @@
   &:hover { opacity: 0.8; }
 }
 
-.mobileRegister {
-  color: $action;
-  font-size: 0.875rem;
-  padding: 0.75rem 0;
-  font-weight: 600;
-  text-decoration: none;
+.mobileAuthBtn {
+  width: 100%;
+  margin-top: 0.75rem;
 }

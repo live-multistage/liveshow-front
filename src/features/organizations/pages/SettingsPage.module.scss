@@ -1,3 +1,4 @@
+@use 'sass:map';
 @use '../../../styles/_variables' as *;
 
 .page {
@@ -29,6 +30,13 @@
   letter-spacing: 0.1em;
   color: $text-label;
   margin: 0;
+}
+
+// Payout receipts are sibling cards (each one frames itself); the gap is the design token.
+.receipts {
+  display: flex;
+  flex-direction: column;
+  gap: map.get($space, xl);
 }
 
 .sectionBody {
@@ -72,15 +80,48 @@
   }
 }
 
-.bannerClose {
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: inherit;
-  opacity: 0.7;
-  padding: 0;
+.advanced {
+  border: 1px solid $border;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  background-color: $surface;
+}
+
+.advancedSummary {
   display: flex;
   align-items: center;
+  gap: 0.625rem;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  list-style: none;
 
-  &:hover { opacity: 1; }
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  svg {
+    color: $text-secondary;
+    transition: transform 0.15s;
+  }
 }
+
+.advanced[open] .advancedSummary svg {
+  transform: rotate(180deg);
+}
+
+.advancedBody {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.advancedDescription {
+  margin: 0;
+  max-width: 620px;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: $text-secondary;
+}
+

@@ -9,8 +9,9 @@ vi.mock('next-intl', () => ({
 }));
 
 const updateMutate = vi.fn();
+const updateState = vi.hoisted(() => ({ isPending: false }));
 vi.mock('../../mutations/channel.mutations', () => ({
-  useUpdateChannelMutation: () => ({ mutate: updateMutate, isPending: false }),
+  useUpdateChannelMutation: () => ({ mutate: updateMutate, isPending: updateState.isPending }),
 }));
 
 const channel = (overrides: Partial<Channel> = {}): Channel =>
@@ -36,6 +37,16 @@ const type = (label: string, value: string) =>
 describe('ChannelPricingForm — standalone', () => {
   beforeEach(() => {
     updateMutate.mockReset();
+    updateState.isPending = false;
+  });
+
+  it('marks the save button busy while the pricing is saving', () => {
+    updateState.isPending = true;
+    render(<ChannelPricingForm initial={channel()} />);
+
+    const save = screen.getByRole('button', { name: 'dashboard.save' });
+    expect(save).toHaveAttribute('aria-busy', 'true');
+    expect(save).toBeDisabled();
   });
 
   const enableSubscription = () => fireEvent.click(screen.getByLabelText(/^accessSubscriptionTitle/));

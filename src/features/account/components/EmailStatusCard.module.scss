@@ -6,7 +6,6 @@
 $esc-pink-link:      #ff5fb4;
 $esc-violet-glow:    rgba(155, 123, 255, 0.22);
 $esc-surface-raised: #131316;
-$esc-surface-hover:  #18181b;
 $esc-text-body:      #e4e4e7;
 $esc-text-footer:    #8f8f97; // design uses #6f6f77 for the badge; lifted for 4.5:1 on $bg
 $esc-font-display:   var(--font-archivo), 'Archivo', sans-serif;
@@ -263,60 +262,7 @@ $esc-states: (
 
 .primary,
 .secondary {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 100%;
-  border-radius: 13px;
-  font-family: inherit;
-  text-decoration: none;
-  cursor: pointer;
-  transition: filter 0.15s, transform 0.15s, background-color 0.15s, border-color 0.15s, color 0.15s;
-
-  &:focus-visible {
-    outline: 2px solid $action;
-    outline-offset: 3px;
-  }
-
-  &:disabled {
-    cursor: default;
-  }
-}
-
-.primary {
-  gap: 9px;
-  padding: 15px;
-  background: $action;
-  border: 0;
-  color: $ink;
-  font-size: 15px;
-  font-weight: 700;
-
-  &:hover:not(:disabled) {
-    color: $ink;
-    filter: brightness(1.08);
-    transform: translateY(-1px);
-  }
-
-  &:disabled {
-    opacity: 0.55;
-  }
-}
-
-.secondary {
-  gap: 8px;
-  padding: 13px;
-  background: $esc-surface-raised;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: $text-primary;
-  font-size: 14px;
-  font-weight: 600;
-
-  &:hover:not(:disabled) {
-    background: $esc-surface-hover;
-    border-color: rgba(255, 255, 255, 0.22);
-    color: $text-primary;
-  }
 }
 
 // ── Footer ────────────────────────────────────────────────────────

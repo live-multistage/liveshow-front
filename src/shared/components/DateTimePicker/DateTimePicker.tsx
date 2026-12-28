@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Calendar as CalendarIcon, ChevronLeft, ChevronRight } from 'lucide-react';
-import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from '@live-show/design-system';
+import { Button, Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from '@live-show/design-system';
 import {
   buildMonthGrid,
   combine,
@@ -254,21 +254,27 @@ export function DateTimePicker({
 
         <PopoverContent className={styles.content} align="start" sideOffset={6} collisionPadding={16}>
           <div className={styles.monthHeader}>
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon"
               className={styles.navButton}
+              aria-label={t('previousMonth')}
               onClick={() => setView(new Date(view.getFullYear(), view.getMonth() - 1, 1))}
             >
               <ChevronLeft size={15} />
-            </button>
+            </Button>
             <span className={styles.monthLabel}>{monthLabel}</span>
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon"
               className={styles.navButton}
+              aria-label={t('nextMonth')}
               onClick={() => setView(new Date(view.getFullYear(), view.getMonth() + 1, 1))}
             >
               <ChevronRight size={15} />
-            </button>
+            </Button>
           </div>
 
           <div className={styles.weekdayRow}>
@@ -331,12 +337,12 @@ export function DateTimePicker({
           </div>
 
           <div className={styles.footer}>
-            <button type="button" className={styles.todayButton} onClick={pickToday}>
+            <Button type="button" variant="ghost" size="sm" onClick={pickToday}>
               {t('today')}
-            </button>
-            <button type="button" className={styles.doneButton} onClick={() => setOpen(false)}>
+            </Button>
+            <Button type="button" size="sm" onClick={() => setOpen(false)}>
               {t('done')}
-            </button>
+            </Button>
           </div>
         </PopoverContent>
       </Popover>

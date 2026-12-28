@@ -178,15 +178,16 @@
   margin-bottom: 1.5rem;
 }
 
-.emptyBtn {
-  display: inline-block;
+// a.cls (0,1,1) beats the Button default and size classes (0,1,0).
+a.emptyBtn {
   background: #ff2e9e;
   color: #0a0a0b;
   border: none;
   padding: 0.625rem 1.5rem;
-  border-radius: 9999px;
+  border-radius: 999px;
   font-weight: 700;
   font-size: 0.875rem;
+  height: auto;
   cursor: pointer;
   text-decoration: none;
   transition: filter 0.15s;

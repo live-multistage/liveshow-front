@@ -425,63 +425,6 @@
   flex: 1;
 }
 
-.submit {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0.8125rem 1.75rem;
-  border: 0;
-  border-radius: 0.75rem;
-  background: $action;
-  color: #0a0a0b;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-
-  &:disabled {
-    background: rgba(255, 255, 255, 0.08);
-    color: $text-muted;
-    cursor: not-allowed;
-  }
-}
-
-.spinner {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 2px solid currentColor;
-  border-top-color: transparent;
-  animation: lsSpin 0.7s linear infinite;
-}
-
-@keyframes lsSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.cancel {
-  padding: 0.8125rem 1.75rem;
-  border-radius: 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: transparent;
-  color: #d4d4d8;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background 0.15s,
-    color 0.15s;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.06);
-    color: #fff;
-  }
-}
-
 .statusLine {
   font-family: $mono;
   font-size: 0.6875rem;

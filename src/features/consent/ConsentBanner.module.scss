@@ -2,8 +2,6 @@ $card: #101013;
 $line: rgba(255, 255, 255, 0.07);
 $accent: #ff2e9e;
 $muted: #9a9aa2;
-// Dark label on the magenta fill: white on #ff2e9e is 3.4:1, below WCAG AA.
-$on-accent: #0a0a0b;
 $sans: var(--font-archivo), 'Archivo', sans-serif;
 
 .banner {
@@ -54,34 +52,14 @@ $sans: var(--font-archivo), 'Archivo', sans-serif;
   display: flex;
   gap: 0.625rem;
   flex: 0 0 auto;
-}
 
-.reject,
-.accept {
-  padding: 0.5rem 1.125rem;
-  border-radius: 10px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  font-family: $sans;
-  cursor: pointer;
-  border: 1px solid $line;
-}
-
-.reject {
-  background: transparent;
-  color: #fff;
-
-  &:hover {
-    background: rgba(255, 255, 255, 0.05);
+  @media (max-width: 640px) {
+    width: 100%;
   }
 }
 
-.accept {
-  background: $accent;
-  border-color: $accent;
-  color: $on-accent;
-
-  &:hover {
-    filter: brightness(1.08);
+.choice {
+  @media (max-width: 640px) {
+    flex: 1 1 0;
   }
 }

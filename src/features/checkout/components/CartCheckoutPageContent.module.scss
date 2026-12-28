@@ -63,27 +63,14 @@ $mobile-max: 820px;
 
 .payBtn {
   width: 100%;
-  height: 56px;
-  border: 0;
-  border-radius: 16px;
-  background: $action;
-  color: $ink;
-  font-size: 16px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 10px 30px rgba(255, 46, 158, .25);
+}
 
-  &:disabled {
-    background: #2a2a30;
-    color: $text-muted;
-    box-shadow: none;
-    cursor: not-allowed;
-  }
-
-  &:focus-visible {
-    outline: 2px solid $action;
-    outline-offset: 2px;
-  }
+// While disabled this button tells the buyer what is missing, so its label has
+// to stay readable: the Button's own faded pink would hide it.
+.payBar .payBtn:disabled:not([aria-busy='true']) {
+  background: $bg-hover;
+  color: $text-secondary;
+  opacity: 1;
 }
 
 .secure {
@@ -137,9 +124,12 @@ $mobile-max: 820px;
     }
   }
 
-  .payBtn {
-    height: 50px;
-    font-size: 15px;
+  .payBar .payBtn {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    padding-inline: 12px;
+    font-size: 14px;
   }
 }
 
@@ -152,18 +142,6 @@ $mobile-max: 820px;
   animation: shimmer 1.5s infinite linear;
 }
 
-.backBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 44px;
-  padding: 0 20px;
-  border-radius: 12px;
-  background: $action;
-  color: $ink;
-  font-weight: 700;
-  text-decoration: none;
-}
 
 .buyerDoc {
   display: flex;
@@ -237,25 +215,6 @@ $mobile-max: 820px;
   }
 }
 
-.ghostButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 18px;
-  border: 1px solid rgba(255, 255, 255, .16);
-  border-radius: 12px;
-  background: transparent;
-  color: $text-primary;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-
-  &:focus-visible {
-    outline: 2px solid $action;
-    outline-offset: 2px;
-  }
-}
 
 .noteRow {
   display: flex;

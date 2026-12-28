@@ -73,6 +73,13 @@ describe('TicketRowsSection', () => {
     expect(screen.queryByRole('button', { name: 'remove' })).not.toBeInTheDocument();
   });
 
+  it('renders the add row control as a button named add', () => {
+    render(<Harness />);
+    const add = screen.getByRole('button', { name: /add/ });
+    expect(add.tagName).toBe('BUTTON');
+    expect(add).toHaveAttribute('type', 'button');
+  });
+
   it('shows the replay suggestion only after a complete live row', () => {
     render(<Harness />);
     expect(screen.queryByText('suggestionTitle')).not.toBeInTheDocument();

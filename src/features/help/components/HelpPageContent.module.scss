@@ -206,21 +206,3 @@
   font-size: 0.875rem;
   color: var(--muted-foreground);
 }
-
-.ctaAction {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--primary);
-  color: var(--primary-foreground);
-  font-weight: 700;
-  border-radius: 999px;
-  padding: 14px 28px;
-  font-size: 0.906rem;
-  white-space: nowrap;
-
-  &:hover {
-    background: #ff5fb4;
-    color: var(--primary-foreground);
-  }
-}

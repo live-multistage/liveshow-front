@@ -93,22 +93,6 @@
   justify-self: end;
 }
 
-.iconButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, .08);
-  color: #b9b9c0;
-  border-radius: 9px;
-  cursor: pointer;
-  transition: border-color .15s ease, color .15s ease;
-
-  &:hover { border-color: rgba(255, 46, 158, .34); color: #fff; }
-}
-
 // ─── Empty state ──────────────────────────────────────────────
 .empty {
   padding: 60px 24px;
@@ -131,24 +115,6 @@
   font-family: var(--font-space-mono), 'Space Mono', monospace;
   font-size: 11px;
   color: #8f8f97;
-}
-
-.pageButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 32px;
-  height: 32px;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, .08);
-  color: #b9b9c0;
-  border-radius: 9px;
-  font-size: 14px;
-  cursor: pointer;
-  transition: border-color .15s ease, color .15s ease;
-
-  &:hover:not(:disabled) { border-color: rgba(255, 46, 158, .34); color: #fff; }
-  &:disabled { color: #5a5a62; cursor: not-allowed; }
 }
 
 // ─── Dialogs ────────────────────────────────────────────────

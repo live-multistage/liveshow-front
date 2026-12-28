@@ -17,6 +17,7 @@
 
 .header {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
@@ -50,27 +51,6 @@
   font-size: 15px;
   color: #9a9aa2;
   margin: 0;
-}
-
-.btnCreate {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  background: #ff2e9e;
-  color: #0a0a0b;
-  font-family: var(--font-archivo), 'Archivo', sans-serif;
-  font-weight: 700;
-  font-size: 14px;
-  border: none;
-  padding: 13px 20px;
-  border-radius: 14px;
-  cursor: pointer;
-  white-space: nowrap;
-  text-decoration: none;
-  flex-shrink: 0;
-  transition: filter .15s;
-
-  &:hover { filter: brightness(1.08); }
 }
 
 // ── KPI strip ─────────────────────────────────────────────────────
@@ -263,18 +243,6 @@
   align-items: center;
   gap: 16px;
   flex-wrap: wrap;
-}
-
-.clearSearchBtn {
-  background: #101013;
-  border: 1px solid rgba(255, 255, 255, .08);
-  border-radius: 999px;
-  color: #c7c7cd;
-  font-size: 12px;
-  padding: 8px 14px;
-  cursor: pointer;
-
-  &:hover { border-color: rgba(255, 46, 158, .32); color: #fff; }
 }
 
 // ── Pagination ────────────────────────────────────────────────────

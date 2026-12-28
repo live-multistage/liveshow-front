@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { Button } from '@live-show/design-system';
 import { useRegenerateCameraKeyMutation } from '../mutations/ingest.mutations';
 import { ConfirmDialog } from './guided/ConfirmDialog';
 
@@ -14,9 +15,9 @@ export function RotateKeyButton({ cameraId, className }: { cameraId: string; cla
 
   return (
     <>
-      <button type="button" className={className} disabled={regenerate.isPending} onClick={() => setConfirming(true)}>
+      <Button type="button" variant="outline" size="sm" className={className} disabled={regenerate.isPending} onClick={() => setConfirming(true)}>
         {regenerate.isPending ? t('rotating') : t('rotateKey')}
-      </button>
+      </Button>
       <ConfirmDialog
         open={confirming}
         title={t('rotateConfirmTitle')}

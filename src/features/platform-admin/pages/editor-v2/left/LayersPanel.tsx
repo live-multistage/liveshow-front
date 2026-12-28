@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, CornerLeftUp, Eye, EyeOff, Save } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import {
   validatePageAgainstProfile, validatePageTreeV2, type ElementType, type PageElement,
 } from '@live-show/api-contracts';
@@ -77,11 +78,11 @@ export function LayersPanel() {
               {row.error && <span className="sr-only">{t('layers.error')}</span>}
             </button>
             <span className={styles.actions}>
-              <button type="button" className={styles.iconBtn} disabled={!row.canUp} aria-label={t('layers.moveUp')} onClick={() => move(row.id, 'up')}><ArrowUp aria-hidden="true" /></button>
-              <button type="button" className={styles.iconBtn} disabled={!row.canDown} aria-label={t('layers.moveDown')} onClick={() => move(row.id, 'down')}><ArrowDown aria-hidden="true" /></button>
-              <button type="button" className={styles.iconBtn} disabled={!row.canOutdent} aria-label={t('layers.moveOut')} onClick={() => move(row.id, 'out')}><CornerLeftUp aria-hidden="true" /></button>
+              <Button type="button" variant="ghost" size="icon" className={styles.actionBtn} disabled={!row.canUp} aria-label={t('layers.moveUp')} onClick={() => move(row.id, 'up')}><ArrowUp aria-hidden="true" /></Button>
+              <Button type="button" variant="ghost" size="icon" className={styles.actionBtn} disabled={!row.canDown} aria-label={t('layers.moveDown')} onClick={() => move(row.id, 'down')}><ArrowDown aria-hidden="true" /></Button>
+              <Button type="button" variant="ghost" size="icon" className={styles.actionBtn} disabled={!row.canOutdent} aria-label={t('layers.moveOut')} onClick={() => move(row.id, 'out')}><CornerLeftUp aria-hidden="true" /></Button>
               {row.saveable && (
-                <button type="button" className={styles.iconBtn} aria-label={t('layers.saveAsBlock')} onClick={() => saveAsBlock(locate(content, row.id)!.element)}><Save aria-hidden="true" /></button>
+                <Button type="button" variant="ghost" size="icon" className={styles.actionBtn} aria-label={t('layers.saveAsBlock')} onClick={() => saveAsBlock(locate(content, row.id)!.element)}><Save aria-hidden="true" /></Button>
               )}
               <button type="button" className={styles.iconBtn} aria-pressed={row.hiddenHere}
                 aria-label={t(row.hiddenHere ? 'layers.show' : 'layers.hide', { bp: tBp(breakpoint) })}

@@ -51,7 +51,9 @@
 
 .actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   flex-shrink: 0;
+  max-width: 100%;
 }

@@ -13,7 +13,7 @@ import {
   ArtistInsightSummary,
   type LineupInvitationStatus,
 } from '@/features/artists';
-import { Button } from '@/shared/components/Button';
+import { Button } from '@live-show/design-system';
 import styles from './EventArtistsSection.module.scss';
 
 interface Props {

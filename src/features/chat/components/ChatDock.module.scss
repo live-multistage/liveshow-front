@@ -59,10 +59,10 @@
   color: $muted;
 }
 
-.closeBtn {
+button.closeBtn {
   width: 1.5rem;
   height: 1.5rem;
-  border-radius: 6px;
+  border-radius: 999px;
   background: rgba(255, 255, 255, 0.05);
   border: none;
   color: $muted;
@@ -71,6 +71,11 @@
   justify-content: center;
   cursor: pointer;
   transition: color 0.15s, background-color 0.15s;
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
 
   &:hover {
     color: $text-primary;

@@ -6,7 +6,7 @@ import { Calendar, Flame, Ticket, User } from 'lucide-react';
 import { useArtist, useArtistEvents } from '../hooks/use-artists';
 import { ShowCard } from '@/features/events/components/public/ShowCard';
 import { eventToShow } from '@/features/events/utils/event-adapter';
-import { Badge, Skeleton } from '@live-show/design-system';
+import { Badge, Button, Skeleton } from '@live-show/design-system';
 import { FollowButton } from '@/features/follows';
 import { SOCIAL_ICONS } from '../components/SocialIcons';
 import { useTrackArtistView } from '../hooks/use-track-artist-view';
@@ -145,10 +145,12 @@ export function ArtistPublicPage({ slugOrId }: Props) {
         <div className={styles.heroBottom}>
           <div className={styles.actionsRow}>
             <FollowButton targetType="ARTIST" targetId={artist.id} showCount />
-            <a href="#events" className={styles.seeShowsButton}>
-              <Ticket size={15} />
-              {t('seeShows')}
-            </a>
+            <Button asChild variant="outline" className={styles.seeShowsButton}>
+              <a href="#events">
+                <Ticket size={15} />
+                {t('seeShows')}
+              </a>
+            </Button>
 
             {socials.length > 0 && (
               <div className={styles.socialsRow}>

@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
+import { Button } from '@live-show/design-system';
 import { User as UserIcon, Ticket, ShoppingBag, Bell, Lock, Monitor, Check, LogOut, Tv } from 'lucide-react';
 import { useUnreadCountQuery } from '@/features/notifications';
 import { getMe } from '../queries/get-me';
@@ -94,7 +95,7 @@ export function AccountShell({ children, activeNav, sectionScroll }: Props) {
             {sectionNavItem('dispositivos', <Monitor size={18} />, 'Dispositivos')}
           </nav>
 
-          <button className={styles.logout} onClick={logout}><LogOut size={16} />Sair da conta</button>
+          <Button variant="outline" size="lg" className={styles.logout} onClick={logout}><LogOut size={16} />Sair da conta</Button>
         </aside>
 
         <div className={styles.main}>{children}</div>

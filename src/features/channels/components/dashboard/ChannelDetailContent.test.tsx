@@ -119,6 +119,16 @@ describe('ChannelDetailContent', () => {
     expect(publishMutate).not.toHaveBeenCalled();
   });
 
+  it('marks the publish button busy while publishing', () => {
+    publishState.isPending = true;
+
+    render(<ChannelDetailContent slug="canal-um" />);
+
+    const publishing = screen.getByText('publishing');
+    expect(publishing).toHaveAttribute('aria-busy', 'true');
+    expect(publishing).toBeDisabled();
+  });
+
   it('publishes with the ids the invalidation needs once the channel is ready', () => {
     withCameras(2, 1);
 

@@ -3,6 +3,7 @@
 import { useEffect, useRef, type RefObject } from 'react';
 import { useTranslations } from 'next-intl';
 import { ArrowRight } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { PauseAdMock } from './PauseAdMock';
 import { ADS_SIGNUP_URL, ADS_LOGIN_URL } from '../../constants';
 import styles from './AdvertisersHero.module.scss';
@@ -57,18 +58,19 @@ function HeroCopy({ t, guarantees }: { t: ReturnType<typeof useTranslations>; gu
       </h1>
       <p className={styles.subtitle}>{t('subtitle')}</p>
       <div className={styles.ctaRow}>
-        <a
-          href={ADS_SIGNUP_URL}
-          className={styles.primaryCta}
-          data-track="advertiser_cta_clicked"
-          data-track-props='{"placement":"hero_signup"}'
-        >
-          {t('cta')}
-          <ArrowRight size={17} strokeWidth={2.4} />
-        </a>
-        <a href="#posicoes" className={styles.secondaryLink}>
-          {t('secondary')}
-        </a>
+        <Button asChild size="xl">
+          <a
+            href={ADS_SIGNUP_URL}
+            data-track="advertiser_cta_clicked"
+            data-track-props='{"placement":"hero_signup"}'
+          >
+            {t('cta')}
+            <ArrowRight size={17} strokeWidth={2.4} />
+          </a>
+        </Button>
+        <Button asChild variant="ghost" size="xl" className={styles.secondary}>
+          <a href="#posicoes">{t('secondary')}</a>
+        </Button>
       </div>
       <div className={styles.guarantees}>
         {guarantees.map((item, i) => (

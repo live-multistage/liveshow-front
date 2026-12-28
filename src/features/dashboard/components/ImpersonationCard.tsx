@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ShieldAlert, Search, Eye } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { platformAdminService } from '@/features/platform-admin/services/platform-admin.service';
 import { useImpersonationStore } from '@/features/platform-admin/impersonation/impersonation.store';
 import { useAuth } from '@/features/account';
@@ -72,13 +73,12 @@ export function ImpersonationCard() {
           <div className={`${styles.finEyebrow} ${styles.sensitiveEyebrow}`}>
             <ShieldAlert size={12} /> GOVERNANÇA · SENSÍVEL
           </div>
-          <div className={styles.finTitle}>Impersonar (somente leitura)</div>
+          <div className={styles.finTitle}>Ver como usuário (somente leitura)</div>
         </div>
       </div>
 
       <p className={styles.sensitiveNote}>
         {t.rich('impersonateDesc', { b: (c) => <b>{c}</b> })}
-        Escrita é bloqueada no backend; início e fim são auditados.
       </p>
 
       <form className={styles.impSearchRow} onSubmit={submit}>
@@ -91,9 +91,9 @@ export function ImpersonationCard() {
             onChange={(e) => setQuery(e.target.value)}
           />
         </div>
-        <button type="submit" className={styles.impSearchBtn} disabled={search.isPending || query.trim().length < 2}>
+        <Button type="submit" size="sm" className={styles.impSearchBtn} disabled={search.isPending || query.trim().length < 2}>
           {search.isPending ? '…' : 'Buscar'}
-        </button>
+        </Button>
       </form>
 
       {start.isError && <div className={styles.impError}>{start.error.message}</div>}
@@ -110,8 +110,10 @@ export function ImpersonationCard() {
                 {u.email} · {u.role}
               </span>
             </span>
-            <button
+            <Button
               type="button"
+              variant="outline"
+              size="sm"
               className={styles.impStartBtn}
               onClick={() => start.mutate(u.id)}
               disabled={start.isPending || u.role === 'SUPER_ADMIN'}
@@ -119,7 +121,7 @@ export function ImpersonationCard() {
             >
               <Eye size={12} />
               Ver como
-            </button>
+            </Button>
           </div>
         ))}
       </div>

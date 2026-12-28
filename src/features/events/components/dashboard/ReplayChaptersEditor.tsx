@@ -150,17 +150,16 @@ export function ReplayChaptersEditor({ eventId, chapters, window, readOnly }: Pr
               />
             ))}
           </div>
-          <button type="button" className={styles.addCard} onClick={form.add} disabled={form.atLimit}>
+          <Button type="button" variant="outline" size="lg" className={styles.addCard} onClick={form.add} disabled={form.atLimit}>
             <Plus size={16} aria-hidden />{t('add')}
-          </button>
+          </Button>
           {form.atLimit && <p className={styles.limitHint}>{t('addLimit', { max: MAX_CHAPTERS })}</p>}
         </>
       )}
 
       {(hasRows || form.dirty) && (
         <div className={styles.footer}>
-          <Button type="button" size="lg" onClick={form.save} disabled={!form.canSave}>
-            {form.saving && <span className={styles.spinner} aria-hidden />}
+          <Button type="button" size="lg" loading={form.saving} onClick={form.save} disabled={!form.canSave}>
             {form.saving ? t('saving') : t('save')}
           </Button>
           <Button type="button" size="lg" variant="outline" onClick={form.discard} disabled={!form.dirty || form.saving}>

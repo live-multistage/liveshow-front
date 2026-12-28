@@ -113,41 +113,6 @@
   flex-wrap: wrap;
 }
 
-.primary,
-.secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  border-radius: 999px;
-}
-
-.primary {
-  background: var(--primary);
-  color: var(--primary-foreground);
-  font-weight: 700;
-  padding: 15px 30px;
-  font-size: 0.9375rem;
-
-  &:hover {
-    background: #ff5fb4;
-    color: var(--primary-foreground);
-  }
-}
-
-.secondary {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: var(--foreground);
-  padding: 15px 26px;
-  font-size: 0.9rem;
-  font-weight: 600;
-
-  &:hover {
-    border-color: rgba(255, 46, 158, 0.4);
-    color: var(--foreground);
-  }
-}
-
 .help {
   margin: 44px 0 0;
   font-family: var(--font-space-mono), 'Space Mono', monospace;

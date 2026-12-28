@@ -1,5 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+const approveState = vi.hoisted(() => ({ isPending: false }));
+vi.mock('../queries/get-platform-directory', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../queries/get-platform-directory')>()),
+  useApproveAccessibilityMutation: () => ({ mutate: vi.fn(), isPending: approveState.isPending }),
+}));
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -46,6 +51,22 @@ function renderPage() {
 describe('PlatformEventsPage — reports', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    approveState.isPending = false;
+  });
+
+  it('keeps the Libras approval busy and disabled while it is sending', async () => {
+    approveState.isPending = true;
+    mockedService.getPlatformEvents.mockResolvedValue({
+      items: [{ ...baseRow, publiclyFunded: true, hasLibrasCamera: true, accessibilityApproved: false }],
+      total: 1,
+      page: 1,
+      limit: 20,
+    });
+    renderPage();
+
+    const approve = await screen.findByTitle('Aprovar acessibilidade (NBR 15290)');
+    expect(approve).toHaveAttribute('aria-busy', 'true');
+    expect(approve).toBeDisabled();
   });
 
   it('renders a report-count badge when openReportsCount > 0', async () => {

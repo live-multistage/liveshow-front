@@ -278,6 +278,21 @@ describe('CartCheckoutPageContent', () => {
 
     expect(screen.getByRole('button', { name: /Processando/i })).toBeDisabled();
   });
+
+  it('marks the pay button busy while the document PATCH is pending', () => {
+    mockedPlaceOrder.mockReturnValue({
+      mutate: vi.fn(),
+      isPending: false,
+    } as unknown as ReturnType<typeof usePlaceOrderMutation>);
+    mockedUpdateProfile.mockReturnValue({
+      mutateAsync: vi.fn(),
+      isPending: true,
+    } as unknown as ReturnType<typeof useUpdateProfileMutation>);
+
+    renderPage({ fiscalEnabled: true });
+
+    expect(screen.getByRole('button', { name: /Processando/i })).toHaveAttribute('aria-busy', 'true');
+  });
 });
 
 describe('CartCheckoutPageContent — payment layout', () => {

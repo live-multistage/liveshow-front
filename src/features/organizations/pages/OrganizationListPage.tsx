@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Plus } from 'lucide-react';
-import { Pagination } from '@live-show/design-system';
+import { Button, Pagination } from '@live-show/design-system';
 import { useMyOrganizationsPageQuery, useMyOrganizationsSummaryQuery } from '../hooks/use-my-organizations-page';
 import { OrganizationCard } from '../components/OrganizationCard';
 import { sumByCurrency } from '../utils/org-stats';
@@ -110,10 +110,12 @@ export function OrganizationListPage() {
           <h1 className={styles.heading}>{t('heading')}</h1>
           <p className={styles.subheading}>{t('subheadingFull')}</p>
         </div>
-        <Link href="/dashboard/organizations/new" className={styles.btnCreate}>
-          <Plus size={16} strokeWidth={2.6} />
-          Nova Organização
-        </Link>
+        <Button asChild size="lg">
+          <Link href="/dashboard/organizations/new">
+            <Plus size={16} strokeWidth={2.6} />
+            Nova Organização
+          </Link>
+        </Button>
       </div>
 
       {/* KPI strip */}
@@ -203,9 +205,9 @@ export function OrganizationListPage() {
         <div className={styles.emptyFiltered}>
           <p className={styles.state}>{t('empty')}</p>
           {q && (
-            <button type="button" className={styles.clearSearchBtn} onClick={clearSearch}>
+            <Button type="button" variant="outline" size="sm" onClick={clearSearch}>
               {t('clearSearch')}
-            </button>
+            </Button>
           )}
         </div>
       )}

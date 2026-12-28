@@ -3,6 +3,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
+import { Button } from '@live-show/design-system';
 import { QRCodeSVG } from 'qrcode.react';
 import { ArrowLeft, Printer, CheckCircle2 } from 'lucide-react';
 import { ticketingService } from '../services/ticketing.service';
@@ -33,9 +34,9 @@ export function EntryPassPageContent() {
         <Link href="/tickets" className={styles.backLink}>
           <ArrowLeft size={15} /> Meus ingressos
         </Link>
-        <button type="button" className={styles.printBtn} onClick={() => window.print()}>
+        <Button type="button" onClick={() => window.print()}>
           <Printer size={15} /> Imprimir / PDF
-        </button>
+        </Button>
       </div>
 
       <div className={styles.pass}>

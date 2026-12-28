@@ -155,13 +155,7 @@
 // ── Submit button ─────────────────────────────────────────────────
 
 .btnSubmit {
-  width: 100% !important;
-  height: 50px !important;
-  border-radius: 12px !important;
-  font-family: var(--font-space-mono), 'Space Mono', monospace !important;
-  font-size: 12px !important;
-  font-weight: 700 !important;
-  letter-spacing: .1em !important;
+  width: 100%;
   margin-top: 4px;
 }
 
@@ -205,12 +199,12 @@
   }
 }
 
-.oauthBtn {
-  height: 48px !important;
-  border-radius: 12px !important;
-  font-family: var(--font-archivo), 'Archivo', sans-serif !important;
-  font-size: 13.5px !important;
-  font-weight: 600 !important;
+// Two columns leave little room: the xl 16px label would touch the pill edges.
+.oauthGrid .oauthBtn {
+  width: 100%;
+  padding-inline: 12px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 // ── Social consent ────────────────────────────────────────────────

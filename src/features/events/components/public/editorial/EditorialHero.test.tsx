@@ -6,6 +6,7 @@ import { allMessages as messages } from '@live-show/i18n-messages/src/all-messag
 // plural ("1 câmera" / "3 câmeras") and interpolated strings can only be
 // asserted meaningfully against actual message templates.
 vi.mock('next-intl', () => ({
+  useLocale: () => 'pt',
   useTranslations: (namespace?: string) =>
     createTranslator({ locale: 'pt', messages: messages.pt, namespace: namespace as never }),
 }));
@@ -124,6 +125,25 @@ describe('EditorialHero', () => {
 
       const dot1 = screen.getByRole('button', { name: /Ir para o slide 1 de 3/i });
       expect(dot1).toHaveAttribute('aria-current', 'true');
+    });
+
+    it('the pause button stops autoplay until the user resumes it', () => {
+      const { container } = render(<EditorialHero slides={[slide1, slide2, slide3]} />);
+      const hero = container.firstChild as HTMLElement;
+      const dot = (n: number) => screen.getByRole('button', { name: `Ir para o slide ${n} de 3` });
+
+      // Hover leaves again, as after a tap elsewhere: the choice must survive it.
+      fireEvent.mouseEnter(hero);
+      fireEvent.click(screen.getByRole('button', { name: 'Pausar a troca automática' }));
+      fireEvent.mouseLeave(hero);
+      act(() => vi.advanceTimersByTime(21000));
+      expect(dot(1)).toHaveAttribute('aria-current', 'true');
+
+      // Resuming works even with the pointer/focus still on the button.
+      fireEvent.mouseEnter(hero);
+      fireEvent.click(screen.getByRole('button', { name: 'Retomar a troca automática' }));
+      act(() => vi.advanceTimersByTime(7000));
+      expect(dot(2)).toHaveAttribute('aria-current', 'true');
     });
 
     it('resets the autoplay dwell window on manual navigation', () => {
@@ -430,20 +450,14 @@ describe('inactive slide accessibility', () => {
   });
 });
 
-describe('i18n: cameras count plural', () => {
-  it('renders singular for 1 camera and plural for 3 cameras', () => {
-    const oneCam = makeShow({ id: 'one-cam', cameras: [cameras[0]] });
-    const threeCams = makeShow({
-      id: 'three-cam',
-      cameras: [cameras[0], cameras[0], cameras[0]],
-    });
-
-    const { unmount } = render(<EditorialHero slides={[oneCam]} />);
-    expect(screen.getByText('1 câmera')).toBeInTheDocument();
+describe('cameras line', () => {
+  it('invites to pick an angle only when there is more than one camera', () => {
+    const { unmount } = render(<EditorialHero slides={[makeShow({ id: 'one', cameras: [cameras[0]] })]} />);
+    expect(screen.queryByText(/câmera/)).not.toBeInTheDocument();
     unmount();
 
-    render(<EditorialHero slides={[threeCams]} />);
-    expect(screen.getByText('3 câmeras')).toBeInTheDocument();
+    render(<EditorialHero slides={[makeShow({ id: 'three', cameras: [cameras[0], cameras[0], cameras[0]] })]} />);
+    expect(screen.getByText('3 câmeras, você escolhe o ângulo')).toBeInTheDocument();
   });
 });
 
@@ -485,6 +499,14 @@ describe('i18n: free vs paid CTA', () => {
 });
 
 describe('hero meta: location', () => {
+  it('shows the date and time of a show that is not live, and hides it when live', () => {
+    const { unmount } = render(<EditorialHero slides={[makeShow({ isLive: false, date: '2027-01-23', time: '20:00' })]} />);
+    expect(screen.getByText(/s[áa]b\., 23 de jan\. de 2027 · 20:00/)).toBeInTheDocument();
+    unmount();
+    render(<EditorialHero slides={[makeShow({ isLive: true, date: '2027-01-23', time: '20:00' })]} />);
+    expect(screen.queryByText(/2027/)).not.toBeInTheDocument();
+  });
+
   it('shows venue and city together when both exist', () => {
     render(<EditorialHero slides={[makeShow({ id: 'placed' })]} />);
     expect(screen.getByText('Arena, City')).toBeInTheDocument();
@@ -493,6 +515,5 @@ describe('hero meta: location', () => {
   it('omits the location entirely for an event with no venue or city', () => {
     render(<EditorialHero slides={[makeShow({ id: 'online', venue: '', city: '' })]} />);
     expect(screen.queryByText(/Arena|City/)).not.toBeInTheDocument();
-    expect(screen.getByText('1 câmera')).toBeInTheDocument();
   });
 });

@@ -23,7 +23,7 @@
 
 // Pushes duplicate/remove to the right; the drawer's close button sits above this corner.
 .header > span { flex: 1; }
-.headerAction { width: 28px; height: 28px; color: $text-secondary; svg { width: 14px; height: 14px; } }
+.header .headerAction { width: 28px; height: 28px; color: $text-secondary; svg { width: 14px; height: 14px; } }
 
 .notice {
   display: flex;

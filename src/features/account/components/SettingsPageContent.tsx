@@ -10,6 +10,7 @@ import {
   Ticket, ShoppingBag, Lock, ShieldCheck, Monitor,
   Camera, Check, ChevronRight, Trash2, Download,
 } from 'lucide-react';
+import { Button } from '@live-show/design-system';
 import { getMe } from '../queries/get-me';
 import { useAuth } from '../hooks/use-auth';
 import { useUpdateProfileMutation } from '../mutations/update-profile.mutation';
@@ -223,13 +224,15 @@ export function SettingsPageContent({ twoFactorEnabled }: Props) {
               </div>
             </div>
           </div>
-          <button
+          <Button
+            variant="outline"
             className={styles.changePhoto}
             onClick={() => fileInputRef.current?.click()}
             disabled={uploadAvatar.isPending}
+            loading={uploadAvatar.isPending}
           >
             <Camera size={15} />{uploadAvatar.isPending ? 'Enviando...' : 'Trocar foto'}
-          </button>
+          </Button>
           <input ref={fileInputRef} type="file" accept="image/*" hidden onChange={onPickPhoto} />
         </div>
       </section>
@@ -275,19 +278,19 @@ export function SettingsPageContent({ twoFactorEnabled }: Props) {
           {usernameSaved && <p className={styles.successBanner}>{tUsername('saved')}</p>}
           {profileSaved && <p className={styles.successBanner}>Perfil atualizado.</p>}
           <div className={styles.formActions}>
-            <button type="button" className={styles.btnGhost} onClick={() => {
+            <Button type="button" variant="outline" onClick={() => {
               username.reset();
               if (me) profileForm.reset({
                 displayName: me.displayName, phone: me.phone ?? '', taxDocument: me.taxDocument ?? '', bio: me.bio ?? '',
               });
-            }}>Cancelar</button>
-            <button
+            }}>Cancelar</Button>
+            <Button
               type="submit"
-              className={`${styles.btnPrimary} ${styles.btnSave}`}
+              loading={updateProfile.isPending}
               disabled={updateProfile.isPending || username.saving || (username.dirty && !username.canSave)}
             >
               <Check size={15} />{updateProfile.isPending ? 'Salvando...' : 'Salvar alterações'}
-            </button>
+            </Button>
           </div>
         </form>
       </section>
@@ -395,9 +398,9 @@ export function SettingsPageContent({ twoFactorEnabled }: Props) {
                   {changePassword.error.message === 'WRONG_CURRENT_PASSWORD' ? t('password.errorWrongCurrent') : t('password.errorGeneric')}
                 </p>
               )}
-              <button type="submit" className={styles.btnPrimary} disabled={changePassword.isPending}>
+              <Button type="submit" loading={changePassword.isPending} disabled={changePassword.isPending}>
                 {changePassword.isPending ? 'Salvando...' : 'Salvar senha'}
-              </button>
+              </Button>
             </form>
           )}
           {passwordSaved && <p className={styles.successBanner}>Senha alterada.</p>}
@@ -428,24 +431,29 @@ export function SettingsPageContent({ twoFactorEnabled }: Props) {
                 </div>
               </div>
               {!s.current && (
-                <button
+                <Button
+                  variant="outline"
+                  size="sm"
                   className={styles.sessionRevoke}
                   onClick={() => revokeSession.mutate(s.id)}
                   disabled={revokeSession.isPending}
                 >
                   Encerrar
-                </button>
+                </Button>
               )}
             </div>
           ))}
           {hasMoreSessions && (
-            <button
+            <Button
+              variant="outline"
+              size="sm"
               className={styles.sessionShowMore}
               onClick={() => fetchMoreSessions()}
               disabled={isFetchingMoreSessions}
+              loading={isFetchingMoreSessions}
             >
               {isFetchingMoreSessions ? 'Carregando...' : `Ver mais (${sessionsTotal - sessions.length})`}
-            </button>
+            </Button>
           )}
         </div>
       </section>
@@ -458,9 +466,15 @@ export function SettingsPageContent({ twoFactorEnabled }: Props) {
             Desabilita seu acesso permanentemente. Seus dados são mantidos para fins legais, mas você não poderá mais entrar.
           </div>
         </div>
-        <button className={styles.dangerBtn} onClick={handleDisable} disabled={disableAccount.isPending}>
+        <Button
+          variant="destructive"
+          className={styles.dangerBtn}
+          onClick={handleDisable}
+          disabled={disableAccount.isPending}
+          loading={disableAccount.isPending}
+        >
           <Trash2 size={15} />{disableAccount.isPending ? 'Processando...' : 'Excluir conta'}
-        </button>
+        </Button>
       </section>
     </AccountShell>
     </TrackFeature>

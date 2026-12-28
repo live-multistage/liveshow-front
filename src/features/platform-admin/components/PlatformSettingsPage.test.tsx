@@ -408,3 +408,12 @@ describe('PlatformSettingsPage', () => {
     expect(screen.getByText('Nenhuma flag corresponde a "nada-disso-existe".')).toBeInTheDocument();
   });
 });
+
+describe('PlatformSettingsPage audit link', () => {
+  it('is a link to the audit page', () => {
+    render(<PlatformSettingsPage />);
+
+    const auditLink = screen.getAllByRole('link').find((link) => link.getAttribute('href') === '/dashboard/platform/audit');
+    expect(auditLink).toBeDefined();
+  });
+});

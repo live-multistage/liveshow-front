@@ -23,8 +23,9 @@ vi.mock('@/features/organizations/queries/get-my-organizations', () => ({
 const createMutate = vi.fn();
 const uploadMutate = vi.fn();
 const updateMutate = vi.fn();
+const createState = vi.hoisted(() => ({ isPending: false }));
 vi.mock('../../mutations/channel.mutations', () => ({
-  useCreateChannelMutation: () => ({ mutate: createMutate, isPending: false }),
+  useCreateChannelMutation: () => ({ mutate: createMutate, isPending: createState.isPending }),
   useUploadChannelCoverMutation: () => ({ mutate: uploadMutate, isPending: false }),
   useUpdateChannelMutation: () => ({ mutate: updateMutate, isPending: false }),
 }));
@@ -63,6 +64,16 @@ describe('CreateChannelForm', () => {
     updateMutate.mockReset();
     push.mockReset();
     vi.mocked(toast.success).mockReset();
+    createState.isPending = false;
+  });
+
+  it('marks the submit button busy while the channel is being created', () => {
+    createState.isPending = true;
+    render(<CreateChannelForm />);
+
+    const submitting = screen.getByText(/submitting$/);
+    expect(submitting).toHaveAttribute('aria-busy', 'true');
+    expect(submitting).toBeDisabled();
   });
 
   it('derives the slug from the name until the slug is edited by hand', () => {

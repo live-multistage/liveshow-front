@@ -115,6 +115,20 @@ describe('CartPageContent — coupon gate', () => {
   });
 });
 
+describe('CartPageContent — coupon while applying', () => {
+  it('marks Aplicar busy and disabled while the coupon is checked, keeping its label', async () => {
+    vi.mocked(checkoutService.previewCartCoupon).mockReturnValue(new Promise(() => {}));
+
+    renderPage();
+    await userEvent.type(screen.getByLabelText('Código promocional'), 'SAVE10');
+    await userEvent.click(screen.getByRole('button', { name: 'Aplicar' }));
+
+    const apply = screen.getByRole('button', { name: 'Aplicar' });
+    expect(apply).toHaveAttribute('aria-busy', 'true');
+    expect(apply).toBeDisabled();
+  });
+});
+
 describe('CartPageContent — tracking', () => {
   beforeEach(() => {
     toast.info.mockClear();

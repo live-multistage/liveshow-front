@@ -254,7 +254,9 @@ describe('pause variant in the payload', () => {
       isLoading: false,
       isError: false,
     });
-    const { result } = renderHook(() => useHouseAdWizardForm({ ad: { ...existingAd, format: 'WIDE_16_9', placements: ['PLAYER_PAUSE'] }, open: true, onSaved: vi.fn() }));
+    // Kept outside the render: the form re-seeds when `ad` changes identity, so a new object per render loops forever.
+    const legacyAd: HouseAdListItem = { ...existingAd, format: 'WIDE_16_9', placements: ['PLAYER_PAUSE'] };
+    const { result } = renderHook(() => useHouseAdWizardForm({ ad: legacyAd, open: true, onSaved: vi.fn() }));
     expect(result.current.draft.pauseVariant).toBe('STANDARD');
   });
 });

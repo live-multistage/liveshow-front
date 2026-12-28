@@ -52,6 +52,19 @@ $mono: var(--font-space-mono), 'Space Mono', monospace;
   font-size: 14.5px;
 }
 .ctaPrimary { background: $action; color: $ink; }
+// Featured CTA as a Button: a.cls (0,1,1) beats the Button default and size classes (0,1,0).
+a.featuredCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: $action;
+  color: $ink;
+  font-weight: 700;
+  font-size: 14.5px;
+}
 .ctaSecondary { background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .2); color: $text-primary; }
 
 .audienceText { margin: 0; font-size: 15px; color: $text-secondary; line-height: 1.55; max-width: 44ch; }

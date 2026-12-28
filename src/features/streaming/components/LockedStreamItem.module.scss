@@ -51,12 +51,11 @@ $mono: var(--font-space-mono), 'Space Mono', monospace;
   color: $accent-text;
 }
 
-.unlockBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+// button.cls (0,1,1) beats the Button default and size classes (0,1,0).
+button.unlockBtn {
   gap: 0.5rem;
   min-height: 2.5rem;
+  height: auto;
   border: 0;
   border-radius: 999px;
   background: $action;
@@ -70,4 +69,5 @@ $mono: var(--font-space-mono), 'Space Mono', monospace;
     opacity: 0.6;
     cursor: default;
   }
+  svg { width: 15px; height: 15px; }
 }

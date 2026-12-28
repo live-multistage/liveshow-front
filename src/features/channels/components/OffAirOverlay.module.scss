@@ -89,5 +89,10 @@
     color: $text-secondary;
     cursor: pointer;
     padding: 0.15rem;
+    width: auto;
+    height: auto;
+    border-radius: 999px;
+
+    svg { width: 14px; height: 14px; }
   }
 }

@@ -104,21 +104,6 @@
   margin: 0;
 }
 
-.btn {
-  align-self: flex-start;
-  background: none;
-  border: 1px solid $border;
-  color: $text-secondary;
-  border-radius: 6px;
-  padding: 0.5rem 1rem;
-  font-size: 0.8rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: color 0.15s, border-color 0.15s;
-
-  &:hover { color: $text-primary; border-color: $text-secondary; }
-}
-
 .spinner {
   display: inline-block;
   width: 20px;

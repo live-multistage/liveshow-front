@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { Button } from '@live-show/design-system';
 import { useTranslations } from 'next-intl';
 import { Clock } from 'lucide-react';
 import { useCartQuery } from '@/features/cart';
@@ -110,9 +111,9 @@ export function CheckoutPendingContent({ orderId, method }: Props) {
         )}
 
         <div className={styles.actions}>
-          <Link href="/checkout" className={styles.secondary}>
-            Voltar ao checkout
-          </Link>
+          <Button asChild size="xl" variant="outline">
+            <Link href="/checkout">Voltar ao checkout</Link>
+          </Button>
         </div>
       </div>
     </div>

@@ -41,7 +41,7 @@ $red-strong: #ef4444;
   50% { opacity: .35; }
 }
 
-.btnOutline {
+a.btnOutline {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -49,30 +49,15 @@ $red-strong: #ef4444;
   font-weight: 600;
   color: #e4e4e7;
   border: 1px solid $border;
-  border-radius: 8px;
+  border-radius: 999px;
+  height: auto;
   padding: 9px 14px;
   background: transparent;
   text-decoration: none;
+  svg { width: 13px; height: 13px; }
   cursor: pointer;
 
   &:hover { border-color: $muted; }
-}
-
-.btnOutlineSm {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #e4e4e7;
-  border: 1px solid $border;
-  border-radius: 7px;
-  padding: 6px 10px;
-  background: transparent;
-  cursor: pointer;
-
-  &:hover { border-color: $muted; }
-  &:focus-visible { outline: 2px solid $action; outline-offset: 2px; }
 }
 
 .btnDanger {
@@ -81,8 +66,9 @@ $red-strong: #ef4444;
   color: #fff;
   background: $red-strong;
   border: none;
-  border-radius: 7px;
-  padding: 7px 12px;
+  border-radius: 999px;
+  height: 2rem;
+  padding: 0 0.75rem;
   cursor: pointer;
 
   &:disabled { opacity: .6; cursor: default; }
@@ -191,6 +177,12 @@ $red-strong: #ef4444;
   display: flex;
   align-items: center;
   gap: 10px;
+
+  // Icon buttons keep the dense 26px size of this row.
+  .iconBtn {
+    width: 26px;
+    height: 26px;
+  }
 }
 
 .feeValue {
@@ -215,23 +207,6 @@ $red-strong: #ef4444;
 }
 
 .feePct { font-family: var(--font-space-mono), 'Space Mono', monospace; font-size: 14px; color: $muted-2; }
-
-.iconBtn, .iconBtnOk {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-  border: 1px solid $border;
-  background: transparent;
-  color: $text-2;
-  cursor: pointer;
-
-  &:disabled { opacity: .6; cursor: default; }
-}
-
-.iconBtnOk { border-color: rgba(74, 222, 128, .4); color: $green; }
 
 .feeMeta {
   font-family: var(--font-space-mono), 'Space Mono', monospace;

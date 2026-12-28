@@ -119,63 +119,6 @@
   padding-bottom: 6px;
 }
 
-.btnGhost {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, .16);
-  color: #e7e7ea;
-  font-family: var(--font-space-mono), 'Space Mono', monospace;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .06em;
-  padding: 9px 14px;
-  border-radius: 11px;
-  cursor: pointer;
-  white-space: nowrap;
-  text-decoration: none;
-  transition: border-color .15s, color .15s;
-
-  &:hover { border-color: rgba(255, 46, 158, .4); color: #fff; }
-}
-
-.btnPrimary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: #ff2e9e;
-  color: #0a0a0b;
-  font-family: var(--font-space-mono), 'Space Mono', monospace;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .06em;
-  padding: 9px 14px;
-  border-radius: 11px;
-  border: none;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: filter .15s;
-
-  &:hover { filter: brightness(1.08); }
-}
-
-.btnIcon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, .16);
-  color: #e7e7ea;
-  border-radius: 11px;
-  cursor: pointer;
-  transition: border-color .15s, color .15s;
-
-  &:hover { border-color: rgba(255, 46, 158, .4); color: #fff; }
-}
-
 // ── Phone: stack logo, identity and actions ──────────────────────
 // The three-column row squeezes the meta column to nothing at phone widths,
 // so the actions end up over the @slug. Stack instead, actions full width.

@@ -297,14 +297,16 @@ export function ArtistProfileForm({ artist, onSaved }: Props) {
                 placeholder="https://..."
                 className={styles.socialUrl}
               />
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="icon"
                 className={styles.removeSocial}
                 onClick={() => remove(index)}
                 aria-label="Remover rede social"
               >
                 <Trash2 size={14} />
-              </button>
+              </Button>
             </div>
           ))}
         </div>
@@ -321,7 +323,7 @@ export function ArtistProfileForm({ artist, onSaved }: Props) {
       </div>
 
       <div className={styles.footer}>
-        <Button type="submit" disabled={isPending || isSubmitting}>
+        <Button type="submit" size="lg" disabled={isPending || isSubmitting}>
           {isEditing ? t('dashboard.profile.save') : t('dashboard.profile.create')}
         </Button>
       </div>

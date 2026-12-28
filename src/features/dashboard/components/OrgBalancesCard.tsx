@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
-import { Pagination } from '@live-show/design-system';
+import { Button, Pagination } from '@live-show/design-system';
 import { useOrgBalancesQuery } from '@/features/platform-admin/queries/get-finance';
 import { usePayoutOrgMutation } from '@/features/platform-admin/mutations/payout-org.mutation';
 import { useSetOrgFeeOverrideMutation } from '@/features/platform-admin/mutations/set-org-fee-override.mutation';
@@ -39,7 +39,7 @@ export function OrgBalancesCard() {
     <div className={styles.finCard}>
       <div className={styles.finHeader}>
         <div>
-          <div className={styles.finEyebrow}>FINANCEIRO · PAYOUTS</div>
+          <div className={styles.finEyebrow}>FINANCEIRO · REPASSES</div>
           <div className={styles.finTitle}>Saldos das organizações</div>
         </div>
       </div>
@@ -133,23 +133,28 @@ function BalanceRow({ b }: { b: OrgBalance }) {
       <span className={styles.balPayCell}>
         <span className={styles.balValue}>{brlCompact(b.balance)}</span>
         {confirmPay ? (
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="sm"
             className={styles.balPayConfirm}
             onClick={() => payout.mutate(b.orgId)}
             disabled={payout.isPending}
+            loading={payout.isPending}
           >
-            {payout.isPending ? '…' : 'Confirmar'}
-          </button>
+            Confirmar
+          </Button>
         ) : (
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="sm"
             className={styles.balPayBtn}
             onClick={() => setConfirmPay(true)}
             disabled={!canPay}
           >
             PAGAR
-          </button>
+          </Button>
         )}
       </span>
     </div>

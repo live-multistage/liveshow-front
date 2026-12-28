@@ -60,7 +60,7 @@ export function StageFeedManager({ streamId, streamStatus, onContinue, onBack, c
           siblings={stagesQuery.data}
           canCreate={canCreate}
           canDelete={canDelete}
-          onDeleteStage={(id) => deleteStage.mutate(id)}
+          onDeleteStage={(id, options) => deleteStage.mutate(id, options)}
           callVendorRequest={callVendorRequest}
         />
       ))}

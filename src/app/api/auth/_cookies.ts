@@ -1,7 +1,10 @@
 import type { NextResponse } from 'next/server';
 
+// API_INTERNAL_URL comes before the public address, like the pages' queries: when
+// NEXT_PUBLIC_API_URL is this server's own proxy, login would call itself forever.
 const API_URL = (
   process.env.API_URL ??
+  process.env.API_INTERNAL_URL ??
   process.env.NEXT_PUBLIC_API_URL ??
   'http://localhost:8080/api'
 ).replace(/\/$/, '');

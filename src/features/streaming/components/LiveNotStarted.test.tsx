@@ -67,6 +67,29 @@ describe('LiveNotStarted', () => {
     expect(mutate).toHaveBeenCalledWith({ eventId: 'evt-1', saved: false });
   });
 
+  it('keeps the back control and the schedule link', () => {
+    const onExit = vi.fn();
+    useGetEventQuery.mockReturnValue({ data: { title: 'Show', slug: 'show-slug' } });
+
+    render(<LiveNotStarted eventId="evt-1" cameraCount={3} onExit={onExit} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Voltar' }));
+
+    expect(onExit).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('link', { name: 'Ver programação' })).toHaveAttribute('href', '/events/show-slug');
+  });
+
+  it('reflects the saved state on the remind toggle with aria-pressed', () => {
+    useGetEventQuery.mockReturnValue({ data: { title: 'Show' } });
+
+    const { unmount } = render(<LiveNotStarted eventId="evt-1" cameraCount={3} onExit={vi.fn()} />);
+    expect(screen.getByRole('button', { name: 'Avisar quando começar' })).toHaveAttribute('aria-pressed', 'false');
+    unmount();
+
+    useWishlistIdsQuery.mockReturnValue({ data: ['evt-1'] });
+    render(<LiveNotStarted eventId="evt-1" cameraCount={3} onExit={vi.fn()} />);
+    expect(screen.getByRole('button', { name: 'Você será avisado' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
   it('shows "Você será avisado" once the event is already on the wishlist', () => {
     useWishlistIdsQuery.mockReturnValue({ data: ['evt-1'] });
     useGetEventQuery.mockReturnValue({ data: { title: 'Show' } });
