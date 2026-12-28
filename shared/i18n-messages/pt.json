@@ -465,7 +465,9 @@
       "details": "Detalhes",
       "exploreEvent": "Explorar evento",
       "tickets": "Ingressos · {price}",
-      "goToSlide": "Ir para o slide {index} de {count}"
+      "goToSlide": "Ir para o slide {index} de {count}",
+      "pause": "Pausar a troca automática",
+      "play": "Retomar a troca automática"
     },
     "rails": {
       "end": "Você chegou ao fim",

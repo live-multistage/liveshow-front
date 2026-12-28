@@ -14,6 +14,14 @@ export function fmtPrice(show: Show) {
   return formatPriceRange(show.priceRange, show.price);
 }
 
+/** "sáb., 23 de jan. de 2027 · 20:00" — the day is parsed as local so it never shifts. */
+export function fmtWhen(show: Show, localeCode: string) {
+  const day = new Date(`${show.date}T00:00:00`).toLocaleDateString(localeCode, {
+    weekday: 'short', day: '2-digit', month: 'short', year: 'numeric',
+  });
+  return `${day} · ${show.time}`;
+}
+
 export function playHref(show: Show) {
   return show.isLive ? watchPath(show.id) : eventHref(show);
 }

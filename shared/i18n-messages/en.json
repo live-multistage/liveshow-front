@@ -465,7 +465,9 @@
       "details": "Details",
       "exploreEvent": "Explore event",
       "tickets": "Tickets · {price}",
-      "goToSlide": "Go to slide {index} of {count}"
+      "goToSlide": "Go to slide {index} of {count}",
+      "pause": "Pause slideshow",
+      "play": "Resume slideshow"
     },
     "rails": {
       "end": "You've reached the end",

@@ -12,12 +12,13 @@ import type {
   FocusEvent as ReactFocusEvent,
 } from 'react';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { Pause, Play } from 'lucide-react';
 import { Button } from '@live-show/design-system';
 import type { Show } from '@/features/events/types/show';
 import { MediaWithTeaserVideo, type TeaserVideoPhase } from '@/shared/components/MediaWithTeaserVideo';
 import { onImgError } from './SmartImage';
-import { fmtPrice, playHref, infoHref } from './editorial-parts';
+import { LOCALE_CODE, fmtPrice, fmtWhen, playHref, infoHref } from './editorial-parts';
 import styles from '../EditorialHomeContent.module.scss';
 
 interface Props {
@@ -83,6 +84,7 @@ function HeroSlideMedia({
 function SlideContent({ show }: { show: Show }) {
   const t = useTranslations('home.hero');
   const tCameras = useTranslations('home');
+  const localeCode = LOCALE_CODE[useLocale()] ?? 'pt-BR';
   const priceLabel = fmtPrice(show);
   const isFree = isFreeShow(show);
   // Online-only events arrive with empty venue/city; joining here keeps the
@@ -119,6 +121,16 @@ function SlideContent({ show }: { show: Show }) {
       )}
 
       <div className={styles.heroV2Meta}>
+        {/* A live show is happening now — its badge already says when. */}
+        {!show.isLive && (
+          <span className={`${styles.heroV2MetaItem} ${styles.heroV2MetaWhen}`}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path d="M3 9h18M8 2v4M16 2v4" />
+            </svg>
+            {fmtWhen(show, localeCode)}
+          </span>
+        )}
         {/* Venue and city are optional — an online-only show has neither, and
             rendering their separators anyway left orphan dots in the hero. */}
         {place && (
@@ -177,6 +189,8 @@ export function EditorialHero({ slides }: Props) {
   const count = slides.length;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  // Explicit choice via the pause button; unlike hover/focus it sticks.
+  const [stopped, setStopped] = useState(false);
   // null = not yet resolved. Server-rendered markup (and the first client
   // render, before this effect runs) must not assume motion is safe.
   const [reducedMotion, setReducedMotion] = useState<boolean | null>(null);
@@ -222,10 +236,10 @@ export function EditorialHero({ slides }: Props) {
         : AUTOPLAY_MS;
 
   useEffect(() => {
-    if (count <= 1 || reducedMotion || paused) return undefined;
+    if (count <= 1 || reducedMotion || paused || stopped) return undefined;
     const id = setInterval(() => setIndex((i) => (i + 1) % count), intervalMs);
     return () => clearInterval(id);
-  }, [count, reducedMotion, paused, index, intervalMs]);
+  }, [count, reducedMotion, paused, stopped, index, intervalMs]);
 
   if (count === 0) return null;
 
@@ -239,6 +253,13 @@ export function EditorialHero({ slides }: Props) {
       </div>
     );
   }
+
+  const toggleStopped = () => {
+    setStopped(!stopped);
+    // The button itself holds focus/hover, which would keep the carousel paused
+    // right after the user asked it to play.
+    if (stopped) setPaused(false);
+  };
 
   const handlePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     draggedRef.current = false;
@@ -303,7 +324,7 @@ export function EditorialHero({ slides }: Props) {
           >
             <HeroSlideMedia
               show={show}
-              active={i === index}
+              active={i === index && !stopped}
               priority={i === 0}
               reducedMotion={reducedMotion}
               onPhaseChange={handleSlidePhaseChange}
@@ -316,7 +337,7 @@ export function EditorialHero({ slides }: Props) {
       </div>
 
       <div
-        aria-live={paused || reducedMotion ? 'polite' : 'off'}
+        aria-live={paused || stopped || reducedMotion ? 'polite' : 'off'}
         className={styles.visuallyHidden}
       >
         {slides[index].title}
@@ -333,6 +354,16 @@ export function EditorialHero({ slides }: Props) {
             onClick={() => goTo(i)}
           />
         ))}
+        {!reducedMotion && (
+          <button
+            type="button"
+            className={styles.heroV2Pause}
+            aria-label={stopped ? t('play') : t('pause')}
+            onClick={toggleStopped}
+          >
+            {stopped ? <Play size={14} aria-hidden /> : <Pause size={14} aria-hidden />}
+          </button>
+        )}
       </div>
     </div>
   );

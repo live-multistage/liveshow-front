@@ -175,6 +175,11 @@
   }
 }
 
+.heroV2MetaWhen {
+  color: $text-primary;
+  font-weight: 600;
+}
+
 .heroV2Actions {
   display: flex;
   gap: 12px;
@@ -236,5 +241,19 @@
 
 .heroV2DotActive {
   background-color: $action;
+}
+
+.heroV2Pause {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 43px; // same height as a dot's touch target
+  padding: 0;
+  border: none;
+  background: none;
+  color: $text-secondary;
+  cursor: pointer;
+
+  &:hover { color: $text-primary; }
 }
 
