@@ -3,21 +3,11 @@ import { applySeo, getSeoForPage } from '@/features/seo';
 import { PageJsonLd } from '@/features/seo/components/PageJsonLd';
 import { getTranslations } from 'next-intl/server';
 import { fetchFeatureFlags } from '@/features/feature-flags';
-import { OrganizersHero } from '@/features/marketing/components/organizers/OrganizersHero';
-import { AudienceStrip } from '@/features/marketing/components/organizers/AudienceStrip';
-import { HowItWorks } from '@/features/marketing/components/organizers/HowItWorks';
-import { TransmissionSection } from '@/features/marketing/components/organizers/TransmissionSection';
-import { TicketsSection } from '@/features/marketing/components/organizers/TicketsSection';
-import { ChannelsSection } from '@/features/marketing/components/organizers/ChannelsSection';
-import { ReplaySection } from '@/features/marketing/components/organizers/ReplaySection';
-import { ManagementSection } from '@/features/marketing/components/organizers/ManagementSection';
-import { PaymentSection } from '@/features/marketing/components/organizers/PaymentSection';
-import { FaqSection } from '@/features/marketing/components/organizers/FaqSection';
-import { FinalCta } from '@/features/marketing/components/organizers/FinalCta';
-import styles from './page.module.scss';
+import { PartnerPage } from '@/features/marketing/components/partner/PartnerPage';
+import { PosterPage } from '@/shared/components/poster';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations('organizersPage');
+  const t = await getTranslations('bePartner');
   const title = t('meta.title');
   const description = t('meta.description');
   const base: Metadata = {
@@ -32,22 +22,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function OrganizersLandingPage() {
   const flags = await fetchFeatureFlags();
-  const applicationsOpen = flags.organizer_applications;
 
   return (
-    <main className={styles.page}>
+    <PosterPage>
       <PageJsonLd pageKey="be-partner" path="/be-partner" />
-      <OrganizersHero applicationsOpen={applicationsOpen} />
-      <AudienceStrip />
-      <HowItWorks />
-      <TransmissionSection />
-      <TicketsSection />
-      <ChannelsSection />
-      <ReplaySection />
-      <ManagementSection />
-      <PaymentSection />
-      <FaqSection />
-      <FinalCta applicationsOpen={applicationsOpen} />
-    </main>
+      <PartnerPage applicationsOpen={flags.organizer_applications} />
+    </PosterPage>
   );
 }

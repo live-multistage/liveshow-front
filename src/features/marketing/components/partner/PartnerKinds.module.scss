@@ -1,0 +1,215 @@
+@use '../../../../styles/_variables' as *;
+
+// Lives inside PosterPage: `--gutter` and the cqw unit come from there.
+// The hero starts at the top of the page, under the transparent site header.
+$flat-bg: #b3126b;
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 880px;
+  margin: 0 calc(var(--gutter) * -1);
+  padding: 0 var(--gutter);
+  overflow: hidden;
+  background: $surface-card;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      rgba(8, 8, 10, 0.8),
+      rgba(8, 8, 10, 0) 24%,
+      rgba(8, 8, 10, 0.2) 45%,
+      rgba(8, 8, 10, 0.95) 88%,
+      $bg
+    );
+  }
+
+  &.flat {
+    background: $flat-bg;
+
+    &::after {
+      background: linear-gradient(transparent 60%, $bg);
+    }
+  }
+}
+
+.photo {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.45s;
+
+  &.on {
+    opacity: 1;
+    animation: photo-in 0.45s ease;
+  }
+}
+
+@keyframes photo-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  margin: 0 0 34px -0.05em;
+  font-size: 15.5cqw;
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.065em;
+  white-space: nowrap;
+
+  // Longer titles (English, Spanish) shrink so the word fits on one line.
+  &.long {
+    font-size: 13cqw;
+  }
+}
+
+.row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.cta {
+  flex: none;
+  text-align: right;
+
+  small {
+    display: block;
+    margin-top: 10px;
+    font-size: 15px;
+    color: #d4d4da;
+  }
+}
+
+.kinds {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin-top: 36px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+
+  button {
+    min-height: 76px;
+    margin-top: -1px;
+    border-top: 4px solid transparent;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #c9c9d0;
+
+    &:hover {
+      color: $text-primary;
+    }
+
+    &[aria-pressed='true'] {
+      color: $text-primary;
+      border-color: $action;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $action;
+      outline-offset: -2px;
+    }
+  }
+}
+
+.points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 22px 0;
+    border-top: 1px solid $border;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+
+    &:first-child {
+      padding-top: 4px;
+      border-top: 0;
+    }
+  }
+}
+
+@container (max-width: 819px) {
+  .hero {
+    height: 760px;
+
+    &::after {
+      background: linear-gradient(
+        rgba(8, 8, 10, 0.8),
+        rgba(8, 8, 10, 0) 20%,
+        rgba(8, 8, 10, 0.3) 42%,
+        rgba(8, 8, 10, 0.8) 58%,
+        $bg 92%
+      );
+    }
+
+    &.flat::after {
+      background: linear-gradient(transparent 60%, $bg);
+    }
+  }
+
+  .title {
+    font-size: 23cqw;
+    line-height: 0.84;
+    white-space: normal;
+
+    &.long {
+      font-size: 19.5cqw;
+    }
+  }
+
+  .row {
+    display: block;
+  }
+
+  .cta {
+    margin-top: 20px;
+    text-align: left;
+
+    > * {
+      width: 100%;
+    }
+  }
+
+  .kinds {
+    grid-template-columns: repeat(3, auto);
+    column-gap: 14px;
+    margin-top: 22px;
+
+    button {
+      min-height: 52px;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+  }
+
+  .points li {
+    padding: 18px 0;
+    font-size: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo {
+    transition: none;
+
+    &.on {
+      animation: none;
+    }
+  }
+}
