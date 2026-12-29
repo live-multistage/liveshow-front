@@ -32,4 +32,21 @@ describe('LegalMarkdown', () => {
     const { container } = render(<LegalMarkdown source={'[x](javascript:alert(1))'} />);
     expect(container.querySelector('a')?.getAttribute('href') ?? '').not.toMatch(/^javascript:/);
   });
+
+  it('splits "label: text" without changing a character', () => {
+    const { container } = render(<LegalMarkdown source={'Nota fiscal: nome e [política](/p).'} />);
+    expect(container.querySelector('p > strong')?.textContent).toBe('Nota fiscal:');
+    expect(container.querySelector('p')?.textContent).toBe('Nota fiscal: nome e política.');
+    expect(container.querySelector('p a')?.getAttribute('href')).toBe('/p');
+  });
+
+  it('leaves an introduction that only ends in a colon alone', () => {
+    const { container } = render(<LegalMarkdown source={'Compartilhamos com quem precisa:\n\n- a'} />);
+    expect(container.querySelector('p > strong')).toBeNull();
+  });
+
+  it('gives each heading the id the index links to', () => {
+    const { container } = render(<LegalMarkdown source={'## Dados\n\nx\n\n## Dados'} />);
+    expect([...container.querySelectorAll('h2')].map((h) => h.id)).toEqual(['dados', 'dados-2']);
+  });
 });

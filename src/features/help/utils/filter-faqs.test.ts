@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { filterFaqs, type SearchableFaq } from './filter-faqs';
+import { filterFaqs, splitMatch, type SearchableFaq } from './filter-faqs';
 
 const faq = (over: Partial<SearchableFaq> & { id: string }): SearchableFaq => ({
   category: 'tickets',
@@ -20,7 +20,7 @@ describe('filterFaqs', () => {
   });
 
   it('narrows to a single category', () => {
-    expect(filterFaqs(FAQS, { filter: 'replays' }).map((f) => f.id)).toEqual(['b']);
+    expect(filterFaqs(FAQS, { category: 'replays' }).map((f) => f.id)).toEqual(['b']);
   });
 
   /**
@@ -37,10 +37,26 @@ describe('filterFaqs', () => {
   });
 
   it('combines category and search, not one or the other', () => {
-    expect(filterFaqs(FAQS, { filter: 'tickets', query: 'reembolso' })).toEqual([]);
+    expect(filterFaqs(FAQS, { category: 'tickets', query: 'reembolso' })).toEqual([]);
   });
 
   it('returns empty when nothing matches, rather than falling back to everything', () => {
     expect(filterFaqs(FAQS, { query: 'zzz' })).toEqual([]);
+  });
+
+  it('ignores accents on both sides', () => {
+    expect(filterFaqs(FAQS, { query: 'pagina' }).map((f) => f.id)).toEqual(['b']);
+    expect(filterFaqs(FAQS, { query: 'réembolso' }).map((f) => f.id)).toEqual(['c']);
+  });
+});
+
+describe('splitMatch', () => {
+  it('cuts the original text, accents included', () => {
+    expect(splitMatch('Trocar de câmera já', 'CAMERA')).toEqual(['Trocar de ', 'câmera', ' já']);
+  });
+
+  it('has nothing to cut without a query or a match', () => {
+    expect(splitMatch('abc', ' ')).toBeNull();
+    expect(splitMatch('abc', 'x')).toBeNull();
   });
 });
