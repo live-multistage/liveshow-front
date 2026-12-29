@@ -33,7 +33,9 @@ const h = vi.hoisted(() => {
     levels: { height: number }[] = [];
     audioTracks: { id: number; name: string }[] = [];
     audioTrack = -1;
-    currentLevel = -99; // sentinel: applyLevel must overwrite
+    autoLevelEnabled = true;
+    loadLevel = -1;
+    nextLevel = -99; // sentinel: applyLevel must overwrite
     liveSyncPosition: number | undefined = undefined;
     loadSource = vi.fn();
     attachMedia = vi.fn();
@@ -154,16 +156,16 @@ describe('VideoPanel characterization — MANIFEST_PARSED', () => {
       { index: 2, height: 720 },
       { index: 0, height: 480 },
     ]);
-    expect(hls.currentLevel).toBe(2);
+    expect(hls.nextLevel).toBe(2);
     expect(playMock).toHaveBeenCalled();
   });
 
-  it('pins lowQuality panels to the smallest rendition', () => {
-    render(<VideoPanel label={LABEL} camera={cam()} {...baseProps} lowQuality />);
+  it('gives a small tile the smallest rendition that covers it', () => {
+    render(<VideoPanel label={LABEL} camera={cam()} {...baseProps} tileHeight={124} />);
     const hls = lastHls();
     hls.levels = [{ height: 1080 }, { height: 240 }, { height: 720 }];
     act(() => hls.emit(h.MockHls.Events.MANIFEST_PARSED));
-    expect(hls.currentLevel).toBe(1);
+    expect(hls.nextLevel).toBe(1);
   });
 
   it('replay does NOT autoplay when the shared paused state is already set', () => {

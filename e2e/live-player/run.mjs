@@ -196,6 +196,9 @@ const SUITE = {
   // on what hls.js was told; the frozen share is a guard.
   f1: () =>
     withPage('gop11', async ({ page, sample }) => {
+      // The initial selection must settle first, or one of the two ends up off
+      // screen, where a camera loads nothing.
+      await sleep(2000);
       await activate(page, 'ok-a2');
       await sleep(10000);
       const main = await frozenShare(sample, 'gop11-a1', 30);
@@ -321,6 +324,70 @@ const SUITE = {
       // Paused while dead (~30 s) plus playing on: never closer to live than when rewound.
       assert(v.behindLiveSec >= rewound.behindLiveSec - 5, `thrown to live: ${v.behindLiveSec} s behind, was ${rewound.behindLiveSec}`);
       assert(v.catchUp === Infinity, 'rebuilt instance lost the DVR catch-up');
+    }),
+
+  // Only what is on screen downloads: hidden cameras nothing, small tiles the
+  // small rung. Coming back lands on the instant the others show.
+  hidden: () =>
+    withPage('ladder', async ({ page, sample, server }) => {
+      const [a1, a2, a3, a4] = ['ladder-a1', 'ladder-a2', 'ladder-a3', 'ladder-a4'];
+      const segments = (camera) => {
+        const s = server.stats[camera] ?? {};
+        return { high: s.seg_h ?? 0, low: s.seg_v ?? 0, audio: s.seg_a ?? 0 };
+      };
+      const total = (camera) => Object.values(segments(camera)).reduce((a, b) => a + b, 0);
+      const main = (camera) => page.evaluate((id) => window.__h.shell.handleMainCameraChange(id), camera);
+      const behind = async (camera) => panel(await sample(), camera)?.behindLiveSec;
+      const msUntilPlaying = async (camera) => {
+        const t0 = Date.now();
+        let last = null;
+        while (Date.now() - t0 < 10000) {
+          const v = panel(await sample(), camera);
+          if (isPlaying(v) && last !== null && v.ct > last && v.ct - last < 1) return Date.now() - t0;
+          last = v.ct;
+          await sleep(100);
+        }
+        return Infinity;
+      };
+      await sleep(1000);
+      await page.evaluate((ids) => {
+        for (const id of ids) if (window.__h.shell.activeCameraIds.includes(id)) window.__h.shell.toggleCamera(id);
+      }, [a2, a3, a4]);
+      await sleep(10000);
+      const idle = Object.fromEntries([a1, a2, a3, a4].map((c) => [c, segments(c)]));
+      console.log('one on screen', JSON.stringify(idle));
+
+      await activate(page, a2);
+      const reveal = await msUntilPlaying(a2);
+      await sleep(8000);
+      const pip = segments(a2);
+      const pipDrift = Math.abs((await behind(a1)) - (await behind(a2)));
+      console.log('PiP', JSON.stringify({ reveal, pip, pipDrift }));
+
+      await main(a2);
+      const promoted = await frozenShare(sample, a2, 8);
+      console.log('promoted', JSON.stringify({ frozen: promoted, segments: segments(a2) }));
+
+      await page.evaluate(() => window.__h.shell.setViewMode('solo'));
+      await sleep(1500);
+      const before = total(a1);
+      await sleep(14000);
+      const whileSolo = total(a1) - before;
+      const live = await behind(a2);
+      await main(a1);
+      const switched = await msUntilPlaying(a1);
+      const landed = await behind(a1);
+      console.log('solo', JSON.stringify({ whileSolo, switched, live, landed }));
+
+      assert([a2, a3, a4].every((c) => idle[c].high + idle[c].low + idle[c].audio === 0), 'a hidden camera downloaded media');
+      assert(pip.high === 0 && pip.low > 0, 'the PiP did not stay on the small rung');
+      assert(pipDrift < 1, `PiP ${pipDrift} s away from the main view`);
+      assert(segments(a2).high > 0, 'promoted camera never got the large rung');
+      assert(promoted < 0.15, 'promotion froze the picture');
+      assert(whileSolo === 0, `camera hidden by solo downloaded ${whileSolo} segments`);
+      assert(switched < 4000, `switch took ${switched} ms`);
+      assert(Math.abs(landed - live) < 3, `switch landed ${landed} s behind, the others were ${live}`);
+      assert(await advancing(sample, a1), 'camera is not playing after the switches');
     }),
 
   // Audio ~90 s against video, the sign measured on the Pepsi camera is "behind".

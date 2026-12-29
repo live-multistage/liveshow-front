@@ -48,9 +48,8 @@ export const DRAWER_PAD = 12;
 export const DRAWER_BOTTOM = 96;    // clear the floating transport bar at the bottom
 export const DRAWER_ROW_H = 44;     // active-camera placeholder row height in the drawer
 
-// Off-screen-but-alive: opacity 0 (not visibility:hidden / display:none, which
-// browsers throttle or pause) so a hidden camera keeps decoding at the live
-// edge and reveals in sync when it becomes a PIP/rail/main — no reload jump.
+// Off-screen but mounted: the panel is suspended (no download) and keeps its
+// <video>, so it comes back in place when it becomes a PIP/rail/main.
 export const HIDDEN_STYLE = { inset: 0, opacity: 0, pointerEvents: 'none', zIndex: -1 } as const;
 
 export interface SlotLayoutParams {

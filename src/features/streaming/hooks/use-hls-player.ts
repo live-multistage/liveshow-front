@@ -12,10 +12,13 @@ import {
   stripPt,
 } from '@live-show/api-contracts';
 import type { LiveCamera } from '../types/live.types';
+import { absoluteToLocal } from '../utils/replay-timeline';
+import type { ReplaySegmentCoverage } from '../utils/replay-timeline';
+import type { ClockSample } from './use-clock-sync';
 import { audioTrackIndexForCamera } from '../components/audio-track';
 import { reachableLivePosition, watchStuckStart } from './hls-start-watchdog';
 import { longGopLiveSync } from './long-gop-latency';
-import { levelIndexForHeight } from './quality-height';
+import { levelIndexForHeight, levelIndexForTile } from './quality-height';
 import { AUTO_LEVEL } from './use-quality-levels';
 
 export interface QualityLevel {
@@ -117,19 +120,13 @@ export function replayXhrSetup(opts: {
   };
 }
 
-// Index of the smallest-height rendition in a parsed hls instance (-1 if none).
-function lowestLevelIndex(hls: Hls): number {
-  const levels = hls.levels;
-  if (!levels || levels.length === 0) return -1;
-  let min = 0;
-  for (let i = 1; i < levels.length; i++) {
-    if (levels[i].height < levels[min].height) min = i;
-  }
-  return min;
-}
-
-function heightToLevel(hls: Hls, height: number): number {
-  return height === AUTO_LEVEL ? AUTO_LEVEL : levelIndexForHeight(hls.levels, height);
+// Media time at which a live panel shows the wall-clock instant `epochMs`, from
+// the PROGRAM-DATE-TIME of its playlist (null when it carries none).
+function mediaTimeAt(fragments: { start: number; programDateTime: number | null }[], epochMs: number): number | null {
+  const dated = fragments.filter((f) => f.programDateTime !== null);
+  if (dated.length === 0) return null;
+  const frag = dated.findLast((f) => f.programDateTime! <= epochMs) ?? dated[0];
+  return Math.max(dated[0].start, frag.start + (epochMs - frag.programDateTime!) / 1000);
 }
 
 // Best-effort unmuted autoplay (YouTube-style): try to play with sound; if the
@@ -163,7 +160,17 @@ export interface UseHlsPlayerOptions {
   paused?: boolean;
   // Target height in px (-1 = auto), resolved per panel against its own ladder.
   selectedHeight?: number;
-  lowQuality: boolean;
+  // On-screen height of a secondary panel (PiP, rail, grid, drawer preview): it
+  // loads only the rendition that covers it. Undefined = the main view.
+  tileHeight?: number;
+  // Not on screen: the panel stays mounted but downloads nothing, and rejoins
+  // the others when it comes back.
+  suspended?: boolean;
+  // The primary panel's clock (see use-clock-sync), and in replay the event's
+  // absolute instant with this camera's coverage: where a panel rejoins.
+  clockRef?: RefObject<ClockSample | null>;
+  positionMs?: number;
+  coverage?: ReplaySegmentCoverage[];
   selectedAudioCameraId?: string;
   // Source track of the selected audio camera (language). 0 = program audio.
   selectedAudioTrackIndex?: number;
@@ -203,7 +210,11 @@ export function useHlsPlayer({
   dvrActive = false,
   paused,
   selectedHeight,
-  lowQuality,
+  tileHeight,
+  suspended = false,
+  clockRef,
+  positionMs,
+  coverage,
   selectedAudioCameraId,
   selectedAudioTrackIndex = 0,
   onLevelsReady,
@@ -220,8 +231,19 @@ export function useHlsPlayer({
   pausedRef.current = paused;
   // Refs so MANIFEST_PARSED (fires async, once per src) applies the current
   // quality choice rather than whatever it was when the load effect ran.
-  const lowQualityRef = useRef(lowQuality);
-  lowQualityRef.current = lowQuality;
+  const tileHeightRef = useRef(tileHeight);
+  tileHeightRef.current = tileHeight;
+  const suspendedRef = useRef(suspended);
+  // Sampled during render: a panel promoted straight to primary takes the clock
+  // over in this same commit, and the old primary's cleanup erases it.
+  const rejoinRef = useRef<{ clock: ClockSample | null; positionMs?: number; coverage?: ReplaySegmentCoverage[] }>({ clock: null });
+  if (suspendedRef.current && !suspended) {
+    rejoinRef.current = { clock: clockRef?.current ?? null, positionMs, coverage };
+  }
+  suspendedRef.current = suspended;
+  // From leaving the background until the playlist is fresh again: positions
+  // computed from the old one are wrong.
+  const rejoiningRef = useRef(false);
   const selectedHeightRef = useRef(selectedHeight);
   selectedHeightRef.current = selectedHeight;
   // llPath carries a fresh ?token= on every 5s playback poll — a new string
@@ -253,9 +275,19 @@ export function useHlsPlayer({
 
   const applyLevel = (hls: Hls) => {
     if (!hls.levels || hls.levels.length === 0) return;
-    hls.currentLevel = lowQualityRef.current
-      ? lowestLevelIndex(hls)
-      : heightToLevel(hls, selectedHeightRef.current ?? AUTO_LEVEL);
+    const selected = selectedHeightRef.current ?? AUTO_LEVEL;
+    const tile = tileHeightRef.current;
+    let level = AUTO_LEVEL;
+    if (tile !== undefined) level = levelIndexForTile(hls.levels, tile, selected === AUTO_LEVEL ? null : selected);
+    else if (selected !== AUTO_LEVEL) level = levelIndexForHeight(hls.levels, selected);
+
+    if (level === (hls.autoLevelEnabled ? AUTO_LEVEL : hls.loadLevel)) return;
+    const loading = hls.levels[hls.loadLevel];
+    // Never `currentLevel`: it empties the buffer and freezes the picture. Going
+    // down keeps what was already downloaded; going up replaces it from the next
+    // segment on.
+    if (level !== AUTO_LEVEL && loading && hls.levels[level].height < loading.height) hls.loadLevel = level;
+    else hls.nextLevel = level;
   };
 
   const [error, setError] = useState(false);
@@ -342,7 +374,7 @@ export function useHlsPlayer({
             const s = video.seekable;
             if (s.length) video.currentTime = s.end(s.length - 1);
             // Safari won't autoplay unmuted via the attribute — kick it here.
-            playBestEffort(video, onAutoplayBlockedRef.current);
+            if (!suspendedRef.current) playBestEffort(video, onAutoplayBlockedRef.current);
           };
           video.addEventListener('loadedmetadata', seekLive);
           // ponytail: Safari native HLS has no request hook — it can't rewrite
@@ -392,6 +424,8 @@ export function useHlsPlayer({
     // buffer tuning that stalls on any hiccup (TS transmux, late segment,
     // GC pause). No-ops for replay (VOD playlists ignore live sync tuning).
     const hls = new Hls({
+      // A hidden panel reads the master playlist and stops there.
+      autoStartLoad: !suspendedRef.current,
       lowLatencyMode: hasLl,
       liveSyncDurationCount: hasLl ? 2 : 3,
       // Built at the non-DVR value; the effect below re-applies the relaxed one
@@ -482,7 +516,7 @@ export function useHlsPlayer({
       // camera thumbnail/tile shouldn't start itself just because its own
       // manifest happened to finish parsing after the shared paused state
       // was already set).
-      if (mode !== 'replay' || !pausedRef.current) {
+      if (!suspendedRef.current && (mode !== 'replay' || !pausedRef.current)) {
         playBestEffort(video, onAutoplayBlockedRef.current);
       }
       // A parsed manifest means the stream is up — reset the retry budget so a
@@ -541,8 +575,9 @@ export function useHlsPlayer({
           clearTimeout(retryTimer);
           retryTimer = setTimeout(() => {
             // startLoad has nothing to resume before a manifest ever loaded.
-            if (hls.levels?.length) hls.startLoad();
-            else hls.loadSource(srcRef.current!);
+            if (hls.levels?.length) {
+              if (!suspendedRef.current) hls.startLoad();
+            } else hls.loadSource(srcRef.current!);
           }, Math.min(1000 * networkRetries, 5000));
           return;
         }
@@ -631,14 +666,68 @@ export function useHlsPlayer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dvrActive, hasLl, mode, srcBase]);
 
+  // Off screen → stop downloading. Back on screen → rejoin the other cameras at
+  // the instant they show, not where this one stopped.
+  const wasSuspendedRef = useRef(suspended);
+  useEffect(() => {
+    const wasSuspended = wasSuspendedRef.current;
+    wasSuspendedRef.current = suspended;
+    const hls = hlsRef.current;
+    const video = videoRef.current;
+    if (!video || suspended === wasSuspended) return;
+    if (hls) hls.config.autoStartLoad = !suspended;
+    if (suspended) {
+      rejoiningRef.current = false;
+      hls?.stopLoad();
+      video.pause();
+      return;
+    }
+
+    // Before loading resumes, or the first segment comes in the wrong size.
+    if (hls) applyLevel(hls);
+    let stopWaiting: (() => void) | undefined;
+    const { clock, positionMs: at, coverage: stretches } = rejoinRef.current;
+    if (mode === 'replay') {
+      const local = stretches && at !== undefined ? absoluteToLocal(stretches, at) : null;
+      if (local !== null) video.currentTime = local;
+      if (hls?.levels?.length) hls.startLoad(local ?? -1);
+    } else if (!hls) {
+      const s = video.seekable;
+      if (s.length && !dvrActiveRef.current) video.currentTime = s.end(s.length - 1);
+    } else {
+      rejoiningRef.current = true;
+      const rejoin = (_evt: unknown, { details }: { details: { fragments: { start: number; programDateTime: number | null }[] } }) => {
+        stopWaiting?.();
+        const shared = clock && mediaTimeAt(details.fragments, clock.epochMs + performance.now() - clock.sampledAt);
+        // Never loaded before: hls.js starts at the live edge by itself, which
+        // is only wrong for a viewer who scrubbed back.
+        if (!hls.hasEnoughToStart) {
+          if (dvrActiveRef.current && shared !== null) hls.startLoad(shared);
+          return;
+        }
+        const target = Math.min(shared ?? Infinity, reachableLivePosition(video, hls));
+        if (Number.isFinite(target) && Math.abs(target - video.currentTime) > 1) video.currentTime = target;
+      };
+      hls.on(Hls.Events.LEVEL_UPDATED, rejoin);
+      stopWaiting = () => {
+        hls.off(Hls.Events.LEVEL_UPDATED, rejoin);
+        rejoiningRef.current = false;
+      };
+      if (hls.levels?.length) hls.startLoad();
+    }
+    if (!pausedRef.current) playBestEffort(video, onAutoplayBlockedRef.current);
+    return () => stopWaiting?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [suspended]);
+
   // When this panel becomes the focused/main view (live), snap it to the live
-  // edge. Background panels stay alive but can drift a second or two behind
+  // edge. Secondary panels stay alive but can drift a second or two behind
   // live, so promoting one would otherwise reveal it slightly out of sync with
   // real time / the other tiles. Only nudges FORWARD, and only on a real gap.
   // Suspended during DVR playback: there, being behind live is the viewer's
   // explicit choice, and a camera switch must not silently cancel it.
   useEffect(() => {
-    if (mode !== 'live' || !isFocused || dvrActive) return;
+    if (mode !== 'live' || !isFocused || dvrActive || rejoiningRef.current) return;
     const hls = hlsRef.current;
     const video = videoRef.current;
     if (!hls || !video) return;
@@ -654,7 +743,7 @@ export function useHlsPlayer({
   useEffect(() => {
     if (hlsRef.current) applyLevel(hlsRef.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lowQuality, selectedHeight]);
+  }, [tileHeight, selectedHeight]);
 
   useEffect(() => {
     const hls = hlsRef.current;

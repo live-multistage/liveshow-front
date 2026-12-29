@@ -42,12 +42,12 @@ interface VideoPanelProps {
   selectedAudioCameraId?: string;
   // Language track of the selected audio camera (see usePlayerAudio).
   selectedAudioTrackIndex?: number;
-  // Pin this panel to the smallest rendition, overriding selectedHeight. Used
-  // for background/thumbnail panels (hidden, PIP, rail, strip previews) that
-  // stay decoding for instant switching but don't need full quality — cuts
-  // their CPU/bandwidth. Cleared (→ auto/selectedHeight) the moment the panel
-  // becomes the main view, which upshifts over a segment or two, no reload.
-  lowQuality?: boolean;
+  // On-screen height of a secondary panel, which then loads only the rendition
+  // that covers it. Undefined for the main view, which upshifts over a segment
+  // or two when promoted, no reload.
+  tileHeight?: number;
+  // Not on screen: stays mounted, downloads nothing (see use-hls-player).
+  suspended?: boolean;
   // Controlled from LivePlayer's toolbar — one mute switch for every tile,
   // not a per-panel local toggle (there was no way to reach that from the
   // toolbar where AO VIVO/fullscreen live, so it was effectively hidden).
@@ -130,7 +130,8 @@ export function VideoPanel({
   onLevelsReady,
   selectedAudioCameraId,
   selectedAudioTrackIndex,
-  lowQuality = false,
+  tileHeight,
+  suspended = false,
   muted,
   onMutedChange,
   onAutoplayBlocked,
@@ -167,7 +168,11 @@ export function VideoPanel({
     dvrActive,
     paused,
     selectedHeight,
-    lowQuality,
+    tileHeight,
+    suspended,
+    clockRef,
+    positionMs,
+    coverage,
     selectedAudioCameraId,
     selectedAudioTrackIndex,
     onLevelsReady,
@@ -223,7 +228,7 @@ export function VideoPanel({
     videoRef,
     hlsRef,
     mode,
-    paused,
+    paused: suspended || paused,
     seekCommand,
     coverage,
     positionMs,
