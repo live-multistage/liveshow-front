@@ -51,6 +51,10 @@ $highlight: #ffdf3d;
   font: inherit;
   font-size: 22px;
 
+  &::-webkit-search-cancel-button {
+    filter: grayscale(1) brightness(2);
+  }
+
   &::placeholder {
     color: #b9b9c1;
     opacity: 1;
@@ -255,7 +259,8 @@ $highlight: #ffdf3d;
 
 @container (max-width: 819px) {
   .top h1 {
-    font-size: 33cqw;
+    // "Ayuda" is the widest of the three languages.
+    font-size: 29cqw;
   }
 
   .search {
@@ -297,7 +302,7 @@ $highlight: #ffdf3d;
     padding: 44px var(--gutter);
 
     a {
-      font-size: 7.9cqw;
+      font-size: 7.3cqw;
     }
   }
 }

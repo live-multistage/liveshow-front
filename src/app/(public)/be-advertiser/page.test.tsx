@@ -11,18 +11,8 @@ vi.mock('next-intl/server', () => ({
 
 vi.mock('@/features/feature-flags', () => ({ requireFeatureFlag: vi.fn() }));
 
-vi.mock('@/features/marketing/components/advertisers/AdvertisersHero', () => ({ AdvertisersHero: () => null }));
-vi.mock('@/features/marketing/components/advertisers/AudienceStrip', () => ({ AudienceStrip: () => null }));
-vi.mock('@/features/marketing/components/advertisers/PositionsSection', () => ({ PositionsSection: () => null }));
-vi.mock('@/features/marketing/components/advertisers/FormatsSection', () => ({ FormatsSection: () => null }));
-vi.mock('@/features/marketing/components/advertisers/HowItWorks', () => ({ HowItWorks: () => null }));
-vi.mock('@/features/marketing/components/advertisers/TargetingSection', () => ({ TargetingSection: () => null }));
-vi.mock('@/features/marketing/components/advertisers/PricingSection', () => ({ PricingSection: () => null }));
-vi.mock('@/features/marketing/components/advertisers/ReportsSection', () => ({ ReportsSection: () => null }));
-vi.mock('@/features/marketing/components/advertisers/SecurityTeamSection', () => ({ SecurityTeamSection: () => null }));
-vi.mock('@/features/marketing/components/advertisers/OrganizerCrossSection', () => ({ OrganizerCrossSection: () => null }));
-vi.mock('@/features/marketing/components/advertisers/FaqSection', () => ({ FaqSection: () => null }));
-vi.mock('@/features/marketing/components/advertisers/FinalCta', () => ({ FinalCta: () => null }));
+
+vi.mock('@/features/marketing/components/advertiser/AdvertiserPage', () => ({ AdvertiserPage: () => null }));
 
 vi.mock('@/features/seo/queries/get-seo.server', () => ({
   getSeoForPage: vi.fn().mockResolvedValue(null),

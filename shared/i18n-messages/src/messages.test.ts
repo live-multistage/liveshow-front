@@ -43,10 +43,10 @@ test('M5 social login keys exist', () => {
   expect(messages.pt.account.connectedWith).toBe('Conectado com {provider}');
 });
 
-test('organizers page keys exist', () => {
-  expect(messages.pt.organizersPage.hero.cta).toBe('Quero transmitir meu evento');
+test('partner page keys exist', () => {
+  expect(messages.pt.bePartner.cta).toBe('Quero transmitir meu evento');
   expect(messages.pt.nav.organizers).toBe('Seja um parceiro');
-  expect(messages.pt.organizersPage.faq.items.length).toBe(8);
+  expect(messages.pt.bePartner.faq.items.length).toBe(4);
 });
 
 test('about page keys exist', () => {

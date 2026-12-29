@@ -65,8 +65,7 @@ export function PartnerKinds({ applicationsOpen }: Props) {
         })}
         <div className={styles.content}>
           <h1 className={clsx(styles.title, title.length > 9 && styles.long)}>
-            {title}
-            <br />
+            {title} <br />
             {t('live')}
           </h1>
           <div className={styles.row}>

@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import Link from 'next/link';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import type { LegalDocumentKind, LegalDocumentVersion } from '@live-show/api-contracts';
@@ -38,6 +39,8 @@ export async function LegalDocumentPage({ kind, doc, isCurrent }: Props) {
 
   const source = pickLocaleContent(doc.content, locale);
   const { intro, body } = splitIntro(source);
+  // The terms are plain paragraphs today: no headings, no index.
+  const headings = legalHeadings(body);
   // A new version of the document can change a time limit: only repeat the ones it still states.
   const highlights =
     kind === 'privacy' ? HIGHLIGHTS.filter((key) => source.includes(t(`highlights.${key}.value`))) : [];
@@ -87,8 +90,8 @@ export async function LegalDocumentPage({ kind, doc, isCurrent }: Props) {
         </section>
       )}
 
-      <div className={styles.document}>
-        <LegalIndex headings={legalHeadings(body)} />
+      <div className={clsx(styles.document, headings.length > 0 && styles.indexed)}>
+        {headings.length > 0 && <LegalIndex headings={headings} />}
         <LegalMarkdown source={body} />
       </div>
     </PosterPage>

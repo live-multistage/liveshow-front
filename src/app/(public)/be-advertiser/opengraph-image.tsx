@@ -10,10 +10,9 @@ export const size = OG_SIZE;
 export const contentType = 'image/png';
 
 export default async function OpengraphImage() {
-  const t = await getTranslations('advertisersPage');
+  const t = await getTranslations('beAdvertiser');
   return renderBrandCard({
-    eyebrow: t('hero.label'),
-    title: `${t('hero.title')} ${t('hero.titleAccent')}`,
+    title: t('title'),
     subtitle: t('meta.description'),
   });
 }
