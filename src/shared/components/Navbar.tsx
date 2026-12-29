@@ -19,7 +19,7 @@ const NavbarUserActions = dynamic(() =>
   import('./NavbarUserActions').then((m) => m.NavbarUserActions),
 );
 
-const IMMERSIVE_PATHS = new Set(['/', '/be-partner', '/events', '/artists', '/channels', '/my-list', '/wishlist']);
+const IMMERSIVE_PATHS = new Set(['/', '/be-partner', '/help', '/events', '/artists', '/channels', '/my-list', '/wishlist']);
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);

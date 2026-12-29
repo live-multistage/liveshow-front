@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@live-show/design-system';
 import { useAuth } from '@/features/account/hooks/use-auth';
+import type { OrganizerSegment } from '@/features/organizations/types/organization.types';
 import { organizerCtaHref } from '../../constants';
 import styles from './OrganizerCtaLink.module.scss';
 
@@ -19,6 +20,7 @@ interface OrganizerCtaLinkProps {
   className?: string;
   disabled?: boolean;
   disabledLabel?: string;
+  segment?: OrganizerSegment;
 }
 
 export function OrganizerCtaLink({
@@ -28,9 +30,10 @@ export function OrganizerCtaLink({
   className,
   disabled = false,
   disabledLabel,
+  segment,
 }: OrganizerCtaLinkProps) {
   const { isLoggedIn } = useAuth();
-  const href = organizerCtaHref(isLoggedIn);
+  const href = organizerCtaHref(isLoggedIn, segment);
   const buttonSize = BUTTON_SIZE[size];
   const extra = className ?? '';
 

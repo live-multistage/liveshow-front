@@ -4969,22 +4969,35 @@
   },
   "help": {
     "metaTitle": "Ayuda",
-    "eyebrow": "CENTRO DE AYUDA",
-    "title": "Preguntas frecuentes",
     "subtitle": "Todo sobre entradas, transmisiones en vivo, repeticiones y tu cuenta.",
-    "searchPlaceholder": "Buscar una duda",
-    "filtersLabel": "Filtrar por categoría",
-    "noResults": "No se encontró ninguna respuesta",
-    "noResultsHint": "Prueba otra palabra o habla con nosotros.",
-    "ctaTitle": "¿No encontraste lo que buscabas?",
-    "ctaSubtitle": "Nuestro equipo responde en hasta 24h, todos los días.",
-    "ctaAction": "Hablar con soporte",
+    "title": "Ayuda",
+    "searchLabel": "Buscar una duda",
+    "searchPlaceholder": "Busca: reembolso, repetición, cámara",
+    "filtersLabel": "Filtrar por tema",
+    "noResults": "Nada con \"{query}\"",
+    "noResultsHint": "Prueba otra palabra o escríbenos.",
+    "clear": "Ver todas las preguntas",
+    "count": "{count, plural, one {# pregunta} other {# preguntas}}",
+    "sos": {
+      "title": "¿Se trabó la transmisión?",
+      "steps": [
+        "Revisa tu internet y recarga la página.",
+        "La calidad se ajusta sola. Espera unos segundos.",
+        "Si la caída es del evento, el reproductor avisa. El tramo perdido queda en la repetición."
+      ]
+    },
+    "links": {
+      "findEvent": "Abrir Mi lista",
+      "refund": "Escribir a soporte",
+      "devices": "Ver sesiones abiertas"
+    },
+    "ctaTitle": "¿No lo encontraste? Escríbenos",
+    "ctaSubtitle": "Respondemos en hasta 24h, todos los días. Si es por una entrada, dinos el evento y el correo de la compra.",
     "categories": {
-      "all": "TODAS",
-      "tickets": "ENTRADAS",
-      "streaming": "TRANSMISIÓN",
-      "replays": "REPETICIONES",
-      "account": "CUENTA"
+      "tickets": "Entradas",
+      "streaming": "Transmisión",
+      "replays": "Repeticiones",
+      "account": "Cuenta"
     },
     "faq": {
       "findEvent": {
@@ -4993,7 +5006,7 @@
       },
       "venueTicket": {
         "q": "¿La entrada presencial da acceso a la transmisión?",
-        "a": "No necesariamente. Las entradas presenciales dan acceso al lugar del evento. Si el evento se transmite, verás la etiqueta \"EN VIVO + REPETICIÓN\" en tu lista — en ese caso la misma entrada habilita ambas."
+        "a": "No necesariamente. Las entradas presenciales dan acceso al lugar del evento. Si el evento se transmite, verás la etiqueta \"EN VIVO + REPETICIÓN\" en tu lista; en ese caso la misma entrada habilita ambas."
       },
       "cameraAngles": {
         "q": "¿Puedo ver desde varios ángulos de cámara?",
@@ -5013,11 +5026,11 @@
       },
       "devices": {
         "q": "¿En cuántos dispositivos puedo ver?",
-        "a": "Puedes iniciar sesión en varios dispositivos. Para ver y cerrar las sesiones abiertas, entra en Configuración de la cuenta — desde allí desconectas cualquier dispositivo que no reconozcas."
+        "a": "Puedes iniciar sesión en varios dispositivos. Para ver y cerrar las sesiones abiertas, entra en Configuración de la cuenta. Desde allí desconectas cualquier dispositivo que no reconozcas."
       },
       "refund": {
         "q": "¿Cómo pido el reembolso de una entrada?",
-        "a": "Habla con soporte usando el botón al final de esta página, indicando el evento y el correo de la compra. Nuestro equipo confirma las condiciones y, una vez aprobado, el reembolso sigue el plazo de tu tarjeta."
+        "a": "Habla con soporte, indicando el evento y el correo de la compra. Nuestro equipo confirma las condiciones y, una vez aprobado, el reembolso sigue el plazo de tu tarjeta."
       }
     }
   },
@@ -5522,7 +5535,27 @@
       "historyTitle": "Historial de versiones — {title}",
       "viewingOld": "Estás viendo la versión {version}, que ya no está vigente.",
       "viewCurrent": "Ver versión vigente",
-      "unavailable": "Documento no disponible en este momento. Inténtalo de nuevo en breve."
+      "unavailable": "Documento no disponible en este momento. Inténtalo de nuevo en breve.",
+      "toc": "En esta página",
+      "jump": "Ir a un tema",
+      "highlightsLabel": "Plazos",
+      "highlights": {
+        "usage": {
+          "value": "180 días",
+          "text": "y borramos lo que viste, buscaste y marcaste, junto con tu perfil de intereses."
+        },
+        "ads": {
+          "value": "7 días",
+          "text": "es el tiempo que guardamos el registro de los anuncios exhibidos."
+        },
+        "reply": {
+          "value": "15 días",
+          "text": "es el plazo máximo para responder lo que pidas sobre tus datos."
+        }
+      },
+      "controlsTitle": "Cámbialo ahora, sin pedirle a nadie",
+      "controlsText": "Descarga tus datos, borra el historial de uso o cambia el consentimiento.",
+      "controlsAction": "Abrir Configuración"
     }
   },
   "replaySoon": {
@@ -6920,5 +6953,327 @@
     "freeTicket": "Entrada gratuita",
     "tickets": "Entradas por {price}",
     "ticketsFrom": "Entradas desde {price}"
+  },
+  "bePartner": {
+    "meta": {
+      "title": "Sé un socio",
+      "description": "Conciertos, partidos, conferencias, misas, obras, clases. Tú produces, showon.io se encarga de la transmisión, las entradas y el pago."
+    },
+    "cta": "Quiero transmitir mi evento",
+    "ctaHint": "Toma 2 minutos. Revisamos cada solicitud.",
+    "ctaClosed": "Inscripciones cerradas por ahora",
+    "live": "en vivo",
+    "lead": "Tú produces. showon.io se encarga de la transmisión, las entradas y el pago.",
+    "kindsLabel": "¿Qué transmites?",
+    "kinds": {
+      "SHOWS_FESTIVALS": {
+        "tab": "Conciertos",
+        "title": "Tu show",
+        "changes": "Qué cambia para tu show",
+        "points": [
+          "El público elige la cámara, en vivo y en la repetición",
+          "Todo lo que sale al aire se graba",
+          "La repetición se puede vender como otra entrada"
+        ]
+      },
+      "SPORTS": {
+        "tab": "Deportes",
+        "title": "Tu partido",
+        "changes": "Qué cambia para tu partido",
+        "points": [
+          "Baja latencia: de 2 a 4 segundos de retraso",
+          "Narración y sonido ambiente en pistas separadas",
+          "Ves qué ángulos miró más el público"
+        ]
+      },
+      "CONFERENCES": {
+        "tab": "Conferencias",
+        "title": "Tu charla",
+        "changes": "Qué cambia para tu charla",
+        "points": [
+          "Intérprete de lengua de señas en su propia ventana",
+          "Pista de audio en otro idioma",
+          "Entrada presencial con código QR y check-in desde el celular"
+        ]
+      },
+      "WORSHIP": {
+        "tab": "Cultos",
+        "title": "Tu culto",
+        "changes": "Qué cambia para tu culto",
+        "points": [
+          "Un canal con la programación de la semana",
+          "Los eventos gratuitos no tienen costo para ti",
+          "Intérprete de lengua de señas en su propia ventana"
+        ]
+      },
+      "THEATER_DANCE": {
+        "tab": "Teatro y danza",
+        "title": "Tu obra",
+        "changes": "Qué cambia para tu obra",
+        "points": [
+          "El público elige la cámara, en vivo y en la repetición",
+          "Cupones con límite de uso y vencimiento",
+          "Comparte el evento con otra organización y cada una vende a su público"
+        ]
+      },
+      "CLASSES": {
+        "tab": "Clases",
+        "title": "Tu clase",
+        "changes": "Qué cambia para tu clase",
+        "points": [
+          "Un canal con programas recurrentes",
+          "La grabación queda lista para quien se la perdió",
+          "El público mira desde el navegador, sin instalar nada"
+        ]
+      }
+    },
+    "gear": {
+      "list": "OBS, vMix, cámara PTZ, placa de captura",
+      "title": "Usa el equipo que ya tienes",
+      "text": "Si envía en SRT, funciona. OBS es gratuito y alcanza. Mientras transmites, el panel muestra la calidad de la señal, las caídas y las reconexiones."
+    },
+    "replay": {
+      "title": "El evento termina, la venta no",
+      "text": "La repetición sale enseguida, con todas las cámaras. Puedes vender el acceso como una entrada aparte."
+    },
+    "channel": {
+      "title": "¿Cada semana? Ten un canal",
+      "text": "Arma la grilla una vez. El público sabe dónde encontrarla."
+    },
+    "tickets": {
+      "title": "Vende a tu manera",
+      "items": [
+        {
+          "name": "Digital",
+          "text": "Sin límite de aforo. Cada entrada habilita la transmisión."
+        },
+        {
+          "name": "Presencial",
+          "text": "Código QR en la entrada, con check-in desde el celular de tu equipo."
+        },
+        {
+          "name": "Repetición",
+          "text": "Acceso a la grabación cuando el evento termine."
+        },
+        {
+          "name": "Gratuito",
+          "text": "Publica sin cobrar. Sin costo para ti."
+        },
+        {
+          "name": "Con cupón",
+          "text": "Descuento por código, con límite de uso y vencimiento."
+        }
+      ]
+    },
+    "payment": {
+      "title": "Sin mensualidad. Solo pagas cuando vendes.",
+      "facts": [
+        {
+          "title": "Porcentaje por entrada pagada",
+          "text": "Informado al registrar la organización. Los eventos gratuitos no pagan."
+        },
+        {
+          "title": "Directo a tu cuenta",
+          "text": "El dinero llega a la cuenta de la organización, conectada por Stripe."
+        },
+        {
+          "title": "Todo en el extracto",
+          "text": "Cada venta, tarifa y transferencia registrada. Exporta en CSV."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Cómo empezar",
+      "items": [
+        {
+          "title": "Envía tu solicitud",
+          "text": "Nombre de la organización y qué transmites."
+        },
+        {
+          "title": "Espera la revisión",
+          "text": "El resultado llega por correo."
+        },
+        {
+          "title": "Conecta la cuenta de cobro",
+          "text": "El registro se hace en Stripe."
+        },
+        {
+          "title": "Publica el evento",
+          "text": "Fecha, entradas y cámaras."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Dudas",
+      "help": "Ver todas en Ayuda",
+      "items": [
+        {
+          "q": "¿Cuántas cámaras puedo usar?",
+          "a": "Varias. El público elige cuál ver durante la transmisión y en la repetición."
+        },
+        {
+          "q": "¿El público necesita instalar algo?",
+          "a": "No. Mira desde el navegador, en la computadora o el celular."
+        },
+        {
+          "q": "¿Mi equipo puede ayudar?",
+          "a": "Sí. Invita personas para administración, producción o check-in, cada una con su acceso."
+        },
+        {
+          "q": "¿Puedo ganar con anuncios?",
+          "a": "Sí. Activa anuncios en tu transmisión y recibe parte de los ingresos."
+        }
+      ]
+    },
+    "end": "¿Cuál es el próximo?"
+  },
+  "beAdvertiser": {
+    "meta": {
+      "title": "Anuncia en showon.io",
+      "description": "Pon tu marca en los eventos en vivo y replays de showon.io: banners, pre-roll y anuncio de pausa, con segmentación, presupuesto controlado e informes."
+    },
+    "title": "Tu marca en vivo",
+    "brandLabel": "Escribe tu marca y mira el anuncio",
+    "brandPlaceholder": "Tu marca",
+    "cta": "Crear cuenta de anunciante",
+    "login": "Ya anuncio",
+    "placesLabel": "Dónde aparece el anuncio",
+    "places": {
+      "pause": {
+        "tab": "Pausa en el reproductor",
+        "when": "Cuando la persona pausa el video, en vivo y en la repetición.",
+        "spec": "Imagen 16:9, mínimo 1280 × 720"
+      },
+      "preroll": {
+        "tab": "Antes de la transmisión",
+        "when": "Video antes del vivo y de la repetición. Se puede saltar a los 5 segundos.",
+        "spec": "MP4 16:9, hasta 30 s y 50 MB"
+      },
+      "feed": {
+        "tab": "Inicio y programación",
+        "when": "Entre los eventos, para quien está eligiendo.",
+        "spec": "Banner 728 × 90 o 300 × 600"
+      },
+      "event": {
+        "tab": "Página del evento",
+        "when": "Junto a la información del evento.",
+        "spec": "Banner 728 × 90 o 300 × 600"
+      },
+      "checkout": {
+        "tab": "Compra",
+        "when": "Mientras la persona cierra el pedido.",
+        "spec": "Banner 728 × 90 o 300 × 600"
+      },
+      "post": {
+        "tab": "Después de la compra",
+        "when": "En la confirmación de la entrada.",
+        "spec": "Banner 728 × 90 o 300 × 600"
+      }
+    },
+    "mock": {
+      "sponsored": "Patrocinado",
+      "action": "Conocer",
+      "paused": "Video en pausa",
+      "resume": "Seguir viendo",
+      "adLength": "Anuncio, 15 s",
+      "skip": "Saltar en 5 s",
+      "trending": "Tendencias",
+      "events": [
+        "Festival de Invierno",
+        "Final Estatal",
+        "Orquesta en el Teatro",
+        "Noche de Stand-up"
+      ],
+      "eventTitle": "Final Estatal",
+      "eventMeta": "Sábado, 19 h, Cancha Central",
+      "order": "Tu pedido",
+      "orderLine": "Final Estatal, entrada digital",
+      "total": "Total",
+      "confirmed": "Entrada confirmada",
+      "confirmedLine": "Final Estatal, sábado, 19 h",
+      "inList": "En Mi lista"
+    },
+    "budget": {
+      "title": "Tú defines la puja y el tope",
+      "payFor": "Pagar por",
+      "cpc": "Clic",
+      "cpcHint": "CPC, para llevar a tu sitio",
+      "cpm": "Mil exhibiciones",
+      "cpmHint": "CPM, para ser recordado",
+      "balance": "Saldo",
+      "bidCpc": "Tu puja por clic",
+      "bidCpm": "Tu puja por mil",
+      "upTo": "Tu saldo paga hasta",
+      "clicks": "clics",
+      "views": "exhibiciones",
+      "note": "Valores de ejemplo: es el saldo dividido por la puja, no una previsión.",
+      "facts": [
+        {
+          "title": "Prepago, desde R$ 50",
+          "text": "Tarjeta de crédito, en reales, sin mensualidad."
+        },
+        {
+          "title": "Límite por día y total",
+          "text": "La campaña se pausa sola al llegar al límite o cuando se acaba el saldo."
+        },
+        {
+          "title": "Informe por día y lugar",
+          "text": "Exhibiciones, clics, tasa de clics y gasto."
+        }
+      ]
+    },
+    "audience": {
+      "sentence": "Muéstralo a quien tiene <u>de 25 a 34 años</u> y le gustan <u>los deportes</u>, solo en la <u>pausa del reproductor</u>, hasta <u>3 veces por día</u>, del <u>1 al 15 de marzo</u>.",
+      "text": "Todo lo subrayado lo eliges tú. El clic lleva a un evento de showon.io o a tu sitio. Los menores de edad nunca ven anuncios."
+    },
+    "refused": {
+      "title": "Lo que no entra",
+      "items": [
+        "Apuestas",
+        "Contenido adulto",
+        "Estafas con cripto"
+      ],
+      "text": "Nuestro equipo revisa cada anuncio antes de publicarlo. Si rechazamos el tuyo, ajústalo y envíalo de nuevo."
+    },
+    "steps": {
+      "title": "Cómo empezar",
+      "items": [
+        {
+          "title": "Crea la cuenta",
+          "text": "Con los datos de tu empresa."
+        },
+        {
+          "title": "Carga saldo",
+          "text": "Desde R$ 50, con tarjeta."
+        },
+        {
+          "title": "Arma la campaña",
+          "text": "Imagen o video, público y presupuesto."
+        },
+        {
+          "title": "Pasa la revisión",
+          "text": "Aprobado, el anuncio sale al aire."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Dudas",
+      "organizers": "Conoce la página para organizadores",
+      "items": [
+        {
+          "q": "¿Puedo anunciar un evento de showon.io?",
+          "a": "Sí. Elige el evento como destino y el clic lleva directo a su página."
+        },
+        {
+          "q": "¿Puedo compartir la cuenta con mi equipo?",
+          "a": "Sí. Invita personas por correo como dueño o gerente."
+        },
+        {
+          "q": "Organizo eventos. ¿Puedo ganar con anuncios?",
+          "a": "Sí. Activa anuncios en tu transmisión y recibe parte de los ingresos."
+        }
+      ]
+    },
+    "end": "Pon tu marca en el evento"
   }
 }

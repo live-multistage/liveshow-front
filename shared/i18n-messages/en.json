@@ -4969,22 +4969,35 @@
   },
   "help": {
     "metaTitle": "Help",
-    "eyebrow": "HELP CENTRE",
-    "title": "Frequently asked questions",
     "subtitle": "Everything about tickets, live streams, replays and your account.",
-    "searchPlaceholder": "Search a question",
-    "filtersLabel": "Filter by category",
-    "noResults": "No answer found",
-    "noResultsHint": "Try another word, or talk to us.",
-    "ctaTitle": "Didn't find what you were looking for?",
-    "ctaSubtitle": "Our team replies within 24h, every day.",
-    "ctaAction": "Contact support",
+    "title": "Help",
+    "searchLabel": "Search a question",
+    "searchPlaceholder": "Try: refund, replay, camera",
+    "filtersLabel": "Filter by topic",
+    "noResults": "Nothing for \"{query}\"",
+    "noResultsHint": "Try another word, or write to us.",
+    "clear": "See all questions",
+    "count": "{count, plural, one {# question} other {# questions}}",
+    "sos": {
+      "title": "Did the stream freeze?",
+      "steps": [
+        "Check your internet and reload the page.",
+        "Quality adjusts by itself. Wait a few seconds.",
+        "If the event itself dropped, the player tells you. The missed part stays in the replay."
+      ]
+    },
+    "links": {
+      "findEvent": "Open My list",
+      "refund": "Write to support",
+      "devices": "See open sessions"
+    },
+    "ctaTitle": "Didn’t find it? Write to us",
+    "ctaSubtitle": "We reply within 24h, every day. For a ticket, tell us the event and the purchase email.",
     "categories": {
-      "all": "ALL",
-      "tickets": "TICKETS",
-      "streaming": "STREAMING",
-      "replays": "REPLAYS",
-      "account": "ACCOUNT"
+      "tickets": "Tickets",
+      "streaming": "Streaming",
+      "replays": "Replays",
+      "account": "Account"
     },
     "faq": {
       "findEvent": {
@@ -4993,7 +5006,7 @@
       },
       "venueTicket": {
         "q": "Does a venue ticket include the stream?",
-        "a": "Not necessarily. Venue tickets grant entry to the event location. If the event is also streamed, you will see the \"LIVE + REPLAY\" tag on your list — in that case the same ticket unlocks both."
+        "a": "Not necessarily. Venue tickets grant entry to the event location. If the event is also streamed, you will see the \"LIVE + REPLAY\" tag on your list; in that case the same ticket unlocks both."
       },
       "cameraAngles": {
         "q": "Can I watch from several camera angles?",
@@ -5013,11 +5026,11 @@
       },
       "devices": {
         "q": "How many devices can I watch on?",
-        "a": "You can sign in on several devices. To see and end open sessions, go to Account settings — from there you can disconnect any device you do not recognise."
+        "a": "You can sign in on several devices. To see and end open sessions, go to Account settings. From there you can disconnect any device you do not recognise."
       },
       "refund": {
         "q": "How do I request a refund?",
-        "a": "Contact support using the button at the bottom of this page, telling us the event and the email used for the purchase. Our team confirms the conditions and, once approved, the refund follows your card issuer timeline."
+        "a": "Contact support, telling us the event and the email used for the purchase. Our team confirms the conditions and, once approved, the refund follows your card issuer timeline."
       }
     }
   },
@@ -5522,7 +5535,27 @@
       "historyTitle": "Version history — {title}",
       "viewingOld": "You are viewing version {version}, which is no longer in effect.",
       "viewCurrent": "View current version",
-      "unavailable": "Document unavailable right now. Please try again shortly."
+      "unavailable": "Document unavailable right now. Please try again shortly.",
+      "toc": "On this page",
+      "jump": "Jump to a topic",
+      "highlightsLabel": "Time limits",
+      "highlights": {
+        "usage": {
+          "value": "180 days",
+          "text": "and we delete what you viewed, searched and liked, along with your interest profile."
+        },
+        "ads": {
+          "value": "7 days",
+          "text": "is how long we keep the record of ads shown."
+        },
+        "reply": {
+          "value": "15 days",
+          "text": "is the longest we take to answer a request about your data."
+        }
+      },
+      "controlsTitle": "Change it now, no request needed",
+      "controlsText": "Download your data, delete your usage history or change your consent.",
+      "controlsAction": "Open Settings"
     }
   },
   "replaySoon": {
@@ -6920,5 +6953,327 @@
     "freeTicket": "Free ticket",
     "tickets": "Tickets for {price}",
     "ticketsFrom": "Tickets from {price}"
+  },
+  "bePartner": {
+    "meta": {
+      "title": "Become a partner",
+      "description": "Concerts, games, conferences, church services, plays, classes. You produce, showon.io handles streaming, ticketing, and payments."
+    },
+    "cta": "I want to stream my event",
+    "ctaHint": "Takes 2 minutes. We review every application.",
+    "ctaClosed": "Applications are closed right now",
+    "live": "live",
+    "lead": "You produce. showon.io handles the stream, the tickets and the payment.",
+    "kindsLabel": "What do you stream?",
+    "kinds": {
+      "SHOWS_FESTIVALS": {
+        "tab": "Concerts",
+        "title": "Your show",
+        "changes": "What changes for your show",
+        "points": [
+          "Viewers pick the camera, live and in the replay",
+          "Everything that airs is recorded",
+          "The replay can be sold as another ticket"
+        ]
+      },
+      "SPORTS": {
+        "tab": "Sports",
+        "title": "Your game",
+        "changes": "What changes for your game",
+        "points": [
+          "Low latency: 2 to 4 seconds of delay",
+          "Commentary and ambient sound on separate tracks",
+          "See which angles the audience watched most"
+        ]
+      },
+      "CONFERENCES": {
+        "tab": "Conferences",
+        "title": "Your talk",
+        "changes": "What changes for your talk",
+        "points": [
+          "Sign-language interpreter in a dedicated window",
+          "Audio track in another language",
+          "In-person ticket with QR code and phone check-in"
+        ]
+      },
+      "WORSHIP": {
+        "tab": "Worship",
+        "title": "Your service",
+        "changes": "What changes for your service",
+        "points": [
+          "A channel with the week’s schedule",
+          "Free events cost you nothing",
+          "Sign-language interpreter in a dedicated window"
+        ]
+      },
+      "THEATER_DANCE": {
+        "tab": "Theatre and dance",
+        "title": "Your play",
+        "changes": "What changes for your play",
+        "points": [
+          "Viewers pick the camera, live and in the replay",
+          "Coupons with usage limit and expiry",
+          "Share the event with another organization and each sells to its own audience"
+        ]
+      },
+      "CLASSES": {
+        "tab": "Classes",
+        "title": "Your class",
+        "changes": "What changes for your class",
+        "points": [
+          "A channel with recurring programs",
+          "The recording is there for anyone who missed it",
+          "Viewers watch in the browser, nothing to install"
+        ]
+      }
+    },
+    "gear": {
+      "list": "OBS, vMix, PTZ camera, capture card",
+      "title": "Use the gear you already have",
+      "text": "If it sends SRT, it works. OBS is free and does the job. While you stream, the dashboard shows signal quality, drops and reconnections."
+    },
+    "replay": {
+      "title": "The event ends, sales don’t",
+      "text": "The replay comes right after, with every camera. You can sell access as a separate ticket."
+    },
+    "channel": {
+      "title": "Every week? Get a channel",
+      "text": "Set the schedule once. Your audience knows where to find it."
+    },
+    "tickets": {
+      "title": "Sell your way",
+      "items": [
+        {
+          "name": "Digital",
+          "text": "No capacity limit. Each ticket unlocks the stream."
+        },
+        {
+          "name": "In person",
+          "text": "QR code at the door, checked in from your team’s phones."
+        },
+        {
+          "name": "Replay",
+          "text": "Access to the recording once the event is over."
+        },
+        {
+          "name": "Free",
+          "text": "Publish without charging. No cost to you."
+        },
+        {
+          "name": "With a coupon",
+          "text": "Discount by code, with usage limit and expiry."
+        }
+      ]
+    },
+    "payment": {
+      "title": "No monthly fee. Pay only when you sell.",
+      "facts": [
+        {
+          "title": "A percentage per paid ticket",
+          "text": "Shown when you register the organization. Free events pay nothing."
+        },
+        {
+          "title": "Straight to your account",
+          "text": "The money goes to the organization’s account, connected through Stripe."
+        },
+        {
+          "title": "Everything on the statement",
+          "text": "Every sale, fee and payout on record. Export as CSV."
+        }
+      ]
+    },
+    "steps": {
+      "title": "How to start",
+      "items": [
+        {
+          "title": "Send your application",
+          "text": "Organization name and what you stream."
+        },
+        {
+          "title": "Wait for the review",
+          "text": "The result arrives by email."
+        },
+        {
+          "title": "Connect your payout account",
+          "text": "You register with Stripe."
+        },
+        {
+          "title": "Publish the event",
+          "text": "Date, tickets and cameras."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Questions",
+      "help": "See all in Help",
+      "items": [
+        {
+          "q": "How many cameras can I use?",
+          "a": "Several. Viewers choose which one to watch during the stream and in the replay."
+        },
+        {
+          "q": "Does the audience need to install anything?",
+          "a": "No. They watch in the browser, on a computer or phone."
+        },
+        {
+          "q": "Can my team help?",
+          "a": "Yes. Invite people for administration, production or check-in, each with their own access."
+        },
+        {
+          "q": "Can I earn from ads?",
+          "a": "Yes. Turn on ads in your stream and get a share of the revenue."
+        }
+      ]
+    },
+    "end": "What’s next?"
+  },
+  "beAdvertiser": {
+    "meta": {
+      "title": "Advertise on showon.io",
+      "description": "Put your brand inside showon.io's live events and replays: banners, pre-roll and pause ads, with targeting, controlled budgets and reporting."
+    },
+    "title": "Your brand, live",
+    "brandLabel": "Type your brand and see the ad",
+    "brandPlaceholder": "Your brand",
+    "cta": "Create advertiser account",
+    "login": "I already advertise",
+    "placesLabel": "Where the ad appears",
+    "places": {
+      "pause": {
+        "tab": "Player pause",
+        "when": "When someone pauses the video, live and in the replay.",
+        "spec": "16:9 image, at least 1280 × 720"
+      },
+      "preroll": {
+        "tab": "Before the stream",
+        "when": "Video before the live stream and the replay. Skippable after 5 seconds.",
+        "spec": "16:9 MP4, up to 30 s and 50 MB"
+      },
+      "feed": {
+        "tab": "Home and schedule",
+        "when": "Among the events, for people still choosing.",
+        "spec": "728 × 90 or 300 × 600 banner"
+      },
+      "event": {
+        "tab": "Event page",
+        "when": "Next to the event details.",
+        "spec": "728 × 90 or 300 × 600 banner"
+      },
+      "checkout": {
+        "tab": "Checkout",
+        "when": "While the person completes the order.",
+        "spec": "728 × 90 or 300 × 600 banner"
+      },
+      "post": {
+        "tab": "After purchase",
+        "when": "On the ticket confirmation.",
+        "spec": "728 × 90 or 300 × 600 banner"
+      }
+    },
+    "mock": {
+      "sponsored": "Sponsored",
+      "action": "Learn more",
+      "paused": "Video paused",
+      "resume": "Keep watching",
+      "adLength": "Ad, 15 s",
+      "skip": "Skip in 5 s",
+      "trending": "Trending",
+      "events": [
+        "Winter Festival",
+        "State Final",
+        "Orchestra at the Theatre",
+        "Stand-up Night"
+      ],
+      "eventTitle": "State Final",
+      "eventMeta": "Saturday, 7 pm, Centre Court",
+      "order": "Your order",
+      "orderLine": "State Final, digital ticket",
+      "total": "Total",
+      "confirmed": "Ticket confirmed",
+      "confirmedLine": "State Final, Saturday, 7 pm",
+      "inList": "In My list"
+    },
+    "budget": {
+      "title": "You set the bid and the cap",
+      "payFor": "Pay for",
+      "cpc": "Click",
+      "cpcHint": "CPC, to bring people to your site",
+      "cpm": "A thousand views",
+      "cpmHint": "CPM, to be remembered",
+      "balance": "Balance",
+      "bidCpc": "Your bid per click",
+      "bidCpm": "Your bid per thousand",
+      "upTo": "Your balance pays for up to",
+      "clicks": "clicks",
+      "views": "views",
+      "note": "Sample values: this is the balance divided by the bid, not a forecast.",
+      "facts": [
+        {
+          "title": "Prepaid, from R$ 50",
+          "text": "Credit card, in Brazilian reais, no monthly fee."
+        },
+        {
+          "title": "Daily and total limit",
+          "text": "The campaign pauses by itself at the limit or when the balance runs out."
+        },
+        {
+          "title": "Report by day and place",
+          "text": "Views, clicks, click rate and spend."
+        }
+      ]
+    },
+    "audience": {
+      "sentence": "Show it to people <u>aged 25 to 34</u> who like <u>sports</u>, only on <u>player pause</u>, up to <u>3 times a day</u>, from <u>March 1 to 15</u>.",
+      "text": "You choose everything underlined. The click goes to a showon.io event or to your site. Minors never see ads."
+    },
+    "refused": {
+      "title": "What we don’t accept",
+      "items": [
+        "Betting",
+        "Adult content",
+        "Crypto scams"
+      ],
+      "text": "Our team reviews every ad before it goes live. If yours is refused, adjust it and send it again."
+    },
+    "steps": {
+      "title": "How to start",
+      "items": [
+        {
+          "title": "Create the account",
+          "text": "With your company details."
+        },
+        {
+          "title": "Add balance",
+          "text": "From R$ 50, by card."
+        },
+        {
+          "title": "Build the campaign",
+          "text": "Image or video, audience and budget."
+        },
+        {
+          "title": "Pass the review",
+          "text": "Once approved, the ad goes live."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Questions",
+      "organizers": "See the page for organizers",
+      "items": [
+        {
+          "q": "Can I advertise a showon.io event?",
+          "a": "Yes. Pick the event as the destination and the click goes straight to its page."
+        },
+        {
+          "q": "Can I share the account with my team?",
+          "a": "Yes. Invite people by email as owner or manager."
+        },
+        {
+          "q": "I organize events. Can I earn from ads?",
+          "a": "Yes. Turn on ads in your stream and get a share of the revenue."
+        }
+      ]
+    },
+    "end": "Put your brand in the event"
   }
 }
