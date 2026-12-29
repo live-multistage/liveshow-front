@@ -25,17 +25,21 @@ const h = vi.hoisted(() => {
   const instances: MockHls[] = [];
   class MockHls {
     static isSupported = () => true;
-    static Events = { MANIFEST_PARSED: 'm', AUDIO_TRACKS_UPDATED: 'a', ERROR: 'e', BUFFER_CREATED: 'bc', FRAG_BUFFERED: 'fb', LEVEL_LOADED: 'll' };
+    static Events = { MANIFEST_PARSED: 'm', AUDIO_TRACKS_UPDATED: 'a', ERROR: 'e', BUFFER_CREATED: 'bc', FRAG_BUFFERED: 'fb', LEVEL_LOADED: 'll', LEVEL_UPDATED: 'lu' };
     static ErrorDetails = { BUFFER_STALLED_ERROR: 'b' };
     static ErrorTypes = { NETWORK_ERROR: 'network', MEDIA_ERROR: 'media' };
     config: Record<string, unknown>;
     levels: { height: number }[] = [];
     audioTracks: { id: number; name: string }[] = [];
     audioTrack = -1;
-    currentLevel = -1;
+    autoLevelEnabled = true;
+    loadLevel = -1;
+    nextLevel = -1;
     liveSyncPosition: number | undefined = undefined;
     loadSource = vi.fn();
     startLoad = vi.fn();
+    stopLoad = vi.fn();
+    off = vi.fn();
     targetLatency: number | null = null;
     hasEnoughToStart = false;
     emit(event: string, data?: unknown) {
@@ -212,7 +216,6 @@ function renderPlayer(camera: LiveCamera, dvrActive = false) {
         mode: 'live',
         isFocused: false,
         dvrActive,
-        lowQuality: false,
       }),
     { initialProps: { camera, dvrActive } },
   );
@@ -403,7 +406,7 @@ function renderNativePlayer(camera: LiveCamera, mode: 'live' | 'replay' = 'live'
   const videoRef = { current: video } as RefObject<HTMLVideoElement | null>;
   const view = renderHook(
     ({ camera }: { camera: LiveCamera }) =>
-      useHlsPlayer({ videoRef, camera, mode, isFocused: false, lowQuality: false }),
+      useHlsPlayer({ videoRef, camera, mode, isFocused: false }),
     { initialProps: { camera } },
   );
   return { ...view, video };
@@ -646,7 +649,7 @@ describe('useHlsPlayer — panel held behind live by the start watchdog', () => 
   it('the focus snap stops where the panel can still play', () => {
     const videoRef = { current: document.createElement('video') } as RefObject<HTMLVideoElement | null>;
     const { rerender } = renderHook(
-      ({ isFocused }: { isFocused: boolean }) => useHlsPlayer({ videoRef, camera: cam(), mode: 'live', isFocused, lowQuality: false }),
+      ({ isFocused }: { isFocused: boolean }) => useHlsPlayer({ videoRef, camera: cam(), mode: 'live', isFocused }),
       { initialProps: { isFocused: false } },
     );
     h.instances[0].liveSyncPosition = 400;
@@ -677,7 +680,7 @@ describe('useHlsPlayer — origin down for longer than the fast retries', () => 
   function render(onFatalError = vi.fn()) {
     const videoRef = { current: document.createElement('video') } as RefObject<HTMLVideoElement | null>;
     const view = renderHook(() =>
-      useHlsPlayer({ videoRef, camera: cam(), mode: 'live', isFocused: true, lowQuality: false, onFatalError }),
+      useHlsPlayer({ videoRef, camera: cam(), mode: 'live', isFocused: true, onFatalError }),
     );
     h.instances[0].levels = [{ height: 720 }];
     return { ...view, onFatalError };
@@ -736,7 +739,7 @@ describe('useHlsPlayer — token recovery while the viewer is in DVR', () => {
     const videoRef = { current: document.createElement('video') } as RefObject<HTMLVideoElement | null>;
     const { rerender } = renderHook(
       ({ camera, dvrActive }: { camera: LiveCamera; dvrActive: boolean }) =>
-        useHlsPlayer({ videoRef, camera, mode: 'live', isFocused: true, dvrActive, lowQuality: false }),
+        useHlsPlayer({ videoRef, camera, mode: 'live', isFocused: true, dvrActive }),
       { initialProps: { camera: cam({ manifestPath: '/origin/pkg-1/master.m3u8?pt=t1' }), dvrActive: true } },
     );
     videoRef.current!.currentTime = 282;
@@ -750,12 +753,88 @@ describe('useHlsPlayer — token recovery while the viewer is in DVR', () => {
   it('at the live edge the rebuilt instance starts at live as usual', () => {
     const videoRef = { current: document.createElement('video') } as RefObject<HTMLVideoElement | null>;
     const { rerender } = renderHook(
-      ({ camera }: { camera: LiveCamera }) => useHlsPlayer({ videoRef, camera, mode: 'live', isFocused: true, lowQuality: false }),
+      ({ camera }: { camera: LiveCamera }) => useHlsPlayer({ videoRef, camera, mode: 'live', isFocused: true }),
       { initialProps: { camera: cam({ manifestPath: '/origin/pkg-1/master.m3u8?pt=t1' }) } },
     );
     videoRef.current!.currentTime = 386;
     act(() => h.instances[0].emit('e', AUTH_ERROR));
     rerender({ camera: cam({ manifestPath: '/origin/pkg-1/master.m3u8?pt=t2' }) });
     expect(h.instances[1].config.startPosition).toBeUndefined();
+  });
+});
+
+describe('useHlsPlayer — a panel off screen', () => {
+  beforeEach(() => {
+    h.instances.length = 0;
+    watchdog.reach = null;
+  });
+
+  type Props = { suspended: boolean; dvrActive?: boolean; positionMs?: number };
+  const setup = (mode: 'live' | 'replay', first: Props, clockRef = { current: null as { epochMs: number; sampledAt: number } | null }) => {
+    const video = document.createElement('video');
+    video.play = vi.fn(() => Promise.resolve());
+    video.pause = vi.fn();
+    const videoRef = { current: video } as RefObject<HTMLVideoElement | null>;
+    const coverage = [{ startsAtMs: 100_000, endsAtMs: 200_000, localStartSec: 0 }];
+    const camera = cam();
+    const view = renderHook(
+      (props: Props) => useHlsPlayer({ videoRef, camera, mode, isFocused: false, clockRef, coverage, ...props }),
+      { initialProps: first },
+    );
+    const hls = h.instances[0];
+    hls.levels = [{ height: 1080 }, { height: 360 }];
+    return { ...view, video, hls };
+  };
+  // Segments of 2 s, the first one filmed at epoch 1_000_000.
+  const details = { fragments: Array.from({ length: 60 }, (_, i) => ({ start: i * 2, programDateTime: 1_000_000 + i * 2000 })) };
+
+  it('built off screen, it does not autoplay nor load', () => {
+    const { hls, video } = setup('live', { suspended: true });
+    act(() => hls.emit('m'));
+    expect(hls.config.autoStartLoad).toBe(false);
+    expect(video.play).not.toHaveBeenCalled();
+  });
+
+  it('a network retry does not restart a suspended download', () => {
+    vi.useFakeTimers();
+    const { hls } = setup('live', { suspended: true });
+    act(() => hls.emit('e', { fatal: true, type: 'network', details: 'x' }));
+    act(() => vi.advanceTimersByTime(6000));
+    expect(hls.startLoad).not.toHaveBeenCalled();
+    vi.useRealTimers();
+  });
+
+  it('live: rejoins at the instant the primary was showing, even rewound', () => {
+    const clockRef = { current: null as { epochMs: number; sampledAt: number } | null };
+    const { hls, video, rerender } = setup('live', { suspended: false, dvrActive: true }, clockRef);
+    video.currentTime = 4;
+    hls.hasEnoughToStart = true;
+    rerender({ suspended: true, dvrActive: true });
+    expect(hls.stopLoad).toHaveBeenCalled();
+    expect(video.pause).toHaveBeenCalled();
+
+    clockRef.current = { epochMs: 1_050_000, sampledAt: performance.now() };
+    rerender({ suspended: false, dvrActive: true });
+    clockRef.current = null; // the old primary's cleanup
+    expect(hls.startLoad).toHaveBeenCalled();
+    act(() => hls.emit('lu', { details }));
+    expect(video.currentTime).toBeCloseTo(50, 0);
+  });
+
+  it('live without a clock: rejoins at the live edge', () => {
+    const { hls, video, rerender } = setup('live', { suspended: false });
+    video.currentTime = 4;
+    hls.hasEnoughToStart = true;
+    rerender({ suspended: true });
+    rerender({ suspended: false });
+    watchdog.reach = 110;
+    act(() => hls.emit('lu', { details }));
+    expect(video.currentTime).toBe(110);
+  });
+  it('replay: rejoins at the instant of the event, paused or not', () => {
+    const { hls, video, rerender } = setup('replay', { suspended: true, positionMs: 100_000 });
+    rerender({ suspended: false, positionMs: 142_000 });
+    expect(video.currentTime).toBe(42);
+    expect(hls.startLoad).toHaveBeenCalledWith(42);
   });
 });

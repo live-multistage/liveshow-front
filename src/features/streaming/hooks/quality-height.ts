@@ -12,3 +12,17 @@ export function levelIndexForHeight(levels: { height: number }[], targetHeight: 
   });
   return best === -1 ? lowest : best;
 }
+
+// A panel smaller than the stage only needs the smallest rung that still covers
+// its height. Never above what the viewer picked. A camera with a single rung
+// (idle, passthrough only) has no choice.
+// ponytail: CSS pixels, not device pixels; retina would pull 1080p into every tile.
+export function levelIndexForTile(
+  levels: { height: number }[],
+  tileHeight: number,
+  selectedHeight: number | null,
+): number {
+  const covering = levels.map((l) => l.height).filter((height) => height >= tileHeight);
+  const wanted = covering.length > 0 ? Math.min(...covering) : Infinity;
+  return levelIndexForHeight(levels, Math.min(wanted, selectedHeight ?? Infinity));
+}

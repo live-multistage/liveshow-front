@@ -11,7 +11,7 @@ import type { QualityLevel } from './VideoPanel';
 import type { ClockSample } from '../hooks/use-clock-sync';
 import type { LiveSeekCommand, LiveWindow } from '../hooks/use-transport-controls';
 import { computeSlotLayout, resolveEffectiveMode, HIDDEN_STYLE, DRAWER_W, MAX_ACTIVE_CAMERAS } from './camera-layout';
-import type { Role, ViewMode } from './camera-layout';
+import type { Role, Slot, ViewMode } from './camera-layout';
 import { CameraDrawer } from './CameraDrawer';
 import styles from './CameraGrid.module.scss';
 import { useStreamLabels } from '@/features/streams/utils/stream-labels';
@@ -75,9 +75,8 @@ export interface CameraGridProps {
 // the same <video>/hls.js element (a CSS rect change) — no reload, no re-seek,
 // no desync. The panels animate between rects for a smooth swap.
 //
-// ponytail: every active camera decodes at all times (even hidden in Solo) so
-// any switch is instant. Fine for the handful of cameras a stage has; if that
-// ever hurts CPU, unmount non-visible panels in Solo and accept a reload there.
+// Only what is on screen downloads: hidden panels are suspended, and secondary
+// ones load the rendition that covers their tile (see use-hls-player).
 export function CameraGrid({
   cameras,
   eventId,
@@ -186,15 +185,10 @@ export function CameraGrid({
   // stayed 0 and the grid layout, which needs it, produced nothing.
   //
   // We render a VideoPanel for EVERY stage camera (not just the active ones),
-  // keyed by cameraId. Cameras not in the active selection sit at HIDDEN_STYLE
-  // (opacity 0, decoding in the background). So the first time the page mounts,
-  // all cameras load their HLS once and keep playing at the live edge —
-  // adding/selecting one from the picker just reveals it (a role/rect change),
-  // never a fresh hls.js load, so there is no reload jump or desync.
-  //
-  // ponytail: every stage camera streams from page load. Fine for the handful a
-  // stage has; cap or lower-rendition the hidden ones if a big stage hurts
-  // bandwidth/CPU.
+  // keyed by cameraId. Cameras not in the active selection sit at HIDDEN_STYLE,
+  // suspended: master playlist read, nothing else downloading. Opening the
+  // picker puts them on screen as low-rendition previews, so by the time one is
+  // selected it is already playing.
   return (
     <div ref={stageRef} className={styles.stage} data-mode={effectiveMode}>
       {!mainCamera && <div className={styles.emptyState}>{t('noActiveCamera')}</div>}
@@ -211,7 +205,7 @@ export function CameraGrid({
         />
       )}
       {cameras.map((cam) => {
-        const slot = layouts.get(cam.cameraId) ?? { role: 'hidden' as Role, style: HIDDEN_STYLE };
+        const slot: Slot = layouts.get(cam.cameraId) ?? { role: 'hidden', style: HIDDEN_STYLE };
         const { role } = slot;
         const isPrimary = !!mainCamera && cam.cameraId === mainCamera.cameraId;
         const clickable = role === 'pip' || role === 'rail' || role === 'grid';
@@ -285,10 +279,8 @@ export function CameraGrid({
               clockRef={clockRef}
               volume={volume}
               selectedHeight={selectedHeight}
-              // In-player panels stay full quality even when hidden/small: any
-              // of them can be promoted to main, and forcing a rendition switch
-              // on promote (low → full) flushes the buffer and stalls ~1s. Only
-              // the camera-strip previews (never the playback source) go low.
+              suspended={role === 'hidden'}
+              tileHeight={role === 'main' || role === 'hidden' ? undefined : Number(slot.style.height)}
               onLevelsReady={isPrimary ? onLevelsReady : undefined}
               mode={mode}
               paused={paused}

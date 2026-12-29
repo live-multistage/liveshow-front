@@ -7,6 +7,7 @@
 //   gop11-*      video in 11 s segments (one GOP each) under TARGETDURATION:2
 //   flap-*       every request returns 404 while switched down through /ctl
 //   offline-*    no manifestPath
+//   ladder-*     a 1080p rung (`h`, counted apart) above the 360p one (`v`)
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -25,6 +26,7 @@ export const SCENARIOS = {
   m404: [['A', ['ok-a1']], ['B', ['m404x2-b1']]],
   flap: [['A', ['flap-a1', 'ok-a2']]],
   ttl: [['A', ['ttl15-a1', 'ok-a2']]],
+  ladder: [['A', ['ladder-a1', 'ladder-a2', 'ladder-a3', 'ladder-a4']]],
   gop11: [['A', ['gop11-a1', 'ok-a2']], ['B', ['ok-b1', 'gop11-b2']]],
 };
 
@@ -85,7 +87,13 @@ export function startServer(port) {
       '#EXTM3U',
       '#EXT-X-VERSION:7',
       `#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="a",NAME="${camera}",DEFAULT=YES,AUTOSELECT=YES,URI="/api/packages/${camera}/dvr/a.m3u8?pt=${pt}"`,
-      '#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=320x180,CODECS="avc1.4d400d,mp4a.40.2",AUDIO="a"',
+      ...(camera.startsWith('ladder')
+        ? [
+            '#EXT-X-STREAM-INF:BANDWIDTH=5000000,RESOLUTION=1920x1080,CODECS="avc1.4d400d,mp4a.40.2",AUDIO="a"',
+            `/api/packages/${camera}/dvr/h.m3u8?pt=${pt}`,
+          ]
+        : []),
+      `#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=${camera.startsWith('ladder') ? '640x360' : '320x180'},CODECS="avc1.4d400d,mp4a.40.2",AUDIO="a"`,
       `/api/packages/${camera}/dvr/v.m3u8?pt=${pt}`,
       '',
     ].join('\n');
@@ -126,20 +134,20 @@ export function startServer(port) {
         if (down.has(camera) || count <= num(camera, 'm404x')) return send(404, 'text/plain', 'nope');
         return send(200, 'application/vnd.apple.mpegurl', master(camera, pt));
       }
-      const pl = route.match(/\/dvr\/([av])\.m3u8$/);
+      const pl = route.match(/\/dvr\/([avh])\.m3u8$/);
       if (pl) {
         hit(camera, `pl_${pl[1]}`);
         if (down.has(camera)) return send(404, 'text/plain', 'nope');
         return send(200, 'application/vnd.apple.mpegurl', playlist(camera, pl[1], pt));
       }
-      const seg = route.match(/\/dvr\/([av])\/segment_(\d+)\.ts$/);
+      const seg = route.match(/\/dvr\/([avh])\/segment_(\d+)\.ts$/);
       if (seg) {
         const [, kind, n] = seg;
         hit(camera, `seg_${kind}`);
         if (down.has(camera)) return send(404, 'text/plain', 'nope');
         const named = num(camera, 'ahead') - num(camera, 'behind');
         const shift = kind === 'a' ? (shiftOverride.get(camera) ?? named) : 0;
-        const prefix = kind === 'v' && camera.startsWith('gop11') ? 'g' : kind;
+        const prefix = kind === 'v' && camera.startsWith('gop11') ? 'g' : kind === 'h' ? 'v' : kind;
         const file = path.join(MEDIA_DIR, `${prefix}_${String(Number(n) + shift).padStart(5, '0')}.ts`);
         if (!fs.existsSync(file)) return send(404, 'text/plain', 'gone');
         res.writeHead(200, { 'content-type': 'video/mp2t' });

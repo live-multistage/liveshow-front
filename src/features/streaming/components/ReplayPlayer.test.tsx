@@ -27,7 +27,11 @@ const h = vi.hoisted(() => {
     levels: { height: number }[] = [];
     audioTracks: { id: number; name: string }[] = [];
     audioTrack = -1;
-    currentLevel = -99;
+    autoLevelEnabled = true;
+    loadLevel = -1;
+    nextLevel = -1;
+    startLoad = vi.fn();
+    stopLoad = vi.fn();
     liveSyncPosition: number | undefined = undefined;
     loadSource = vi.fn();
     attachMedia = vi.fn();

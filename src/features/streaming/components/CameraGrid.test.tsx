@@ -17,13 +17,19 @@ const h = vi.hoisted(() => {
       MANIFEST_PARSED: 'hlsManifestParsed',
       AUDIO_TRACKS_UPDATED: 'hlsAudioTracksUpdated',
       ERROR: 'hlsError',
+      LEVEL_UPDATED: 'hlsLevelUpdated',
     };
     static ErrorDetails = { BUFFER_STALLED_ERROR: 'bufferStalledError' };
     config: Record<string, unknown>;
     levels: { height: number }[] = [];
     audioTracks: { id: number; name: string }[] = [];
     audioTrack = -1;
-    currentLevel = -1;
+    autoLevelEnabled = true;
+    loadLevel = -1;
+    nextLevel = -1;
+    startLoad = vi.fn();
+    stopLoad = vi.fn();
+    off = vi.fn();
     liveSyncPosition: number | undefined = undefined;
     loadSource = vi.fn();
     attachMedia = vi.fn();
@@ -193,21 +199,43 @@ describe('CameraGrid quality by height', () => {
     return { a: parse(a, [1080, 720, 480, 360]), b: parse(b, [1080, 480, 360]) };
   };
 
-  it('720 resolves to 720 where it exists and 480 where it does not', () => {
+  it('the main view follows the viewer, the PiP loads only what its size needs', () => {
     const { a, b } = renderGrid(720);
-    expect(a.currentLevel).toBe(1);
-    expect(b.currentLevel).toBe(1); // 480 in [1080, 480, 360]
+    expect(a.levels[a.nextLevel].height).toBe(720);
+    expect(b.levels[b.nextLevel].height).toBe(360);
   });
 
-  it('480 resolves to 480 on both cameras', () => {
-    const { a, b } = renderGrid(480);
-    expect(a.levels[a.currentLevel].height).toBe(480);
-    expect(b.levels[b.currentLevel].height).toBe(480);
-  });
-
-  it('auto stays auto', () => {
+  it('auto stays auto on the main view only', () => {
     const { a, b } = renderGrid(-1);
-    expect(a.currentLevel).toBe(-1);
-    expect(b.currentLevel).toBe(-1);
+    expect(a.nextLevel).toBe(-1);
+    expect(b.levels[b.nextLevel].height).toBe(360);
+  });
+});
+
+describe('CameraGrid — cameras off screen', () => {
+  const three = [cam('cam-a'), cam('cam-b'), cam('cam-c')];
+  const grid = (over: Partial<Parameters<typeof CameraGrid>[0]>) => (
+    <CameraGrid {...baseProps} cameras={three} activeCameraIds={['cam-a', 'cam-b']} mainCameraId="cam-a" {...over} />
+  );
+
+  it('download nothing: neither the unselected one nor the active ones hidden by solo', () => {
+    h.instances.length = 0;
+    const { rerender } = render(grid({}));
+    const [a, b, c] = h.instances;
+    expect([a, b, c].map((hls) => hls.config.autoStartLoad)).toEqual([true, true, false]);
+
+    rerender(grid({ viewMode: 'solo' }));
+    expect(a.stopLoad).not.toHaveBeenCalled();
+    expect(b.stopLoad).toHaveBeenCalled();
+  });
+
+  it('start downloading when the picker shows them, on the same player', () => {
+    h.instances.length = 0;
+    const { rerender } = render(grid({}));
+    const c = h.instances[2];
+    c.levels = [{ height: 1080 }, { height: 360 }];
+    rerender(grid({ pickerOpen: true }));
+    expect(c.startLoad).toHaveBeenCalled();
+    expect(h.instances).toHaveLength(3);
   });
 });
