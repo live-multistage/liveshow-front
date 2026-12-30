@@ -1,0 +1,60 @@
+@use '../../../../styles/_variables' as *;
+@use './tokens' as *;
+
+.say {
+  font-size: clamp(30px, 5.2cqw, 78px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  text-wrap: pretty;
+
+  u {
+    text-decoration-color: $ad-yellow;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.12em;
+  }
+}
+
+.audienceNote {
+  margin-top: 28px;
+}
+
+.midTitle {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.refused {
+  margin: 28px 0;
+  padding: 0;
+  list-style: none;
+  font-size: 8.4cqw;
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+
+  li {
+    color: #d8d8de;
+    text-decoration: line-through;
+    text-decoration-color: $action;
+    text-decoration-thickness: 0.08em;
+  }
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@container (max-width: 819px) {
+  .refused {
+    font-size: 12.6cqw;
+  }
+}

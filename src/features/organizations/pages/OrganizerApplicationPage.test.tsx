@@ -61,6 +61,21 @@ describe('OrganizerApplicationContent', () => {
     ).toBeEnabled();
   });
 
+  it('opens with the kind of event picked on /be-partner already marked', () => {
+    render(<OrganizerApplicationContent segment="SPORTS" />);
+    expect(screen.getByRole('button', { name: /Esportes/ })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('ignores an unknown segment from the URL, in the form and in the login links', () => {
+    const { unmount } = render(<OrganizerApplicationContent segment="HACK" />);
+    expect(screen.queryAllByRole('button', { pressed: true })).toHaveLength(0);
+    unmount();
+
+    mockIsLoggedIn = false;
+    render(<OrganizerApplicationContent segment="HACK" />);
+    expect(screen.getByRole('link', { name: /Já tenho conta/ })).toHaveAttribute('href', '/login?redirect=%2Fbe-partner%2Fapply');
+  });
+
   it('toggles a segment chip and an experience button', async () => {
     render(<OrganizerApplicationContent />);
 

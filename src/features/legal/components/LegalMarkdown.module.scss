@@ -1,27 +1,65 @@
 @use '../../../styles/_variables' as *;
 
+// Its own container: the admin preview is narrower than the public page.
 .markdown {
+  container-type: inline-size;
+
   h2 {
-    font-size: 1.125rem;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-    margin-top: 1.75rem;
+    margin: 64px 0 24px;
+    font-size: clamp(34px, 5.4cqw, 56px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+    scroll-margin-top: 100px;
+
+    &:first-child {
+      margin-top: 0;
+    }
   }
 
   p,
   li {
-    font-size: 0.9375rem;
-    line-height: 1.65;
-    color: $text-secondary;
+    max-width: 70ch;
+    font-size: 17px;
+    line-height: 1.5;
+    color: #dcdce2;
   }
 
   p {
-    margin-bottom: 0.75rem;
+    margin: 0;
+    padding: 16px 0;
   }
 
   ul,
   ol {
-    margin: 0 0 0.75rem 1.25rem;
+    margin: 0 0 12px 20px;
+  }
+
+  li p {
+    padding: 4px 0;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 4px 32px;
+    max-width: none;
+    border-top: 1px solid $border;
+
+    strong {
+      line-height: 1.35;
+      color: $text-primary;
+    }
+
+    span {
+      max-width: 62ch;
+    }
+  }
+
+  li .entry {
+    display: block;
+    border: 0;
   }
 }
 
@@ -29,8 +67,20 @@
   color: $action;
   text-decoration: underline;
   text-underline-offset: 2px;
+  overflow-wrap: anywhere;
 
   &:hover {
     text-decoration-thickness: 2px;
+  }
+}
+
+@container (max-width: 640px) {
+  .markdown .entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .markdown h2 {
+    margin-top: 48px;
+    scroll-margin-top: 150px;
   }
 }

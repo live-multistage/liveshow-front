@@ -4969,22 +4969,35 @@
   },
   "help": {
     "metaTitle": "Ayuda",
-    "eyebrow": "CENTRO DE AYUDA",
-    "title": "Preguntas frecuentes",
     "subtitle": "Todo sobre entradas, transmisiones en vivo, repeticiones y tu cuenta.",
-    "searchPlaceholder": "Buscar una duda",
-    "filtersLabel": "Filtrar por categoría",
-    "noResults": "No se encontró ninguna respuesta",
-    "noResultsHint": "Prueba otra palabra o habla con nosotros.",
-    "ctaTitle": "¿No encontraste lo que buscabas?",
-    "ctaSubtitle": "Nuestro equipo responde en hasta 24h, todos los días.",
-    "ctaAction": "Hablar con soporte",
+    "title": "Ayuda",
+    "searchLabel": "Buscar una duda",
+    "searchPlaceholder": "Busca: reembolso, repetición, cámara",
+    "filtersLabel": "Filtrar por tema",
+    "noResults": "Nada con \"{query}\"",
+    "noResultsHint": "Prueba otra palabra o escríbenos.",
+    "clear": "Ver todas las preguntas",
+    "count": "{count, plural, one {# pregunta} other {# preguntas}}",
+    "sos": {
+      "title": "¿Se trabó la transmisión?",
+      "steps": [
+        "Revisa tu internet y recarga la página.",
+        "La calidad se ajusta sola. Espera unos segundos.",
+        "Si la caída es del evento, el reproductor avisa. El tramo perdido queda en la repetición."
+      ]
+    },
+    "links": {
+      "findEvent": "Abrir Mi lista",
+      "refund": "Escribir a soporte",
+      "devices": "Ver sesiones abiertas"
+    },
+    "ctaTitle": "¿No lo encontraste? Escríbenos",
+    "ctaSubtitle": "Respondemos en hasta 24h, todos los días. Si es por una entrada, dinos el evento y el correo de la compra.",
     "categories": {
-      "all": "TODAS",
-      "tickets": "ENTRADAS",
-      "streaming": "TRANSMISIÓN",
-      "replays": "REPETICIONES",
-      "account": "CUENTA"
+      "tickets": "Entradas",
+      "streaming": "Transmisión",
+      "replays": "Repeticiones",
+      "account": "Cuenta"
     },
     "faq": {
       "findEvent": {
@@ -4993,7 +5006,7 @@
       },
       "venueTicket": {
         "q": "¿La entrada presencial da acceso a la transmisión?",
-        "a": "No necesariamente. Las entradas presenciales dan acceso al lugar del evento. Si el evento se transmite, verás la etiqueta \"EN VIVO + REPETICIÓN\" en tu lista — en ese caso la misma entrada habilita ambas."
+        "a": "No necesariamente. Las entradas presenciales dan acceso al lugar del evento. Si el evento se transmite, verás la etiqueta \"EN VIVO + REPETICIÓN\" en tu lista; en ese caso la misma entrada habilita ambas."
       },
       "cameraAngles": {
         "q": "¿Puedo ver desde varios ángulos de cámara?",
@@ -5013,11 +5026,11 @@
       },
       "devices": {
         "q": "¿En cuántos dispositivos puedo ver?",
-        "a": "Puedes iniciar sesión en varios dispositivos. Para ver y cerrar las sesiones abiertas, entra en Configuración de la cuenta — desde allí desconectas cualquier dispositivo que no reconozcas."
+        "a": "Puedes iniciar sesión en varios dispositivos. Para ver y cerrar las sesiones abiertas, entra en Configuración de la cuenta. Desde allí desconectas cualquier dispositivo que no reconozcas."
       },
       "refund": {
         "q": "¿Cómo pido el reembolso de una entrada?",
-        "a": "Habla con soporte usando el botón al final de esta página, indicando el evento y el correo de la compra. Nuestro equipo confirma las condiciones y, una vez aprobado, el reembolso sigue el plazo de tu tarjeta."
+        "a": "Habla con soporte, indicando el evento y el correo de la compra. Nuestro equipo confirma las condiciones y, una vez aprobado, el reembolso sigue el plazo de tu tarjeta."
       }
     }
   },
@@ -5522,7 +5535,27 @@
       "historyTitle": "Historial de versiones — {title}",
       "viewingOld": "Estás viendo la versión {version}, que ya no está vigente.",
       "viewCurrent": "Ver versión vigente",
-      "unavailable": "Documento no disponible en este momento. Inténtalo de nuevo en breve."
+      "unavailable": "Documento no disponible en este momento. Inténtalo de nuevo en breve.",
+      "toc": "En esta página",
+      "jump": "Ir a un tema",
+      "highlightsLabel": "Plazos",
+      "highlights": {
+        "usage": {
+          "value": "180 días",
+          "text": "y borramos lo que viste, buscaste y marcaste, junto con tu perfil de intereses."
+        },
+        "ads": {
+          "value": "7 días",
+          "text": "es el tiempo que guardamos el registro de los anuncios exhibidos."
+        },
+        "reply": {
+          "value": "15 días",
+          "text": "es el plazo máximo para responder lo que pidas sobre tus datos."
+        }
+      },
+      "controlsTitle": "Cámbialo ahora, sin pedirle a nadie",
+      "controlsText": "Descarga tus datos, borra el historial de uso o cambia el consentimiento.",
+      "controlsAction": "Abrir Configuración"
     }
   },
   "replaySoon": {
@@ -5543,18 +5576,7 @@
     "explore": "explora otros eventos →"
   },
   "organizersPage": {
-    "meta": {
-      "title": "Sé un socio",
-      "description": "Conciertos, partidos, conferencias, misas, obras, clases. Tú produces, showon.io se encarga de la transmisión, las entradas y el pago."
-    },
     "hero": {
-      "label": "PARA ORGANIZADORES",
-      "title": "Transmite tu evento en vivo y vende entradas",
-      "titleAccent": "en un solo lugar.",
-      "subtitle": "Conciertos, partidos, conferencias, misas, obras, clases. Tú produces, showon.io se encarga de la transmisión, las entradas y el pago.",
-      "cta": "Quiero transmitir mi evento",
-      "ctaHint": "Toma 2 minutos. Tu candidatura pasa por una revisión rápida antes de la aprobación.",
-      "secondary": "Ver cómo funciona ↓",
       "mock": {
         "live": "EN VIVO",
         "event": "Final Estatal · Cancha Central",
@@ -5583,71 +5605,9 @@
           "ambient": "AMBIENTE",
           "narration": "NARRACIÓN"
         }
-      },
-      "scrollHint": "DESPLAZA PARA EXPANDIR",
-      "ctaClosed": "Inscripciones cerradas por ahora"
-    },
-    "audiences": {
-      "shows": "Conciertos y festivales",
-      "sports": "Deportes y ligas",
-      "talks": "Conferencias y charlas",
-      "worship": "Misas y celebraciones",
-      "theater": "Teatro y danza",
-      "classes": "Clases y talleres"
-    },
-    "howItWorks": {
-      "label": "CÓMO FUNCIONA",
-      "title": "Del registro a tu primer evento en cuatro pasos.",
-      "steps": [
-        {
-          "title": "Envía tu candidatura",
-          "text": "Cuenta, nombre de la organización y qué transmites. Toma dos minutos; la revisión suele responder en pocos días."
-        },
-        {
-          "title": "Espera la aprobación",
-          "text": "Nuestro equipo revisa tu candidatura; una vez aprobada, se crea tu organización y te avisamos por correo."
-        },
-        {
-          "title": "Conecta tu cuenta de cobro",
-          "text": "Registro vía Stripe. El dinero de las entradas llega directo a tu cuenta."
-        },
-        {
-          "title": "Publica tu evento",
-          "text": "Define fecha, entradas, cámaras y transmite con el encoder que ya usas."
-        }
-      ],
-      "visual": {
-        "formLabel": "CANDIDATURA",
-        "orgLabel": "Organización",
-        "orgValue": "Liga Metropolitana de Vóley",
-        "whatLabel": "Qué transmites",
-        "whatValue": "Partidos de la liga de vóley, dos canchas",
-        "siteLabel": "Sitio o red social",
-        "siteValue": "instagram.com/ligametropolitana",
-        "inReview": "EN REVISIÓN",
-        "reviewOrg": "Liga Metropolitana de Vóley",
-        "reviewText": "Tu organización fue enviada. Recibirás un correo en cuanto termine la revisión.",
-        "approved": "Organización aprobada",
-        "approvedMeta": "noreply@showon.io · ahora",
-        "payoutAccount": "CUENTA DE COBRO",
-        "stripe": "Stripe Connect",
-        "stripeHint": "Pago directo a tu cuenta",
-        "connected": "CONECTADA",
-        "nextPayout": "PRÓXIMO PAGO",
-        "account": "CUENTA",
-        "event": "Final Estatal · Cancha Central",
-        "ticketDigital": "Entrada digital",
-        "ticketPhysical": "Presencial · QR",
-        "publish": "Publicar evento",
-        "date": "SÁB 21 SEP · 19:00",
-        "cams": "4 CÁMARAS",
-        "poster": "POSTER"
       }
     },
     "transmission": {
-      "label": "TRANSMISIÓN",
-      "title": "Usa el equipo que ya tienes.",
-      "text": "Cualquier encoder con salida SRT funciona: OBS, vMix, tarjetas de captura, cámaras profesionales. Sin software propietario.",
       "signals": [
         {
           "name": "CÁM 1 · OBS"
@@ -5661,530 +5621,13 @@
         {
           "name": "LIBRAS · OBS"
         }
-      ],
-      "features": {
-        "multicam": {
-          "title": "Multicámara.",
-          "text": "Envía varias cámaras. El público elige cuál ver, cuando quiera."
-        },
-        "latency": {
-          "title": "Latencia ajustable.",
-          "text": "Modo estándar para conciertos o modo de baja latencia (2 a 4 segundos) para deportes e interacción."
-        },
-        "audio": {
-          "title": "Múltiples pistas de audio.",
-          "text": "Narración, idioma alternativo o audio ambiente. El espectador cambia desde el reproductor."
-        },
-        "libras": {
-          "title": "Ventana de Libras (lengua de señas brasileña).",
-          "text": "Envía una cámara de intérprete y aparecerá como ventana dedicada."
-        },
-        "recording": {
-          "title": "Grabación automática.",
-          "text": "Todo lo que se transmite queda grabado y se convierte en replay sin trabajo extra."
-        },
-        "health": {
-          "title": "Salud de la señal.",
-          "text": "Bitrate, caídas y reconexiones visibles en el panel mientras transmites."
-        }
-      }
-    },
-    "tickets": {
-      "label": "ENTRADAS",
-      "title": "Vende como tu evento lo necesita.",
-      "items": {
-        "digital": {
-          "title": "Entrada digital",
-          "text": "Sin límite de aforo. Cada entrada da acceso a la transmisión."
-        },
-        "free": {
-          "title": "Evento gratuito",
-          "text": "Publica sin cobrar. Sin costo para ti."
-        },
-        "physical": {
-          "title": "Entrada presencial",
-          "text": "Código QR para quien asiste al lugar, con check-in desde el celular de tu equipo."
-        },
-        "coupons": {
-          "title": "Cupones",
-          "text": "Descuento por código, con límite de uso y vigencia."
-        },
-        "replay": {
-          "title": "Entrada de replay",
-          "text": "Vende el acceso a la grabación después de que termine el evento."
-        },
-        "collab": {
-          "title": "Colaboraciones",
-          "text": "Comparte un evento con otra organización, y cada una vende a su propio público."
-        }
-      }
-    },
-    "channels": {
-      "label": "PROGRAMACIÓN",
-      "title": "¿Transmites cada semana? Ten un canal.",
-      "text": "Crea programas recurrentes y arma una grilla lineal. Tu público encuentra tu programación en un solo lugar y tú no recreas el evento cada vez.",
-      "mock": {
-        "channel": "Canal Liga Metropolitana",
-        "grade": "GRILLA · MIÉRCOLES",
-        "onAir": "AL AIRE",
-        "slots": {
-          "pre": "Previa",
-          "round12a": "Fecha 12 · Cancha Central",
-          "roundtable": "Mesa redonda",
-          "highlights": "Mejores momentos",
-          "backstage": "Detrás de cámaras",
-          "round12b": "Fecha 12 · Cancha 2"
-        },
-        "kinds": {
-          "program": "PROGRAMA",
-          "live4": "EN VIVO · 4 CÁMARAS",
-          "replay": "REPLAY",
-          "programWeekly": "PROGRAMA · SEMANAL",
-          "live2": "EN VIVO · 2 CÁMARAS"
-        }
-      }
+      ]
     },
     "replay": {
-      "label": "REPLAY",
-      "title": "El evento sigue rindiendo después de terminar.",
-      "bullets": [
-        "Replay disponible justo después de la transmisión, con todas las cámaras.",
-        "La línea de tiempo de toda la transmisión: el espectador vuelve al momento que quiera.",
-        "Catálogo bajo demanda para quien quiera verlo después."
-      ],
       "mock": {
         "badge": "REPLAY",
         "marker": "01:47:12 · 2.º SET"
       }
-    },
-    "management": {
-      "label": "GESTIÓN",
-      "title": "Todo lo que está pasando, en tiempo real.",
-      "mock": {
-        "sales": "Ventas",
-        "filters": {
-          "today": "HOY",
-          "week": "7 DÍAS",
-          "event": "EVENTO"
-        },
-        "stats": {
-          "sold": "ENTRADAS VENDIDAS",
-          "revenue": "INGRESOS",
-          "avg": "TICKET PROMEDIO",
-          "watching": "VIENDO AHORA"
-        },
-        "deltas": {
-          "sold": "en la última hora",
-          "revenue": "en el período",
-          "avg": "en el período",
-          "watching": "pico"
-        },
-        "salesPerHour": "VENTAS POR HORA",
-        "now": "ahora",
-        "audiencePerCam": "AUDIENCIA POR CÁMARA"
-      },
-      "features": {
-        "sales": {
-          "title": "Ventas en vivo.",
-          "text": "Cantidad, ingresos y ticket promedio, por evento y por período."
-        },
-        "audience": {
-          "title": "Audiencia por cámara.",
-          "text": "Descubre qué ángulos vio más tu público."
-        },
-        "reports": {
-          "title": "Reportes.",
-          "text": "Exporta ventas y audiencia en CSV."
-        },
-        "ledger": {
-          "title": "Extracto de la organización.",
-          "text": "Cada venta, comisión y pago registrado."
-        },
-        "team": {
-          "title": "Equipo.",
-          "text": "Invita personas con roles distintos: administración, producción, check-in."
-        },
-        "ads": {
-          "title": "Ingresos por publicidad.",
-          "text": "Activa anuncios en tu transmisión y recibe parte de los ingresos."
-        }
-      }
-    },
-    "payment": {
-      "label": "PAGO",
-      "title": "Sin mensualidad.",
-      "titleAccent": "Solo pagas cuando vendes.",
-      "cards": {
-        "percent": {
-          "title": "Porcentaje por entrada pagada",
-          "text": "La plataforma retiene un porcentaje de cada venta. El evento gratuito no tiene costo."
-        },
-        "payout": {
-          "title": "Pago directo",
-          "text": "El dinero llega a la cuenta de tu organización vía Stripe, sin quedar retenido en la plataforma."
-        },
-        "cards": {
-          "title": "Tarjeta de crédito y débito",
-          "text": "Tu público paga como ya está acostumbrado."
-        }
-      },
-      "note": "El porcentaje se informa al registrar la organización."
-    },
-    "faq": {
-      "label": "PREGUNTAS",
-      "title": "Preguntas frecuentes.",
-      "helpLink": "¿Aún tienes dudas? Habla con nosotros",
-      "items": [
-        {
-          "q": "¿Necesito equipo especial?",
-          "a": "No. Cualquier cámara o software que envíe SRT sirve. OBS, que es gratuito, ya resuelve esto."
-        },
-        {
-          "q": "¿Cuánto tarda la revisión de la organización?",
-          "a": "Es una revisión rápida. Recibirás un correo en cuanto sea aprobada."
-        },
-        {
-          "q": "¿Puedo transmitir gratis?",
-          "a": "Sí. Los eventos gratuitos no tienen costo para el organizador."
-        },
-        {
-          "q": "¿Cómo recibo el dinero de las entradas?",
-          "a": "Directo en la cuenta conectada vía Stripe, descontado el porcentaje de la plataforma."
-        },
-        {
-          "q": "¿Cuántas cámaras puedo usar?",
-          "a": "Varias. El público elige cuál ver durante la transmisión y en el replay."
-        },
-        {
-          "q": "¿El público necesita instalar algo?",
-          "a": "No. Ve la transmisión desde el navegador, en computadora o celular."
-        },
-        {
-          "q": "¿Puedo vender después del evento?",
-          "a": "Sí. El replay se puede vender como entrada separada."
-        },
-        {
-          "q": "¿Puedo vender entradas para el público presencial?",
-          "a": "Sí. La entrada presencial incluye código QR y tu equipo hace el check-in desde el celular."
-        }
-      ]
-    },
-    "finalCta": {
-      "title": "¿Listo para tu próximo evento?",
-      "cta": "Quiero transmitir mi evento",
-      "ctaHint": "Toma 2 minutos. Tu candidatura pasa por una revisión rápida antes de la aprobación.",
-      "helpLink": "¿Aún tienes dudas? Habla con nosotros",
-      "watermark": "EN VIVO"
-    }
-  },
-  "advertisersPage": {
-    "meta": {
-      "title": "Anuncia en showon.io",
-      "description": "Pon tu marca en los eventos en vivo y replays de showon.io: banners, pre-roll y anuncio de pausa, con segmentación, presupuesto controlado e informes."
-    },
-    "hero": {
-      "label": "SHOWON ADS",
-      "title": "Anuncia donde está el público",
-      "titleAccent": "en vivo.",
-      "subtitle": "Pon tu marca dentro de los eventos transmitidos en showon.io — desde el feed hasta el reproductor — y paga solo por lo que se entregue.",
-      "cta": "Crear cuenta de anunciante",
-      "secondary": "Ver dónde aparecen los anuncios ↓",
-      "login": "¿Ya anuncias? <link>Entrar</link>",
-      "guarantees": [
-        "SIN MENSUALIDAD",
-        "DESDE R$ 50",
-        "REVISIÓN EN CADA ANUNCIO"
-      ],
-      "mock": {
-        "paused": "PAUSADO",
-        "event": "Festival de Invierno · Escenario A",
-        "sponsored": "PATROCINADO",
-        "eyebrow": "TU MARCA AQUÍ",
-        "headline": "¿Zapatillas nuevas? Envío gratis hoy.",
-        "cta": "Conocer",
-        "resume": "REANUDAR",
-        "bannerTitle": "Banner 728×90",
-        "bannerPositions": "FEED · EVENTO · CHECKOUT"
-      }
-    },
-    "audiences": {
-      "brands": "Marcas",
-      "producers": "Productoras y promotores de eventos",
-      "sponsors": "Patrocinadores de eventos",
-      "local": "Negocios locales"
-    },
-    "positions": {
-      "label": "POSICIONES",
-      "title": "Tu marca en todo el recorrido del fan",
-      "subtitle": "Desde el momento en que descubre el evento hasta después de la compra — y dentro del reproductor.",
-      "items": [
-        {
-          "title": "Feed",
-          "text": "En el inicio y en la lista de eventos."
-        },
-        {
-          "title": "Página del evento",
-          "text": "Junto a la información del evento."
-        },
-        {
-          "title": "Checkout",
-          "text": "En el momento de la compra."
-        },
-        {
-          "title": "Poscompra",
-          "text": "En la confirmación de la entrada."
-        },
-        {
-          "title": "Pre-roll",
-          "text": "Video antes de la transmisión, en vivo y en replay. Se puede saltar después de 5 segundos."
-        },
-        {
-          "title": "Pausa en el reproductor",
-          "text": "Pantalla completa cuando el fan pausa el video, en vivo y en replay."
-        }
-      ],
-      "mock": {
-        "skipLabel": "SALTAR EN 5s",
-        "pauseHeadline": "Tu marca en pantalla completa",
-        "pauseCta": "CONOCER"
-      }
-    },
-    "formats": {
-      "label": "FORMATOS",
-      "title": "Cuatro formatos, cada uno en su lugar",
-      "items": [
-        {
-          "title": "Banner horizontal",
-          "spec": "728 × 90",
-          "where": "FEED · EVENTO · CHECKOUT · POSCOMPRA"
-        },
-        {
-          "title": "Banner vertical",
-          "spec": "300 × 600",
-          "where": "FEED · EVENTO · CHECKOUT · POSCOMPRA"
-        },
-        {
-          "title": "Imagen 16:9",
-          "spec": "MÍNIMO 1280 × 720",
-          "where": "PAUSA EN EL REPRODUCTOR"
-        },
-        {
-          "title": "Video 16:9",
-          "spec": "MP4 · HASTA 30s · HASTA 50MB",
-          "where": "PRE-ROLL"
-        }
-      ]
-    },
-    "howItWorks": {
-      "label": "CÓMO FUNCIONA",
-      "title": "De la cuenta al anuncio activo en cinco pasos.",
-      "steps": [
-        {
-          "title": "Crea tu cuenta",
-          "text": "Regístrate y crea la cuenta de anunciante de tu empresa."
-        },
-        {
-          "title": "Carga saldo",
-          "text": "Prepago con tarjeta, desde R$ 50."
-        },
-        {
-          "title": "Arma la campaña",
-          "text": "Elige destino, formato, creatividad, público y presupuesto."
-        },
-        {
-          "title": "Revisión",
-          "text": "Nuestro equipo revisa cada anuncio antes de que se publique."
-        },
-        {
-          "title": "Activo y midiendo",
-          "text": "Sigue impresiones, clics y gasto en Ads Manager."
-        }
-      ],
-      "visual": {
-        "accountLabel": "NOMBRE DE LA EMPRESA",
-        "accountValue": "RockFest Producciones",
-        "accountTitle": "Crea tu cuenta de anunciante",
-        "accountText": "La necesitas antes de continuar.",
-        "accountButton": "Crear cuenta",
-        "billingLabel": "FACTURACIÓN · SALDO",
-        "availableBalance": "SALDO DISPONIBLE",
-        "creditCard": "Tarjeta de crédito",
-        "campaignLabel": "NUEVA CAMPAÑA",
-        "horizontal": "Horizontal",
-        "vertical": "Vertical",
-        "uploadCreative": "Subir creatividad",
-        "uploadHint": "PNG · JPG · HASTA 2MB",
-        "dailyBudget": "PRESUP./DÍA",
-        "inReview": "EN REVISIÓN",
-        "reviewTitle": "Festival de Jazz — Banner Superior",
-        "reviewText": "Nuestro equipo revisa antes de que el anuncio se publique.",
-        "approved": "Anuncio aprobado · ACTIVO",
-        "approvedMeta": "activo en las posiciones elegidas",
-        "reportLabel": "INFORME · ÚLTIMOS 30 DÍAS",
-        "impressions": "IMPRESIONES",
-        "clicks": "CLICS",
-        "spend": "GASTO"
-      }
-    },
-    "targeting": {
-      "label": "DESTINO Y PÚBLICO",
-      "title": "Lleva al fan adonde quieras",
-      "destinations": [
-        {
-          "title": "Un evento de showon.io",
-          "text": "Promociona un evento de la plataforma; el clic lleva directo a su página."
-        },
-        {
-          "title": "Enlace externo",
-          "text": "Tu sitio, tu tienda o tu landing page."
-        }
-      ],
-      "segmentationTitle": "Segmentación",
-      "items": [
-        {
-          "title": "Posiciones",
-          "text": "Elige una o varias."
-        },
-        {
-          "title": "Rango de edad",
-          "text": "De 18–24 a 55+. Nunca mostramos anuncios a menores."
-        },
-        {
-          "title": "Intereses",
-          "text": "Entretenimiento, Deportes, Corporativo, Educación y Religioso."
-        },
-        {
-          "title": "Categorías",
-          "text": "Etiquetas libres para afinar el público."
-        },
-        {
-          "title": "Período",
-          "text": "Define el inicio y el fin de la campaña."
-        },
-        {
-          "title": "Frecuencia",
-          "text": "Limita cuántas veces cada persona ve el anuncio, por día o en total."
-        }
-      ]
-    },
-    "pricing": {
-      "label": "PRECIO",
-      "title": "Tú defines la puja y el tope",
-      "cards": {
-        "cpm": {
-          "label": "CPM",
-          "title": "Paga por mil impresiones",
-          "text": "Ideal para alcance y reconocimiento de marca. Pagas cada mil exhibiciones."
-        },
-        "cpc": {
-          "label": "CPC",
-          "title": "Paga solo cuando hagan clic",
-          "text": "Ideal para tráfico y conversión. Pagas solo por los clics recibidos."
-        }
-      },
-      "budgetTitle": "Presupuesto diario y límite total",
-      "budgetText": "La campaña se pausa sola al alcanzar el límite o cuando se acaba el saldo.",
-      "conditions": [
-        "PREPAGO",
-        "RECARGA DESDE R$ 50",
-        "TARJETA DE CRÉDITO",
-        "EN REALES",
-        "SIN MENSUALIDAD"
-      ]
-    },
-    "reports": {
-      "label": "INFORMES",
-      "title": "Sabe exactamente qué entregó cada real",
-      "subtitle": "Impresiones, clics, CTR y gasto por día y por posición.",
-      "panelTitle": "Informe",
-      "panelSubtitle": "Festival de Jazz — Banner Superior",
-      "kpis": {
-        "impressions": "IMPRESIONES",
-        "clicks": "CLICS",
-        "ctr": "CTR",
-        "spend": "GASTO"
-      },
-      "dailyLabel": "DESEMPEÑO DIARIO · 30 DÍAS",
-      "byPositionTitle": "Por posición",
-      "columns": {
-        "position": "POSICIÓN",
-        "impressions": "IMPRESIONES",
-        "clicks": "CLICS",
-        "ctr": "CTR",
-        "spend": "GASTO"
-      },
-      "positions": {
-        "feed": "Feed",
-        "pause": "Pausa en el reproductor",
-        "event": "Página del evento",
-        "preroll": "Pre-roll",
-        "checkout": "Checkout"
-      }
-    },
-    "security": {
-      "label": "SEGURIDAD Y EQUIPO",
-      "title": "Anuncios revisados, marca protegida",
-      "text": "Todo anuncio pasa por revisión antes de publicarse. No se aceptan apuestas, contenido adulto ni estafas con cripto. Si un anuncio es rechazado, solo hay que ajustarlo y reenviarlo.",
-      "tags": [
-        "SIN APUESTAS",
-        "SIN CONTENIDO ADULTO",
-        "SIN ESTAFAS CON CRIPTO"
-      ],
-      "teamTitle": "Trabaja en equipo",
-      "teamText": "Invita personas por correo electrónico.",
-      "roles": {
-        "owner": "DUEÑO",
-        "manager": "GERENTE"
-      }
-    },
-    "organizerCross": {
-      "text": "¿Eres organizador? Tus eventos también pueden generar ingresos con anuncios.",
-      "link": "Conoce el programa para organizadores"
-    },
-    "faq": {
-      "label": "PREGUNTAS",
-      "title": "Preguntas frecuentes",
-      "helpLink": "¿Listo para empezar? Crear cuenta",
-      "items": [
-        {
-          "q": "¿Cuánto cuesta empezar?",
-          "a": "No hay mensualidad. Cargas saldo desde R$ 50 y defines la puja y el presupuesto de cada campaña."
-        },
-        {
-          "q": "¿Cómo pago?",
-          "a": "Con tarjeta de crédito, en reales. El saldo es prepago y los anuncios se publican mientras haya saldo."
-        },
-        {
-          "q": "¿Cuál es la diferencia entre CPM y CPC?",
-          "a": "En CPM pagas cada mil exhibiciones del anuncio. En CPC pagas solo cuando alguien hace clic."
-        },
-        {
-          "q": "¿Mi anuncio se publica de inmediato?",
-          "a": "No. Todo anuncio pasa por revisión antes de mostrarse. Puedes seguir el estado en Ads Manager."
-        },
-        {
-          "q": "¿Qué formatos puedo usar?",
-          "a": "Banner 728×90, banner 300×600, imagen 16:9 para el anuncio de pausa y video 16:9 de hasta 30 segundos para el pre-roll."
-        },
-        {
-          "q": "¿Puedo anunciar un evento de showon.io?",
-          "a": "Sí. Elige el evento como destino y el clic lleva directo a su página."
-        },
-        {
-          "q": "¿Puedo controlar cuánto gasto?",
-          "a": "Sí. Cada campaña tiene presupuesto diario y límite total, además de fecha de inicio y fin."
-        },
-        {
-          "q": "¿Puedo compartir la cuenta con mi equipo?",
-          "a": "Sí. Invita personas por correo electrónico como Dueño o Gerente."
-        }
-      ]
-    },
-    "finalCta": {
-      "title": "¿Listo para poner tu marca en el evento?",
-      "cta": "Crear cuenta de anunciante",
-      "login": "¿Ya anuncias? Entrar",
-      "watermark": "SHOWON ADS"
     }
   },
   "aboutPage": {
@@ -6920,5 +6363,327 @@
     "freeTicket": "Entrada gratuita",
     "tickets": "Entradas por {price}",
     "ticketsFrom": "Entradas desde {price}"
+  },
+  "bePartner": {
+    "meta": {
+      "title": "Sé un socio",
+      "description": "Conciertos, partidos, conferencias, misas, obras, clases. Tú produces, showon.io se encarga de la transmisión, las entradas y el pago."
+    },
+    "cta": "Quiero transmitir mi evento",
+    "ctaHint": "Toma 2 minutos. Revisamos cada solicitud.",
+    "ctaClosed": "Inscripciones cerradas por ahora",
+    "live": "en vivo",
+    "lead": "Tú produces. showon.io se encarga de la transmisión, las entradas y el pago.",
+    "kindsLabel": "¿Qué transmites?",
+    "kinds": {
+      "SHOWS_FESTIVALS": {
+        "tab": "Conciertos",
+        "title": "Tu show",
+        "changes": "Qué cambia para tu show",
+        "points": [
+          "El público elige la cámara, en vivo y en la repetición",
+          "Todo lo que sale al aire se graba",
+          "La repetición se puede vender como otra entrada"
+        ]
+      },
+      "SPORTS": {
+        "tab": "Deportes",
+        "title": "Tu partido",
+        "changes": "Qué cambia para tu partido",
+        "points": [
+          "Baja latencia: de 2 a 4 segundos de retraso",
+          "Narración y sonido ambiente en pistas separadas",
+          "Ves qué ángulos miró más el público"
+        ]
+      },
+      "CONFERENCES": {
+        "tab": "Conferencias",
+        "title": "Tu charla",
+        "changes": "Qué cambia para tu charla",
+        "points": [
+          "Intérprete de lengua de señas en su propia ventana",
+          "Pista de audio en otro idioma",
+          "Entrada presencial con código QR y check-in desde el celular"
+        ]
+      },
+      "WORSHIP": {
+        "tab": "Cultos",
+        "title": "Tu culto",
+        "changes": "Qué cambia para tu culto",
+        "points": [
+          "Un canal con la programación de la semana",
+          "Los eventos gratuitos no tienen costo para ti",
+          "Intérprete de lengua de señas en su propia ventana"
+        ]
+      },
+      "THEATER_DANCE": {
+        "tab": "Teatro y danza",
+        "title": "Tu obra",
+        "changes": "Qué cambia para tu obra",
+        "points": [
+          "El público elige la cámara, en vivo y en la repetición",
+          "Cupones con límite de uso y vencimiento",
+          "Comparte el evento con otra organización y cada una vende a su público"
+        ]
+      },
+      "CLASSES": {
+        "tab": "Clases",
+        "title": "Tu clase",
+        "changes": "Qué cambia para tu clase",
+        "points": [
+          "Un canal con programas recurrentes",
+          "La grabación queda lista para quien se la perdió",
+          "El público mira desde el navegador, sin instalar nada"
+        ]
+      }
+    },
+    "gear": {
+      "list": "OBS, vMix, cámara PTZ, placa de captura",
+      "title": "Usa el equipo que ya tienes",
+      "text": "Si envía en SRT, funciona. OBS es gratuito y alcanza. Mientras transmites, el panel muestra la calidad de la señal, las caídas y las reconexiones."
+    },
+    "replay": {
+      "title": "El evento termina, la venta no",
+      "text": "La repetición sale enseguida, con todas las cámaras. Puedes vender el acceso como una entrada aparte."
+    },
+    "channel": {
+      "title": "¿Cada semana? Ten un canal",
+      "text": "Arma la grilla una vez. El público sabe dónde encontrarla."
+    },
+    "tickets": {
+      "title": "Vende a tu manera",
+      "items": [
+        {
+          "name": "Digital",
+          "text": "Sin límite de aforo. Cada entrada habilita la transmisión."
+        },
+        {
+          "name": "Presencial",
+          "text": "Código QR en la entrada, con check-in desde el celular de tu equipo."
+        },
+        {
+          "name": "Repetición",
+          "text": "Acceso a la grabación cuando el evento termine."
+        },
+        {
+          "name": "Gratuito",
+          "text": "Publica sin cobrar. Sin costo para ti."
+        },
+        {
+          "name": "Con cupón",
+          "text": "Descuento por código, con límite de uso y vencimiento."
+        }
+      ]
+    },
+    "payment": {
+      "title": "Sin mensualidad. Solo pagas cuando vendes.",
+      "facts": [
+        {
+          "title": "Porcentaje por entrada pagada",
+          "text": "Informado al registrar la organización. Los eventos gratuitos no pagan."
+        },
+        {
+          "title": "Directo a tu cuenta",
+          "text": "El dinero llega a la cuenta de la organización, conectada por Stripe."
+        },
+        {
+          "title": "Todo en el extracto",
+          "text": "Cada venta, tarifa y transferencia registrada. Exporta en CSV."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Cómo empezar",
+      "items": [
+        {
+          "title": "Envía tu solicitud",
+          "text": "Nombre de la organización y qué transmites."
+        },
+        {
+          "title": "Espera la revisión",
+          "text": "El resultado llega por correo."
+        },
+        {
+          "title": "Conecta la cuenta de cobro",
+          "text": "El registro se hace en Stripe."
+        },
+        {
+          "title": "Publica el evento",
+          "text": "Fecha, entradas y cámaras."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Dudas",
+      "help": "Ver todas en Ayuda",
+      "items": [
+        {
+          "q": "¿Cuántas cámaras puedo usar?",
+          "a": "Varias. El público elige cuál ver durante la transmisión y en la repetición."
+        },
+        {
+          "q": "¿El público necesita instalar algo?",
+          "a": "No. Mira desde el navegador, en la computadora o el celular."
+        },
+        {
+          "q": "¿Mi equipo puede ayudar?",
+          "a": "Sí. Invita personas para administración, producción o check-in, cada una con su acceso."
+        },
+        {
+          "q": "¿Puedo ganar con anuncios?",
+          "a": "Sí. Activa anuncios en tu transmisión y recibe parte de los ingresos."
+        }
+      ]
+    },
+    "end": "¿Cuál es el próximo?"
+  },
+  "beAdvertiser": {
+    "meta": {
+      "title": "Anuncia en showon.io",
+      "description": "Pon tu marca en los eventos en vivo y replays de showon.io: banners, pre-roll y anuncio de pausa, con segmentación, presupuesto controlado e informes."
+    },
+    "title": "Tu marca en vivo",
+    "brandLabel": "Escribe tu marca y mira el anuncio",
+    "brandPlaceholder": "Tu marca",
+    "cta": "Crear cuenta de anunciante",
+    "login": "Ya anuncio",
+    "placesLabel": "Dónde aparece el anuncio",
+    "places": {
+      "pause": {
+        "tab": "Pausa en el reproductor",
+        "when": "Cuando la persona pausa el video, en vivo y en la repetición.",
+        "spec": "Imagen 16:9, mínimo 1280 × 720"
+      },
+      "preroll": {
+        "tab": "Antes de la transmisión",
+        "when": "Video antes del vivo y de la repetición. Se puede saltar a los 5 segundos.",
+        "spec": "MP4 16:9, hasta 30 s y 50 MB"
+      },
+      "feed": {
+        "tab": "Inicio y programación",
+        "when": "Entre los eventos, para quien está eligiendo.",
+        "spec": "Banner 728 × 90 o 300 × 600"
+      },
+      "event": {
+        "tab": "Página del evento",
+        "when": "Junto a la información del evento.",
+        "spec": "Banner 728 × 90 o 300 × 600"
+      },
+      "checkout": {
+        "tab": "Compra",
+        "when": "Mientras la persona cierra el pedido.",
+        "spec": "Banner 728 × 90 o 300 × 600"
+      },
+      "post": {
+        "tab": "Después de la compra",
+        "when": "En la confirmación de la entrada.",
+        "spec": "Banner 728 × 90 o 300 × 600"
+      }
+    },
+    "mock": {
+      "sponsored": "Patrocinado",
+      "action": "Conocer",
+      "paused": "Video en pausa",
+      "resume": "Seguir viendo",
+      "adLength": "Anuncio, 15 s",
+      "skip": "Saltar en 5 s",
+      "trending": "Tendencias",
+      "events": [
+        "Festival de Invierno",
+        "Final Estatal",
+        "Orquesta en el Teatro",
+        "Noche de Stand-up"
+      ],
+      "eventTitle": "Final Estatal",
+      "eventMeta": "Sábado, 19 h, Cancha Central",
+      "order": "Tu pedido",
+      "orderLine": "Final Estatal, entrada digital",
+      "total": "Total",
+      "confirmed": "Entrada confirmada",
+      "confirmedLine": "Final Estatal, sábado, 19 h",
+      "inList": "En Mi lista"
+    },
+    "budget": {
+      "title": "Tú defines la puja y el tope",
+      "payFor": "Pagar por",
+      "cpc": "Clic",
+      "cpcHint": "CPC, para llevar a tu sitio",
+      "cpm": "Mil exhibiciones",
+      "cpmHint": "CPM, para ser recordado",
+      "balance": "Saldo",
+      "bidCpc": "Tu puja por clic",
+      "bidCpm": "Tu puja por mil",
+      "upTo": "Tu saldo paga hasta",
+      "clicks": "clics",
+      "views": "exhibiciones",
+      "note": "Valores de ejemplo: es el saldo dividido por la puja, no una previsión.",
+      "facts": [
+        {
+          "title": "Prepago, desde R$ 50",
+          "text": "Tarjeta de crédito, en reales, sin mensualidad."
+        },
+        {
+          "title": "Límite por día y total",
+          "text": "La campaña se pausa sola al llegar al límite o cuando se acaba el saldo."
+        },
+        {
+          "title": "Informe por día y lugar",
+          "text": "Exhibiciones, clics, tasa de clics y gasto."
+        }
+      ]
+    },
+    "audience": {
+      "sentence": "Muéstralo a quien tiene <u>de 25 a 34 años</u> y le gustan <u>los deportes</u>, solo en la <u>pausa del reproductor</u>, hasta <u>3 veces por día</u>, del <u>1 al 15 de marzo</u>.",
+      "text": "Todo lo subrayado lo eliges tú. El clic lleva a un evento de showon.io o a tu sitio. Los menores de edad nunca ven anuncios."
+    },
+    "refused": {
+      "title": "Lo que no entra",
+      "items": [
+        "Apuestas",
+        "Contenido adulto",
+        "Estafas con cripto"
+      ],
+      "text": "Nuestro equipo revisa cada anuncio antes de publicarlo. Si rechazamos el tuyo, ajústalo y envíalo de nuevo."
+    },
+    "steps": {
+      "title": "Cómo empezar",
+      "items": [
+        {
+          "title": "Crea la cuenta",
+          "text": "Con los datos de tu empresa."
+        },
+        {
+          "title": "Carga saldo",
+          "text": "Desde R$ 50, con tarjeta."
+        },
+        {
+          "title": "Arma la campaña",
+          "text": "Imagen o video, público y presupuesto."
+        },
+        {
+          "title": "Pasa la revisión",
+          "text": "Aprobado, el anuncio sale al aire."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Dudas",
+      "organizers": "Conoce la página para organizadores",
+      "items": [
+        {
+          "q": "¿Puedo anunciar un evento de showon.io?",
+          "a": "Sí. Elige el evento como destino y el clic lleva directo a su página."
+        },
+        {
+          "q": "¿Puedo compartir la cuenta con mi equipo?",
+          "a": "Sí. Invita personas por correo como dueño o gerente."
+        },
+        {
+          "q": "Organizo eventos. ¿Puedo ganar con anuncios?",
+          "a": "Sí. Activa anuncios en tu transmisión y recibe parte de los ingresos."
+        }
+      ]
+    },
+    "end": "Pon tu marca en el evento"
   }
 }

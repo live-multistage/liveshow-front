@@ -1,208 +1,308 @@
 @use '../../../styles/_variables' as *;
 
-.page {
-  max-width: 860px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 56px 40px 90px;
+$highlight: #ffdf3d;
 
-  @media (max-width: $md) {
-    padding: 36px 20px 64px;
+// The site header floats over this block, so it pads for it.
+.top {
+  position: relative;
+  padding-top: 90px;
+
+  > *:not(.light) {
+    position: relative;
+  }
+
+  h1 {
+    margin: 0 0 0.2em -0.06em;
+    font-size: min(25cqw, 480px);
+    font-weight: 900;
+    line-height: 0.76;
+    letter-spacing: -0.075em;
   }
 }
 
-.header {
-  text-align: center;
-  margin-bottom: 36px;
-}
+.light {
+  position: absolute;
+  inset: 0 calc(var(--gutter) * -1) auto;
+  height: 820px;
+  overflow: hidden;
+  pointer-events: none;
+  mask: linear-gradient(#000 45%, transparent);
 
-.eyebrow {
-  margin: 0 0 12px;
-  font-family: var(--font-space-mono), 'Space Mono', monospace;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: #ff8ec9;
-}
-
-.title {
-  margin: 0;
-  font-size: 2.5rem;
-  font-weight: 900;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-
-  @media (max-width: $md) {
-    font-size: 2rem;
+  .lightPhoto {
+    // next/image sets the inset inline; the overshoot hides the blur's edges.
+    inset: -60px !important;
+    width: calc(100% + 120px) !important;
+    height: calc(100% + 120px) !important;
+    object-fit: cover;
+    filter: blur(44px) saturate(1.5);
+    opacity: 0.62;
   }
-}
-
-.subtitle {
-  margin: 12px auto 0;
-  font-size: 0.969rem;
-  color: $text-secondary;
-  max-width: 480px;
-  text-wrap: pretty;
 }
 
 .search {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--input-background);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
-  padding: 13px 20px;
-  margin: 0 auto 36px;
-  max-width: 480px;
-  color: $text-muted;
-
-  &:focus-within {
-    border-color: rgba(255, 46, 158, 0.4);
-  }
-}
-
-.searchInput {
-  background: transparent;
-  border: none;
-  outline: none;
-  color: var(--foreground);
-  font-family: inherit;
-  font-size: 0.906rem;
+  display: block;
   width: 100%;
-
-  &::placeholder {
-    color: #6f6f77;
-  }
+  height: 72px;
+  padding: 0 22px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 16px;
+  background: rgba(8, 8, 10, 0.9);
+  color: $text-primary;
+  font: inherit;
+  font-size: 22px;
 
   &::-webkit-search-cancel-button {
-    filter: grayscale(1) brightness(1.6);
+    filter: grayscale(1) brightness(2);
   }
-}
 
-.filters {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-bottom: 44px;
-}
-
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.item {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  overflow: hidden;
-  transition: border-color 0.18s ease;
-
-  &:hover {
-    border-color: rgba(255, 46, 158, 0.3);
+  &::placeholder {
+    color: #b9b9c1;
+    opacity: 1;
   }
-}
-
-.question {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  width: 100%;
-  padding: 20px 24px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  text-align: left;
-  color: inherit;
-  font-family: inherit;
 
   &:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: -2px;
-  }
-
-  @media (max-width: $md) {
-    padding: 16px 18px;
+    border-color: $text-primary;
+    outline: 2px solid $action;
+    outline-offset: 2px;
   }
 }
 
-.questionText {
-  flex: 1;
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.toggle {
-  font-family: var(--font-space-mono), 'Space Mono', monospace;
-  font-size: 1rem;
-  color: var(--primary);
-  font-weight: 700;
-  width: 16px;
-  text-align: center;
-  flex-shrink: 0;
-}
-
-.answer {
-  padding: 0 24px 22px;
-  font-size: 0.906rem;
-  line-height: 1.65;
-  color: var(--muted-foreground);
-  max-width: 680px;
-  text-wrap: pretty;
-
-  @media (max-width: $md) {
-    padding: 0 18px 18px;
-  }
-}
-
-.noResults {
-  text-align: center;
-  padding: 60px 0;
-  border: 1px dashed rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
-}
-
-.noResultsTitle {
-  margin: 0;
-  font-size: 0.969rem;
-  font-weight: 600;
-}
-
-.noResultsHint {
-  margin: 8px 0 0;
-  font-size: 0.844rem;
-  color: $text-secondary;
-}
-
-.cta {
-  margin-top: 52px;
-  background: linear-gradient(135deg, rgba(255, 46, 158, 0.1), rgba(155, 123, 255, 0.07));
-  border: 1px solid rgba(255, 46, 158, 0.25);
-  border-radius: 16px;
-  padding: 32px 36px;
-  display: flex;
+.sos {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
+  gap: 24px 48px;
+  margin-top: 16px;
+  padding: 34px 36px;
+  border-radius: 16px;
+  background: $action;
+  color: $ink;
 
-  @media (max-width: $md) {
-    padding: 24px 20px;
+  h2 {
+    margin: 0;
+    font-size: clamp(36px, 5cqw, 68px);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+  }
+
+  ol {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    counter-increment: step;
+
+    &::before {
+      content: counter(step);
+      font-weight: 900;
+    }
   }
 }
 
-.ctaTitle {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+
+  button {
+    position: relative;
+    height: 230px;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    background: $surface-card;
+    color: $text-primary;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(transparent 25%, rgba(0, 0, 0, 0.85));
+    }
+
+    &:hover::after {
+      background: linear-gradient(transparent 45%, rgba(0, 0, 0, 0.85));
+    }
+
+    &[aria-pressed='true']::after {
+      box-shadow: inset 0 0 0 4px $text-primary;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $action;
+      outline-offset: 3px;
+    }
+  }
+
+  span {
+    position: absolute;
+    bottom: 16px;
+    left: 20px;
+    z-index: 1;
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  small {
+    display: block;
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
 }
 
-.ctaSubtitle {
-  margin: 7px 0 0;
-  font-size: 0.875rem;
-  color: var(--muted-foreground);
+.photo {
+  object-fit: cover;
+}
+
+.group {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 16px 48px;
+  padding-top: 80px;
+
+  > h2 {
+    margin: 0;
+    font-size: clamp(38px, 5.4cqw, 76px);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+    overflow-wrap: anywhere;
+  }
+}
+
+// Only for screen readers: how many questions the search or topic left.
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.mark {
+  padding: 0 0.15em;
+  border-radius: 3px;
+  background: $highlight;
+  color: $ink;
+}
+
+.answerLink,
+.clear {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $text-primary;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.contact {
+  // Reaches the footer: cancels the page's side and bottom padding.
+  margin: 112px calc(var(--gutter) * -1) -96px;
+  padding: 64px var(--gutter);
+  background: $surface-card;
+
+  h2 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  a {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 16px 0 18px -0.03em;
+    font-size: min(6.6cqw, 127px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+    overflow-wrap: anywhere;
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 0.06em;
+    }
+  }
+}
+
+@container (max-width: 819px) {
+  .top h1 {
+    // "Ayuda" is the widest of the three languages.
+    font-size: 29cqw;
+  }
+
+  .search {
+    height: 60px;
+    padding: 0 16px;
+    font-size: 18px;
+  }
+
+  .sos,
+  .group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sos {
+    padding: 26px 22px;
+  }
+
+  .categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    button {
+      height: 158px;
+    }
+
+    span {
+      bottom: 12px;
+      left: 14px;
+      font-size: 23px;
+    }
+  }
+
+  .group {
+    padding-top: 60px;
+  }
+
+  .contact {
+    margin-top: 80px;
+    margin-bottom: -72px;
+    padding: 44px var(--gutter);
+
+    a {
+      font-size: 7.3cqw;
+    }
+  }
 }

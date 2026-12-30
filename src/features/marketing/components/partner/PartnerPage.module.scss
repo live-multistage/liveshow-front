@@ -1,0 +1,11 @@
+@use '../../../../styles/_variables' as *;
+
+.helpLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

@@ -15,11 +15,16 @@ export async function generateMetadata(): Promise<Metadata> {
   return applySeo(BASE_METADATA, await getSeoForPage('be-partner.apply', '/be-partner/apply'), {});
 }
 
-export default async function OrganizerApplicationPage() {
+interface Props {
+  searchParams: Promise<{ segment?: string | string[] }>;
+}
+
+export default async function OrganizerApplicationPage({ searchParams }: Props) {
   await requireFeatureFlag('organizer_applications');
+  const { segment } = await searchParams;
   return (
     <>
-      <OrganizerApplicationContent />
+      <OrganizerApplicationContent segment={typeof segment === 'string' ? segment : undefined} />
       <PageJsonLd pageKey="be-partner.apply" path="/be-partner/apply" />
     </>
   );

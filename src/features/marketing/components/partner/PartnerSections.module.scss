@@ -1,0 +1,176 @@
+@use '../../../../styles/_variables' as *;
+
+.gear {
+  margin: 0 0 36px -0.05em;
+  font-size: 10.6cqw;
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+}
+
+.gearBody {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.midTitle {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.pans {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 12px;
+}
+
+.pan {
+  position: relative;
+  height: 560px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: $surface-card;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 20%, rgba(0, 0, 0, 0.9) 82%);
+  }
+}
+
+.panPhoto {
+  object-fit: cover;
+}
+
+.panText {
+  position: absolute;
+  z-index: 1;
+  inset: auto 32px 30px;
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: clamp(36px, 4.6cqw, 64px);
+    font-weight: 900;
+    line-height: 0.93;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 44ch;
+    margin: 0;
+    color: #e8e8ec;
+  }
+}
+
+.sell {
+  margin: 40px 0 0;
+  padding: 0;
+}
+
+.sellRow {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 8px 48px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-top: 1px solid $border;
+
+  dt {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  dd {
+    margin: 0;
+    color: #c7c7cd;
+  }
+}
+
+.band {
+  margin: 112px calc(var(--gutter) * -1) 0;
+  padding: 88px var(--gutter) 72px;
+  background: $action;
+  color: $ink;
+}
+
+.bandTitle {
+  margin: 0 0 0 -0.03em;
+  font-size: clamp(46px, 10cqw, 150px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 40px;
+  margin-top: 56px;
+  font-weight: 500;
+
+  b {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+@container (max-width: 819px) {
+  .gear {
+    font-size: 16cqw;
+  }
+
+  .gearBody,
+  .pans,
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gearBody {
+    gap: 16px;
+  }
+
+  .pan {
+    height: 460px;
+  }
+
+  .panText {
+    inset: auto 20px 22px;
+
+    h2 {
+      font-size: 42px;
+    }
+  }
+
+  .sellRow {
+    grid-template-columns: minmax(0, 1fr);
+
+    dt {
+      font-size: 25px;
+    }
+  }
+
+  .band {
+    margin-top: 80px;
+    padding-block: 64px 52px;
+  }
+
+  .bandTitle {
+    font-size: 13.6cqw;
+  }
+}

@@ -1,0 +1,224 @@
+@use '../../../../styles/_variables' as *;
+
+// Lives inside PosterPage: `--gutter` and the cqw unit come from there.
+.section {
+  padding-top: 112px;
+  scroll-margin-top: 60px;
+}
+
+.title {
+  margin: 0 0 0 -0.03em;
+  font-size: clamp(40px, 7cqw, 104px);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 46ch;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.45;
+  color: #e2e2e8;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 40px;
+
+  h3 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.5;
+    color: #c7c7cd;
+  }
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 28px;
+  margin: 44px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+
+  li {
+    counter-increment: step;
+
+    &::before {
+      content: counter(step);
+      display: block;
+      margin-bottom: 16px;
+      font-size: 84px;
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -0.06em;
+    }
+  }
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #c7c7cd;
+  }
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 32px 48px;
+}
+
+.question {
+  border-top: 1px solid $border;
+
+  &:last-of-type {
+    border-bottom: 1px solid $border;
+  }
+
+  summary {
+    position: relative;
+    min-height: 68px;
+    padding: 18px 44px 18px 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: '+';
+      position: absolute;
+      top: 12px;
+      right: 6px;
+      font-size: 28px;
+      font-weight: 400;
+    }
+  }
+
+  &[open] summary::after {
+    content: '−';
+  }
+
+  > div {
+    max-width: 62ch;
+    padding: 0 44px 24px 0;
+    font-size: 17px;
+    line-height: 1.5;
+    color: #d4d4da;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.end {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 600px;
+  // Reaches the footer: cancels the page's side and bottom padding.
+  margin: 120px calc(var(--gutter) * -1) -96px;
+  padding: 0 var(--gutter) 64px;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient($bg, rgba(8, 8, 10, 0.2) 40%, rgba(8, 8, 10, 0.9));
+  }
+}
+
+.endPhoto {
+  object-fit: cover;
+}
+
+.endContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  width: 100%;
+
+  h2 {
+    max-width: 11ch;
+    margin: 0 0 0 -0.03em;
+    font-size: clamp(44px, 9cqw, 136px);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+}
+
+@container (max-width: 819px) {
+  .section {
+    padding-top: 80px;
+  }
+
+  .facts,
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+
+    li {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      padding: 18px 0;
+      border-top: 1px solid $border;
+
+      &::before {
+        grid-row: 1 / 3;
+        margin: 0;
+        font-size: 52px;
+      }
+    }
+  }
+
+  .end {
+    min-height: 520px;
+    margin-top: 88px;
+    margin-bottom: -72px;
+    padding-bottom: 40px;
+  }
+
+  .endContent > div {
+    width: 100%;
+
+    > * {
+      width: 100%;
+    }
+  }
+}

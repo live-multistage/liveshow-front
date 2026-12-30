@@ -26,8 +26,6 @@ import type { OrganizerSegment, OrganizerExperience } from '../types/organizatio
 import styles from './OrganizerApplicationPage.module.scss';
 
 const APPLY_PATH = '/be-partner/apply';
-const REGISTER_HREF = `/register?redirect=${encodeURIComponent(APPLY_PATH)}`;
-const LOGIN_HREF = `/login?redirect=${encodeURIComponent(APPLY_PATH)}`;
 
 const ABOUT_MIN = 40;
 
@@ -78,11 +76,14 @@ const EXPERIENCE_OPTIONS: { value: OrganizerExperience; label: string }[] = [
 
 const TRUST_CHIPS = ['SEM MENSALIDADE', 'SEM CARTÃO AGORA', 'RESPOSTA POR E-MAIL'];
 
-export function OrganizerApplicationContent() {
+export function OrganizerApplicationContent({ segment }: { segment?: string }) {
+  // Comes from the URL, so only a known value is accepted.
+  const initialSegment = SEGMENT_OPTIONS.find((option) => option.value === segment)?.value;
+  const returnTo = encodeURIComponent(initialSegment ? `${APPLY_PATH}?segment=${initialSegment}` : APPLY_PATH);
   const { isLoggedIn, isLoading } = useAuth();
   const [submitted, setSubmitted] = useState(false);
 
-  const [segments, setSegments] = useState<string[]>([]);
+  const [segments, setSegments] = useState<string[]>(initialSegment ? [initialSegment] : []);
   const [organizationName, setOrganizationName] = useState('');
   const [socialLink, setSocialLink] = useState('');
   const [experience, setExperience] = useState<OrganizerExperience | ''>('');
@@ -108,12 +109,12 @@ export function OrganizerApplicationContent() {
           </p>
           <div className={styles.gateActions}>
             <Button asChild size="lg">
-              <Link href={REGISTER_HREF}>
+              <Link href={`/register?redirect=${returnTo}`}>
                 Criar conta e continuar
                 <ArrowRight size={16} />
               </Link>
             </Button>
-            <Link href={LOGIN_HREF} className={styles.secondaryLink}>
+            <Link href={`/login?redirect=${returnTo}`} className={styles.secondaryLink}>
               Já tenho conta →
             </Link>
           </div>

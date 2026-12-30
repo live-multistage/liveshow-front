@@ -9,17 +9,7 @@ vi.mock('next-intl/server', () => ({
   getTranslations: async () => (key: string) => MESSAGES[key] ?? key,
 }));
 
-vi.mock('@/features/marketing/components/organizers/OrganizersHero', () => ({ OrganizersHero: () => null }));
-vi.mock('@/features/marketing/components/organizers/AudienceStrip', () => ({ AudienceStrip: () => null }));
-vi.mock('@/features/marketing/components/organizers/HowItWorks', () => ({ HowItWorks: () => null }));
-vi.mock('@/features/marketing/components/organizers/TransmissionSection', () => ({ TransmissionSection: () => null }));
-vi.mock('@/features/marketing/components/organizers/TicketsSection', () => ({ TicketsSection: () => null }));
-vi.mock('@/features/marketing/components/organizers/ChannelsSection', () => ({ ChannelsSection: () => null }));
-vi.mock('@/features/marketing/components/organizers/ReplaySection', () => ({ ReplaySection: () => null }));
-vi.mock('@/features/marketing/components/organizers/ManagementSection', () => ({ ManagementSection: () => null }));
-vi.mock('@/features/marketing/components/organizers/PaymentSection', () => ({ PaymentSection: () => null }));
-vi.mock('@/features/marketing/components/organizers/FaqSection', () => ({ FaqSection: () => null }));
-vi.mock('@/features/marketing/components/organizers/FinalCta', () => ({ FinalCta: () => null }));
+vi.mock('@/features/marketing/components/partner/PartnerPage', () => ({ PartnerPage: () => null }));
 
 vi.mock('@/features/seo/queries/get-seo.server', () => ({
   getSeoForPage: vi.fn().mockResolvedValue(null),

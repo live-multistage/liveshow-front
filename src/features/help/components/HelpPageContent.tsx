@@ -1,24 +1,59 @@
 'use client';
 
-import { useId, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
+import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { Search } from 'lucide-react';
-import { Button, Chip } from '@live-show/design-system';
-import { FAQS, FAQ_FILTERS } from '../data/faqs';
-import { filterFaqs, type SearchableFaq } from '../utils/filter-faqs';
-import type { FaqFilter } from '../types/faq.types';
+import { PosterPage, PosterPhoto } from '@/shared/components/poster';
+import { LandingLead, LandingQuestion } from '@/features/marketing/components/landing';
+import { FAQS, FAQ_CATEGORIES } from '../data/faqs';
+import { filterFaqs, splitMatch, type SearchableFaq } from '../utils/filter-faqs';
+import type { FaqCategory } from '../types/faq.types';
 import styles from './HelpPageContent.module.scss';
 
 const SUPPORT_EMAIL = 'privacidade@showon.io';
 
+/** Perguntas que se resolvem em outra tela levam direto para ela. */
+const ANSWER_LINKS: Record<string, string> = {
+  findEvent: '/my-list',
+  devices: '/settings#dispositivos',
+};
+
+function AnswerLink({ id }: { id: string }) {
+  const t = useTranslations('help');
+  // mailto: não é rota do app — o Link do Next quebraria o cliente de e-mail.
+  if (id === 'refund') {
+    return (
+      <a href={`mailto:${SUPPORT_EMAIL}`} className={styles.answerLink}>
+        {t('links.refund')}
+      </a>
+    );
+  }
+  const href = ANSWER_LINKS[id];
+  if (!href) return null;
+  return (
+    <Link href={href} className={styles.answerLink}>
+      {t(`links.${id}`)}
+    </Link>
+  );
+}
+
+function Highlight({ text, query }: { text: string; query: string }) {
+  const parts = splitMatch(text, query);
+  if (!parts) return text;
+  return (
+    <>
+      {parts[0]}
+      <mark className={styles.mark}>{parts[1]}</mark>
+      {parts[2]}
+    </>
+  );
+}
+
 export function HelpPageContent() {
   const t = useTranslations('help');
-  const panelIdBase = useId();
-
   const [query, setQuery] = useState('');
-  const [filter, setFilter] = useState<FaqFilter>('all');
-  // Uma resposta aberta por vez, como no desenho. `null` = todas fechadas.
-  const [openId, setOpenId] = useState<string | null>(FAQS[0]?.id ?? null);
+  const [category, setCategory] = useState<FaqCategory | null>(null);
+  const searching = query.trim() !== '';
 
   // O filtro busca no texto traduzido, então a tradução tem de acontecer antes
   // dele — não dentro do render de cada item.
@@ -28,91 +63,107 @@ export function HelpPageContent() {
       question: t(`faq.${faq.id}.q`),
       answer: t(`faq.${faq.id}.a`),
     }));
-    return filterFaqs(translated, { query, filter });
-  }, [t, query, filter]);
+    return filterFaqs(translated, { query, category });
+  }, [t, query, category]);
+
+  const clear = () => {
+    setQuery('');
+    setCategory(null);
+  };
 
   return (
-    <main className={styles.page}>
-      <header className={styles.header}>
-        <p className={styles.eyebrow}>{t('eyebrow')}</p>
-        <h1 className={styles.title}>{t('title')}</h1>
-        <p className={styles.subtitle}>{t('subtitle')}</p>
-      </header>
+    <PosterPage>
+      <header className={styles.top}>
+        <div className={styles.light} aria-hidden="true">
+          <PosterPhoto src="/institutional/hero-crowd.jpg" sizes="128px" className={styles.lightPhoto} />
+        </div>
+        <h1>{t('title')}</h1>
 
-      <div className={styles.search}>
-        <Search size={15} aria-hidden="true" />
         <input
           type="search"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(event) => setQuery(event.target.value)}
           placeholder={t('searchPlaceholder')}
-          aria-label={t('searchPlaceholder')}
-          className={styles.searchInput}
+          aria-label={t('searchLabel')}
+          className={styles.search}
         />
-      </div>
 
-      <div className={styles.filters} role="group" aria-label={t('filtersLabel')}>
-        {FAQ_FILTERS.map((key) => (
-          <Chip
-            key={key}
-            variant={filter === key ? 'active' : 'default'}
-            aria-pressed={filter === key}
-            onClick={() => setFilter(key)}
-          >
-            {t(`categories.${key}`)}
-          </Chip>
-        ))}
-      </div>
+        <section className={styles.sos}>
+          <h2>{t('sos.title')}</h2>
+          <ol>
+            {(t.raw('sos.steps') as string[]).map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+        </section>
 
-      <div className={styles.list}>
-        {results.map((faq) => {
-          const open = openId === faq.id;
-          const panelId = `${panelIdBase}-${faq.id}`;
+        <div className={styles.categories} role="group" aria-label={t('filtersLabel')}>
+          {FAQ_CATEGORIES.map(({ id, photo }) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={category === id}
+              onClick={() => setCategory(category === id ? null : id)}
+            >
+              <PosterPhoto src={photo} sizes="(max-width: 819px) 50vw, 25vw" className={styles.photo} />
+              <span>
+                {t(`categories.${id}`)}
+                <small>{t('count', { count: FAQS.filter((faq) => faq.category === id).length })}</small>
+              </span>
+            </button>
+          ))}
+        </div>
+      </header>
+
+      <p role="status" className={styles.status}>
+        {searching || category ? t('count', { count: results.length }) : ''}
+      </p>
+      <div>
+        {FAQ_CATEGORIES.map(({ id }) => {
+          const answers = results.filter((faq) => faq.category === id);
+          if (!answers.length) return null;
 
           return (
-            <article key={faq.id} className={styles.item}>
-              {/* O desenho usa uma div clicável. Um <button> com aria-expanded
-                  é o que torna o acordeão operável por teclado e legível por
-                  leitor de tela — a aparência é a mesma. */}
-              <button
-                type="button"
-                className={styles.question}
-                aria-expanded={open}
-                aria-controls={panelId}
-                onClick={() => setOpenId(open ? null : faq.id)}
-              >
-                <span className={styles.questionText}>{faq.question}</span>
-                <span className={styles.toggle} aria-hidden="true">
-                  {open ? '−' : '+'}
-                </span>
-              </button>
-
-              {open && (
-                <div id={panelId} className={styles.answer} role="region">
-                  {faq.answer}
-                </div>
-              )}
-            </article>
+            <section key={id} className={styles.group}>
+              <h2>{t(`categories.${id}`)}</h2>
+              <div>
+                {answers.map((faq) => (
+                  // A chave muda com a busca: as respostas abrem ao buscar e fecham ao limpar,
+                  // sem disputar com o que a pessoa abriu à mão.
+                  <LandingQuestion
+                    key={`${faq.id}-${searching}`}
+                    open={searching}
+                    question={<Highlight text={faq.question} query={query} />}
+                  >
+                    <p>
+                      <Highlight text={faq.answer} query={query} />
+                    </p>
+                    <AnswerLink id={faq.id} />
+                  </LandingQuestion>
+                ))}
+              </div>
+            </section>
           );
         })}
 
         {results.length === 0 && (
-          <div className={styles.noResults}>
-            <p className={styles.noResultsTitle}>{t('noResults')}</p>
-            <p className={styles.noResultsHint}>{t('noResultsHint')}</p>
-          </div>
+          <section className={styles.group}>
+            <h2>{t('noResults', { query: query.trim() })}</h2>
+            <div>
+              <LandingLead>{t('noResultsHint')}</LandingLead>
+              <button type="button" className={styles.clear} onClick={clear}>
+                {t('clear')}
+              </button>
+            </div>
+          </section>
         )}
       </div>
 
-      <section className={styles.cta}>
-        <div>
-          <h2 className={styles.ctaTitle}>{t('ctaTitle')}</h2>
-          <p className={styles.ctaSubtitle}>{t('ctaSubtitle')}</p>
-        </div>
-        <Button asChild size="xl">
-          <a href={`mailto:${SUPPORT_EMAIL}`}>{t('ctaAction')}</a>
-        </Button>
+      <section className={styles.contact}>
+        <h2>{t('ctaTitle')}</h2>
+        <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+        <LandingLead>{t('ctaSubtitle')}</LandingLead>
       </section>
-    </main>
+    </PosterPage>
   );
 }

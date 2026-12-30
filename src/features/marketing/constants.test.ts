@@ -17,4 +17,9 @@ describe('organizerCtaHref', () => {
   it('sends a logged-out visitor to register with a redirect back to the apply flow', () => {
     expect(organizerCtaHref(false)).toBe('/register?redirect=%2Fbe-partner%2Fapply');
   });
+
+  it('carries the kind of event picked on the page, logged in or not', () => {
+    expect(organizerCtaHref(true, 'SPORTS')).toBe('/be-partner/apply?segment=SPORTS');
+    expect(organizerCtaHref(false, 'SPORTS')).toBe('/register?redirect=%2Fbe-partner%2Fapply%3Fsegment%3DSPORTS');
+  });
 });
